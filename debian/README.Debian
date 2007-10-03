@@ -1,0 +1,8 @@
+rsbac-admin for Debian
+----------------------
+
+This is the rsbac-admin package for Debian. You will need a patched kernel
+to use these utilities. The version of the RSBAC patch and the rsbac-admin
+utilities must be identical.
+
+ -- Peter Busser <peter@trusteddebian.org>, Fri, 15 Nov 2002 18:40:29 +0100

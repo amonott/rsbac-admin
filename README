@@ -1,0 +1,43 @@
+Welcome to the RSBAC packages directory 
+--------------------------------------
+
+What you will do from here depends on you !
+
+* Simply installing the tools and start using RSBAC ?
+	- type make, and as root, make install
+	Please see ``INSTALL' for more information
+
+
+* Want to know what is in there ?
+
+ - contrib:
+ 	This directory contain all users contributions, like
+	patches for programs to support jail() instead of 
+	chroot() calls, and procps tools (ps, top, ...)
+	displaying the roles applications are running under.
+
+ - main:
+ 	You will find all the main RSBAC packages in this directory.
+
+	* tools
+	The tools are the commands used to manage RSBAC and
+	build policies, set rights and authorisations
+	(ex: rsbac_menu, attr_set_*)
+
+	* pam (Pluggable Authentification Module)
+	The pam module allows you to authenticate users and against
+	the RSBAC UM (in kernel User Management).
+
+	* nss (Name Service Switch)
+	NSS let us switch the authentication from files/db/nis/ldap
+	or whichever else to the RSBAC UM.
+
+	* rklogd (RSBAC Kernel Logger Daemon)
+	rklogd is a daemon reading RSBAC messages on 
+	/proc/rsbac-info/rmsg
+
+	It is usefull to separate RSBAC logging from the rest of the
+	traditional system logging, in use together with 
+	the kernel parameter ``rsbac_nosyslog'
+
+	It also provides a log viewer, rklogd-viewer.

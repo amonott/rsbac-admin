@@ -1,0 +1,389 @@
+#!/bin/bash
+# 
+# This script is used for Administration of RSBAC general group attributes
+#
+#
+# Make sure we're really running bash.
+#
+[ -z "$BASH" ] && { echo "This menu requires bash" 1>&2; exit 1; }
+
+#
+# Cache function definitions, turn off posix compliance
+#
+set -h +o posix
+
+# Set conf filename
+RSBACCONF=/etc/rsbac.conf
+# Read settings
+if test -f $RSBACCONF
+then . $RSBACCONF
+fi
+if test -f ~/.rsbacrc
+then . ~/.rsbacrc
+fi
+if test -z "$RSBACMOD"
+then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+fi
+for i in $RSBACMOD
+do
+  export SHOW_${i}=yes
+done
+
+# The dir for tmp files
+if test -z "$TMPDIR" ; then TMPDIR=/tmp ; fi
+
+# This must be a unique temporary filename
+if ! TMPFILE=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
+then
+  TMPFILE=$TMPDIR/rsbac_dialog.$$
+  if test -e $TMPFILE
+  then rm $TMPFILE
+  fi
+fi
+if ! TMPFILETWO=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
+then
+  TMPFILETWO=$TMPDIR/rsbac_dialog.$$.2
+  if test -e $TMPFILETWO
+  then rm $TMPFILETWO
+  fi
+fi
+
+# set this to rsbac bin dir, if not in path (trailing / is mandatory!)
+#
+#if test -z "$RSBACPATH" ; then RSBACPATH=./ ; fi
+
+# set this to initial dir on script startup
+LASTDIR='.'
+
+# which dialog tool to use - dialog or kdialog or xdialog...
+if test -z $DIALOG
+then DIALOG=${RSBACPATH}dialog
+fi
+if ! $DIALOG --clear
+then
+  echo $DIALOG menu program required! >&2
+  exit
+fi
+if ! $DIALOG --help 2>&1 | grep -q "help-button"
+then
+  echo "Newer dialog menu version >= 0.9a-20020309a with '--help-button' option" >&2
+  echo "required, please use dialog from admin tools contrib dir or set" >&2
+  echo "\$DIALOG to another dialog program, e.g. with rsbac_settings_menu!" >&2
+  exit
+fi
+
+set_geometry ()
+{
+        BL=${1:-24}
+        BC=${2:-80}
+        [ $BL = 0 ] && BL=24
+        [ $BC = 0 ] && BC=80
+        export LINES=$BL
+        export COLUMNS=$BC
+        BL=$((BL-4))
+        BC=$((BC-5))
+        MAXLINES=$((LINES-10))
+}
+
+set_geometry `stty size 2>/dev/null`
+
+gl ()
+{
+        if test $1 -gt $MAXLINES
+        then echo $MAXLINES
+        else echo $1
+        fi
+}
+
+if test -z "$LINES" ; then LINES=25 ; fi
+if test -z "$COLUMNS" ; then COLUMNS=80 ; fi
+export LINES
+export COLUMNS
+declare -i BL=$LINES-4
+declare -i BC=$COLUMNS-4
+declare -i MAXLINES=$LINES-10
+
+if test -z "$BACKTITLE"
+then BACKTITLE="RSBAC Administration Tools 1.3.5"
+fi
+TITLE="`whoami`@`hostname`: RSBAC Group Administration"
+ERRTITLE="RSBAC Group Administration - ERROR"
+
+ALL_GROUPS=4294967292
+
+show_help () {
+ {
+  echo "$1"
+  echo ""
+  case "$1" in
+    Group:)
+        echo "Enter the group name or id."
+      ;;
+
+    Grouplist:)
+        echo "Choose group from list."
+      ;;
+
+    'RC Type:')
+        echo "RC model type for this group as an object."
+        echo ""
+        $RSBACPATH""attr_get_group -A rc_type
+      ;;
+
+    'ACL Menu:')
+        echo "Go to ACL menu."
+      ;;
+
+    'Reset Attributes:')
+        echo "Call attr_rm_group to get the attribute object for this group object"
+        echo "removed. As result, all attribute values will be reset to their"
+        echo "default values. Use with care!"
+      ;;
+
+    Quit)
+        echo "Quit this menu."
+      ;;
+
+    *)
+        echo "No help for $1 available!"
+  esac
+ } > $TMPFILE
+  $DIALOG --title "$HELPTITLE" \
+          --backtitle "$BACKTITLE" \
+          --textbox $TMPFILE $BL $BC
+#  sleep 1
+}
+
+get_attributes () {
+  if test "$1" != "" 
+    then
+      if test "$SHOW_RC" = "yes"
+      then
+        RCTYPE=`$RSBACPATH""attr_get_group $1 rc_type`
+      fi
+  else
+    RCTYPE=
+  fi
+}
+
+onoff () {
+   if test "$1" = "$2"
+     then echo on
+   else echo off
+   fi
+}
+
+onoffb () {
+   if test "$1" = "1"
+     then echo on
+   else echo off
+   fi
+}
+
+get_value_name () {
+  case $1 in
+    onoff)
+      case $2 in
+        1) echo On
+          ;;
+        *) echo Off
+          ;;
+      esac 
+      ;;
+  esac
+}
+
+get_gid () {
+  if test "$GROUPID" = ""
+  then echo " "
+  else echo `$RSBACPATH""attr_get_group $1 group_nr`
+  fi
+}
+
+type_name () {
+  if test -z "$GROUPID" -o -z "$1"
+  then echo " "
+  else if ! $RSBACPATH""rc_get_item TYPE $1 type_group_name
+       then echo "(unknown)"
+       fi
+  fi
+}
+
+if test -n "$RSBACLOGFILE"
+then
+  {
+    echo ""
+    echo "# $0 start `date`"
+  } >>"$RSBACLOGFILE"
+fi
+
+if test "$1" != ""
+then GROUPID=$1
+     get_attributes $GROUPID
+fi
+
+  {
+    echo 'group_menu ()'
+    echo '  {'    
+    echo "    $DIALOG --title \"$TITLE\" \\"
+    echo '       --backtitle "$BACKTITLE" \'
+    echo '       --help-button --default-item "$CHOICE" \'
+    echo '       --menu "Main Group Menu" $BL $BC `gl 7` \'
+    echo '              "Grouplist:" "Choose group from list" \'
+    echo '               "-------------------" " " \'
+    echo '              "Group:" "$GROUPID / `get_gid $GROUPID`" \'
+    if test "$SHOW_RC" = "yes"
+    then
+      echo '              "RC Type:" "$RCTYPE / `type_name $RCTYPE`" \'
+    fi
+    echo '              "----------------" " " \'
+    echo '              "Reset Attributes:" "Reset all values to default values" \'
+    echo '              "Quit" ""'
+    echo '  }'
+  } > $TMPFILE
+
+. $TMPFILE
+
+#cp $TMPFILE /tmp/menu
+
+while true
+  do
+    if ! group_menu 2>$TMPFILE
+     then rm $TMPFILE ; exit
+    fi
+
+
+  CHOICE="`cat $TMPFILE`"
+  case "$CHOICE" in
+    HELP*)
+        show_help "${CHOICE:5}"
+        CHOICE="${CHOICE:5}"
+      ;;
+    Group:)
+        if $DIALOG --title "$TITLE" \
+                  --backtitle "$BACKTITLE" \
+                  --inputbox "Groupname/ID" $BL $BC $GROUPID \
+           2>$TMPFILE
+        then TMP=`cat $TMPFILE`
+             if $RSBACPATH""attr_get_group $TMP group_name >$TMPFILE
+             then GROUPID=`cat $TMPFILE`
+                  get_attributes $GROUPID
+             else \
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Group: Unknown group $TMP!" 5 $BC
+             fi
+        fi
+      ;;
+
+    Grouplist:)
+        if $DIALOG --title "$TITLE" \
+                  --backtitle "$BACKTITLE" \
+                  --default-item "$GROUPID" \
+                  --menu "Groupname/ID" $BL $BC $MAXLINES \
+                         `${RSBACPATH}attr_get_group -bL` \
+           2>$TMPFILE
+        then TMP=`cat $TMPFILE`
+             if $RSBACPATH""attr_get_group $TMP group_name >$TMPFILE
+             then GROUPID=`cat $TMPFILE`
+                  get_attributes $GROUPID
+             else \
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Group: Unknown group $TMP!" 5 $BC
+             fi
+        fi
+      ;;
+
+    'RC Type:')
+        if test "$GROUPID" != ""
+        then \
+          if $RSBACPATH""rc_get_item list_group_types >$TMPFILETWO
+          then \
+            if $DIALOG --title "$TITLE" \
+                      --backtitle "$BACKTITLE" \
+                      --default-item "$RCTYPE" \
+                      --menu "Choose RC Type for group $GROUPID" $BL $BC $MAXLINES \
+                      `cat $TMPFILETWO` \
+               2>$TMPFILE
+            then TMP=`cat $TMPFILE`
+                 if $RSBACPATH""attr_set_group $GROUPID rc_type $TMP &>$TMPFILE
+                 then
+                   RCTYPE=$TMP
+                   if test -n "$RSBACLOGFILE"
+                   then
+                     echo $RSBACPATH""attr_set_group $GROUPID rc_type $TMP >>"$RSBACLOGFILE"
+                   fi
+                 else
+                   $DIALOG --title "$ERRTITLE" \
+                          --backtitle "$BACKTITLE" \
+                          --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+                 fi
+            fi
+            rm $TMPFILETWO
+          else \
+            if $DIALOG --title "$TITLE" \
+                      --backtitle "$BACKTITLE" \
+                      --inputbox "RC Type for $GROUPID" $BL $BC "$RCTYPE" \
+               2>$TMPFILE
+            then TMP=`cat $TMPFILE`
+                 if $RSBACPATH""attr_set_group $GROUPID rc_type $TMP &>$TMPFILE
+                 then
+                   RCTYPE=$TMP
+                   if test -n "$RSBACLOGFILE"
+                   then
+                     echo $RSBACPATH""attr_set_group $GROUPID rc_type $TMP >>"$RSBACLOGFILE"
+                   fi
+                 else
+                   $DIALOG --title "$ERRTITLE" \
+                          --backtitle "$BACKTITLE" \
+                          --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+                 fi
+            fi
+          fi
+        else
+            $DIALOG --title "$ERRTITLE" \
+                   --backtitle "$BACKTITLE" \
+                   --msgbox "RC Type: No group specified!" 5 $BC
+        fi
+      ;;
+
+    'ACL Menu:')
+        $RSBACPATH""rsbac_acl_menu GROUP
+      ;;
+
+    'Reset Attributes:')
+        if test "$TYPE" != "NONE"
+        then \
+          if $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --yesno "Reset all attributes to default values?" 5 $BC \
+             2>/dev/null
+          then
+            if $RSBACPATH""attr_rm_group $GROUPID &>$TMPFILE
+            then get_attributes $GROUPID
+            else \
+              $DIALOG --title "$ERRTITLE" \
+                     --backtitle "$BACKTITLE" \
+                     --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+            fi
+          fi
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Reset Attributes: No group specified!" 5 $BC
+        fi
+      ;;
+
+    Quit)
+        rm $TMPFILE ; rm $TMPFILETWO ; exit
+      ;;
+
+    *)
+        $DIALOG --title "$ERRTITLE" \
+               --backtitle "$BACKTITLE" \
+               --msgbox "Main Menu: Selection Error!" 5 $BC
+
+  esac
+# sleep 2
+done

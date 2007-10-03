@@ -1,0 +1,518 @@
+/*************************************************** */
+/* Rule Set Based Access Control                     */
+/*                                                   */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/*                                                   */
+/* Last modified: 29/Jan/2007                        */
+/*************************************************** */
+
+#include <asm/unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <rsbac/types.h>
+#include <rsbac/syscalls.h>
+#include <rsbac/error.h>
+#include <rsbac/cap_getname.h>
+#include "nls.h"
+#ifdef HAVE_CONFIG_H
+#include "config.h"
+#endif
+
+#include <signal.h>
+#include <sched.h>
+
+#ifndef CLONE_NEWNS
+#define CLONE_NEWNS 0x00020000
+#endif
+
+char * progname;
+
+void use(void)
+    {
+      printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
+      printf(gettext("Use: %s [flags] [-I addr] [-R dir] [-C cap-list] prog args\n"), progname);
+      printf(gettext("This program will put the process into a jail with chroot to path,\n"));
+      printf(gettext("ip address IP and then execute prog with args\n"));
+      printf(gettext("-I addr = limit to IP address,\n"));
+      printf(gettext("-R dir  = chroot to dir,\n"));
+//      printf(gettext("-V set  = use virtual set,\n"));
+//      printf(gettext("-U uid  = setuid to this id (default is current uid),\n"));
+      printf(gettext("-N = enclose process in its private namespace,\n"));
+      printf(gettext("-C cap-list  = limit Linux capabilities for jailed processes,\n"));
+      printf(gettext("               use bit-vector, numeric value or list names of desired caps,\n"));
+      printf(gettext("               A = all, FS_MASK = all filesystem related,\n"));
+      printf(gettext("-L = list all Linux capabilities,\n"));
+      printf(gettext("-S = list all SCD targets,\n"));
+      printf(gettext("-v = verbose, -i = allow access to IPC outside this jail,\n"));
+      printf(gettext("-P = allow access to IPC in the parent jail,\n"));
+      printf(gettext("-y = allow access to IPC in the syslog jail,\n"));
+      printf(gettext("-Y = this is the syslog jail,\n"));
+      printf(gettext("-n = allow all network families, not only UNIX and INET (IPv4),\n"));
+      printf(gettext("-r = allow INET (IPv4) raw sockets (e.g. for ping),\n"));
+      printf(gettext("-a = auto-adjust INET any address 0.0.0.0 to jail address, if set,\n"));
+      printf(gettext("-o = additionally allow to/from remote INET (IPv4) address 127.0.0.1,\n"));
+      printf(gettext("-d = allow read access on devices, -D allow write access\n"));
+      printf(gettext("-e = allow GET_STATUS_DATA on devices, -E allow MODIFY_SYSTEM_DATA\n"));
+      printf(gettext("-t = allow *_OPEN on tty devices\n"));
+      printf(gettext("-s = allow to create with / set mode to suid\n"));
+      printf(gettext("-u = allow to mount/umount\n"));
+      printf(gettext("-G scd ... = allow GET_STATUS_DATA on these scd targets\n"));
+      printf(gettext("-M scd ... = allow MODIFY_SYSTEM_DATA on these scd targets\n"));
+      printf(gettext("Deprecated old options, please use -G and -M:\n"));
+      printf(gettext("-l = allow to modify rlimits (-M rlimit),\n"));
+      printf(gettext("-c = allow to modify system clock (-M clock time_strucs),\n"));
+      printf(gettext("-m = allow to lock memory (-M mlock),\n"));
+      printf(gettext("-p = allow to modify priority (-M priority),\n"));
+      printf(gettext("-k = allow to get kernel symbols (-G ksyms)\n"));
+    }
+
+struct clone_args {
+	rsbac_version_t version;
+	char * rootdir;
+	rsbac_jail_ip_t ip;
+	rsbac_jail_flags_t flags;
+	rsbac_cap_vector_t max_caps;
+	rsbac_jail_scd_vector_t scd_get;
+	rsbac_jail_scd_vector_t scd_modify;
+	char ** argv;
+};
+
+int rsbac_jail_ns(void * args)
+{
+	int res;
+	int status;
+	struct clone_args * a = (struct clone_args *) args;
+	
+	res = rsbac_jail(a->version, a->rootdir, a->ip,
+			a->flags, a->max_caps,
+			a->scd_get, a->scd_modify);
+	if (res)
+		return res;
+	if (a->rootdir) {
+		res = chdir("/");
+		if (res)
+			return res;
+	}
+	res = execvp(a->argv[1],&a->argv[1]);
+
+	return res;
+}
+
+int main(int argc, char ** argv)
+{
+  int res = 0;
+  rsbac_jail_flags_t jail_flags = 0;
+  int verbose = 0;
+  struct in_addr addr;
+  rsbac_jail_ip_t ip = 0;
+  char * rootdir = NULL;
+//  rsbac_um_set_id_t um_set = RSBAC_UM_SET_AUTO;
+  rsbac_uid_t new_uid = getuid();
+  rsbac_cap_vector_t max_caps = -1;
+  rsbac_jail_scd_vector_t scd_get = 0;
+  rsbac_jail_scd_vector_t scd_modify = 0;
+  int err;
+  unsigned int namespace = 0;
+
+  locale_init();
+
+  progname = argv[0];
+  inet_aton("0.0.0.0", &addr);
+  ip = addr.s_addr;
+
+  while((argc > 1) && (argv[1][0] == '-'))
+    {
+      char * pos = argv[1];
+      pos++;
+      while(*pos)
+        {
+          switch(*pos)
+            {
+              case 'h':
+                use();
+                return 0;
+              case 'v':
+                verbose++;
+                break;
+	      case 'N':
+		namespace = 1;
+		break;
+              case 'i':
+                jail_flags |= JAIL_allow_external_ipc;
+                break;
+              case 'P':
+                jail_flags |= JAIL_allow_parent_ipc;
+                break;
+              case 'y':
+                jail_flags |= JAIL_allow_ipc_to_syslog;
+                break;
+              case 'Y':
+                jail_flags |= JAIL_this_is_syslog;
+                break;
+              case 's':
+                jail_flags |= JAIL_allow_suid_files;
+                break;
+              case 'n':
+                jail_flags |= JAIL_allow_all_net_family;
+                break;
+              case 'r':
+                jail_flags |= JAIL_allow_inet_raw;
+                break;
+              case 'a':
+                jail_flags |= JAIL_auto_adjust_inet_any;
+                break;
+              case 'o':
+                jail_flags |= JAIL_allow_inet_localhost;
+                break;
+              case 'd':
+                jail_flags |= JAIL_allow_dev_read;
+                break;
+              case 'D':
+                jail_flags |= JAIL_allow_dev_write;
+                break;
+              case 'e':
+                jail_flags |= JAIL_allow_dev_get_status;
+                break;
+              case 'E':
+                jail_flags |= JAIL_allow_dev_mod_system;
+                break;
+              case 't':
+                jail_flags |= JAIL_allow_tty_open;
+                break;
+              case 'u':
+                jail_flags |= JAIL_allow_mount;
+                break;
+              case 'l':
+                scd_modify |= RSBAC_SCD_VECTOR(ST_rlimit);
+                break;
+              case 'c':
+                scd_modify |= RSBAC_SCD_VECTOR(ST_clock);
+                scd_modify |= RSBAC_SCD_VECTOR(ST_time_strucs);
+                break;
+              case 'm':
+                scd_modify |= RSBAC_SCD_VECTOR(ST_mlock);
+                break;
+              case 'p':
+                scd_modify |= RSBAC_SCD_VECTOR(ST_priority);
+                break;
+              case 'k':
+                scd_modify |= RSBAC_SCD_VECTOR(ST_ksyms);
+                break;
+              case 'G':
+                if(argc > 2)
+                  {
+                    int scd;
+
+                    while(argc > 2)
+                      {
+                        scd = get_scd_type_nr(argv[2]);
+                        if(scd == ST_none)
+                          {
+                            scd = strtol(argv[2],0,10);
+                            if(   (scd >= ST_none)
+                               || (   (scd == 0)
+                                   && strcmp(argv[2],"0")
+                                  )
+                              )
+                              {
+                                if(!strcmp(argv[2],"A"))
+                                  {
+                                    scd_get = -1;
+                                  }
+                                else
+                                if(!strcmp(argv[2],"UA"))
+                                  {
+                                    scd_get = 0;
+                                  }
+                                else
+                                  { /* end of scd */
+                                    break;
+                                  }
+                              }
+                          }
+                        else
+                          {
+                            scd_get |= RSBAC_SCD_VECTOR(scd);
+                          }
+                        argv++;
+                        argc--;
+                      }
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing SCDs for parameter %c\n"), progname, *pos);
+                break;
+              case 'M':
+                if(argc > 2)
+                  {
+                    int scd;
+
+                    while(argc > 2)
+                      {
+                        scd = get_scd_type_nr(argv[2]);
+                        if(scd == ST_none)
+                          {
+                            scd = strtol(argv[2],0,10);
+                            if(   (scd >= ST_none)
+                               || (   (scd == 0)
+                                   && strcmp(argv[2],"0")
+                                  )
+                              )
+                              {
+                                if(!strcmp(argv[2],"A"))
+                                  {
+                                    scd_modify = -1;
+                                  }
+                                else
+                                if(!strcmp(argv[2],"UA"))
+                                  {
+                                    scd_modify = 0;
+                                  }
+                                else
+                                  { /* end of scd */
+                                    break;
+                                  }
+                              }
+                          }
+                        else
+                          {
+                            scd_modify |= RSBAC_SCD_VECTOR(scd);
+                          }
+                        argv++;
+                        argc--;
+                      }
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing SCDs for parameter %c\n"), progname, *pos);
+                break;
+              case 'I':
+                if(argc > 2)
+                  {
+                    err = inet_aton(argv[2], &addr);
+                    error_exit(err);
+                    ip = addr.s_addr;
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing address for parameter %c\n"), progname, *pos);
+                break;
+              case 'R':
+                if(argc > 2)
+                  {
+                    rootdir = argv[2];
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing dirname for parameter %c\n"), progname, *pos);
+                break;
+              case 'V':
+                if(argc > 2)
+                  {
+#if 0
+                    um_set = strtol(argv[2],0,0);
+                    if(!um_set) {
+                      fprintf(stderr, gettext("%s: cannot switch to virtual set 0\n"), progname);
+                      exit(1);
+                    }
+#endif
+                    argc--;
+                    argv++;
+                  }
+                else {
+                  fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
+                  exit(1);
+                }
+                break;
+              case 'U':
+                if(argc > 2)
+                  {
+                    new_uid = strtol(argv[2],0,0);
+                    argc--;
+                    argv++;
+                  }
+                else {
+                  fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
+                  exit(1);
+                }
+                break;
+              case 'C':
+                if(argc > 2)
+                  {
+                    int cap;
+
+                    max_caps = 0;
+                    while(argc > 2)
+                      {
+                        if(strlen(argv[2]) == CAP_NONE)
+                          {
+                            int j;
+                            rsbac_cap_vector_t tmp_cv;
+
+                            for(j=0; j<CAP_NONE; j++)
+                            if(   (argv[2][j] != '0')
+                               && (argv[2][j] != '1')
+                              )
+                              {
+                                break;
+                              }
+                            strtou32cap(argv[2], &tmp_cv);
+                            max_caps |= tmp_cv;
+                            argv++;
+                            argc--;
+                            continue;
+                          }
+                        cap = get_cap_nr(argv[2]);
+                        if(cap == CAP_NONE)
+                          {
+                            cap = strtol(argv[2],0,10);
+                            if(   (cap >= CAP_NONE)
+                               || (   (cap == 0)
+                                   && strcmp(argv[2],"0")
+                                  )
+                              )
+                              {
+                                if(!strcmp(argv[2],"A"))
+                                  {
+                                    max_caps = -1;
+                                  }
+                                else
+                                if(!strcmp(argv[2],"UA"))
+                                  {
+                                    max_caps = 0;
+                                  }
+                                else
+                                if(!strcmp(argv[2],"FS_MASK"))
+                                  {
+                                    max_caps |= CAP_FS_MASK;
+                                  }
+                                else
+                                  { /* end of caps */
+                                    break;
+                                  }
+                              }
+                          }
+                        else
+                          {
+                            max_caps |= ((rsbac_cap_vector_t) 1 << cap);
+                          }
+                        argv++;
+                        argc--;
+                      }
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing caps for parameter %c\n"), progname, *pos);
+                break;
+              case 'L':
+                {
+                  char tmp[RSBAC_MAXNAMELEN];
+                  int i;
+
+                  for(i=0; i<RSBAC_CAP_MAX; i++)
+                    printf("%s\n", get_cap_name(tmp, i));
+                  exit(0);
+                }
+              case 'S':
+                {
+                  char tmp[RSBAC_MAXNAMELEN];
+                  int i;
+
+                  for(i=0; i<ST_none; i++)
+                    printf("%s\n", get_scd_type_name(tmp, i));
+                  exit(0);
+                }
+
+              default:
+                fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);
+                exit(1);
+            }
+          pos++;
+        }
+      argv++;
+      argc--;
+    }
+
+  if (argc > 1)
+    {
+      if(verbose)
+        if(rootdir)
+          printf(gettext("%s: executing %s in jail at %s with IP %s, flags %u, caps %u, scd_get %u, scd_modify %u, namespace %u, uid %u\n"),
+                 progname,
+                 argv[1],
+                 rootdir,
+                 inet_ntoa(addr),
+                 jail_flags,
+                 max_caps,
+                 scd_get,
+                 scd_modify,
+		 namespace,
+		 new_uid);
+        else
+          printf(gettext("%s: executing %s in jail (no chroot) with IP %s, flags %u, caps %u, scd_get %u, scd_modify %u, namespace %u, uid %u\n"),
+                 progname,
+                 argv[1],
+                 inet_ntoa(addr),
+                 jail_flags,
+                 max_caps,
+                 scd_get,
+                 scd_modify,
+		 namespace,
+		 new_uid);
+      if (namespace) {
+	      pid_t pid, p;
+	      int status;
+	      struct clone_args args;
+	      args.version = RSBAC_JAIL_VERSION;
+	      args.rootdir = rootdir;
+	      args.ip = ip;
+	      args.flags = jail_flags;
+	      args.max_caps = max_caps;
+	      args.scd_get = scd_get;
+	      args.scd_modify = scd_modify;
+	      args.argv = argv;
+
+	      signal(SIGCHLD, SIG_DFL);
+	      pid = syscall(__NR_clone, CLONE_NEWNS | SIGCHLD, 0);
+	      switch (pid) {
+		      case -1:
+			      perror("clone");
+			      exit(1);
+		      case 0:
+			      rsbac_jail_ns(&args);
+		      default:
+			      wait4(pid, &status, 0, 0);
+			      exit(EXIT_SUCCESS);
+	      }
+      }
+#if 0
+      if(um_set != RSBAC_UM_SET_AUTO) {
+	res = rsbac_um_select_set(new_uid, um_set);
+	error_exit(res);
+      }
+#endif
+      res = rsbac_jail(RSBAC_JAIL_VERSION, rootdir, ip,
+                       jail_flags, max_caps, scd_get, scd_modify);
+      error_exit(res);
+      if(rootdir)
+        {
+          /* Already done in syscall rsbac_jail, but better repeat */
+          res = chdir("/");
+          error_exit(res);
+        }
+      res = execvp(argv[1],&argv[1]);
+      error_exit(res);
+    }
+  else
+    {
+      use();
+      return 1;
+    }
+  return (res);
+}

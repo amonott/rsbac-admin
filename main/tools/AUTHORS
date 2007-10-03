@@ -1,0 +1,12 @@
+RSBAC main author is Amon Ott <ao@rsbac.org>.
+
+Credits for many patches showing bugs and possible fixes and lots of good
+ideas go to many people, specially to what I call 'Our Russian RSBAC Team',
+the people of AltLinux with their AltLinux Castle distribution. They also
+provide and maintain the rklogd and related tools and helped me with the
+automake-autoconf mess.
+
+Also, there are several people doing lots of helpful promotion, too many to
+name them here. Their part cannot be rated too low.
+
+Amon.

@@ -1,0 +1,50 @@
+#!/bin/sh
+#
+# rklogd        Starts rklogd.
+#
+#
+# chkconfig: 2345 30 98
+# description: rklogd is a log daemon for RSBAC kernel. \
+# Security system messages write separately to  special log file.\
+# You can protect this file from intruders using RSBAC.\
+# Note: You must add 400 capability for /sbin/rklogd file.
+
+# Source function library.
+. /etc/rc.d/init.d/functions
+
+[ -f /sbin/rklogd ] || exit 0
+
+RETVAL=0
+
+# See how we were called.
+case "$1" in
+  start)
+	echo -n "Starting security kernel logger: "
+	daemon rklogd
+	RETVAL=$?
+	echo
+	[ $RETVAL -eq 0 ] && touch /var/lock/subsys/rklogd
+	;;
+  stop)
+	echo -n "Shutting down security kernel logger: "
+	killproc rklogd
+	RETVAL=$?
+	echo
+	[ $RETVAL -eq 0 ] && rm -f /var/lock/subsys/rklogd
+	;;
+  status)
+	status rklogd
+	RETVAL=$?
+	;;
+  restart|reload)
+	$0 stop
+	$0 start
+	RETVAL=$?
+	;;
+  *)
+	echo "Usage: rklogd {start|stop|status|restart}"
+	exit 1
+esac
+
+exit $RETVAL
+

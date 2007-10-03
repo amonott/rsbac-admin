@@ -1,0 +1,14 @@
+#!/bin/bash
+acl_tlist -br FD :DEFAULT: /
+acl_tlist -br DEV :DEFAULT: /dev
+acl_tlist -br IPC :DEFAULT:
+acl_tlist -br SCD :DEFAULT: `acl_tlist -n`
+acl_tlist -br PROCESS :DEFAULT:
+acl_tlist -br NETDEV :DEFAULT:
+ALLTEMP=`net_temp list_temp_nr`
+acl_tlist -br NETTEMP_NT :DEFAULT: $ALLTEMP
+acl_tlist -br NETTEMP $ALLTEMP
+acl_tlist -br NETOBJ :DEFAULT:
+acl_mask -br FD /
+acl_mask -br DEV /dev
+acl_mask -b SCD `acl_tlist -n`

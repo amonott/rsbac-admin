@@ -1,0 +1,3557 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Free Software Foundation, Inc.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: RSBAC v1.2.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-08-26 09:09+0000\n"
+"PO-Revision-Date: 2004-06-10 10:22+2\n"
+"Last-Translator: Amon Ott <ao@rsbac.org>\n"
+"Language-Team: DE <ao@rsbac.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=iso-8859-1\n"
+"Content-Transfer-Encoding: de-latin1\n"
+
+msgid ""
+"%s (RSBAC %s)\n"
+"***\n"
+msgstr ""
+
+#: src/acl_grant.c:50
+#, c-format
+msgid ""
+"Use: %s [switches] subj_type subj_id [rights] target-type file/dirname(s)\n"
+msgstr ""
+"Aufruf: %s [Schalter] Subj-Typ Subj-ID [Rechte] Ziel-Typ Objektname(n)\n"
+
+#: src/acl_grant.c:51
+#, c-format
+msgid "  -v = verbose, -r = recurse into subdirs,\n"
+msgstr "  -v = ausführlich, -r = rekursiv,\n"
+
+#: src/acl_grant.c:52
+#, c-format
+msgid "  -p = print right names, -s = set rights, not add\n"
+msgstr "  -p = Rechtenamen drucken, -s = Rechte setzen, nicht hinzufügen\n"
+
+#: src/acl_grant.c:53
+#, c-format
+msgid "  -k = revoke rights, not add, -m remove entry (set back to inherit)\n"
+msgstr "  -k = Rechte widerrufen, nicht hinzufügen, -m = Eintrag entfernen\n"
+
+#: src/acl_grant.c:54
+#, c-format
+msgid "  -b = expect rights as bitstring, -n = list valid SCD names\n"
+msgstr "  -b = erwarte Rechte als Bitvektor, -n = liste gültige SCD-Namen\n"
+
+#: src/acl_grant.c:55
+#, c-format
+msgid "  -d = numeric device specification ({b|c}major[:minor])\n"
+msgstr "  -d = numerische Device-Spezifikation ({b|c}major[:minor])\n"
+
+#: src/acl_grant.c:56
+#, c-format
+msgid "  -u, -g, -l = shortcuts for USER, GROUP and ROLE\n"
+msgstr "  -u, -g, -l = Abkürzungen für USER, GROUP und ROLE\n"
+
+#: src/acl_grant.c:57
+#, c-format
+msgid ""
+"  -t = set relative time-to-live for this trustee in seconds (add and set "
+"only)\n"
+msgstr ""
+"  -t = setze relative Lebenszeit in Sekunden (nur hinzufügen und setzen)\n"
+
+#: src/acl_grant.c:58
+#, c-format
+msgid ""
+"  -T = set absolute time-to-live for this trustee in seconds (add and set "
+"only)\n"
+msgstr ""
+"  -T = setze absolute Lebenszeit in Sekunden (nur hinzufügen und setzen)\n"
+
+#: src/acl_grant.c:59
+#, c-format
+msgid ""
+"  -D = set relative time-to-live for this trustee in days (add and set "
+"only)\n"
+msgstr ""
+"  -D = setze relative Lebenszeit in Tagen (nur hinzufügen und setzen)\n"
+
+#: src/acl_grant.c:60 src/acl_group.c:41 src/switch_adf_log.c:34
+#, c-format
+msgid "  -V version = supply RSBAC integer version number for upgrading\n"
+msgstr "  -V Version = gib numerische RSBAC-Version an zur Aktualisierung\n"
+
+#: src/acl_grant.c:61 src/acl_group.c:42
+#, c-format
+msgid ""
+"  -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"
+msgstr "  -N ta = Transaktions-Nummer (Standard = Wert von RSBAC_TA, sonst 0)\n"
+
+#: src/acl_grant.c:62
+#, c-format
+msgid "  subj_type = USER, GROUP or ROLE,\n"
+msgstr "  Subjekt-Typ = USER, GROUP oder ROLE,\n"
+
+#: src/acl_grant.c:63
+#, c-format
+msgid "  subj_id = user name or id number,\n"
+msgstr "  Subjekt-ID = Benutzername oder ID,\n"
+
+#: src/acl_grant.c:64 src/acl_mask.c:58
+#, c-format
+msgid ""
+"  rights = list of space-separated right names (requests and ACL specials),\n"
+msgstr "  Rechte = Liste von Rechte-Namen (Requests und ACL-Specials),\n"
+
+#: src/acl_grant.c:65
+#, c-format
+msgid ""
+"        also request groups R (read requests), RW (read-write), W (write)\n"
+msgstr ""
+"        außerdem Rechte-Gruppen R (Lesen), RW (Lesen/Schreiben), W "
+"(Schreiben)\n"
+
+#: src/acl_grant.c:66 src/acl_mask.c:60
+#, c-format
+msgid "        SY (system), SE (security), A (all)\n"
+msgstr "        SY (System), SE (Sicherheit), A (Alle)\n"
+
+#: src/acl_grant.c:67 src/acl_mask.c:61
+#, c-format
+msgid "        S (ACL special rights)\n"
+msgstr "        S (ACL-Spezialrechte)\n"
+
+#: src/acl_grant.c:68 src/acl_mask.c:62
+#, c-format
+msgid ""
+"        and NWx with x = S R W C E A F M (similar to well-known network "
+"system)\n"
+msgstr ""
+"        und NWx mit x = S R W C E A F M (wie bekanntes Netzwerk-System)\n"
+
+#: src/acl_grant.c:69 src/acl_tlist.c:59
+#, c-format
+msgid ""
+"  target-type = FILE, DIR, FIFO, SYMLINK, DEV, IPC, SCD, USER, PROCESS, "
+"NETDEV,\n"
+msgstr ""
+"  Ziel-Typ = FILE, DIR, FIFO, SYMLINK, DEV, IPC, SCD, USER, PROCESS, "
+"NETDEV,\n"
+
+#: src/acl_grant.c:70 src/acl_mask.c:64 src/acl_tlist.c:60
+#, c-format
+msgid "                NETTEMP_NT, NETTEMP, NETOBJ or FD\n"
+msgstr "                NETTEMP_NT, NETTEMP, NETOBJ oder FD\n"
+
+#: src/acl_grant.c:71 src/acl_mask.c:65 src/acl_rights.c:59 src/acl_tlist.c:61
+#, c-format
+msgid "  (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV),\n"
+msgstr ""
+"  (FD: laß %s zwischen FILE, DIR, FIFO und SYMLINK entscheiden, kein DEV),\n"
+
+#: src/acl_grant.c:72 src/acl_tlist.c:62
+#, c-format
+msgid "  (IPC, USER, PROCESS: only :DEFAULT:\n"
+msgstr "  (IPC, USER, PROCESS: nur :DEFAULT:\n"
+
+#: src/acl_grant.c:73 src/acl_rights.c:61 src/acl_tlist.c:63
+#, c-format
+msgid "  (NETTEMP: no :DEFAULT:\n"
+msgstr "  (NETTEMP: kein :DEFAULT:\n"
+
+#: src/acl_grant.c:74 src/acl_rights.c:62 src/acl_tlist.c:64
+#, c-format
+msgid "- Use name :DEFAULT: for default ACL\n"
+msgstr "- Verwende den Namen :DEFAULT: für die default ACL\n"
+
+#: src/acl_grant.c:133 src/acl_mask.c:127 src/acl_mask.c:210
+#: src/acl_rights.c:121 src/acl_rights.c:190 src/acl_tlist.c:126
+#: src/acl_tlist.c:203
+#, c-format
+msgid "Invalid target %u for %s, skipped!\n"
+msgstr "Ungültiger Zieltyp %u für %s, übersprungen!\n"
+
+#: src/acl_grant.c:138
+#, c-format
+msgid "Processing default %s '%s'\n"
+msgstr "Bearbeite default %s '%s'\n"
+
+#: src/acl_grant.c:158 src/acl_mask.c:152 src/acl_rights.c:142
+#: src/acl_tlist.c:151
+#, c-format
+msgid "%s is no valid device specification, skipped\n"
+msgstr "%s ist keine gültige Geräte-Spezifikation, übersprungen\n"
+
+#: src/acl_grant.c:167 src/acl_mask.c:165 src/acl_rights.c:154
+#: src/acl_tlist.c:164
+#, c-format
+msgid "%s is no valid SCD name, skipped\n"
+msgstr "%s ist kein gültiger SCD-Name, übersprungen\n"
+
+#: src/acl_grant.c:175 src/acl_grant.c:455 src/acl_group.c:247
+#: src/acl_group.c:398 src/acl_group.c:429 src/acl_group.c:456
+#: src/acl_mask.c:174 src/acl_rights.c:162 src/acl_rm_user.c:94
+#: src/acl_tlist.c:173 src/attr_back_user.c:444 src/attr_back_user.c:468
+#: src/attr_get_user.c:147 src/attr_get_user.c:258 src/attr_get_user.c:374
+#: src/attr_set_user.c:175 src/attr_set_user.c:346 src/attr_set_user.c:453
+#: src/attr_set_user.c:581 src/auth_set_cap.c:214 src/auth_set_cap.c:222
+#: src/mac_set_trusted.c:192 src/rsbac_list_ta.c:90
+#, c-format
+msgid "%s: Invalid User %s!\n"
+msgstr "%s: Ungültiger Benutzer %s!\n"
+
+#: src/acl_grant.c:183 src/acl_mask.c:184 src/acl_rights.c:170
+#: src/acl_tlist.c:183 src/attr_back_group.c:274 src/attr_back_group.c:298
+#: src/attr_get_group.c:143 src/attr_get_group.c:214 src/attr_get_user.c:240
+#: src/attr_set_group.c:182
+#, c-format
+msgid "%s: Invalid Group %s!\n"
+msgstr "%s: Ungültige Gruppe %s!\n"
+
+#: src/acl_grant.c:203
+#, c-format
+msgid "Invalid target type %u for %s, skipped!\n"
+msgstr "Ungültiger Zieltyp %u für %s, übersprungen!\n"
+
+#: src/acl_grant.c:208 src/acl_rights.c:196 src/rc_get_eff_rights_fd.c:56
+#, c-format
+msgid "Processing %s '%s'\n"
+msgstr "Bearbeite %s '%s'\n"
+
+#: src/acl_grant.c:252 src/acl_mask.c:289 src/acl_mask.c:291
+#: src/acl_rights.c:235 src/acl_tlist.c:246 src/attr_rm_fd.c:61
+#: src/attr_rm_file_dir.c:103 src/attr_set_fd.c:71
+#: src/rc_get_eff_rights_fd.c:63
+#, c-format
+msgid "%s: error: %s\n"
+msgstr "%s: Fehler: %s\n"
+
+#: src/acl_grant.c:268 src/acl_mask.c:373 src/acl_rights.c:290
+#: src/acl_tlist.c:401 src/attr_back_dev.c:206 src/attr_back_fd.c:279
+#: src/attr_get_fd.c:141 src/attr_rm_fd.c:77 src/attr_set_fd.c:87
+#: src/auth_back_cap.c:373 src/linux2acl.c:765 src/mac_back_trusted.c:108
+#: src/rc_get_eff_rights_fd.c:95
+#, c-format
+msgid "opendir for dir %s returned error: %s\n"
+msgstr "opendir für Verzeichnis %s ergab Fehler: %s\n"
+
+#: src/acl_grant.c:371 src/acl_grant.c:381 src/acl_grant.c:402
+#: src/acl_group.c:133 src/acl_group.c:143 src/acl_group.c:164
+#: src/auth_set_cap.c:123 src/auth_set_cap.c:133 src/auth_set_cap.c:154
+#: src/mac_set_trusted.c:101 src/mac_set_trusted.c:111
+#: src/mac_set_trusted.c:132 src/rc_set_item.c:128 src/rc_set_item.c:138
+#: src/rc_set_item.c:159 src/rsbac_groupadd.c:213 src/rsbac_groupadd.c:223
+#: src/rsbac_groupadd.c:244 src/rsbac_groupmod.c:166 src/rsbac_groupmod.c:177
+#: src/rsbac_groupmod.c:199 src/rsbac_list_ta.c:73 src/rsbac_useradd.c:646
+#: src/rsbac_useradd.c:656 src/rsbac_useradd.c:677 src/rsbac_usermod.c:324
+#: src/rsbac_usermod.c:335 src/rsbac_usermod.c:357
+#, c-format
+msgid "%s: missing ttl value for parameter %c\n"
+msgstr "%s: fehlender ttl-Wert für Parameter %c\n"
+
+#: src/acl_grant.c:397 src/acl_group.c:159 src/auth_set_cap.c:149
+#: src/mac_set_trusted.c:127 src/rc_set_item.c:154 src/rsbac_groupadd.c:239
+#: src/rsbac_groupmod.c:194 src/rsbac_useradd.c:672 src/rsbac_usermod.c:352
+#, c-format
+msgid "%s: ttl value for parameter %c is in the past, exiting\n"
+msgstr "%s: ttl-Wert für Parameter %c in der Vergangenheit, beende\n"
+
+#: src/acl_grant.c:407 src/acl_group.c:169 src/acl_mask.c:461
+#: src/attr_set_fd.c:184 src/attr_set_file_dir.c:143 src/attr_set_group.c:123
+#: src/attr_set_net.c:288 src/attr_set_up.c:110 src/attr_set_user.c:123
+#: src/auth_set_cap.c:159 src/mac_set_trusted.c:137 src/net_temp.c:268
+#: src/rc_set_item.c:201 src/switch_adf_log.c:119
+#, c-format
+msgid "%s: no version number for switch V\n"
+msgstr "%s: keine Versionsnummer für Schalter V\n"
+
+#: src/acl_grant.c:423 src/acl_group.c:185 src/acl_mask.c:477
+#: src/acl_rights.c:489 src/acl_rm_user.c:72 src/acl_tlist.c:491
+#: src/attr_back_dev.c:303 src/attr_back_fd.c:398 src/attr_back_group.c:192
+#: src/attr_back_net.c:311 src/attr_back_user.c:325 src/attr_get_fd.c:249
+#: src/attr_get_file_dir.c:198 src/attr_get_group.c:185 src/attr_get_ipc.c:90
+#: src/attr_get_net.c:317 src/attr_get_process.c:115 src/attr_get_up.c:117
+#: src/attr_get_user.c:208 src/attr_rm_fd.c:138 src/attr_rm_file_dir.c:74
+#: src/attr_rm_group.c:67 src/attr_rm_user.c:67 src/attr_set_fd.c:200
+#: src/attr_set_file_dir.c:159 src/attr_set_group.c:139 src/attr_set_ipc.c:89
+#: src/attr_set_net.c:304 src/attr_set_process.c:126 src/attr_set_up.c:126
+#: src/attr_set_user.c:139 src/auth_back_cap.c:466 src/auth_set_cap.c:175
+#: src/mac_back_trusted.c:190 src/mac_set_trusted.c:153 src/net_temp.c:284
+#: src/rc_copy_role.c:66 src/rc_copy_type.c:68 src/rc_get_eff_rights_fd.c:159
+#: src/rc_get_item.c:256 src/rc_set_item.c:217 src/rsbac_gpasswd.c:122
+#: src/rsbac_groupadd.c:255 src/rsbac_groupdel.c:99 src/rsbac_groupmod.c:210
+#: src/rsbac_groupshow.c:239 src/rsbac_list_ta.c:108 src/rsbac_pm.c:117
+#: src/rsbac_useradd.c:688 src/rsbac_userdel.c:136 src/rsbac_usermod.c:368
+#: src/rsbac_usershow.c:371
+#, c-format
+msgid "%s: missing transaction number value for parameter %c\n"
+msgstr "%s: fehlende Transaktions-Nummer für Parameter %c\n"
+
+#: src/acl_grant.c:428 src/acl_group.c:190 src/acl_mask.c:482
+#: src/acl_rights.c:560 src/acl_rm_user.c:78 src/acl_tlist.c:496
+#: src/attr_back_dev.c:308 src/attr_back_fd.c:403 src/attr_back_group.c:197
+#: src/attr_back_net.c:316 src/attr_back_user.c:330 src/attr_get_fd.c:254
+#: src/attr_get_file_dir.c:232 src/attr_get_group.c:191 src/attr_get_ipc.c:95
+#: src/attr_get_net.c:323 src/attr_get_process.c:121 src/attr_get_up.c:122
+#: src/attr_get_user.c:214 src/attr_rm_fd.c:143 src/attr_rm_file_dir.c:79
+#: src/attr_rm_group.c:72 src/attr_rm_user.c:72 src/attr_set_fd.c:206
+#: src/attr_set_file_dir.c:165 src/attr_set_group.c:145 src/attr_set_ipc.c:94
+#: src/attr_set_net.c:310 src/attr_set_process.c:131 src/attr_set_up.c:131
+#: src/attr_set_user.c:145 src/auth_back_cap.c:471 src/auth_set_cap.c:180
+#: src/linux2acl.c:831 src/mac_back_trusted.c:195 src/mac_set_trusted.c:158
+#: src/mac_wrap.c:110 src/net_temp.c:289 src/rc_copy_role.c:71
+#: src/rc_copy_type.c:73 src/rc_get_eff_rights_fd.c:164 src/rc_get_item.c:262
+#: src/rc_role_wrap.c:58 src/rc_set_item.c:223 src/rsbac_gpasswd.c:127
+#: src/rsbac_groupadd.c:261 src/rsbac_groupdel.c:105 src/rsbac_groupmod.c:216
+#: src/rsbac_groupshow.c:245 src/rsbac_jail.c:327 src/rsbac_list_ta.c:117
+#: src/rsbac_login.c:74 src/rsbac_passwd.c:65 src/rsbac_pm.c:122
+#: src/rsbac_useradd.c:694 src/rsbac_userdel.c:142 src/rsbac_usermod.c:374
+#: src/rsbac_usershow.c:377 src/switch_adf_log.c:128 src/switch_module.c:69
+#, c-format
+msgid "%s: unknown parameter %c\n"
+msgstr "%s: unbekannter Parameter %c\n"
+
+#: src/acl_grant.c:443
+#, c-format
+msgid "%s: unknown subject_type %s\n"
+msgstr "%s: unbekannter Subjekt-Typ %s\n"
+
+#: src/acl_grant.c:472 src/rc_set_item.c:644
+#, c-format
+msgid "Invalid bitstring length %u, must be %u!\n"
+msgstr "Ungültige Bitvektor-Länge %u, erwarte %u!\n"
+
+#: src/acl_grant.c:656 src/acl_mask.c:695 src/attr_rm_fd.c:165
+#: src/attr_set_fd.c:238
+#, c-format
+msgid "%s: Invalid target type %s\n"
+msgstr "%s: Ungültiger Ziel-Typ %s\n"
+
+#: src/acl_grant.c:666
+#, c-format
+msgid ""
+"Set rights: %s\n"
+"for %s %u\n"
+msgstr ""
+"Setze Rechte: %s\n"
+"für %s %u\n"
+
+#: src/acl_grant.c:672
+#, c-format
+msgid ""
+"Add rights: %s\n"
+"for %s %u\n"
+msgstr ""
+"Füge Rechte hinzu: %s\n"
+"für %s %u\n"
+
+#: src/acl_grant.c:678
+#, c-format
+msgid ""
+"Revoke rights: %s\n"
+"for %s %u\n"
+msgstr ""
+"Widerrufe Rechte: %s\n"
+"für %s %u\n"
+
+#: src/acl_grant.c:684
+#, c-format
+msgid "Remove entry for %s %u.\n"
+msgstr "Entferne Eintrag für %s %u.\n"
+
+#: src/acl_grant.c:689
+#, c-format
+msgid "%s: Internal error in call switch!\n"
+msgstr "%s: Interner Fehler in Aufruf-Liste!\n"
+
+#: src/acl_grant.c:705
+#, c-format
+msgid ""
+"\n"
+"%s: %i targets\n"
+"\n"
+msgstr ""
+"\n"
+"%s: %i Zielobjekte\n"
+"\n"
+
+#: src/acl_group.c:34
+#, c-format
+msgid "Use: %s [switches] function params\n"
+msgstr "Aufruf: %s [Schalter] Funktion Parameter\n"
+
+#: src/acl_group.c:35
+#, c-format
+msgid "  -v = verbose, -g = also list global groups of other users,\n"
+msgstr "  -v = ausführlich, -g = auch globale Gruppen andere Benutzer,\n"
+
+#: src/acl_group.c:36
+#, c-format
+msgid "  -b = backup mode, -n = use numerical values,\n"
+msgstr "  -b = Backup-Modus, -n = Zahlenwerte verwenden,\n"
+
+#: src/acl_group.c:37
+#, c-format
+msgid "  -s = scripting mode\n"
+msgstr "  -s = Skript-Modus\n"
+
+#: src/acl_group.c:38
+#, c-format
+msgid ""
+"  -t = set relative time-to-live for this membership in seconds (add_member "
+"only)\n"
+msgstr "  -t = setze relative Lebenszeit in Sekunden (nur add_member)\n"
+
+#: src/acl_group.c:39
+#, c-format
+msgid ""
+"  -T = set absolute time-to-live for this trustee in seconds (add_member "
+"only)\n"
+msgstr "  -T = setze absolute Lebenszeit in Sekunden (nur add_member)\n"
+
+#: src/acl_group.c:40
+#, c-format
+msgid ""
+"  -D = set relative time-to-live for this membership in days (add_member "
+"only)\n"
+msgstr "  -D = setze relative Lebenszeit in Tagen (nur add_member)\n"
+
+#: src/acl_group.c:43
+#, c-format
+msgid "- function and params = one of\n"
+msgstr "- Funktionen und Parameter:\n"
+
+#: src/acl_group.c:44
+#, c-format
+msgid "  add_group P[RIVATE]|G[LOBAL] name [id]\n"
+msgstr "  add_group P[RIVATE]|G[LOBAL] Name [id]\n"
+
+#: src/acl_group.c:45
+#, c-format
+msgid "  change_group group-id new-owner P[RIVATE]|G[LOBAL] name\n"
+msgstr "  change_group Gruppen-ID Neuer-Besitzer P[RIVATE]|G[LOBAL] Name\n"
+
+#: src/acl_group.c:46
+#, c-format
+msgid "  remove_group group-id\n"
+msgstr "  remove_group Gruppen-ID\n"
+
+#: src/acl_group.c:47
+#, c-format
+msgid "  get_group_entry group-id\n"
+msgstr "  get_group_entry Gruppen-ID\n"
+
+#: src/acl_group.c:48
+#, c-format
+msgid "  get_group_name group-id\n"
+msgstr "  get_group_name Gruppen-ID\n"
+
+#: src/acl_group.c:49
+#, c-format
+msgid "  get_group_type group-id\n"
+msgstr "  get_group_type Gruppen-ID\n"
+
+#: src/acl_group.c:50
+#, c-format
+msgid "  get_group_owner group-id\n"
+msgstr "  get_group_owner Gruppen-ID\n"
+
+#: src/acl_group.c:51
+#, c-format
+msgid "  list_groups\n"
+msgstr "  list_groups\n"
+
+#: src/acl_group.c:52
+#, c-format
+msgid "  add_member group-id user1 ...\n"
+msgstr "  add_member Gruppen-ID Benutzer-1 ...\n"
+
+#: src/acl_group.c:53
+#, c-format
+msgid "  remove_member group-id user1 ...\n"
+msgstr "  remove_member Gruppen-ID Benutzer-1 ...\n"
+
+#: src/acl_group.c:54
+#, c-format
+msgid "  get_user_groups [user]\n"
+msgstr "  get_user_groups [Benutzer]\n"
+
+#: src/acl_group.c:55
+#, c-format
+msgid "  get_group_members group-id\n"
+msgstr "  get_group_members Gruppen-ID\n"
+
+#: src/acl_group.c:71 src/net_temp.c:63
+msgid "*unknown*"
+msgstr "*unbekannt*"
+
+#: src/acl_group.c:210 src/acl_group.c:241 src/acl_group.c:277
+#: src/acl_group.c:299 src/acl_group.c:388 src/acl_group.c:421
+#: src/acl_group.c:500
+#, c-format
+msgid "%s: too few arguments for function %s\n"
+msgstr "%s: zu wenig Argumente für Funktion %s\n"
+
+#: src/acl_group.c:220 src/acl_group.c:258
+#, c-format
+msgid "%s: %s: invalid group type %s\n"
+msgstr "%s: %s: Ungültiger Gruppen-Typ %s\n"
+
+#: src/acl_group.c:232
+#, c-format
+msgid "%s group %u '%s' added\n"
+msgstr "%s-Gruppe %u '%s' hinzugefügt\n"
+
+#: src/acl_group.c:265
+#, c-format
+msgid "Group %u changed to owner %u, type %s, name '%s'\n"
+msgstr "Gruppe %u geändert auf Besitzer %u, Typ %s, Name '%s'\n"
+
+#: src/acl_group.c:286
+#, c-format
+msgid "Group %u '%s' removed\n"
+msgstr "Gruppe %u '%s' entfernt\n"
+
+#: src/acl_group.c:320 src/acl_group.c:371
+#, c-format
+msgid "Group %u: owner %u (%s), type %c, name '%s'\n"
+msgstr "Gruppe %u: Besitzer %u (%s), Typ %c, Name '%s'\n"
+
+#: src/acl_group.c:339
+#, c-format
+msgid "%i groups listed:\n"
+msgstr "%i Gruppen aufgeführt:\n"
+
+#: src/acl_group.c:342
+#, c-format
+msgid "%i groups listed (list truncated):\n"
+msgstr "%i Gruppen aufgeführt (Liste gekürzt):\n"
+
+#: src/acl_group.c:377 src/acl_group.c:487 src/acl_group.c:596
+#, c-format
+msgid "(truncated)\n"
+msgstr "(gekürzt)\n"
+
+#: src/acl_group.c:406
+#, c-format
+msgid "Member %u (%s) added to group %u '%s'\n"
+msgstr "Mitglied %u (%s) zu Gruppe %u '%s' hinzugefügt\n"
+
+#: src/acl_group.c:437
+#, c-format
+msgid "Member %u (%s) removed from group %u '%s'\n"
+msgstr "Mitglied %u (%s) aus Gruppe %u '%s' entfernt\n"
+
+#: src/acl_group.c:468
+#, c-format
+msgid "%i group memberships for user %u (%s): "
+msgstr "%i Gruppen-Mitgliedschaften von Benutzer %u (%s): "
+
+#: src/acl_group.c:473
+#, c-format
+msgid "%i group memberships for user %u (%s) (list truncated): "
+msgstr "%i Gruppen-Mitgliedschaften von Benutzer %u (%s) (Liste gekürzt): "
+
+#: src/acl_group.c:512
+#, c-format
+msgid "%i members of group %u '%s':\n"
+msgstr "%i Mitglieder in Gruppe %u '%s':\n"
+
+#: src/acl_group.c:517
+#, c-format
+msgid "%i members of group %u '%s' (list truncated):\n"
+msgstr "%i Mitglieder in Gruppe %u '%s' (Liste gekürzt):\n"
+
+#: src/acl_group.c:601
+#, c-format
+msgid "%s: internal error: invalid function number %u\n"
+msgstr "%s: Interner Fehler: ungültige Funktionsnummer %u\n"
+
+#: src/acl_mask.c:50
+#, c-format
+msgid "Use: %s [switches] [rights] target-type file/dirname(s)\n"
+msgstr "Aufruf: %s [Schalter] [Rechte] Ziel-Typ Objektname(n)\n"
+
+#
+#: src/acl_mask.c:51 src/acl_rights.c:48 src/acl_tlist.c:51
+#: src/attr_rm_fd.c:39 src/attr_set_fd.c:41 src/rc_get_eff_rights_fd.c:40
+#, c-format
+msgid " -v = verbose, -r = recurse into subdirs,\n"
+msgstr "  -v = ausführlich, -r = rekursiv,\n"
+
+#
+#: src/acl_mask.c:52
+#, c-format
+msgid " -p = print right names, -s = set mask, not get\n"
+msgstr " -p = Rechtenamen drucken, -s = Maske setzen, nicht holen\n"
+
+#: src/acl_mask.c:53
+#, c-format
+msgid " -b = backup mode, -n = list valid SCD names\n"
+msgstr " -b = Backup-Modus, -n = zeige gültige SCD-Namen\n"
+
+#: src/acl_mask.c:54 src/acl_tlist.c:53 src/attr_get_file_dir.c:34
+#: src/attr_rm_file_dir.c:29 src/attr_set_file_dir.c:32
+#, c-format
+msgid " -d = numeric device specification ({b|c}major[:minor])\n"
+msgstr " -d = Numerische Geräte-Spezifikation ({b|c}major[:minor])\n"
+
+#: src/acl_mask.c:55
+#, c-format
+msgid " -D = process all existing device masks,\n"
+msgstr " -D = alle existierenden Geräte-Maske bearbeiten,\n"
+
+#: src/acl_mask.c:56 src/attr_set_fd.c:44 src/attr_set_file_dir.c:34
+#: src/attr_set_group.c:32 src/attr_set_net.c:46 src/attr_set_up.c:30
+#: src/attr_set_user.c:32 src/auth_set_cap.c:45 src/mac_set_trusted.c:39
+#: src/net_temp.c:49 src/rc_set_item.c:42
+#, c-format
+msgid " -V version = supply RSBAC integer version number for upgrading\n"
+msgstr " -V Version = gib numerische RSBAC-Version an zur Aktualisierung\n"
+
+#: src/acl_mask.c:57 src/acl_rights.c:53 src/acl_rm_user.c:30
+#: src/acl_tlist.c:58 src/attr_back_dev.c:59 src/attr_back_fd.c:83
+#: src/attr_back_group.c:55 src/attr_back_net.c:64 src/attr_back_user.c:79
+#: src/attr_get_fd.c:44 src/attr_get_file_dir.c:39 src/attr_get_group.c:34
+#: src/attr_get_ipc.c:34 src/attr_get_net.c:48 src/attr_get_process.c:35
+#: src/attr_get_up.c:29 src/attr_get_user.c:36 src/attr_rm_fd.c:40
+#: src/attr_rm_file_dir.c:30 src/attr_rm_group.c:28 src/attr_rm_user.c:28
+#: src/attr_set_fd.c:45 src/attr_set_file_dir.c:35 src/attr_set_group.c:33
+#: src/attr_set_net.c:47 src/attr_set_process.c:34 src/attr_set_up.c:31
+#: src/attr_set_user.c:33 src/auth_back_cap.c:48 src/auth_set_cap.c:46
+#: src/mac_back_trusted.c:45 src/mac_back_trusted.c:239
+#: src/mac_set_trusted.c:40 src/net_temp.c:50 src/rc_copy_role.c:28
+#: src/rc_copy_type.c:29 src/rc_get_eff_rights_fd.c:42 src/rc_get_item.c:43
+#: src/rc_set_item.c:43 src/rsbac_groupadd.c:45 src/rsbac_groupdel.c:32
+#: src/rsbac_groupmod.c:38 src/rsbac_groupshow.c:41 src/rsbac_pm.c:33
+#: src/rsbac_useradd.c:72 src/rsbac_userdel.c:34 src/rsbac_usermod.c:49
+#: src/rsbac_usershow.c:45
+#, c-format
+msgid ""
+" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"
+msgstr " -N ta = Transaktions-Nummer (Standard = Wert von RSBAC_TA, sonst 0)\n"
+
+#
+#: src/acl_mask.c:59
+#, c-format
+msgid "        also request groups R (read requests), RW (read-write),\n"
+msgstr ""
+"        außerdem Rechte-Gruppen R (Lesen), RW (Lesen/Schreiben), W "
+"(Schreiben),\n"
+
+#: src/acl_mask.c:63
+#, c-format
+msgid "  target-type = FILE, DIR, FIFO, SYMLINK, DEV, SCD, NETDEV,\n"
+msgstr "  Ziel-Typ = FILE, DIR, FIFO, SYMLINK, DEV, SCD, NETDEV,\n"
+
+#: src/acl_mask.c:218 src/acl_mask.c:223 src/acl_tlist.c:211
+#: src/acl_tlist.c:216
+#, c-format
+msgid "# Processing %s '%s'\n"
+msgstr "# Bearbeite %s '%s'\n"
+
+#: src/acl_mask.c:504 src/attr_set_process.c:182 src/attr_set_user.c:200
+#, c-format
+msgid "%s: Invalid mask vector %s\n"
+msgstr "%s: Ungültiger Masken-Vektor %s\n"
+
+#: src/acl_mask.c:704
+#, c-format
+msgid "Set mask: %s\n"
+msgstr "Setze Maske: %s\n"
+
+#: src/acl_mask.c:720
+#, c-format
+msgid "# Get mask.\n"
+msgstr "# Hole Maske.\n"
+
+#: src/acl_mask.c:724
+#, c-format
+msgid ""
+"\n"
+"# %s: %i targets\n"
+"\n"
+msgstr ""
+"\n"
+"# %s: %i Zielobjekte\n"
+"\n"
+
+#: src/acl_mask.c:731 src/acl_tlist.c:514 src/attr_back_user.c:398
+#, c-format
+msgid "# %s: processing all users\n"
+msgstr "# %s: Bearbeite alle Benutzer\n"
+
+#: src/acl_mask.c:743 src/acl_mask.c:774 src/acl_tlist.c:520
+#: src/acl_tlist.c:549 src/attr_back_dev.c:340 src/attr_back_dev.c:369
+#: src/attr_back_group.c:237 src/attr_back_group.c:266 src/attr_back_net.c:383
+#: src/attr_back_net.c:444 src/attr_back_user.c:407 src/attr_back_user.c:436
+#, c-format
+msgid "# %s: %i targets\n"
+msgstr "# %s: %i Zielobjekte\n"
+
+#: src/acl_mask.c:768 src/acl_tlist.c:543
+#, c-format
+msgid "# %s: processing all devices\n"
+msgstr "# %s: Bearbeite alle Benutzer\n"
+
+#: src/acl_rights.c:47
+#, c-format
+msgid "Use: %s [switches] target-type file/dirname(s)\n"
+msgstr "Aufruf: %s [Schalter] Ziel-Typ Datei-/Verzeichnisname(n)\n"
+
+#
+#: src/acl_rights.c:49
+#, c-format
+msgid " -p = print right names, -d = give direct, not effective rights\n"
+msgstr "  -p = Rechtenamen drucken, -d = direkte, nicht effektive Rechte\n"
+
+#
+#: src/acl_rights.c:50
+#, c-format
+msgid " -n = list valid SCD names, -s = scripting mode\n"
+msgstr "-n = zeige gültige SCD-Namen, -s = Skript-Modus\n"
+
+#: src/acl_rights.c:51
+#, c-format
+msgid " -D = numeric device specification ({b|c}major[:minor])\n"
+msgstr " -D = numerische Geräte-Spezifikation ({b|c}major[:minor])\n"
+
+#: src/acl_rights.c:52
+#, c-format
+msgid " -R = list valid right names [for target-type]\n"
+msgstr " -R = zeige gültige Rechte-Namen [für Ziel-Typ]\n"
+
+#: src/acl_rights.c:54
+#, c-format
+msgid " -u user = print rights for given user, not caller\n"
+msgstr " -u Benutzer = Rechte für anderen als aufrufenden Benutzer ausgeben\n"
+
+#: src/acl_rights.c:55
+#, c-format
+msgid " -g group = print rights for given group, not caller\n"
+msgstr " -g Gruppe = Rechte für diese Gruppe ausgeben, nicht Benutzer\n"
+
+#: src/acl_rights.c:56
+#, c-format
+msgid " -l role = print rights for given role, not caller\n"
+msgstr " -l Rolle = Rechte für diese Rolle ausgeben, nicht Benutzer\n"
+
+#: src/acl_rights.c:57
+#, c-format
+msgid ""
+"  target-type = FILE, DIR, FIFO, SYMLINK, DEV, IPC, SCD, USER, GROUP, "
+"PROCESS,\n"
+msgstr ""
+"  Ziel-Typ = FILE, DIR, FIFO, SYMLINK, DEV, IPC, SCD, USER, GROUP, "
+"PROCESS,\n"
+
+#: src/acl_rights.c:58
+#, c-format
+msgid "                NETDEV, NETTEMP_NT, NETTEMP, NETOBJ or FD\n"
+msgstr "                NETDEV, NETTEMP_NT, NETTEMP, NETOBJ oder FD\n"
+
+#: src/acl_rights.c:60
+#, c-format
+msgid "  (IPC, PROCESS: only :DEFAULT:\n"
+msgstr "  (IPC, PROCESS: nur :DEFAULT:\n"
+
+#: src/acl_rights.c:420
+#, c-format
+msgid "%s: invalid target type %s for switch N\n"
+msgstr "%s: Ungültiger Ziel-Typ %s für Schalter N\n"
+
+#: src/acl_rights.c:435
+#, c-format
+msgid "%s: no user for switch u\n"
+msgstr "%s: kein Benutzer für Schalter u\n"
+
+#: src/acl_rights.c:443 src/acl_rights.c:506
+#, c-format
+msgid "Invalid user %s!\n"
+msgstr "Ungültiger Benutzer %s!\n"
+
+#: src/acl_rights.c:450
+#, c-format
+msgid "%s: User %u\n"
+msgstr "%s: Benutzer %u\n"
+
+#: src/acl_rights.c:457
+#, c-format
+msgid "%s: no group for switch g\n"
+msgstr "%s: keine Gruppe für Schalter g\n"
+
+#: src/acl_rights.c:463 src/acl_rights.c:530
+#, c-format
+msgid "%s: Group %u\n"
+msgstr "%s: Gruppe %u\n"
+
+#: src/acl_rights.c:470
+#, c-format
+msgid "%s: no role for switch l\n"
+msgstr "%s: keine Rolle für Schalter l\n"
+
+#: src/acl_rights.c:476 src/acl_rights.c:547
+#, c-format
+msgid "%s: Role %u\n"
+msgstr "%s: Rolle %u\n"
+
+#: src/acl_rights.c:498
+#, c-format
+msgid "%s: no user for switch -USER\n"
+msgstr "%s: kein Benutzer für Schalter -USER\n"
+
+#: src/acl_rights.c:524
+#, c-format
+msgid "%s: no group for switch -GROUP\n"
+msgstr "%s: keine Gruppe für Schalter -GROUP\n"
+
+#: src/acl_rights.c:541
+#, c-format
+msgid "%s: no role for switch -ROLE\n"
+msgstr "%s: keine Rolle für Schalter -ROLE\n"
+
+#: src/acl_rights.c:555
+#, c-format
+msgid "%s: unknown parameter %s\n"
+msgstr "%s: unbekannter Parameter %s\n"
+
+#: src/acl_rights.c:575 src/acl_rights.c:592 src/attr_get_fd.c:275
+#: src/attr_get_net.c:344 src/attr_get_up.c:142 src/attr_rm_fd.c:155
+#: src/attr_set_net.c:396 src/attr_set_net.c:406 src/attr_set_up.c:151
+#: src/rc_get_eff_rights_fd.c:186 src/rc_get_eff_rights_fd.c:201
+#, c-format
+msgid ""
+"%s: %i targets\n"
+"\n"
+msgstr ""
+"%s: %i Zielobjekte\n"
+"\n"
+
+#: src/acl_rights.c:576 src/acl_tlist.c:570 src/rc_get_eff_rights_fd.c:187
+#, c-format
+msgid "%s: No target type given, assuming FD\n"
+msgstr "%s: Kein Ziel-Typ angegeben, vermute FD\n"
+
+#: src/acl_rm_user.c:27
+#, c-format
+msgid ""
+"Remove all groups and memberships of a user\n"
+"\n"
+msgstr ""
+"Entfernen aller Gruppen und Mitgliedschaften eines Benutzers\n"
+"\n"
+
+#: src/acl_rm_user.c:28
+#, c-format
+msgid "Use: %s [flags] user\n"
+msgstr "Aufruf: %s [Schalter] Benutzer\n"
+
+#: src/acl_rm_user.c:29
+#, c-format
+msgid " -y: remove without asking\n"
+msgstr " -y: Entfernen ohne Rückfrage\n"
+
+#: src/acl_rm_user.c:103
+#, c-format
+msgid "Remove all groups and memberships of user %u '%s' [y/n]\n"
+msgstr ""
+"Alle Gruppen und Mitgliedschaften für Benutzer %u '%s' entfernen [y/n]\n"
+
+#: src/acl_tlist.c:50
+#, c-format
+msgid "Use: %s [switches] target-type file/dir/scdname(s)\n"
+msgstr "Aufruf: %s [Schalter] Ziel-Typ Objektname(n)\n"
+
+#: src/acl_tlist.c:52
+#, c-format
+msgid " -p = print right names, -b = backup mode\n"
+msgstr " -p = Rechtenamen drucken, -b = Backup-Modus\n"
+
+#: src/acl_tlist.c:54
+#, c-format
+msgid " -D = process all existing device acls,\n"
+msgstr " -D = alle existierenden Geräte-ACLs bearbeiten,\n"
+
+#: src/acl_tlist.c:55
+#, c-format
+msgid " -a = process all users,\n"
+msgstr " -a = Alle Benutzer bearbeiten,\n"
+
+#: src/acl_tlist.c:56
+#, c-format
+msgid " -n = list valid SCD names,\n"
+msgstr " -n = zeige gültige SCD-Namen\n"
+
+#: src/acl_tlist.c:57
+#, c-format
+msgid " -s = scripting mode,\n"
+msgstr " -s = Skript-Modus\n"
+
+#: src/acl_tlist.c:352 src/acl_tlist.c:356
+#, c-format
+msgid "%s: %i entries\n"
+msgstr "%s: %i Einträge\n"
+
+#: src/acl_tlist.c:569 src/acl_tlist.c:586
+#, c-format
+msgid ""
+"# %s: %i targets\n"
+"\n"
+msgstr ""
+"# %s: %i Zielobjekte\n"
+"\n"
+
+#: src/attr_back_dev.c:52
+#, c-format
+msgid "Use: %s [-v] [-o target-file] file/dirname(s)\n"
+msgstr "Aufruf: %s [-v] [-o Zieldatei] Objektname(n)\n"
+
+#: src/attr_back_dev.c:53
+#, c-format
+msgid "- should be called by root with all rsbac modules switched off,\n"
+msgstr ""
+"- sollte durch 'root' nach Abschalten aller RSBAC-Module aufgerufen werden,\n"
+
+#: src/attr_back_dev.c:54 src/attr_back_fd.c:76 src/auth_back_cap.c:44
+#: src/mac_back_trusted.c:42 src/mac_back_trusted.c:236
+#, c-format
+msgid " -r = recurse in subdirs, -v = verbose, no symlinks followed,\n"
+msgstr ""
+" -r = rekursiv, -v = ausführlich, symbolische Links werden nicht verfolgt,\n"
+
+#: src/attr_back_dev.c:55 src/attr_back_group.c:51 src/auth_back_cap.c:45
+#, c-format
+msgid " -T file = read file/dirname list from file (- for stdin),\n"
+msgstr " -T Datei = Datei-/Verzeichnisliste aus Datei lesen (- für stdin),\n"
+
+#: src/attr_back_dev.c:56 src/attr_back_fd.c:81 src/attr_back_group.c:53
+#: src/attr_back_user.c:77
+#, c-format
+msgid " -o target-file = write to file, not stdout,\n"
+msgstr " -o Ziel-Datei = in Datei schreiben, nicht auf stdout,\n"
+
+#: src/attr_back_dev.c:57
+#, c-format
+msgid " -b = backup all device entries known to RSBAC,\n"
+msgstr " -b = Backup aller RSBAC bekannten Geräteeinträge,\n"
+
+#: src/attr_back_dev.c:58 src/attr_back_group.c:54 src/attr_back_net.c:63
+#: src/attr_back_user.c:78
+#, c-format
+msgid " -A = list attributes and values,\n"
+msgstr " -A = Attribute und Werte auflisten\n"
+
+#: src/attr_back_dev.c:74
+#, c-format
+msgid "# Processing DEV '%s'\n"
+msgstr "# Bearbeite DEV '%s'\n"
+
+#: src/attr_back_dev.c:271 src/attr_back_fd.c:352 src/attr_back_net.c:268
+#: src/attr_back_user.c:294 src/mac_back_trusted.c:179
+#, c-format
+msgid "%s: missing filename for parameter o\n"
+msgstr "%s: fehlender Dateiname für Parameter o\n"
+
+#: src/attr_back_dev.c:281 src/attr_back_group.c:161 src/attr_back_group.c:171
+#: src/attr_back_net.c:278 src/attr_back_user.c:304 src/auth_back_cap.c:445
+#: src/auth_back_cap.c:455
+#, c-format
+msgid "%s: missing filename for parameter %c\n"
+msgstr "%s: fehlender Dateiname für Parameter %c\n"
+
+#: src/attr_back_dev.c:285
+#, c-format
+msgid "Attributes and values in backup = see following list:\n"
+msgstr "Attribute und Werte im Backup = siehe folgende Liste:\n"
+
+#: src/attr_back_dev.c:328 src/attr_back_fd.c:420 src/attr_back_group.c:217
+#: src/attr_back_net.c:335 src/attr_back_user.c:350 src/auth_back_cap.c:487
+#: src/mac_back_trusted.c:211
+#, c-format
+msgid "opening target file returned error: %s\n"
+msgstr "Öffnen der Zieldatei ergab Fehler: %s\n"
+
+#: src/attr_back_dev.c:362 src/attr_back_fd.c:432 src/attr_back_group.c:259
+#: src/attr_back_net.c:376 src/attr_back_net.c:437 src/attr_back_user.c:429
+#: src/auth_back_cap.c:497
+#, c-format
+msgid "opening target list file returned error: %s\n"
+msgstr "Öffnen der Ziel-Listen-Datei ergab Fehler: %s\n"
+
+#: src/attr_back_dev.c:371 src/attr_back_group.c:268 src/attr_back_net.c:385
+#: src/attr_back_net.c:446 src/attr_back_user.c:438
+#, c-format
+msgid "# - plus targets from file %s\n"
+msgstr "# - plus Ziele aus Datei %s\n"
+
+#: src/attr_back_fd.c:74
+#, c-format
+msgid "Use: %s [options] file/dirname(s)\n"
+msgstr "Aufruf: %s [Schalter] Objektname(n)\n"
+
+#: src/attr_back_fd.c:75
+#, c-format
+msgid ""
+"- should be called by user with full attribute read access,\n"
+"  e.g. root with all modules off\n"
+msgstr ""
+"- sollte durch einen Benutzer mit vollem Lesezugriff auf Attribute "
+"aufgerufen werden,\n"
+"- z.B. root mit allen Modulen aus\n"
+
+#: src/attr_back_fd.c:77
+#, c-format
+msgid " -s = ignore daz_scanned,\n"
+msgstr " -s = daz_scanned ignorieren,\n"
+
+#: src/attr_back_fd.c:78
+#, c-format
+msgid " -T file = read target list from file (- for stdin),\n"
+msgstr " -T Datei = Ziel-Liste aus Datei lesen (- für stdin),\n"
+
+#: src/attr_back_fd.c:79
+#, c-format
+msgid " -i = use MAC non-inherit values as default values,\n"
+msgstr " -i = verwende MAC non-inherit-Werte als Standardwerte,\n"
+
+#: src/attr_back_fd.c:80
+#, c-format
+msgid " -P flags = use these PaX flags as default, preset is PeMRxS,\n"
+msgstr " -P Schalter = Diese PaX-Schalter als Standard, Vorgabe ist PeMRxS,\n"
+
+#: src/attr_back_fd.c:82
+#, c-format
+msgid " -a = list attributes and values,\n"
+msgstr " -a = liste alle Attribute und Werte\n"
+
+#: src/attr_back_fd.c:96
+#, c-format
+msgid "# Processing FD '%s'\n"
+msgstr "# Bearbeite FD '%s'\n"
+
+#: src/attr_back_fd.c:362
+#, c-format
+msgid "%s: missing filename for parameter T\n"
+msgstr "%s: fehlender Dateiname für Parameter T\n"
+
+#: src/attr_back_fd.c:365 src/attr_back_net.c:284
+#, c-format
+msgid "attributes and values in backup = see following list:\n"
+msgstr "Attribute und Werte im Backup = siehe folgende Liste:\n"
+
+#: src/attr_back_fd.c:385
+#, c-format
+msgid "%s: missing PaX flags for parameter %c\n"
+msgstr "%s: fehlende PaX-Schalter für Parameter %c\n"
+
+#: src/attr_back_fd.c:439
+#, c-format
+msgid "# %s: %i targets"
+msgstr "# %s: %i Zielobjekte"
+
+#: src/attr_back_fd.c:441 src/auth_back_cap.c:506 src/mac_back_trusted.c:218
+#, c-format
+msgid " - recursing"
+msgstr " - rekursiv"
+
+#: src/attr_back_fd.c:443 src/auth_back_cap.c:508
+#, c-format
+msgid " - plus targets from file %s"
+msgstr " - plus Ziele aus Datei %s"
+
+#: src/attr_back_group.c:49
+#, c-format
+msgid "Use: %s [flags] [groupname(s)]\n"
+msgstr "Aufruf: %s [Schalter] [Gruppenname(n)]\n"
+
+#: src/attr_back_group.c:50
+#, c-format
+msgid " -a = process all groups, -v = verbose,\n"
+msgstr " -a = Alle Gruppen bearbeiten, -v = ausführlich,\n"
+
+#: src/attr_back_group.c:52
+#, c-format
+msgid " -n = show numeric gid not groupname,\n"
+msgstr " -n = verwende Gruppennummern, nicht -namen\n"
+
+#: src/attr_back_group.c:69
+#, c-format
+msgid "# Processing group %s\n"
+msgstr "# Bearbeite Gruppe %s\n"
+
+#: src/attr_back_group.c:71
+#, c-format
+msgid "# Processing group %u\n"
+msgstr "# Bearbeite Gruppe %u\n"
+
+#: src/attr_back_group.c:174 src/attr_back_user.c:307
+#, c-format
+msgid "- attributes and values in backup = see following list:\n"
+msgstr "- Attribute und Werte im Backup = siehe folgende Liste:\n"
+
+#: src/attr_back_group.c:228
+#, c-format
+msgid "# %s: processing all groups\n"
+msgstr "# %s: Bearbeite alle Gruppen\n"
+
+#: src/attr_back_net.c:60
+#, c-format
+msgid "Use: %s [options] target name(s)/number(s)\n"
+msgstr "Aufruf: %s [Schalter] Ziel Name(n)/Nummer(n)\n"
+
+#: src/attr_back_net.c:61
+#, c-format
+msgid ""
+" should be called by user with full attribute read access,\n"
+"- e.g. with all modules off\n"
+msgstr ""
+"- sollte durch Benutzer mit vollem Lesezugriff auf Attribute aufgerufen "
+"werden,\n"
+"- z.B. mit allen Modulen aus\n"
+
+#: src/attr_back_net.c:62
+#, c-format
+msgid " -a = backup all objects, -v = verbose, no symlinks followed,\n"
+msgstr ""
+" -a = alle Objekte sichern, -v = ausführlich, symb. Links nicht verfolgen,\n"
+
+#: src/attr_back_net.c:65
+#, c-format
+msgid " valid targets: NETDEV, NETTEMP\n"
+msgstr " gültige Ziel-Typen: NETDEV, NETTEMP\n"
+
+#: src/attr_back_net.c:77
+#, c-format
+msgid "# Processing NETDEV '%s'\n"
+msgstr "# Bearbeite NETDEV '%s'\n"
+
+#: src/attr_back_net.c:147
+#, c-format
+msgid "# Processing NETTEMP %u\n"
+msgstr "# Bearbeite NETTEMP %u\n"
+
+#: src/attr_back_net.c:346
+#, c-format
+msgid "invalid target %s\n"
+msgstr "ungültiges Ziel %s\n"
+
+#: src/attr_back_user.c:74
+#, c-format
+msgid "Use: %s [flags] [username(s)]\n"
+msgstr "Aufruf: %s [Schalter] [Benutzername(n)]\n"
+
+#: src/attr_back_user.c:75
+#, c-format
+msgid " -a = process all users, -v = verbose,\n"
+msgstr " -a = Alle Benutzer bearbeiten, -v = ausführlich,\n"
+
+#: src/attr_back_user.c:76
+#, c-format
+msgid " -n = show numeric uid not username,\n"
+msgstr " -n = zeige Benutzernummern, nicht -namen\n"
+
+#: src/attr_back_user.c:93
+#, c-format
+msgid "# Processing user %s\n"
+msgstr "# Bearbeite Benutzer %s\n"
+
+#: src/attr_back_user.c:95
+#, c-format
+msgid "# Processing user %u\n"
+msgstr "# Bearbeite Benutzer %u\n"
+
+#: src/attr_get_fd.c:40
+#, c-format
+msgid "Use: %s [switches] module target-type attribute file/dirname(s)\n"
+msgstr ""
+"Aufruf: %s [Schalter] Modul Ziel-Typ Attribut Datei-/Verzeichnisname(n)\n"
+
+#: src/attr_get_fd.c:41 src/attr_get_net.c:44
+#, c-format
+msgid " -v = verbose, -e = show effective (maybe inherited) value, not real\n"
+msgstr ""
+" -v = ausführlich, -e = zeige effektiven (evt. geerbten) Wert, nicht "
+"realen\n"
+
+#: src/attr_get_fd.c:42 src/attr_set_net.c:44
+#, c-format
+msgid " -r = recurse into subdirs, -n = list all requests\n"
+msgstr " -r = rekursiv in Unterverzeichnisse, -n liste alle Anfragen\n"
+
+#: src/attr_get_fd.c:43 src/attr_get_file_dir.c:38 src/attr_get_group.c:33
+#: src/attr_get_net.c:46 src/attr_get_process.c:34 src/attr_get_up.c:28
+#: src/attr_get_user.c:35 src/attr_set_net.c:45
+#, c-format
+msgid " -a = list attributes and values\n"
+msgstr " -a = liste Attribute und Werte\n"
+
+#: src/attr_get_fd.c:45 src/attr_get_group.c:35 src/attr_get_up.c:30
+#: src/attr_get_user.c:37 src/attr_set_fd.c:46 src/attr_set_process.c:35
+#: src/attr_set_up.c:28
+#, c-format
+msgid " module = GEN, MAC, FC, SIM, PM, MS, FF, RC or AUTH\n"
+msgstr " Modul = GEN, MAC, FC, SIM, PM, MS, FF, RC oder AUTH\n"
+
+#: src/attr_get_fd.c:46 src/attr_rm_fd.c:41 src/attr_set_fd.c:47
+#: src/rc_get_eff_rights_fd.c:43
+#, c-format
+msgid " target-type = FILE, DIR, FIFO, SYMLINK, DEV or FD\n"
+msgstr " Ziel-Typ = FILE, DIR, FIFO, SYMLINK, DEV oder FD\n"
+
+#: src/attr_get_fd.c:47
+#, c-format
+msgid " (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV)\n"
+msgstr ""
+"  (FD: lass %s zwischen FILE, DIR, FIFO und SYMLINK entscheiden, kein DEV),\n"
+
+#: src/attr_get_fd.c:57 src/attr_get_net.c:89 src/attr_set_net.c:191
+#, c-format
+msgid "Processing %s '%s', attribute %s\n"
+msgstr "Bearbeite %s '%s', Attribut %s\n"
+
+#: src/attr_get_fd.c:69
+#, c-format
+msgid "%s: %s\n"
+msgstr "%s: %s\n"
+
+#: src/attr_get_fd.c:77 src/attr_get_fd.c:81 src/attr_get_fd.c:107
+#: src/attr_get_fd.c:121 src/attr_get_net.c:113 src/attr_get_net.c:124
+#, c-format
+msgid "%s: Returned value: %s\n"
+msgstr "%s: Rückgabewert: %s\n"
+
+#: src/attr_get_fd.c:85 src/attr_get_fd.c:101 src/attr_get_fd.c:116
+#: src/attr_get_net.c:106 src/attr_get_net.c:149 src/attr_get_net.c:162
+#, c-format
+msgid "%s: Returned value: %u\n"
+msgstr "%s: Rückgabewert: %u\n"
+
+#: src/attr_get_fd.c:125 src/attr_get_net.c:170
+#, c-format
+msgid "%s: Returned value: %i\n"
+msgstr "%s: Rückgabewert: %i\n"
+
+#: src/attr_get_fd.c:222 src/attr_get_net.c:282 src/attr_set_net.c:259
+#, c-format
+msgid "- attribute (string) and returned value = see following lists:\n"
+msgstr "- Attribute (Zeichenkette) und Rückgabewerte = siehe Liste:\n"
+
+#: src/attr_get_fd.c:223 src/attr_get_file_dir.c:167 src/attr_set_fd.c:164
+#: src/attr_set_file_dir.c:122
+#, c-format
+msgid "- FILE, DIR, FIFO and SYMLINK:\n"
+msgstr "- FILE, DIR, FIFO und SYMLINK:\n"
+
+#: src/attr_get_fd.c:280
+#, c-format
+msgid "%s: invalid target type %s\n"
+msgstr "%s: Ungültiger Ziel-Typ %s\n"
+
+#: src/attr_get_file_dir.c:30
+#, c-format
+msgid "Use: %s module target-type file/dirname attribute [request]\n"
+msgstr "Aufruf: %s Modul Ziel-Typ Datei-/Verzeichnisname Attribut [Anfrage]\n"
+
+#: src/attr_get_file_dir.c:31
+#, c-format
+msgid "Use: %s module target-type file/dirname attribute [position]\n"
+msgstr "Aufruf: %s Modul Ziel-Typ Datei-/Verzeichnisname Attribut [Position]\n"
+
+#: src/attr_get_file_dir.c:32
+#, c-format
+msgid "Use: %s list_category_nr\n"
+msgstr "Aufruf: %s list_category_nr\n"
+
+#: src/attr_get_file_dir.c:33 src/attr_get_user.c:31
+#, c-format
+msgid " -e = show effective (maybe inherited) value, not real\n"
+msgstr " -e = zeige effektiven (evt. geerbten) Wert, nicht realen\n"
+
+#: src/attr_get_file_dir.c:35
+#, c-format
+msgid " -p = print requests, -n [target] = list all requests [for target]\n"
+msgstr " -p = zeige Anfragenamen, -n [Ziel] = liste alle Anfragen [für Ziel]\n"
+
+#: src/attr_get_file_dir.c:36 src/attr_get_user.c:34
+#, c-format
+msgid " -c list all Linux capabilities, -R = list all RES resource names\n"
+msgstr " -c = Linux Capabilities ausgeben, -R = alle RES-Resourcen ausgeben\n"
+
+#: src/attr_get_file_dir.c:37
+#, c-format
+msgid ""
+" -C path = convert path to device special file to device specification\n"
+msgstr " -C Pfad = Geräte-Dateiname in Geräte-Spezifikation wandeln\n"
+
+#: src/attr_get_file_dir.c:40
+#, c-format
+msgid " module = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH, RES or PAX\n"
+msgstr " Modul = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH, RES oder PAX\n"
+
+#: src/attr_get_file_dir.c:41 src/attr_rm_file_dir.c:31
+#, c-format
+msgid " target-type = FILE, DIR, FIFO, SYMLINK or DEV\n"
+msgstr " Ziel-Typ = FILE, DIR, FIFO, SYMLINK oder DEV\n"
+
+#: src/attr_get_file_dir.c:166 src/attr_get_group.c:167
+#: src/attr_get_process.c:97 src/attr_get_up.c:89 src/attr_get_user.c:189
+#: src/attr_set_group.c:109 src/attr_set_user.c:109
+#, c-format
+msgid "- attribute (string) and returned value = see following list:\n"
+msgstr "- Attribut (Zeichenkette) und Rückgabewerte = siehe Liste:\n"
+
+#: src/attr_get_file_dir.c:168 src/attr_get_file_dir.c:179
+#, c-format
+msgid ""
+"log_level\t\t(additional parameter request-type)\n"
+"\t\t\t0=none, 1=denied, 2=full, 3=request based\n"
+msgstr ""
+"log_level\t\t(zusätzlicher Parameter Anfrage-Typ)\n"
+"\t\t\t0=keine, 1=abgelehnte, 2=voll, 3=Anfrage-basiert\n"
+
+#: src/attr_get_file_dir.c:169 src/attr_get_file_dir.c:180
+#, c-format
+msgid ""
+"mac_categories\t\t(with additional parameter position)\n"
+"\t\t\t0=no, 1=yes\n"
+msgstr ""
+"mac_categories\t\t(zusätzlicher Parameter Position)\n"
+"\t\t\t0=nein, 1=ja\n"
+
+#: src/attr_get_file_dir.c:177 src/attr_get_user.c:197
+#: src/attr_set_file_dir.c:130
+#, c-format
+msgid ""
+"[RES ] res_min|res_max (with additional parameter position)\n"
+"\tnon-negative integer (0 for unset)\n"
+msgstr ""
+"[RES ] res_min|res_max (zusätzlicher Parameter Position)\n"
+"\tnicht-negativer Integer (0 zum zurücksetzen)\n"
+
+#: src/attr_get_file_dir.c:220
+#, c-format
+msgid "%s: %s is no device special file\n"
+msgstr "%s: %s ist keine Gerätedatei\n"
+
+#: src/attr_get_file_dir.c:227
+#, c-format
+msgid "%s: missing path for parameter %c\n"
+msgstr "%s: fehlender Pfad für Parameter %c\n"
+
+#: src/attr_get_file_dir.c:370 src/attr_get_file_dir.c:430
+#: src/attr_set_file_dir.c:739
+#, c-format
+msgid "Invalid request type %s\n"
+msgstr "Ungültiger Anfrage-Typ %s\n"
+
+#: src/attr_get_file_dir.c:406 src/attr_get_file_dir.c:466
+#: src/attr_get_ipc.c:128 src/attr_get_process.c:262 src/attr_get_user.c:386
+#: src/attr_get_user.c:418 src/attr_set_file_dir.c:813
+#: src/attr_set_file_dir.c:861 src/attr_set_ipc.c:122
+#: src/attr_set_process.c:399 src/attr_set_user.c:600 src/attr_set_user.c:633
+#, c-format
+msgid "Invalid position counter %s\n"
+msgstr "Ungültiger Positionszähler %s\n"
+
+#: src/attr_get_file_dir.c:431 src/attr_set_file_dir.c:740
+#, c-format
+msgid "Valid request types:\n"
+msgstr "Gültige Anfrage-Typen:\n"
+
+#: src/attr_get_group.c:30
+#, c-format
+msgid ""
+"Use: %s [switches] module group attribute [position|request-name]\n"
+"\n"
+msgstr ""
+"Aufruf: %s [Schalter] Modul Gruppe Attribut [Position|Anfrage-Name]\n"
+"\n"
+
+#: src/attr_get_group.c:31 src/attr_get_user.c:32
+#, c-format
+msgid " -n = numeric value, -b = both names and numbers,\n"
+msgstr " -n = Zahlenwerte, -b = Namen und Zahlen,\n"
+
+#: src/attr_get_group.c:32 src/attr_get_user.c:33
+#, c-format
+msgid " -l list all users, -L list all Linux groups\n"
+msgstr " -l alle Benutzer ausgeben, -L = alle Linux-Gruppen ausgeben\n"
+
+#: src/attr_get_group.c:232 src/attr_get_ipc.c:151 src/attr_get_process.c:145
+#: src/attr_get_process.c:255 src/attr_get_up.c:153 src/attr_get_user.c:282
+#: src/attr_set_group.c:177 src/attr_set_ipc.c:158 src/attr_set_process.c:323
+#: src/attr_set_process.c:392 src/attr_set_user.c:448
+#, c-format
+msgid "%s: Invalid Attribute %s!\n"
+msgstr "%s: Ungültiges Attribut %s!\n"
+
+#: src/attr_get_ipc.c:32
+#, c-format
+msgid "Use: %s [flags] ipc-type id attribute\n"
+msgstr "Aufruf: %s [Schalter] IPC-Typ ID Attribut\n"
+
+#: src/attr_get_ipc.c:35
+#, c-format
+msgid " ipc-types: sem, msg, shm, anonpipe,\n"
+msgstr " IPC-Typen: sem, msg, shm, anonpipe,\n"
+
+#: src/attr_get_ipc.c:36
+#, c-format
+msgid " attribute (string) and returned value = see following list:\n"
+msgstr " Attribut (Zeichenkette) und Rückgabewerte = siehe Liste:\n"
+
+#: src/attr_get_ipc.c:118 src/attr_get_ipc.c:142 src/attr_set_ipc.c:149
+#, c-format
+msgid "%s: Invalid IPC type %s!\n"
+msgstr "%s: Ungültiger IPC-Typ %s\n"
+
+#: src/attr_get_net.c:43
+#, c-format
+msgid ""
+"Use: %s [-v] [-e] module target-type attribute [CAT category] [request] id"
+"(s)\n"
+msgstr ""
+"Aufruf: %s [-v] [-e] Modul Ziel-Typ Attribut [CAT Kategorie] [Anfrage] id"
+"(s)\n"
+
+#: src/attr_get_net.c:45
+#, c-format
+msgid ""
+" -r = recurse into subdirs, -n [target] = list all requests [for target]\n"
+msgstr ""
+" -r = rekursiv in Unterverz., -n [Ziel] = liste alle Anfragen [für Ziel]\n"
+
+#: src/attr_get_net.c:47
+#, c-format
+msgid " -d = list NETDEV targets with non-default attribute values\n"
+msgstr " -d = liste NETDEV-Ziele mit Nicht-Standard-Attributwerten\n"
+
+#: src/attr_get_net.c:49 src/attr_set_net.c:48
+#, c-format
+msgid " module = GEN, MAC, FC, SIM, PM, MS or RC\n"
+msgstr " Modul = GEN, MAC, FC, SIM, PM, MS oder RC\n"
+
+#: src/attr_get_net.c:50 src/attr_set_net.c:49
+#, c-format
+msgid " target-type = NETDEV, NETTEMP or NETOBJ\n"
+msgstr " Ziel-Typ = NETDEV, NETTEMP oder NETOBJ\n"
+
+#: src/attr_get_net.c:51 src/attr_set_net.c:50
+#, c-format
+msgid " category = category number for mac_categories\n"
+msgstr " Kategorie = Kategorie-Nummer für mac_categories\n"
+
+#: src/attr_get_net.c:52 src/attr_set_net.c:51
+#, c-format
+msgid " request = request number for log_array_low|high\n"
+msgstr " Anfrage = Anfrage-Nummer für log_array_low|high\n"
+
+#: src/attr_get_net.c:84 src/attr_set_net.c:76
+#, c-format
+msgid "Internal error on %s %s!\n"
+msgstr "Interner Fehler in %s %s!\n"
+
+#: src/attr_get_net.c:353 src/attr_set_net.c:342
+#, c-format
+msgid "%s: invalid target %s\n"
+msgstr "%s: Ungültiger Ziel-Typ %s!\n"
+
+#: src/attr_get_process.c:32
+#, c-format
+msgid "Use: %s [switches] module pid attribute [bit-no]\n"
+msgstr "Aufruf: %s [Schalter] Modul Prozeß Attribut [Bit-Nr.]\n"
+
+#: src/attr_get_process.c:33
+#, c-format
+msgid " -p = print all request names, -n = list all request names\n"
+msgstr " -p = Rechtenamen drucken, -n = alle Anfragen ausgeben\n"
+
+#: src/attr_get_process.c:36
+#, c-format
+msgid " module = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH or PAX\n"
+msgstr " Modul = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH oder PAX\n"
+
+#: src/attr_get_process.c:37
+#, c-format
+msgid ""
+" categories and log_program_based\t(with additional parameter bit-no)\n"
+"\t\t\t0=no, 1=yes\n"
+msgstr ""
+" categories und log_program_based\t(mit Zusatz-Parameter Bit-Nr)\n"
+"\t\t\t0=nein, 1=ja\n"
+
+#: src/attr_get_up.c:27
+#, c-format
+msgid ""
+"Use: %s [switches] module target-type attribute user(s)/proc-no.\n"
+"\n"
+msgstr ""
+"Aufruf: %s [Schalter] Modul Ziel-Typ Attribut Benutzer/Prozeß-Nr.\n"
+"\n"
+
+#: src/attr_get_up.c:31
+#, c-format
+msgid " target-type = USER or PROCESS,\n"
+msgstr " Ziel-Typ = USER oder PROCESS,\n"
+
+#: src/attr_get_up.c:147 src/attr_set_up.c:156 src/auth_set_cap.c:199
+#: src/auth_set_cap.c:269 src/mac_set_trusted.c:175 src/mac_set_trusted.c:224
+#, c-format
+msgid "%s: Invalid Target %s!\n"
+msgstr "%s: Ungültiger Ziel-Typ %s!\n"
+
+#: src/attr_get_up.c:162
+#, c-format
+msgid "Processing process %i, attribute %s (No. %i)\n"
+msgstr "Bearbeite Prozeß %i, Attribut %s (No. %i)\n"
+
+#: src/attr_get_up.c:171
+#, c-format
+msgid ""
+"Invalid user %s!\n"
+"\n"
+msgstr ""
+"Ungültiger Benutzer %s!\n"
+"\n"
+
+#: src/attr_get_up.c:174
+#, c-format
+msgid "Processing user %s (uid %i), attribute %s (No. %i)\n"
+msgstr "Bearbeite Benutzer %s (ID %i), Attribut %s (Nr. %i)\n"
+
+#: src/attr_get_up.c:206
+#, c-format
+msgid "Returned value: %u\n"
+msgstr "Rückgabewert: %u\n"
+
+#: src/attr_get_up.c:209
+#, c-format
+msgid "Returned value: %i\n"
+msgstr "Rückgabewert: %i\n"
+
+#: src/attr_get_user.c:30
+#, c-format
+msgid ""
+"Use: %s [switches] module user attribute [position|request-name]\n"
+"\n"
+msgstr ""
+"Aufruf: %s [Schalter] Modul Benutzer Attribut [Position|Anfrage-Name]\n"
+"\n"
+
+#: src/attr_get_user.c:38
+#, c-format
+msgid ""
+" mac_[min_]categories\t\t(with additional parameter position)\n"
+"\t\t\t0=no, 1=yes\n"
+msgstr ""
+" mac_[min_]categories\t\t(zusätzlicher Parameter Position)\n"
+"\t\t\t0=nein, 1=ja\n"
+
+#: src/attr_get_user.c:39
+#, c-format
+msgid ""
+" log_user_based\t(with additional parameter request-name)\n"
+"\t\t\t0=no, 1=yes\n"
+msgstr ""
+" log_user_based\t(Mit Zusatz-Parameter Anfrage-Name)\n"
+"\t\t\t0=nein, 1=ja\n"
+
+#: src/attr_get_user.c:399
+#, c-format
+msgid "Invalid request %s\n"
+msgstr "Ungültige Anfrage %s\n"
+
+#: src/attr_rm_fd.c:38
+#, c-format
+msgid "Use: %s [-v] [-r] target-type file/dirname(s)\n"
+msgstr "Aufruf: %s [-v] [-r] Ziel-Typ Datei-/Verzeichnisname(n)\n"
+
+#: src/attr_rm_fd.c:42 src/attr_set_fd.c:48 src/rc_get_eff_rights_fd.c:44
+#, c-format
+msgid " (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV),\n"
+msgstr ""
+" (FD: laß %s zwischen FILE, DIR, FIFO und SYMLINK entscheiden, kein DEV),\n"
+
+#: src/attr_rm_fd.c:52
+#, c-format
+msgid "Processing '%s'\n"
+msgstr "Bearbeite '%s'\n"
+
+#: src/attr_rm_file_dir.c:28
+#, c-format
+msgid "Use: %s [flags] target-type file/dirname\n"
+msgstr "Aufruf: %s [Schalter] Ziel-Typ Datei-/Verzeichnis-Name\n"
+
+#: src/attr_rm_group.c:27
+#, c-format
+msgid ""
+"Use: %s [flags] group(s)\n"
+"\n"
+msgstr ""
+"Aufruf: %s [Schalter] Gruppe(n)\n"
+"\n"
+
+#: src/attr_rm_group.c:83
+#, c-format
+msgid ""
+"%s: %i groups\n"
+"\n"
+msgstr ""
+"%s: %i Gruppen\n"
+"\n"
+
+#: src/attr_rm_group.c:88
+#, c-format
+msgid ""
+"Invalid Group %s!\n"
+"\n"
+msgstr ""
+"Ungültige Gruppe %s!\n"
+"\n"
+
+#: src/attr_rm_group.c:91
+#, c-format
+msgid "Processing group %s (gid %i)\n"
+msgstr "Bearbeite Gruppe %s (GID %i)\n"
+
+#: src/attr_rm_user.c:27
+#, c-format
+msgid ""
+"Use: %s [flags] user(s)\n"
+"\n"
+msgstr ""
+"Aufruf: %s [Schalter] Benutzer1 ...\n"
+"\n"
+
+#: src/attr_rm_user.c:83
+#, c-format
+msgid ""
+"%s: %i users\n"
+"\n"
+msgstr ""
+"%s: %i Benutzer\n"
+"\n"
+
+#: src/attr_rm_user.c:88
+#, c-format
+msgid ""
+"Invalid User %s!\n"
+"\n"
+msgstr ""
+"Ungültiger Benutzer %s!\n"
+"\n"
+
+#: src/attr_rm_user.c:91
+#, c-format
+msgid "Processing user %s (uid %i)\n"
+msgstr "Bearbeite Benutzer %s (ID %i)\n"
+
+#: src/attr_set_fd.c:40
+#, c-format
+msgid "Use: %s [-v] [-r] module target-type attribute value file/dirname(s)\n"
+msgstr ""
+"Aufruf: %s [-v] [-r] Modul Ziel-Typ Attribut Wert Datei-/Verzeichnis-Name"
+"(n)\n"
+
+#: src/attr_set_fd.c:42
+#, c-format
+msgid " -n = list all requests\n"
+msgstr " -n = liste alle Anfragen\n"
+
+#: src/attr_set_fd.c:43 src/attr_set_file_dir.c:33 src/attr_set_group.c:31
+#: src/attr_set_process.c:33 src/attr_set_user.c:31
+#, c-format
+msgid " -A = list attributes and values\n"
+msgstr " -A = Attribute und Werte auflisten\n"
+
+#: src/attr_set_fd.c:59
+#, c-format
+msgid "Processing %s '%s', attribute %s, value %i\n"
+msgstr "Bearbeite %s '%s', Attribut %s, Wert %i\n"
+
+#: src/attr_set_fd.c:163 src/attr_set_file_dir.c:119
+#: src/attr_set_process.c:108 src/attr_set_up.c:88
+#, c-format
+msgid "- attribute (string) and value (integer) = see following list:\n"
+msgstr "- Attribut (Zeichenkette) und Wert (Zahl) = siehe Liste:\n"
+
+#: src/attr_set_fd.c:245 src/attr_set_file_dir.c:475 src/attr_set_group.c:190
+#: src/attr_set_up.c:163 src/attr_set_user.c:461
+#, c-format
+msgid "%s: Invalid attribute %s\n"
+msgstr "%s: Ungültiges Attribut %s\n"
+
+#: src/attr_set_fd.c:249
+#, c-format
+msgid "%s: Attribute %s not supported\n"
+msgstr "%s: Attribut %s nicht unterstützt\n"
+
+#: src/attr_set_fd.c:256 src/attr_set_file_dir.c:486
+#: src/attr_set_process.c:333 src/attr_set_up.c:185 src/attr_set_user.c:472
+#, c-format
+msgid "%s: Invalid attribute value, length must be %i\n"
+msgstr "%s: Ungültiger Attributwert, Länge muß %i sein!\n"
+
+#: src/attr_set_fd.c:265 src/attr_set_fd.c:284 src/attr_set_file_dir.c:495
+#: src/attr_set_file_dir.c:534 src/attr_set_process.c:342 src/mac_wrap.c:95
+#, c-format
+msgid "%s: Invalid attribute value char, must be 0 or 1\n"
+msgstr "%s: Ungültiges Zeichen im Attributwert, muß 0 oder 1 sein\n"
+
+#: src/attr_set_file_dir.c:28
+#, c-format
+msgid "Use: %s module target-type file/dirname attribute [request] value\n"
+msgstr ""
+"Aufruf: %s Modul Ziel-Typ Datei-/Verzeichnisname Attribut [Anfrage] Wert\n"
+
+#: src/attr_set_file_dir.c:29
+#, c-format
+msgid "Use: %s module target-type file/dirname attribute [position] value\n"
+msgstr ""
+"Aufruf: %s Modul Ziel-Typ Datei-/Verzeichnisname Attribut [Position] Wert\n"
+
+#: src/attr_set_file_dir.c:30
+#, c-format
+msgid ""
+"Use: %s [switches] module target-type filename log_program_based [list-of-"
+"requests]\n"
+msgstr ""
+"Aufruf: %s [Schalter] Modul Ziel-Typ Dateiname log_program_based [Liste-von-"
+"Anfragen]\n"
+
+#: src/attr_set_file_dir.c:31
+#, c-format
+msgid ""
+" -a = add, not set, -m = remove not set, -p = print resulting requests,\n"
+msgstr ""
+" -a = hinzufügen, nicht setzen, -m = entfernen, nicht setzen,\n"
+"          -p = Anfragen ausgeben,\n"
+
+#: src/attr_set_file_dir.c:36
+#, c-format
+msgid " module = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH or RES\n"
+msgstr " Modul = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH oder RES\n"
+
+#: src/attr_set_file_dir.c:37
+#, c-format
+msgid " target-type = FILE, DIR, FIFO, SYMLINK or DEV,\n"
+msgstr " Ziel-Typ = FILE, DIR, FIFO, SYMLINK oder DEV,\n"
+
+#: src/attr_set_file_dir.c:120
+#, c-format
+msgid ""
+"[GEN ] log_level (additional parameter request-type)\n"
+"\t0=none, 1=denied, 2=full, 3=request-based\n"
+msgstr ""
+"[GEN ] log_level (Zusätzlicher Parameter Anfrage-Typ)\n"
+"\t0=kein, 1=verweigert, 2=voll, 3=Anfrage-basiert\n"
+
+#: src/attr_set_file_dir.c:121
+#, c-format
+msgid ""
+"[GEN ] mac_categories (with additional parameter position)\n"
+"\t0=no, 1=yes\n"
+msgstr ""
+"[GEN ] mac_categories (zusätzlicher Parameter Position)\n"
+"\t0=nein, 1=ja\n"
+
+#: src/attr_set_file_dir.c:223
+#, c-format
+msgid "%s: Invalid request vector %s\n"
+msgstr "%s: Ungültiger Anfragen-Vektor %s\n"
+
+#: src/attr_set_file_dir.c:397 src/attr_set_user.c:371
+#, c-format
+msgid "%s: Invalid cap vector %s\n"
+msgstr "%s: Ungültiger Cap-Vektor %s\n"
+
+#: src/attr_set_file_dir.c:479 src/attr_set_up.c:167 src/attr_set_user.c:465
+#, c-format
+msgid "%s: Invalid number of arguments for attribute %s\n"
+msgstr "%s: Ungültige Anzahl Argumente für Attribut %s!\n"
+
+#: src/attr_set_file_dir.c:712
+#, c-format
+msgid "Setting attribute %s for %s to value %lu\n"
+msgstr "Setze Attribut %s für %s auf Wert %lu\n"
+
+#: src/attr_set_file_dir.c:755
+#, c-format
+msgid "Invalid log_level value %s\n"
+msgstr "Ungültiger log_level-Wert %s\n"
+
+#: src/attr_set_file_dir.c:819 src/attr_set_ipc.c:128 src/attr_set_net.c:148
+#: src/attr_set_process.c:405 src/attr_set_user.c:606
+#, c-format
+msgid "Invalid value %s\n"
+msgstr "Ungültiger Wert %s\n"
+
+#: src/attr_set_group.c:28 src/attr_set_user.c:28
+#, c-format
+msgid ""
+"Use: %s module user attribute [position] value\n"
+"\n"
+msgstr ""
+"Aufruf: %s Modul Benutzer Attribut [Position] Wert\n"
+"\n"
+
+#: src/attr_set_group.c:29 src/attr_set_user.c:29
+#, c-format
+msgid ""
+"Use: %s [switches] module user log_user_based [request-list]\n"
+"\n"
+msgstr ""
+"Aufruf: %s [Schalter] Modul Benutzer log_user_based [Anfragen-Liste]\n"
+"\n"
+
+#: src/attr_set_group.c:30 src/attr_set_process.c:32 src/attr_set_user.c:30
+#, c-format
+msgid ""
+" -p = print resulting requests, -a = add, not set, -m = remove, not set\n"
+msgstr ""
+" -p = Anfrage-Namen ausgeben, -a = hinzufügen, nicht setzen, -m = "
+"entfernen\n"
+
+#: src/attr_set_group.c:34 src/attr_set_user.c:34
+#, c-format
+msgid " module = GEN, MAC, FC, SIM, PM, DAZ, FF, RC or AUTH\n"
+msgstr " Modul = GEN, MAC, FC, SIM, PM, DAZ, FF, RC or AUTH\n"
+
+#: src/attr_set_group.c:110 src/attr_set_user.c:110
+#, c-format
+msgid ""
+"[MAC ] mac_[min_|initial_]categories (with additional parameter position)\n"
+"\t0=no, 1=yes\n"
+msgstr ""
+"[MAC ] mac_[min_|initial_]categories (zusätzlicher Parameter Position)\n"
+"\t0=nein, 1=ja\n"
+
+#: src/attr_set_group.c:111 src/attr_set_user.c:111
+#, c-format
+msgid ""
+"[GEN ] log_user_based (with space separated list of requests)\n"
+"\t0=no, 1=yes\n"
+msgstr ""
+"[GEN ] log_user_based (Mit leerzeichen-getrennter Liste von Anfragen)\n"
+"\t0=nein, 1=ja\n"
+
+#: src/attr_set_ipc.c:32
+#, c-format
+msgid "Use: %s ipc-type id attribute value\n"
+msgstr "Aufruf: %s IPC-Typ ID Attribut Wert\n"
+
+#: src/attr_set_ipc.c:34
+#, c-format
+msgid "- ipc-types: sem, msg, shm, anonpipe,\n"
+msgstr "- IPC-Typen: sem, msg, shm, anonpipe,\n"
+
+#: src/attr_set_ipc.c:35
+#, c-format
+msgid "- attribute (string) and value = see following list:\n"
+msgstr "- Attribut (Zeichenkette) und Wert = siehe Liste:\n"
+
+#: src/attr_set_net.c:42
+#, c-format
+msgid "Use: %s [-v] [-e] module target-type attribute [request] value id(s)\n"
+msgstr "Aufruf: %s [-v] [-e] Modul Ziel-Typ Attribut [Anfrage] Wert ID(s)\n"
+
+#: src/attr_set_net.c:43
+#, c-format
+msgid " -v = verbose, -m = remove all attributes\n"
+msgstr " -v = ausführlich, -m = entferne alle Attribute\n"
+
+#: src/attr_set_net.c:116
+#, c-format
+msgid "Wrong argument length for attr mac_categories\n"
+msgstr "Falsche Argument-Länge für Attribut mac_categories\n"
+
+#: src/attr_set_net.c:142
+#, c-format
+msgid "Invalid request number %u\n"
+msgstr "Ungültige Anfrage-Nummer %u\n"
+
+#: src/attr_set_net.c:172
+#, c-format
+msgid "Wrong number of arguments for attr %u\n"
+msgstr "Falsche Parameterzahl für Attribut %u\n"
+
+#: src/attr_set_net.c:199
+#, c-format
+msgid "error: %s\n"
+msgstr "Fehler: %s\n"
+
+#: src/attr_set_process.c:31
+#, c-format
+msgid "Use: %s module process-id attribute value\n"
+msgstr "Aufruf: %s Modul Prozeß-ID Attribut Wert\n"
+
+#: src/attr_set_up.c:27
+#, c-format
+msgid ""
+"Use: %s [switches] module target-type attribute value user/proc-nr.\n"
+"\n"
+msgstr ""
+"Aufruf: %s [Schalter] Modul Ziel-Typ Attribut Wert Benutzer/Prozeß-Nr.\n"
+"\n"
+
+#: src/attr_set_up.c:29
+#, c-format
+msgid " target-type = USER or PROCESS\n"
+msgstr " Ziel-Typ = USER oder PROCESS\n"
+
+#: src/attr_set_up.c:293
+#, c-format
+msgid "Processing process %i, attribute %s (No. %i), value %i\n"
+msgstr "Bearbeite Prozeß %i, Attribut %s (Nr. %i), Wert %i\n"
+
+#: src/attr_set_up.c:303
+#, c-format
+msgid "Processing user %s (uid %i), attribute %s (No. %i), value %i\n"
+msgstr "Bearbeite Benutzer %s (ID %i), Attribut %s (Nr. %i), Wert %i\n"
+
+#: src/attr_set_user.c:548
+#, c-format
+msgid ""
+"User %u: system_role without module, setting for MAC, FC, SIM, DAZ, FF, "
+"AUTH\n"
+msgstr ""
+"Benutzer %u: system_role ohne Modul, setze für MAC, FC, SIM, DAZ, FF, AUTH\n"
+
+#: src/auth_back_cap.c:42
+#, c-format
+msgid "Use: %s [-r] [-v] [-o output-file] file/dirname(s)\n"
+msgstr "Aufruf: %s [-r] [-v] [-o Ausgabedatei] Datei-/Verzeichnisname(n)\n"
+
+#: src/auth_back_cap.c:43
+#, c-format
+msgid " should be called by root with all rsbac modules switched off,\n"
+msgstr ""
+" sollte durch 'root' nach Abschalten aller RSBAC-Module aufgerufen werden,\n"
+
+#: src/auth_back_cap.c:46 src/auth_set_cap.c:36 src/mac_back_trusted.c:43
+#: src/mac_back_trusted.c:237
+#, c-format
+msgid " -m = set maximum length of cap entry list per file, default is %u\n"
+msgstr ""
+" -m = setze max. Länge der Cap-Eintragsliste pro Datei, Standard ist %u\n"
+
+#: src/auth_back_cap.c:47 src/mac_back_trusted.c:44 src/mac_back_trusted.c:238
+#, c-format
+msgid " -o target-file = write to file, not stdout\n"
+msgstr " -o Ziel-Datei = schreibe in Datei, nicht auf stdout\n"
+
+#: src/auth_back_cap.c:60 src/mac_back_trusted.c:56
+#, c-format
+msgid "Processing FILE/DIR '%s'\n"
+msgstr "Bearbeite FILE/DIR '%s'\n"
+
+#: src/auth_back_cap.c:432 src/auth_set_cap.c:113 src/mac_back_trusted.c:166
+#: src/mac_set_trusted.c:91
+#, c-format
+msgid "%s: missing maxnum value for parameter %c\n"
+msgstr "%s: fehlende Maximal-Anzahl für Parameter %c\n"
+
+#: src/auth_back_cap.c:504 src/mac_back_trusted.c:216
+#, c-format
+msgid "%s: %i targets"
+msgstr "%s: %i Zielobjekte"
+
+#: src/auth_set_cap.c:31
+#, c-format
+msgid "Use: %s [switches] TYPE add/remove target first_user [last_user]\n"
+msgstr ""
+"Aufruf: %s [Schalter] Ziel-Typ add/remove Ziel erster_Benutzer "
+"[letzter_Benutzer]\n"
+
+#: src/auth_set_cap.c:32 src/mac_set_trusted.c:32
+#, c-format
+msgid "Use: %s [switches] TYPE get target\n"
+msgstr "Aufruf: %s [Schalter] TYPE get target\n"
+
+#: src/auth_set_cap.c:33 src/mac_set_trusted.c:33
+#, c-format
+msgid "     TYPE = PROCESS (add/remove only), DIR, FILE or FD (auto-select),\n"
+msgstr "     TYPE = PROCESS (nur add/remove), DIR, FILE oder FD (auto),\n"
+
+#: src/auth_set_cap.c:34 src/mac_set_trusted.c:34
+#, c-format
+msgid "     target = pid or filename\n"
+msgstr "     Ziel = Prozeß-ID oder Dateiname\n"
+
+#: src/auth_set_cap.c:35
+#, c-format
+msgid "     last_user: range from first_user to last_user\n"
+msgstr ""
+"     letzter_Benutzer: Bereich von erster_Benutzer bis letzter_Benutzer\n"
+
+#: src/auth_set_cap.c:37
+#, c-format
+msgid " -e = get or set caps for effective uids, not real\n"
+msgstr " -e = zeige oder setze effektive Capabilities, nicht reale\n"
+
+#: src/auth_set_cap.c:38
+#, c-format
+msgid " -f = get or set caps for filesystem uids, not real\n"
+msgstr " -f = zeige oder setze für Dateisystem-uids, nicht reale\n"
+
+#: src/auth_set_cap.c:39
+#, c-format
+msgid " -g = get or set caps for gids, not uids\n"
+msgstr " -g = zeige oder setze für Gruppen, nicht Benutzer\n"
+
+#: src/auth_set_cap.c:40
+#, c-format
+msgid " -E = get or set for eff gids, not real uids\n"
+msgstr " -E = zeige oder setze für effektive Gruppe, nicht realen Benutzer\n"
+
+#: src/auth_set_cap.c:41
+#, c-format
+msgid " -F = get or set for fs gids, not real uids\n"
+msgstr " -F = zeige oder setze für Dateisystem-Gruppe, nicht realen Benutzer\n"
+
+#: src/auth_set_cap.c:42 src/mac_set_trusted.c:36
+#, c-format
+msgid ""
+" -t = set relative time-to-live for this cap entry in seconds (add only)\n"
+msgstr "  -t = setze relative Lebenszeit in Sekunden (nur hinzufügen)\n"
+
+#: src/auth_set_cap.c:43 src/mac_set_trusted.c:37
+#, c-format
+msgid ""
+" -T = set absolute time-to-live for this cap entry in seconds (add only)\n"
+msgstr " -T = setze absolute Lebenszeit in Sekunden (nur hinzufügen)\n"
+
+#: src/auth_set_cap.c:44 src/mac_set_trusted.c:38
+#, c-format
+msgid " -D = set relative time-to-live for this cap entry in days (add only)\n"
+msgstr " -D = setze relative Lebenszeit in Tagen (nur hinzufügen)\n"
+
+#: src/auth_set_cap.c:207 src/auth_set_cap.c:274 src/mac_set_trusted.c:183
+#: src/mac_set_trusted.c:229
+#, c-format
+msgid ""
+"%s: Invalid command %s!\n"
+"\n"
+msgstr ""
+"%s: Ungültiges Kommando %s!\n"
+"\n"
+
+#: src/auth_set_cap.c:228
+#, c-format
+msgid ""
+"%s: Warning: first user %u after last user %u, exiting!\n"
+"\n"
+msgstr ""
+"%s: Warnung: erster Benutzer %u nach letztem Benutzer %u, Abbruch!\n"
+"\n"
+
+#: src/auth_set_cap.c:234
+#, c-format
+msgid ""
+"%s: Warning: last user %u is special user ID, exiting!\n"
+"\n"
+msgstr ""
+"%s: Warnung: letzter Benutzer %u hat eine Spezial-Nummer, Abbruch!\n"
+"\n"
+
+#: src/get_attribute_name.c:36
+#, c-format
+msgid "Use: %s value\n"
+msgstr "Aufruf: %s Wert\n"
+
+#: src/get_attribute_name.c:37
+#, c-format
+msgid ""
+"value = attribute number\n"
+"\n"
+msgstr ""
+"Wert = Attribut-Nummer\n"
+"\n"
+
+#: src/get_attribute_nr.c:32
+#, c-format
+msgid "Use: %s attribute_name\n"
+msgstr "Aufruf: %s Attribut-Name\n"
+
+#: src/linux2acl.c:61
+#, c-format
+msgid "Use: %s [switches] file/dir/scdname(s)\n"
+msgstr "Aufruf: %s [Schalter] Objektname(n)\n"
+
+#
+#: src/linux2acl.c:62
+#, c-format
+msgid " -v = use verbose in scripts, -r = recurse into subdirs,\n"
+msgstr " -v = ausführlich im Skript, -r = rekursiv,\n"
+
+#: src/linux2acl.c:63
+#, c-format
+msgid " -g = also create group entries with members,\n"
+msgstr " -g = erzeuge auch Gruppeneinträge mit Mitgliedern,\n"
+
+#: src/linux2acl.c:64
+#, c-format
+msgid " -G = only create group entries with members,\n"
+msgstr " -G = erzeuge nur Gruppeneinträge mit Mitgliedern,\n"
+
+#: src/linux2acl.c:65
+#, c-format
+msgid " -p = print right names, -P use private groups\n"
+msgstr " -p = Rechtenamen drucken, -P = private Gruppen anlegen\n"
+
+#: src/linux2acl.c:66
+#, c-format
+msgid " -n = use numeric user ids where possible\n"
+msgstr " -n = verwende Benutzernummern, soweit möglich\n"
+
+#: src/linux2acl.c:87
+#, c-format
+msgid "stat for %s returned error: %s\n"
+msgstr "stat für %s ergab Fehler: %s\n"
+
+#: src/linux2acl.c:729
+#, c-format
+msgid "internal error in switch\n"
+msgstr "Interner Fehler in switch!\n"
+
+#: src/mac_back_trusted.c:41 src/mac_back_trusted.c:235
+#, c-format
+msgid "Use: %s [-r] [-v] [-o target-file] file/dirname(s)\n"
+msgstr "Aufruf: %s [-r] [-v] [-m] [-o Zieldatei] Datei-/Verzeichnisname(n)\n"
+
+#: src/mac_get_levels.c:28
+#, c-format
+msgid "Use: %s [-v] [-c] [-x] [-n] [-a]\n"
+msgstr "Aufruf: %s [-v] [-c] [-x] [-n] [-a]\n"
+
+#: src/mac_get_levels.c:29
+#, c-format
+msgid "This program will show the RSBAC MAC security levels\n"
+msgstr "Dieses Programm gibt die RSBAC MAC security levels\n"
+
+#: src/mac_get_levels.c:30
+#, c-format
+msgid "and category sets of the calling process.\n"
+msgstr "und category sets des aufrufenden Prozesses aus\n"
+
+#
+#: src/mac_get_levels.c:31
+#, c-format
+msgid "-a = show all, -c = show current level and categories\n"
+msgstr "-a = zeige alle, -c = zeige current level und categories,\n"
+
+#: src/mac_get_levels.c:32
+#, c-format
+msgid "-x = show max, -n = show min level and categories\n"
+msgstr "-x = zeige max, -n = zeige min level und categories\n"
+
+#: src/mac_get_levels.c:94
+#, c-format
+msgid ""
+"Current level: %u\n"
+"categories: %s\n"
+msgstr ""
+"Current level: %u\n"
+"categories: %s\n"
+
+#: src/mac_get_levels.c:102
+#, c-format
+msgid ""
+"Max level:     %u\n"
+"categories: %s\n"
+msgstr ""
+"Max level:     %u\n"
+"categories: %s\n"
+
+#: src/mac_get_levels.c:110
+#, c-format
+msgid ""
+"Min level:     %u\n"
+"categories: %s\n"
+msgstr ""
+"Min level:     %u\n"
+"categories: %s\n"
+
+#: src/mac_set_trusted.c:31
+#, c-format
+msgid "Use: %s [switches] TYPE add/remove target user1 user2...\n"
+msgstr ""
+"Aufruf: %s [Schalter] Ziel-Typ add/remove Ziel Benutzer1 Benutzer2 ...\n"
+
+#: src/mac_set_trusted.c:35
+#, c-format
+msgid " -m = set maximum number of returned members per file, default is %u\n"
+msgstr " -m = setze Maximalnummer an Ergebnissen pro Datei, Standard ist %u\n"
+
+#: src/mac_wrap.c:27
+#, c-format
+msgid "Use: %s [-v] [-l level] [-c categories] prog args\n"
+msgstr "Aufruf: %s [-v] [-l Level] [-c Kategorien-Vektor] Programm Argumente\n"
+
+#: src/mac_wrap.c:28
+#, c-format
+msgid ""
+"This program will set the current seclevel and categories, if supplied,\n"
+msgstr ""
+"Dieses Programm setzt current seclevel und categories, fallsangegeben,\n"
+
+#: src/mac_wrap.c:29
+#, c-format
+msgid "and then execute prog via execvp().\n"
+msgstr "und startet Programm mit execvp().\n"
+
+#: src/mac_wrap.c:30
+#, c-format
+msgid "Please note that you need mac_auto to set the current values.\n"
+msgstr "Achtung: Die current-Werte werden nur mit mac_auto gesetzt.\n"
+
+#
+#: src/mac_wrap.c:31
+#, c-format
+msgid "-v = verbose, -l = use this seclevel, -c = use this category set\n"
+msgstr ""
+"-v = ausführlich, -l = nimm dieses sec_level, -c = nimm dieseKategorien,\n"
+
+#: src/mac_wrap.c:67 src/mac_wrap.c:106
+#, c-format
+msgid "%s: missing value for parameter %c\n"
+msgstr "%s: fehlender Wert für Parameter %c\n"
+
+#: src/mac_wrap.c:74
+#, c-format
+msgid "%s: Invalid category string length %i, must be %i\n"
+msgstr "%s: Ungültige Kategorien-Bitvektor-Länge %i, erwarte %i!\n"
+
+#: src/mac_wrap.c:81
+#, c-format
+msgid "%s: Using numeric value %lu instead\n"
+msgstr "%s: Verwende stattdessen numerischen Wert %lu\n"
+
+#: src/mac_wrap.c:125
+#, c-format
+msgid "%s: executing %s with current_sec_level %u and mac_curr_categories %s\n"
+msgstr "%s: starte %s mit current_sec_level %u und mac_curr_categories %s\n"
+
+#: src/net_temp.c:41
+#, c-format
+msgid "Use: %s [switches] function id [set-param]\n"
+msgstr "Aufruf: %s [Schalter] Funktion ID [Setz-Parameter]\n"
+
+#: src/net_temp.c:44
+#, c-format
+msgid " -v = verbose, -l = list functions\n"
+msgstr " -v = ausführlich, -l = Funktionen auflisten\n"
+
+#: src/net_temp.c:45
+#, c-format
+msgid " -b = backup mode, -s = scripting mode,\n"
+msgstr " -b = Backup-Modus, -s = Skript-Modus,\n"
+
+#: src/net_temp.c:46
+#, c-format
+msgid " -n = take number as address, -u = take string as address,\n"
+msgstr " -n = numerische Adresse, -u = Zeichenkette als Adresse,\n"
+
+#: src/net_temp.c:47
+#, c-format
+msgid " -d = take DNS name as address and convert to IP address,\n"
+msgstr " -d = nimm DNS-Namen als Adresse und konvertiere zu IP-Adresse,\n"
+
+#: src/net_temp.c:48
+#, c-format
+msgid " -a = list all templates in detail\n"
+msgstr " -a = alle Templates detailliert auflisten\n"
+
+#: src/pm_create.c:25
+#, c-format
+msgid ""
+"Use: %s class mode filename(s)\n"
+"\n"
+msgstr "Aufruf: %s Klasse Modus Dateiname(n)\n"
+
+#: src/pm_create.c:40
+#, c-format
+msgid ""
+"%s: %i files of class %i, mode %o to be created\n"
+"\n"
+msgstr ""
+"%s: %i Dateien der Klasse %i, Modus %o werden erzeugt\n"
+"\n"
+
+#: src/pm_create.c:44
+#, c-format
+msgid "Processing %s (No. %i)\n"
+msgstr "Bearbeite %s (Nr. %i)\n"
+
+#: src/pm_ct_exec.c:32
+#, c-format
+msgid "%s: executing %s with task %i\n"
+msgstr "%s: führe %s mit Aufgabe %i aus\n"
+
+#: src/pm_ct_exec.c:41
+#, c-format
+msgid "Use: %s task-nr prog args\n"
+msgstr "Aufruf: %s Aufgaben-Nr. Programm Argumente\n"
+
+#: src/pm_ct_exec.c:42
+#, c-format
+msgid "This program will set rsbac_pm_current_task to task-nr and then\n"
+msgstr ""
+"Dieses Programm setzt pm_current_task (aktuelle Aufgabe) auf Aufgaben-Nr. "
+"und\n"
+
+#: src/pm_ct_exec.c:43 src/rc_role_wrap.c:30
+#, c-format
+msgid "execute prog via execvp()\n"
+msgstr "führt Programm über execvp() aus\n"
+
+#: src/rc_copy_role.c:27
+#, c-format
+msgid "Use: %s [flags] from_role to_role\n"
+msgstr "Aufruf: %s [Schalter] Quell-Rolle Ziel-Rolle\n"
+
+#: src/rc_copy_type.c:27
+#, c-format
+msgid "Use: %s [flags] target from_type to_type\n"
+msgstr "Aufruf: %s [Schalter] Objekt-Typ Quelle Ziel\n"
+
+#: src/rc_copy_type.c:28
+#, c-format
+msgid " target = FD, DEV, IPC, USER, PROCESS, GROUP, NETDEV, NETTEMP, NETOBJ\n"
+msgstr ""
+" Ziel-Typ = FD, DEV, IPC, USER, PROCESS, GROUP, NETDEV, NETTEMP, NETOBJ\n"
+
+#: src/rc_get_current_role.c:31
+#, c-format
+msgid "%s: current role is %u\n"
+msgstr "%s: Aktuelle Rolle %u\n"
+
+#: src/rc_get_eff_rights_fd.c:39
+#, c-format
+msgid "Use: %s [-v] [-r] [-p] target-type file/dirname(s)\n"
+msgstr "Aufruf: %s [-v] [-r] [-p] Ziel-Typ Datei-/Verzeichnis-Name(n)\n"
+
+#: src/rc_get_eff_rights_fd.c:41
+#, c-format
+msgid " -p = print right names,\n"
+msgstr " -p = Rechtenamen drucken,\n"
+
+#: src/rc_get_item.c:34
+#, c-format
+msgid "Use: %s [switches] rc-target-type id-nr item [sub-id-nr [right]]\n"
+msgstr "Aufruf: %s [Schalter] RC-Ziel-Typ ID-Nr. Feld [Unter-ID [Recht]]\n"
+
+#: src/rc_get_item.c:35
+#, c-format
+msgid "     %s list_xxx\n"
+msgstr "     %s list_xxx\n"
+
+#: src/rc_get_item.c:36
+#, c-format
+msgid "     %s list_unused_xxx  (_nr only)\n"
+msgstr "     %s list_unused_xxx  (nur für _nr)\n"
+
+#: src/rc_get_item.c:37
+#, c-format
+msgid "     %s list_def_fd_ind_create_type{s|_nr|_values role-id\n"
+msgstr "     %s list_def_fd_ind_create_type{s|_nr|_values Rollen-Nummer\n"
+
+#: src/rc_get_item.c:38
+#, c-format
+msgid "     %s backup\n"
+msgstr "     %s backup\n"
+
+#: src/rc_get_item.c:39
+#, c-format
+msgid "     %s print\n"
+msgstr "     %s print\n"
+
+#: src/rc_get_item.c:40 src/rc_set_item.c:33
+#, c-format
+msgid " -v = verbose, -p = print right names,\n"
+msgstr " -v = ausführlich, -p = drucke Rechtenamen,\n"
+
+#: src/rc_get_item.c:41
+#, c-format
+msgid " -i = list items and values,\n"
+msgstr " -i = liste alle Felder und Werte,\n"
+
+#: src/rc_get_item.c:42
+#, c-format
+msgid " -r = remove role before restore (backup only)\n"
+msgstr " -r = entferne Rolle vor dem Restore (nur backup)\n"
+
+#: src/rc_get_item.c:44 src/rc_set_item.c:44
+#, c-format
+msgid " rc-target-type = ROLE or TYPE,\n"
+msgstr " RC-Ziel-Typ = ROLE oder TYPE,\n"
+
+#: src/rc_get_item.c:45 src/rc_set_item.c:45
+#, c-format
+msgid " id-nr = ROLE or TYPE number,\n"
+msgstr " ID-Nr. = Rollen- oder Typ-Nummer,\n"
+
+#: src/rc_get_item.c:46 src/rc_set_item.c:46
+#, c-format
+msgid " item = entry line,\n"
+msgstr " Feld = Eintrag,\n"
+
+#: src/rc_get_item.c:47
+#, c-format
+msgid " sub-id-nr = use this sub-id (_comp items only),\n"
+msgstr " Unter-ID = verwende diese Unter-Nummer (nur für _comp-Felder),\n"
+
+#: src/rc_get_item.c:48
+#, c-format
+msgid " right = right name or number (type_comp items only),\n"
+msgstr " Recht = Rechtename oder -nummer (nur für type_comp-Felder),\n"
+
+#: src/rc_get_item.c:49
+#, c-format
+msgid ""
+" xxx = roles, fd_types, dev_types, ipc_types, user_types, process_types,\n"
+msgstr ""
+" xxx = roles, fd_types, dev_types, ipc_types, user_types, process_types,\n"
+
+#: src/rc_get_item.c:50
+#, c-format
+msgid ""
+"       scd_types, group_types, role_nr, fd_type_nr, dev_type_nr, "
+"ipc_type_nr,\n"
+msgstr ""
+"       scd_types, group_types, role_nr, fd_type_nr, dev_type_nr, ipc_type_nr, user_type_nr,\n"
+
+#: src/rc_get_item.c:51
+#, c-format
+msgid ""
+"       user_type_nr, process_type_nr, scd_type_nr, rights: print a list\n"
+msgstr "       user_type_nr, process_type_nr, scd_type_nr, rights: print a list\n"
+
+#: src/rc_get_item.c:52
+#, c-format
+msgid " list_def_fd_ind_create_types etc.: print a list\n"
+msgstr " list_def_fd_ind_create_types etc.: Liste ausgeben\n"
+
+#: src/rc_get_item.c:231 src/rc_set_item.c:175
+#, c-format
+msgid "- items and returned values = see following list:\n"
+msgstr "- Feld (Name) und Rückgabewerte = siehe Liste:\n"
+
+#: src/rc_get_item.c:309 src/rc_get_item.c:3924
+#, c-format
+msgid "%u roles:\n"
+msgstr "%u Rollen:\n"
+
+#: src/rc_get_item.c:424 src/rc_get_item.c:3824
+#, c-format
+msgid "%u types:\n"
+msgstr "%u Typen:\n"
+
+#: src/rc_get_item.c:550
+#, c-format
+msgid "%s: Internal right list error, param %s!\n"
+msgstr "%s: Interner Fehler in Rechte-Liste, Parameter %s!\n"
+
+#: src/rc_get_item.c:3784
+#, c-format
+msgid "Invalid parameter %s\n"
+msgstr "Ungültiger Parameter %s\n"
+
+#: src/rc_get_item.c:3872 src/rc_get_item.c:4026 src/rc_get_item.c:4148
+#: src/rc_set_item.c:248
+#, c-format
+msgid "Invalid target %s\n"
+msgstr "Ungültiges Ziel %s\n"
+
+#: src/rc_get_item.c:3982
+#, c-format
+msgid "Invalid item %s or too few arguments\n"
+msgstr "Ungültiges Feld %s oder zuwenig Argumente\n"
+
+#: src/rc_get_item.c:4048
+#, c-format
+msgid "Invalid item %s or invalid number of arguments\n"
+msgstr "Ungültiges Feld %s oder ungültige Anzahl Argumente\n"
+
+#: src/rc_get_item.c:4057
+#, c-format
+msgid "Invalid subrole %s\n"
+msgstr "Ungültige Ziel-Rolle %s\n"
+
+#: src/rc_get_item.c:4067
+#, c-format
+msgid "Invalid subtype %s\n"
+msgstr "Ungültiger Ziel-Typ %s\n"
+
+#: src/rc_get_item.c:4081
+#, c-format
+msgid "Getting %s for ROLE %u to ROLE %u\n"
+msgstr "Hole %s für Rolle %u bis Rolle %u\n"
+
+#: src/rc_get_item.c:4092
+#, c-format
+msgid "Getting def_fd_ind_create_type for ROLE %u to TYPE %u\n"
+msgstr "Hole def_fd_ind_create_type für Rolle %u auf Typ %u\n"
+
+#: src/rc_get_item.c:4113
+#, c-format
+msgid "Getting %s rights for ROLE %u to TYPE %u\n"
+msgstr "Hole %s Rechte für Rolle %u auf Typ %u\n"
+
+#: src/rc_get_item.c:4166
+#, c-format
+msgid "Invalid item-position combination %s\n"
+msgstr "Ungültige Feld-Position-Kombination %s\n"
+
+#: src/rc_get_item.c:4174
+#, c-format
+msgid "Invalid comp_type %s\n"
+msgstr "Ungültiger comp_type %s!\n"
+
+#: src/rc_get_item.c:4189
+#, c-format
+msgid "Invalid right %s\n"
+msgstr "Ungültiges Recht %s\n"
+
+#: src/rc_role_wrap.c:28
+#, c-format
+msgid "Use: %s [-v] new_role_id prog args\n"
+msgstr "Aufruf: %s [-v] neue_Rolle Programm Argumente\n"
+
+#: src/rc_role_wrap.c:29
+#, c-format
+msgid "This program will set the process rc_role to new_role and then\n"
+msgstr "Dieses Programm setzt die RC-Rolle des Prozesses auf neue_Rolle und\n"
+
+#: src/rc_role_wrap.c:31
+#, c-format
+msgid "-v = verbose\n"
+msgstr "-v = ausführlich\n"
+
+#: src/rc_role_wrap.c:70
+#, c-format
+msgid "%s: executing %s with role %i\n"
+msgstr "%s: führe %s mit Rolle %i aus\n"
+
+#: src/rc_set_item.c:31
+#, c-format
+msgid ""
+"Use: %s [switches] rc-target-type id item [role/type [list-of-rights]] "
+"[value]\n"
+msgstr ""
+"Aufruf: %s [Schalter] RC-Ziel-Typ ID Feld [Rolle/Typ [Rechteliste]] [Wert]\n"
+
+#: src/rc_set_item.c:32
+#, c-format
+msgid "     %s -c TYPE target-id item source-id [first_role [last_role]],\n"
+msgstr "     %s -c TYP Ziel-ID Feld Quell-ID [erste_Rolle [letzte_Rolle]],\n"
+
+#: src/rc_set_item.c:34
+#, c-format
+msgid " -a = add, not set, -k = revoke, not set,\n"
+msgstr " -a = hinzufügen, nicht setzen, -k = entfernen, nicht setzen,\n"
+
+#: src/rc_set_item.c:35
+#, c-format
+msgid " -b = accept rights as bitstring,\n"
+msgstr " -b = erwarte Rechte als Bitvektor,\n"
+
+#: src/rc_set_item.c:36
+#, c-format
+msgid " -c = copy all/given roles' rights to type from other type,\n"
+msgstr ""
+" -c = kopiere Rechte aller/angegebener Rollen auf Typ von anderem Typ,\n"
+
+#: src/rc_set_item.c:37
+#, c-format
+msgid " -d = delete all roles' rights to this type,\n"
+msgstr " -d = entferne die Rechte aller Rollen auf diesen Typ,\n"
+
+#: src/rc_set_item.c:38
+#, c-format
+msgid " -i = list items and values\n"
+msgstr " -i = liste alle Felder und Werte\n"
+
+#: src/rc_set_item.c:39 src/rsbac_groupadd.c:40 src/rsbac_groupmod.c:35
+#: src/rsbac_useradd.c:67 src/rsbac_usermod.c:46
+#, c-format
+msgid ""
+" -t = set relative time-to-live in secs (role/type comp, admin, assign "
+"only)\n"
+msgstr ""
+" -t = setze relative Lebenszeit in Sek. (nur role/type comp, admin, "
+"assign)\n"
+
+#: src/rc_set_item.c:40 src/rsbac_groupadd.c:41 src/rsbac_groupmod.c:36
+#: src/rsbac_useradd.c:68 src/rsbac_usermod.c:47
+#, c-format
+msgid ""
+" -T = set absolute time-to-live in secs (role/type comp, admin, assign "
+"only)\n"
+msgstr ""
+" -T = setze absolute Lebenszeit in Sek. (nur role/type comp, admin, "
+"assign)\n"
+
+#: src/rc_set_item.c:41 src/rsbac_groupadd.c:42 src/rsbac_groupmod.c:37
+#: src/rsbac_useradd.c:69 src/rsbac_usermod.c:48
+#, c-format
+msgid ""
+" -D = set relative time-to-live in days (role/type comp, admin, assign "
+"only)\n"
+msgstr ""
+" -D = setze relative Lebenszeit in Tagen (nur role/type comp, admin, "
+"assign)\n"
+
+#: src/rc_set_item.c:47
+#, c-format
+msgid " role/type = for this type only (role/type comp, admin, assign only),\n"
+msgstr ""
+" Rolle/Typ = nur für diesen Typ (nur role/type_comp, admin, assign),\n"
+
+#: src/rc_set_item.c:48
+#, c-format
+msgid " right = request name or number (type_comp items only),\n"
+msgstr " Recht = Anfrage-Name oder -Nummer (nur für type_comp-Felder),\n"
+
+#: src/rc_set_item.c:49
+#, c-format
+msgid "        also special rights and groups R (read requests),\n"
+msgstr "        außerdem Spezial-Rechte und Gruppen R (Lesen),\n"
+
+#: src/rc_set_item.c:50
+#, c-format
+msgid "        RW (read-write), SY (system), SE (security), A (all)\n"
+msgstr "        RW (lesen-schreiben), SY (System), SE (Sicherheit), A (Alle)\n"
+
+#: src/rc_set_item.c:254 src/rc_set_item.c:353 src/rc_set_item.c:464
+#: src/rc_set_item.c:781
+#, c-format
+msgid "Invalid item %s\n"
+msgstr "Ungültiges Feld %s!\n"
+
+#: src/rc_set_item.c:271
+#, c-format
+msgid "Too few arguments with option -c\n"
+msgstr "Zu wenige Argumente für Option -c\n"
+
+#: src/rc_set_item.c:277
+#, c-format
+msgid "Invalid source type %u\n"
+msgstr "Ungültiger Quell-Typ %u\n"
+
+#: src/rc_set_item.c:285
+#, c-format
+msgid "Invalid first role %u\n"
+msgstr "Ungültige erste Rolle %u\n"
+
+#: src/rc_set_item.c:295
+#, c-format
+msgid "Invalid last role %u\n"
+msgstr "Ungültige letzte Rolle %u\n"
+
+#: src/rc_set_item.c:302 src/rc_set_item.c:418
+#, c-format
+msgid "Invalid target type %u\n"
+msgstr "Ungültiger Ziel-Typ %u\n"
+
+#: src/rc_set_item.c:307
+#, c-format
+msgid "Source and target must differ\n"
+msgstr "Quelle und Ziel müssen verschieden sein\n"
+
+#: src/rc_set_item.c:358
+#, c-format
+msgid "Copying rights vector %s for type %u to type %u in role(s) %u to %u\n"
+msgstr ""
+"Kopiere Rechte-Vektor %s auf Typ %u zu Typ %u in den Rollen %u bis %u\n"
+
+#: src/rc_set_item.c:387 src/rc_set_item.c:496
+#, c-format
+msgid "Changing role %u failed: %s\n"
+msgstr "Ändern von Rolle %u fehlgeschlagen: %s\n"
+
+#: src/rc_set_item.c:397
+#, c-format
+msgid "Reading from role %u failed: %s\n"
+msgstr "Lesen von Rolle %u fehlgeschlagen: %s\n"
+
+#: src/rc_set_item.c:469
+#, c-format
+msgid "Setting rights vector %s for type %u in all roles to 0\n"
+msgstr "Setze Rechte-Vektor %s auf Typ %u in allen Rollen auf 0\n"
+
+#: src/rc_set_item.c:486
+#, c-format
+msgid "%u roles\n"
+msgstr "%u Rollen\n"
+
+#: src/rc_set_item.c:520
+#, c-format
+msgid "Setting %s of ROLE %i (old bitvector mode)\n"
+msgstr "Setze %s von Rolle %i (alter Bitvektor-Modus)\n"
+
+#: src/rc_set_item.c:544
+#, c-format
+msgid "Setting for role %u failed: %s\n"
+msgstr "Setzen für Rolle %u fehlgeschlagen: %s\n"
+
+#: src/rc_set_item.c:559
+#, c-format
+msgid "Invalid role %u!\n"
+msgstr "Ungültige Rolle %u!\n"
+
+#: src/rc_set_item.c:569 src/rc_set_item.c:589 src/rc_set_item.c:608
+#, c-format
+msgid "Invalid number of arguments for item %s!\n"
+msgstr "Ungültige Anzahl Argumente für Feld %s!\n"
+
+#: src/rc_set_item.c:581 src/rc_set_item.c:601
+#, c-format
+msgid "Invalid type %u!\n"
+msgstr "Ungültiger Typ %u\n"
+
+#: src/rc_set_item.c:626
+#, c-format
+msgid "parameter comp_type missing\n"
+msgstr "Parameter Kompat.-Typ fehlt\n"
+
+#: src/rc_set_item.c:632
+#, c-format
+msgid "invalid subtid.type %s\n"
+msgstr "Ungültiger Unter-Typ %s\n"
+
+#: src/rc_set_item.c:652
+#, c-format
+msgid "No bitstring given!\n"
+msgstr "Kein Bitstring angegeben!\n"
+
+#: src/rc_set_item.c:820
+#, c-format
+msgid "Adding %s rights for ROLE %u to TYPE %u\n"
+msgstr "Füge %s Rechte für Rolle %u auf Typ %u hinzu\n"
+
+#: src/rc_set_item.c:830
+#, c-format
+msgid "Revoking %s rights for ROLE %u from TYPE %u\n"
+msgstr "Entferne %s Rechte von Rolle %u auf Typ %u\n"
+
+#: src/rc_set_item.c:839
+#, c-format
+msgid "Setting %s rights for ROLE %u to TYPE %u\n"
+msgstr "Setze %s Rechte für Rolle %u auf Typ %u\n"
+
+#: src/rc_set_item.c:867
+#, c-format
+msgid "parameter name missing\n"
+msgstr "Parameter-Name fehlt\n"
+
+#: src/rc_set_item.c:872
+#, c-format
+msgid "Name string too long\n"
+msgstr "Name zu lang\n"
+
+#: src/rc_set_item.c:881
+#, c-format
+msgid "parameter admin_type missing\n"
+msgstr "Parameter admin_type fehlt\n"
+
+#: src/rc_set_item.c:892
+#, c-format
+msgid "parameter boot_role missing\n"
+msgstr "Parameter boot_role fehlt\n"
+
+#: src/rsbac_check.c:42
+#, c-format
+msgid "Use: %s correct check_inode\n"
+msgstr "Aufruf: %s korrigieren inodes_prüfen\n"
+
+#: src/rsbac_check.c:43
+#, c-format
+msgid "     correct = 0: do not correct errors\n"
+msgstr "     korrigieren = 0: Fehler nicht korrigieren\n"
+
+#: src/rsbac_check.c:44
+#, c-format
+msgid "     correct = 1: correct errors\n"
+msgstr "     korrigieren = 1: Fehler korrigieren\n"
+
+#: src/rsbac_check.c:45
+#, c-format
+msgid "     correct = 2: correct more\n"
+msgstr "     korrigieren = 2: noch mehr korrigieren\n"
+
+#: src/rsbac_check.c:46
+#, c-format
+msgid "     check_inode = 0: do not check inode numbers\n"
+msgstr "     inodes_prüfen = 0: inode-Nummern nicht prüfen\n"
+
+#: src/rsbac_check.c:47
+#, c-format
+msgid ""
+"     check_inode = 1: also check inode numbers (only ext2/3 on 2.4 kernels)\n"
+msgstr "     inodes_prüfen = 1: inode-Nummern prüfen (nur ext2/3 mit 2.4-Kernen\n"
+
+#: src/rsbac_gpasswd.c:28
+#, c-format
+msgid "Use: %s [flags] group\n"
+msgstr "Aufruf: %s [Schalter] Gruppe\n"
+
+#: src/rsbac_gpasswd.c:29 src/rsbac_groupdel.c:31 src/rsbac_userdel.c:32
+#, c-format
+msgid " -v = verbose,\n"
+msgstr " -v = ausführlich\n"
+
+#: src/rsbac_gpasswd.c:30
+#, c-format
+msgid " -a user = add user to group,\n"
+msgstr " -a Benutzer = Benutzer zu Gruppe hinzufügen,\n"
+
+#: src/rsbac_gpasswd.c:31
+#, c-format
+msgid " -d user = remove user from group,\n"
+msgstr " -d Benutzer = Benutzer aus Gruppe entfernen,\n"
+
+#: src/rsbac_gpasswd.c:32
+#, c-format
+msgid " -M user,... = add user(s) to group,\n"
+msgstr " -M user,... = Benutzer zu Gruppe hinzufügen,\n"
+
+#: src/rsbac_gpasswd.c:33
+#, c-format
+msgid " -A user,... = ignored, for compatibility\n"
+msgstr " -A Benutzer,... = wird ignoriert, zur Kompatibilität\n"
+
+#: src/rsbac_gpasswd.c:34
+#, c-format
+msgid " -r = remove group password,\n"
+msgstr " -r = remove group password,\n"
+
+#: src/rsbac_gpasswd.c:35
+#, c-format
+msgid " -R = ignored, for compatibility\n"
+msgstr " -R = wird ignoriert, zur Kompatibilität\n"
+
+#: src/rsbac_gpasswd.c:36
+#, c-format
+msgid " -N ta = transaction number (group memberships only)\n"
+msgstr " -N ta = Transaktions-Nummer (nur Gruppenmitgliedschaften)\n"
+
+#: src/rsbac_gpasswd.c:37
+#, c-format
+msgid "         (default = value of RSBAC_TA, if set, or 0)\n"
+msgstr "         (Standard = Wert von RSBAC_TA, sonst 0)\n"
+
+#: src/rsbac_gpasswd.c:93 src/rsbac_gpasswd.c:103 src/rsbac_gpasswd.c:111
+#: src/rsbac_groupadd.c:179 src/rsbac_groupadd.c:193 src/rsbac_groupadd.c:203
+#: src/rsbac_groupmod.c:128 src/rsbac_groupmod.c:145 src/rsbac_groupmod.c:155
+#: src/rsbac_useradd.c:454 src/rsbac_useradd.c:466 src/rsbac_useradd.c:479
+#: src/rsbac_useradd.c:495 src/rsbac_useradd.c:506 src/rsbac_useradd.c:524
+#: src/rsbac_useradd.c:534 src/rsbac_useradd.c:544 src/rsbac_useradd.c:554
+#: src/rsbac_useradd.c:564 src/rsbac_useradd.c:574 src/rsbac_useradd.c:584
+#: src/rsbac_useradd.c:595 src/rsbac_useradd.c:605 src/rsbac_useradd.c:636
+#: src/rsbac_usermod.c:157 src/rsbac_usermod.c:167 src/rsbac_usermod.c:178
+#: src/rsbac_usermod.c:195 src/rsbac_usermod.c:205 src/rsbac_usermod.c:215
+#: src/rsbac_usermod.c:226 src/rsbac_usermod.c:236 src/rsbac_usermod.c:246
+#: src/rsbac_usermod.c:257 src/rsbac_usermod.c:268 src/rsbac_usermod.c:279
+#: src/rsbac_usermod.c:290 src/rsbac_usermod.c:302 src/rsbac_usermod.c:313
+#, c-format
+msgid "%s: missing argument for parameter %c\n"
+msgstr "%s: fehlender Wert für Parameter %c\n"
+
+#: src/rsbac_gpasswd.c:143 src/rsbac_groupdel.c:45 src/rsbac_groupmod.c:232
+#: src/rsbac_groupmod.c:239 src/rsbac_groupshow.c:263 src/rsbac_useradd.c:361
+#: src/rsbac_useradd.c:378 src/rsbac_useradd.c:516
+#, c-format
+msgid "%s: Unknown group %s\n"
+msgstr "%s: unbekannte Gruppe %s\n"
+
+#: src/rsbac_gpasswd.c:173 src/rsbac_gpasswd.c:190 src/rsbac_gpasswd.c:229
+#: src/rsbac_gpasswd.c:246 src/rsbac_login.c:102 src/rsbac_passwd.c:81
+#: src/rsbac_userdel.c:49 src/rsbac_usermod.c:390 src/rsbac_usermod.c:397
+#: src/rsbac_usershow.c:395
+#, c-format
+msgid "%s: Unknown user %s\n"
+msgstr "%s: unbekannter Benutzer %s\n"
+
+#: src/rsbac_gpasswd.c:269 src/rsbac_passwd.c:141
+#, c-format
+msgid "%s: invalid new password!\n"
+msgstr "%s: Ungültiges neues Passwort!\n"
+
+#: src/rsbac_gpasswd.c:276 src/rsbac_passwd.c:154
+#, c-format
+msgid "%s: invalid repeated new password!\n"
+msgstr "%s: Ungültiges wiederholtes Passwort!\n"
+
+#: src/rsbac_gpasswd.c:281 src/rsbac_passwd.c:159
+#, c-format
+msgid "%s: new passwords do not match!\n"
+msgstr "%s: neue Passworte stimmen nicht überein!\n"
+
+#: src/rsbac_groupadd.c:37 src/rsbac_groupmod.c:30 src/rsbac_groupshow.c:37
+#, c-format
+msgid "Use: %s [flags] groupname\n"
+msgstr "Aufruf: %s [Schalter] Gruppenname\n"
+
+#: src/rsbac_groupadd.c:38 src/rsbac_groupmod.c:31 src/rsbac_useradd.c:55
+#: src/rsbac_usermod.c:36
+#, c-format
+msgid " -p password = password in plaintext,\n"
+msgstr " -p Passwort = Passwort im Klartext,\n"
+
+#: src/rsbac_groupadd.c:39
+#, c-format
+msgid " -g gid = gid to use,\n"
+msgstr " -g gid = Gruppen-ID,\n"
+
+#: src/rsbac_groupadd.c:43
+#, c-format
+msgid " -o = use values from old group entry,\n"
+msgstr " -o = Werte aus altem Gruppeneintrag verwenden,\n"
+
+#: src/rsbac_groupadd.c:44
+#, c-format
+msgid " -O = add all existing groups (implies -o)\n"
+msgstr " -O = alle existierenden Gruppen zufügen (setzt -o)\n"
+
+#: src/rsbac_groupdel.c:30
+#, c-format
+msgid "Use: %s [flags] group [group2 ...]\n"
+msgstr "Aufruf: %s [Schalter] Gruppe [Gruppe2 ...]\n"
+
+#: src/rsbac_groupmod.c:32 src/rsbac_usermod.c:37
+#, c-format
+msgid " -P = disable password,\n"
+msgstr " -P = Passwort deaktivieren,\n"
+
+#: src/rsbac_groupmod.c:33 src/rsbac_useradd.c:57 src/rsbac_usermod.c:38
+#, c-format
+msgid " -Q password = encrypted password (from backup),\n"
+msgstr " -Q Passwort = verschlüsseltes Passwort (aus Backup),\n"
+
+#: src/rsbac_groupmod.c:34
+#, c-format
+msgid " -g name = change groupname,\n"
+msgstr " -g Name = Gruppennamen ändern,\n"
+
+#: src/rsbac_groupshow.c:38
+#, c-format
+msgid " -v = verbose, -a = list all groups\n"
+msgstr " -v = ausführlich, -a = alle Gruppen auflisten\n"
+
+#: src/rsbac_groupshow.c:39 src/rsbac_usershow.c:41
+#, c-format
+msgid " -l = short list all groups, -b = backup mode\n"
+msgstr " -l = kurze Liste aller Gruppen, -b = Backup-Modus\n"
+
+#: src/rsbac_groupshow.c:40 src/rsbac_usershow.c:42
+#, c-format
+msgid " -p = also show encrypted password\n"
+msgstr " -p = auch verschlüsseltes Passwort anzeigen\n"
+
+#: src/rsbac_groupshow.c:77
+#, c-format
+msgid "%s: Unknown group %u\n"
+msgstr "%s: Unbekannte Gruppe %u\n"
+
+#: src/rsbac_init.c:38
+#, c-format
+msgid ""
+"Use: %s root_dev\n"
+"\n"
+msgstr "Aufruf: %s root_dev\n"
+
+#: src/rsbac_init.c:39
+#, c-format
+msgid "root_dev: root device to initialize from, e.g. /dev/sda1\n"
+msgstr "root_dev: root-Device zur Initialisierung, z.B. /dev/sda1\n"
+
+#: src/rsbac_jail.c:29
+#, c-format
+msgid "Use: %s [flags] [-I addr] [-R dir] [-C cap-list] prog args\n"
+msgstr ""
+"Aufruf: %s [Schalter] [-I Addr] [-R Pfad] [-C Cap-Liste] Programm Argumente\n"
+
+#: src/rsbac_jail.c:30
+#, c-format
+msgid "This program will put the process into a jail with chroot to path,\n"
+msgstr "Dieses Programm packt den Prozess in ein Jail mit chroot auf Pfad\n"
+
+#: src/rsbac_jail.c:31
+#, c-format
+msgid "ip address IP and then execute prog with args\n"
+msgstr ""
+"und IP-Adresse Addr und führt dann das Programm mit den Argumenten aus\n"
+
+#: src/rsbac_jail.c:32
+#, c-format
+msgid "-I addr = limit to IP address,\n"
+msgstr "-I Addr = beschränke auf diese IP-Adresse,\n"
+
+#: src/rsbac_jail.c:33
+#, c-format
+msgid "-R dir  = chroot to dir,\n"
+msgstr "-R Pfad = chroot auf Pfad,\n"
+
+#: src/rsbac_jail.c:34
+#, c-format
+msgid "-C cap-list  = limit Linux capabilities for jailed processes,\n"
+msgstr "- -C Cap-Liste = beschränke Linux-Capabilities auf die angegebenen,\n"
+
+#: src/rsbac_jail.c:35
+#, c-format
+msgid ""
+"               use bit-vector, numeric value or list names of desired caps,\n"
+msgstr ""
+"               verwende Bit-Vektor, Zahlenwert oder Namen der Capabilities,\n"
+
+#: src/rsbac_jail.c:36
+#, c-format
+msgid "               A = all, FS_MASK = all filesystem related,\n"
+msgstr "               A = alle, FS_MASK = alle Dateisystem-Capabilities\n"
+
+#: src/rsbac_jail.c:37
+#, c-format
+msgid "-L = list all Linux capabilities,\n"
+msgstr " -L = liste alle Linux-Capabilities\n"
+
+#: src/rsbac_jail.c:38
+#, c-format
+msgid "-S = list all SCD targets,\n"
+msgstr "-S = zeige gültige SCD-Namen\n"
+
+#
+#: src/rsbac_jail.c:39
+#, c-format
+msgid "-v = verbose, -i = allow access to IPC outside this jail,\n"
+msgstr "-v = ausführlich, -i = erlaube Zugriff auf IPC ausserhalb des Jail,\n"
+
+#: src/rsbac_jail.c:40
+#, c-format
+msgid "-n = allow all network families, not only UNIX and INET (IPv4),\n"
+msgstr "-n = erlaube alle Netzwerk-Familien, nicht nur UNIX und INET (IPv4)\n"
+
+#: src/rsbac_jail.c:41
+#, c-format
+msgid "-r = allow INET (IPv4) raw sockets (e.g. for ping),\n"
+msgstr "-r = erlaube INET (IPv4) raw sockets (z.B. für ping),\n"
+
+#: src/rsbac_jail.c:42
+#, c-format
+msgid "-a = auto-adjust INET any address 0.0.0.0 to jail address, if set,\n"
+msgstr "-a = passe INET-Adresse 0.0.0.0 automatisch an jail-Adresse an\n"
+
+#: src/rsbac_jail.c:43
+#, c-format
+msgid "-o = additionally allow to/from remote INET (IPv4) address 127.0.0.1,\n"
+msgstr "-o = erlaube zusätzlich zu/von der INET (IPv4) Adresse 127.0.0.1,\n"
+
+#: src/rsbac_jail.c:44
+#, c-format
+msgid "-d = allow read access on devices, -D allow write access\n"
+msgstr "-d = Lese-Zugriff auf Geräte, -D Schreib-Zugriff\n"
+
+#: src/rsbac_jail.c:45
+#, c-format
+msgid "-e = allow GET_STATUS_DATA on devices, -E allow MODIFY_SYSTEM_DATA\n"
+msgstr "-e = GET_STATUS_DATA auf Geräte, -E = MODIFY_SYSTEM_DATA\n"
+
+#: src/rsbac_jail.c:46
+#, c-format
+msgid "-G scd ... = allow GET_STATUS_DATA on these scd targets\n"
+msgstr "-G scd ... = GET_STATUS_DATA auf diese SCD-Ziele\n"
+
+#: src/rsbac_jail.c:47
+#, c-format
+msgid "-M scd ... = allow MODIFY_SYSTEM_DATA on these scd targets\n"
+msgstr "-M scd ... = MODIFY_SYSTEM_DATA auf diese SCD-Ziele\n"
+
+#: src/rsbac_jail.c:48
+#, c-format
+msgid "Deprecated old options, please use -G and -M:\n"
+msgstr "Alte, nicht gepflegte Optionen, bitte -G und -M verwenden:\n"
+
+#: src/rsbac_jail.c:49
+#, c-format
+msgid "-l = allow to modify rlimits (-M rlimit),\n"
+msgstr "-l = Erlaube Änderung der rlimits (-M rlimit),\n"
+
+#: src/rsbac_jail.c:50
+#, c-format
+msgid "-c = allow to modify system clock (-M SCD clock time_strucs),\n"
+msgstr "-c = Erlaube Änderung der System-Zeit (-M SCD clock time_strucs),\n"
+
+#: src/rsbac_jail.c:51
+#, c-format
+msgid "-m = allow to lock memory (-M mlock),\n"
+msgstr "-m = Erlaube blockieren von Speicherbereichen (-M mlock),\n"
+
+#: src/rsbac_jail.c:52
+#, c-format
+msgid "-p = allow to modify priority (-M priority),\n"
+msgstr "-p = Erlaube Änderung der Priorität (-M priority),\n"
+
+#: src/rsbac_jail.c:53
+#, c-format
+msgid "-k = allow to get kernel symbols (-G ksyms)\n"
+msgstr "-k = Erlaube Lesen von Kern-Symbolen (-G ksyms)\n"
+
+#: src/rsbac_jail.c:173 src/rsbac_jail.c:216
+#, c-format
+msgid "%s: missing SCDs for parameter %c\n"
+msgstr "%s: fehlende SCDs für Parameter %c\n"
+
+#: src/rsbac_jail.c:228
+#, c-format
+msgid "%s: missing address for parameter %c\n"
+msgstr "%s: fehlende Adresse für Parameter %c\n"
+
+#: src/rsbac_jail.c:238
+#, c-format
+msgid "%s: missing dirname for parameter %c\n"
+msgstr "%s: fehlender Verzeichnisname für Parameter %c\n"
+
+#: src/rsbac_jail.c:305
+#, c-format
+msgid "%s: missing caps for parameter %c\n"
+msgstr "%s: fehlende Capabilities für Parameter %c\n"
+
+#: src/rsbac_jail.c:340
+#, c-format
+msgid ""
+"%s: executing %s in jail at %s with IP %s, flags %u, caps %u, scd_get %u, "
+"scd_modify %u\n"
+msgstr "%s: starte %s in Jail in %s mit IP %s, Schaltern %u, caps %u, scd_get %u, "
+"scd_modify %u\n"
+
+#: src/rsbac_jail.c:350
+#, c-format
+msgid ""
+"%s: executing %s in jail (no chroot) with IP %s, flags %u, caps %u, scd_get %"
+"u, scd_modify %u\n"
+msgstr "%s: starte %s in Jail (kein chroot) mit IP %s, Schaltern %u, caps %u, scd_get %u, "
+"scd_modify %u\n"
+
+#: src/rsbac_list_ta.c:26
+#, c-format
+msgid "Use: %s [flags] {begin|refresh|commit|forget}\n"
+msgstr "Aufruf: %s [Schalter] {begin|refresh|commit|forget}\n"
+
+#: src/rsbac_list_ta.c:27
+#, c-format
+msgid "  -v = verbose, -b = print bash export of RSBAC_TA\n"
+msgstr "  -v = ausführlich, -b = drucke bash-export der RSBAC_TA\n"
+
+#: src/rsbac_list_ta.c:28
+#, c-format
+msgid ""
+"  -t ttl = change transaction timeout from kernel config default to ttl\n"
+msgstr "  -t ttl = Transaktions-Ablauf auf ttl Sekunden setzen\n"
+
+#: src/rsbac_list_ta.c:29
+#, c-format
+msgid "  -p password = use this password\n"
+msgstr "  -p Passwort = dieses Passwort verwenden\n"
+
+#: src/rsbac_list_ta.c:30
+#, c-format
+msgid "  -N ta = transaction number (for refresh, commit, forget)\n"
+msgstr "  -N ta = Transaktions-Nummer (für refresh, commit, forget)\n"
+
+#: src/rsbac_list_ta.c:31
+#, c-format
+msgid "          (default = value of RSBAC_TA, if set, or 0 otherwise)\n"
+msgstr "          (Standard = Wert von RSBAC_TA, sonst 0)\n"
+
+#: src/rsbac_list_ta.c:83
+#, c-format
+msgid "%s: missing password for parameter %c\n"
+msgstr "%s: fehlendes Passwort für Parameter %c\n"
+
+#: src/rsbac_list_ta.c:98
+#, c-format
+msgid "%s: missing user for parameter %c\n"
+msgstr "%s: fehlender Benutzer für Parameter %c\n"
+
+#: src/rsbac_login.c:69 src/rsbac_passwd.c:59
+#, c-format
+msgid "Use: %s [flags] [username]\n"
+msgstr "Aufruf: %s [Schalter] [Benutzer]\n"
+
+#: src/rsbac_login.c:70
+#, c-format
+msgid "  -v = verbose, -p = preserve environment\n"
+msgstr "  -v = ausführlich, -p = Umgebungsvariablen erhalten,\n"
+
+#: src/rsbac_login.c:96
+#, c-format
+msgid "%s: invalid login name!\n"
+msgstr ""
+"%s: ungültiger Anmeldename!\n"
+"\n"
+
+#: src/rsbac_login.c:125 src/rsbac_useradd.c:146 src/rsbac_useradd.c:181
+#, c-format
+msgid "%s: invalid password!\n"
+msgstr "%s: ungültiges Passwort!\n"
+
+#: src/rsbac_passwd.c:60
+#, c-format
+msgid "  -v = verbose,\n"
+msgstr "  -v = ausführlich\n"
+
+#: src/rsbac_passwd.c:61
+#, c-format
+msgid "  -n = do not ask for old password\n"
+msgstr "  -n = nicht nach altem Passwort fragen\n"
+
+#: src/rsbac_passwd.c:116
+#, c-format
+msgid "%s: invalid old password!\n"
+msgstr ""
+"%s: Ungültiges altes Passwort!\n"
+"\n"
+
+#: src/rsbac_pm.c:32
+#, c-format
+msgid "Use: %s [flags] call args\n"
+msgstr "Aufruf: %s [Schalter] Funktion Argumente\n"
+
+#: src/rsbac_pm.c:34 src/rsbac_pm.c:62
+#, c-format
+msgid "call = one of the following calls, args = call dependent\n"
+msgstr "Funktion = eine der folgenden, Argumente sind funktionsabhängig\n"
+
+#: src/rsbac_pm.c:41 src/rsbac_pm.c:69
+#, c-format
+msgid "-- press return --"
+msgstr "-- Return drücken --"
+
+#: src/rsbac_pm.c:60
+#, c-format
+msgid "Use: %s [flags] create_ticket ticket-nr valid-secs call args\n"
+msgstr ""
+"Aufruf: %s [Schalter] create_ticket Ticket-Nr. gültig_in_sek. Funktion Argumente\n"
+
+#: src/rsbac_pm.c:61
+#, c-format
+msgid "  -N ta = transaction number\n"
+msgstr "  -N ta = Transaktions-Nummer\n"
+
+#: src/rsbac_pm.c:137
+#, c-format
+msgid ""
+"\n"
+"%s: invalid pm function %s!\n"
+"\n"
+msgstr ""
+"\n"
+"%s: Ungültige PM-Funktion %s!\n"
+"\n"
+
+#: src/rsbac_pm.c:140
+#, c-format
+msgid "%s: requesting pm-call %s (No. %i)\n"
+msgstr "%s: rufe PM-Funktion %s (Nr. %i) auf\n"
+
+#: src/rsbac_pm.c:147 src/rsbac_pm.c:170 src/rsbac_pm.c:193 src/rsbac_pm.c:205
+#: src/rsbac_pm.c:216 src/rsbac_pm.c:266 src/rsbac_pm.c:277 src/rsbac_pm.c:289
+#: src/rsbac_pm.c:301 src/rsbac_pm.c:313 src/rsbac_pm.c:325 src/rsbac_pm.c:337
+#: src/rsbac_pm.c:348 src/rsbac_pm.c:360 src/rsbac_pm.c:372 src/rsbac_pm.c:383
+#: src/rsbac_pm.c:396 src/rsbac_pm.c:408 src/rsbac_pm.c:419 src/rsbac_pm.c:430
+#: src/rsbac_pm.c:457 src/rsbac_pm.c:469 src/rsbac_pm.c:483 src/rsbac_pm.c:495
+#: src/rsbac_pm.c:509 src/rsbac_pm.c:520 src/rsbac_pm.c:531 src/rsbac_pm.c:556
+#: src/rsbac_pm.c:584 src/rsbac_pm.c:612 src/rsbac_pm.c:624 src/rsbac_pm.c:634
+#: src/rsbac_pm.c:684 src/rsbac_pm.c:694 src/rsbac_pm.c:706 src/rsbac_pm.c:718
+#: src/rsbac_pm.c:730 src/rsbac_pm.c:742 src/rsbac_pm.c:754 src/rsbac_pm.c:764
+#: src/rsbac_pm.c:776 src/rsbac_pm.c:788 src/rsbac_pm.c:798 src/rsbac_pm.c:812
+#: src/rsbac_pm.c:824 src/rsbac_pm.c:834 src/rsbac_pm.c:844 src/rsbac_pm.c:875
+#: src/rsbac_pm.c:887 src/rsbac_pm.c:901 src/rsbac_pm.c:913
+#, c-format
+msgid "Too few arguments: argc is %i\n"
+msgstr "Zu wenige Argumente: argc ist %i\n"
+
+#: src/rsbac_pm.c:227 src/rsbac_pm.c:238 src/rsbac_pm.c:645 src/rsbac_pm.c:656
+#, c-format
+msgid "%s: Could not allocate list memory!"
+msgstr "%s: Konnte keinen Speicher für Liste belegen!"
+
+#: src/rsbac_pm.c:545
+#, c-format
+msgid ""
+"\n"
+"Too few arguments: argc is %i\n"
+msgstr ""
+"\n"
+"Zu wenige Argumente: argc ist %i\n"
+
+#: src/rsbac_useradd.c:50 src/rsbac_usermod.c:30 src/rsbac_usershow.c:39
+#, c-format
+msgid "Use: %s [flags] username\n"
+msgstr "Aufruf: %s [Schalter] Benutzer\n"
+
+#: src/rsbac_useradd.c:51 src/rsbac_usermod.c:31
+#, c-format
+msgid " -c comment = fullname or comment,\n"
+msgstr " -c Kommentar = Voller Name oder Kommentar,\n"
+
+#: src/rsbac_useradd.c:52 src/rsbac_usermod.c:32
+#, c-format
+msgid " -d dir = homedir of user,\n"
+msgstr "-d Verzeichnis = Home-Verzeichnis des Benutzer,\n"
+
+#: src/rsbac_useradd.c:53 src/rsbac_usermod.c:33
+#, c-format
+msgid " -g group = main / initial Linux group,\n"
+msgstr " -g Gruppe = Haupt- / initiale Linux-Gruppe\n"
+
+#: src/rsbac_useradd.c:54 src/rsbac_usermod.c:34
+#, c-format
+msgid " -G group1[,group2,...] = add more Linux groups,\n"
+msgstr " -G Gruppe1[,Gruppe2,...] = weitere Linux-Gruppen zufügen,\n"
+
+#: src/rsbac_useradd.c:56
+#, c-format
+msgid " -P = ask for password,\n"
+msgstr " -P = nach Passwort fragen,\n"
+
+#: src/rsbac_useradd.c:58
+#, c-format
+msgid " -s shell = user's shell,\n"
+msgstr " -s shell = Benutzer-Shell,\n"
+
+#: src/rsbac_useradd.c:59
+#, c-format
+msgid " -u uid = uid to use,\n"
+msgstr " -u uid = Benutzer-ID\n"
+
+#: src/rsbac_useradd.c:60
+#, c-format
+msgid " -m = create user home dir from skeleton,\n"
+msgstr " -m = Homeverzeichnis aus Skeleton anlegen,\n"
+
+#: src/rsbac_useradd.c:61
+#, c-format
+msgid " -k dir = use this skeleton dir instead of /etc/skel/,\n"
+msgstr " -k dir = Dieses Skeleton-Verzeichnis statt /etc/skel/ verwenden,\n"
+
+#: src/rsbac_useradd.c:62 src/rsbac_usermod.c:41
+#, c-format
+msgid " -n minchange-days = minimum days between password changes,\n"
+msgstr " -n minchange-days = Minimalanzahl Tage zwischen Passwortänderungen,\n"
+
+#: src/rsbac_useradd.c:63 src/rsbac_usermod.c:42
+#, c-format
+msgid " -x maxchange-days = maximum days between password changes,\n"
+msgstr " -x maxchange-days = Maximalanzahl Tage zwischen Passwortänderungen,\n"
+
+#: src/rsbac_useradd.c:64 src/rsbac_usermod.c:43
+#, c-format
+msgid " -w warnchange-days = warning days before password must be changed,\n"
+msgstr " -w warnchange-days = Anzahl Warn-Tage vor Passwort-Ablauf,\n"
+
+#: src/rsbac_useradd.c:65 src/rsbac_usermod.c:44
+#, c-format
+msgid ""
+" -f inactive-days = period between password expiry and account disabling,\n"
+msgstr ""
+
+#: src/rsbac_useradd.c:66 src/rsbac_usermod.c:45
+#, c-format
+msgid " -e expire-days = days since 1/Jan/1970 when account gets disabled,\n"
+msgstr " -e expire-days = Tage seit 1/Jan/1970 wann der Zugang deaktiviert wird,\n"
+
+#: src/rsbac_useradd.c:70
+#, c-format
+msgid " -o = use values from old passwd/shadow entry,\n"
+msgstr " -o = alte Werte aus passwd/shadow verwenden,\n"
+
+#: src/rsbac_useradd.c:71
+#, c-format
+msgid " -O = add all existing users (implies -o)\n"
+msgstr " -O = alle existierenden Benutzer zufügen (setzt -o)\n"
+
+#: src/rsbac_useradd.c:191
+#, c-format
+msgid "%s: password mismatch!\n"
+msgstr "%s: Passworte stimmen nicht überein!\n"
+
+#: src/rsbac_useradd.c:193
+#, c-format
+msgid "%s: Too many tries, using default password!\n"
+msgstr "%s: Zu viele Versuche, verwende Standard-Passwort!\n"
+
+#: src/rsbac_useradd.c:617
+#, c-format
+msgid "%s: cannot lookup skel dir %s\n"
+msgstr "%s: kann das Skeleton-Verzeichnis %s nicht finden\n"
+
+#: src/rsbac_useradd.c:623
+#, c-format
+msgid "%s: skel dir %s is no dir\n"
+msgstr "%s: Skeleton-Verzeichnis %s ist kein Verzeichnis\n"
+
+#: src/rsbac_useradd.c:629
+#, c-format
+msgid "%s: skel dir name %s is too long\n"
+msgstr "%s: Skeleton-Verzeichnis-Name %s ist zu lang\n"
+
+#: src/rsbac_userdel.c:31
+#, c-format
+msgid "Use: %s [flags] user [user2 ...]\n"
+msgstr "Aufruf: %s [Schalter] Benutzer [Benutzer2 ...]\n"
+
+#: src/rsbac_userdel.c:33
+#, c-format
+msgid " -r = remove user's home dir\n"
+msgstr " -r = Benutzer-Home-Verzeichnis löschen\n"
+
+#: src/rsbac_usermod.c:35
+#, c-format
+msgid " -H group1[,group2,...] = remove Linux groups,\n"
+msgstr " -H Gruppe1[,Gruppe2,...] = Linux-Gruppen entfernen,\n"
+
+#: src/rsbac_usermod.c:39
+#, c-format
+msgid " -s shell = user shell,\n"
+msgstr " -s shell = Benutzer-Shell,\n"
+
+#: src/rsbac_usermod.c:40
+#, c-format
+msgid " -u name = change username,\n"
+msgstr " -u Name = Benutzernamen ändern\n"
+
+#: src/rsbac_usermod.c:475 src/rsbac_usermod.c:491 src/rsbac_usermod.c:522
+#: src/rsbac_usermod.c:538
+#, c-format
+msgid "%s: Invalid group %s\n"
+msgstr "%s: Ungültige Gruppe %s!\n"
+
+#: src/rsbac_usershow.c:40
+#, c-format
+msgid " -v = verbose, -a = list all users\n"
+msgstr " -v = ausführlich, -a = liste alle Benutzer\n"
+
+#: src/rsbac_usershow.c:43
+#, c-format
+msgid " -D = print dates as yyyymmdd, not day number\n"
+msgstr " -D = Datum als yyyymmdd ausgeben, nicht als Anzahl Tage\n"
+
+#: src/rsbac_usershow.c:44
+#, c-format
+msgid " -u = list calling user\n"
+msgstr " -u = aufrufenden Benutzer auflisten\n"
+
+#: src/rsbac_usershow.c:81
+#, c-format
+msgid "%s: Unknown user %u\n"
+msgstr "%s: Unbekannter Benutzer %u\n"
+
+#: src/rsbac_write.c:30
+#, c-format
+msgid "%s: %i lists written\n"
+msgstr "%s: %i Listen geschrieben\n"
+
+#: src/switch_adf_log.c:28
+#, c-format
+msgid "Use: %s request [target] [value]\n"
+msgstr "Aufruf: %s Anfrage [Ziel-Typ] [Wert]\n"
+
+#: src/switch_adf_log.c:29
+#, c-format
+msgid "request = request name or ALL, value = [012]\n"
+msgstr "Anfrage = Anfragename oder ALL, Wert = [012]\n"
+
+#: src/switch_adf_log.c:30
+#, c-format
+msgid "target = target type name, leave out for ALL\n"
+msgstr "Ziel-Typ = Ziel-Typ-Name, weglassen für 'alle'\n"
+
+#: src/switch_adf_log.c:31
+#, c-format
+msgid "- -n = list all requests, -t = list all target types\n"
+msgstr "- -p = Rechtenamen drucken, -t = alle Ziel-Typen ausgeben\n"
+
+#: src/switch_adf_log.c:32
+#, c-format
+msgid "- -b = backup log level settings\n"
+msgstr "- -b = Backup der Log-Level-Einstellungen\n"
+
+#: src/switch_adf_log.c:33
+#, c-format
+msgid "- -g = get not set, -s = scripting mode\n"
+msgstr "- -g = holen statt setzen, -s = Skript-Modus,\n"
+
+#: src/switch_adf_log.c:148
+#, c-format
+msgid "%s: getting log settings for request %s\n"
+msgstr "%s: hole Log-Einstellungen für Anfrage %s\n"
+
+#: src/switch_adf_log.c:225
+#, c-format
+msgid "%s: switching logging for ALL requests and targets to %i\n"
+msgstr "%s: Setze Logging für ALLE Anfragen und Ziel-Typen auf %i\n"
+
+#: src/switch_adf_log.c:250
+#, c-format
+msgid "%s: switching logging for request %s and all target types to %i\n"
+msgstr "%s: setze Logging für Anfrage %s und alle Ziel-Typen auf %i\n"
+
+#: src/switch_adf_log.c:256 src/switch_adf_log.c:287
+#, c-format
+msgid "%s: target %s\n"
+msgstr "%s: Ziel-Typ %s\n"
+
+#: src/switch_adf_log.c:282
+#, c-format
+msgid "%s: switching logging for ALL requests and target type %s to %i\n"
+msgstr "%s: Setze Logging für ALLE Anfragen und Ziel-Typ %s auf %i\n"
+
+#: src/switch_adf_log.c:311
+#, c-format
+msgid "%s: switching logging for request %s and target type %s to %i\n"
+msgstr "%s: setze Logging für Anfrage %s und Ziel-Typ %s auf %i\n"
+
+#: src/switch_module.c:29
+#, c-format
+msgid "Use: %s [-s] module value\n"
+msgstr "Aufruf: %s [-s] Modul Wert\n"
+
+#: src/switch_module.c:30
+#, c-format
+msgid "  -s: switch module's individual softmode, not the whole module\n"
+msgstr "  -s: schalte individellen Softmode, nicht das ganze Modul\n"
+
+#: src/switch_module.c:31
+#, c-format
+msgid ""
+"module = module name, value = [01]\n"
+"\n"
+msgstr ""
+"Modul = Modulname, Wert = [01]\n"
+"\n"
+
+#: src/switch_module.c:32
+#, c-format
+msgid "Possible module names are:\n"
+msgstr "Mögliche Modulnamen sind:\n"
+
+#: src/switch_module.c:84
+#, c-format
+msgid "%s: Invalid switch target %s\n"
+msgstr "%s: Ungültiges Umschalt-Ziel %s\n"
+
+#: src/switch_module.c:91
+#, c-format
+msgid "%s: switching Module %s softmode to %i\n"
+msgstr "%s: Schalte Softmode für Modul %s auf %i\n"
+
+#: src/switch_module.c:93
+#, c-format
+msgid "%s: switching Module %s to %i\n"
+msgstr "%s: schalte Modul %s auf %i\n"

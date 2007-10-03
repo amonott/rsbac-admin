@@ -1,0 +1,78 @@
+# PAM RSBAC
+# Copyright (C) 2007 Guillaume Destuynder
+# This file is distributed under the same license as the PACKAGE package.
+# Guillaume Destuynder <kang@rsbac.org>, 2007.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2007-02-28 12:04+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Guillaume Destuynder <kang@rsbac.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: pam_rsbac.c:35
+msgid "Sorry, passwords do not match!"
+msgstr "Passwörter stimmen nicht überein!"
+
+#: pam_rsbac.c:235
+#, c-format
+msgid "%s's RSBAC password: "
+msgstr "%s RSBAC-Passwort: "
+
+#: pam_rsbac.c:296 pam_rsbac.c:304 pam_rsbac.c:639 pam_rsbac.c:646
+msgid "User not authenticated"
+msgstr "Benutzer nicht authentisiert"
+
+#: pam_rsbac.c:312 pam_rsbac.c:391 pam_rsbac.c:393 pam_rsbac.c:661
+msgid "RSBAC user management not available"
+msgstr "RSBAC-Benutzerverwaltung nicht verfügbar"
+
+#: pam_rsbac.c:320 pam_rsbac.c:401 pam_rsbac.c:669
+msgid "Incompatible RSBAC version"
+msgstr "Inkompatible RSBAC-Version"
+
+#: pam_rsbac.c:328 pam_rsbac.c:417 pam_rsbac.c:677
+msgid "Your account has expired, please contact system administrator"
+msgstr "Ihr Zugang ist abgelaufen, bitte wenden Sie sich an den zuständigen Administrator"
+
+#: pam_rsbac.c:340 pam_rsbac.c:446 pam_rsbac.c:688
+#, c-format
+msgid "Unhandled error %s, please contact system administrator!"
+msgstr "Unbekannter Fehler %s, bitte wenden Sie sich an den Administrator!"
+
+#: pam_rsbac.c:385
+msgid "Cannot lookup your account data"
+msgstr "Zugangs-Daten nicht verfügbar"
+
+#: pam_rsbac.c:409
+msgid "You are required to change your password immediately"
+msgstr "Passwort ist abgelaufen, bitte sofort ändern"
+
+#: pam_rsbac.c:431
+#, c-format
+msgid "Warning: your password will expire in %d day%.2s"
+msgstr "Achtung: Ihr Passwort wird in %d Tag%.2s ablaufen"
+
+#: pam_rsbac.c:472
+msgid "Repeat new password: "
+msgstr "Neues Passwort wiederholen: "
+
+#: pam_rsbac.c:517 pam_rsbac_oldpw.c:239
+#, c-format
+msgid "Old password for user %s: "
+msgstr "Altes Passwort des Benutzers %s: "
+
+#: pam_rsbac.c:565
+#, c-format
+msgid "New password for user %s: "
+msgstr "Neues Passwort des Benutzers %s: "
+
+#: pam_rsbac.c:653
+msgid "New password is too weak"
+msgstr "Neues Passwort des Benutzers %s ist zu schwach"

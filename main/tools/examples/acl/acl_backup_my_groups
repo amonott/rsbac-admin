@@ -1,0 +1,6 @@
+#/bin/sh
+acl_group -b list_groups
+for i in `acl_group -s list_groups|cut -d ' ' -f 1`
+do
+  acl_group -b -n get_group_members $i
+done

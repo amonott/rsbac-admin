@@ -1,0 +1,13 @@
+main/tools/examples/rc/home_area.sh
+main/tools/examples/rc/auth_prot.sh
+main/tools/examples/rc/apache.sh
+main/tools/examples/rc/named_nettemp.sh
+main/tools/examples/rc/apache_nettemp.sh
+main/tools/examples/acl/acl_backup_all
+main/tools/examples/acl/acl_remove_all_fd_entries_for_user.sh
+main/tools/examples/acl/acl_backup_my_groups
+main/tools/examples/reg/Makefile
+main/tools/examples/reg/reg_syscall.c
+main/tools/examples/reg/reg_sample1.c
+main/tools/examples/reg/reg_sample3.c
+main/tools/examples/auth/addcap.c
