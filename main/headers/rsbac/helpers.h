@@ -1,8 +1,8 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2005: Amon Ott  */
+/* Author and (c) 1999-2007: Amon Ott  */
 /* Helper functions for all parts      */
-/* Last modified:  21/Jun/2005         */
+/* Last modified:  26/Sep/2007         */
 /************************************* */
 
 #ifndef __RSBAC_HELPER_H
@@ -21,7 +21,12 @@ char * ulongtostr(char[], u_long);
 /* convert u_long_long to binary string representation for MAC module */
 char * u64tostrmac(char[], __u64);
 
+char * u32tostrcap(char * str, __u32 i);
+__u32 strtou32cap(char * str, __u32 * i_p);
+
 #ifndef __KERNEL__
+void locale_init(void);
+
 int rsbac_lib_version(void);
 int rsbac_u32_compare(__u32 * a, __u32 * b);
 int rsbac_u32_void_compare(const void *a, const void *b);
@@ -88,6 +93,15 @@ char * longtostr(char[], long);
 #ifdef __KERNEL__
 #include <asm/uaccess.h>
 
+#ifdef CONFIG_RSBAC_UM_VIRTUAL
+rsbac_um_set_t rsbac_get_vset(void);
+#else
+static inline rsbac_um_set_t rsbac_get_vset(void)
+  {
+    return 0;
+  }
+#endif
+
 int rsbac_get_owner(rsbac_uid_t * user_p);
 
 static inline int rsbac_get_user(unsigned char * kern_p, unsigned char * user_p, int size)
@@ -126,14 +140,14 @@ static inline int clear_user_buf(char * ubuf, int len)
 
 void rsbac_get_attr_error(char * , enum rsbac_adf_request_t);
 
-void rsbac_ds_get_error(char * function, enum rsbac_attribute_t attr);
-void rsbac_ds_get_error_num(char * function, enum rsbac_attribute_t attr, int err);
-void rsbac_ds_set_error(char * function, enum rsbac_attribute_t attr);
-void rsbac_ds_set_error_num(char * function, enum rsbac_attribute_t attr, int err);
+void rsbac_ds_get_error(const char * function, enum rsbac_attribute_t attr);
+void rsbac_ds_get_error_num(const char * function, enum rsbac_attribute_t attr, int err);
+void rsbac_ds_set_error(const char * function, enum rsbac_attribute_t attr);
+void rsbac_ds_set_error_num(const char * function, enum rsbac_attribute_t attr, int err);
 
 #ifdef CONFIG_RSBAC_RC
-void rsbac_rc_ds_get_error(char * function, enum rsbac_rc_item_t item);
-void rsbac_rc_ds_set_error(char * function, enum rsbac_rc_item_t item);
+void rsbac_rc_ds_get_error(const char * function, enum rsbac_rc_item_t item);
+void rsbac_rc_ds_set_error(const char * function, enum rsbac_rc_item_t item);
 #endif
 
 #endif /* KERNEL */

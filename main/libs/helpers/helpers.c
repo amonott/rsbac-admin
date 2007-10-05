@@ -252,8 +252,23 @@ void show_error(int error)
 int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename)
   {
     struct passwd * user_info_p;
-    rsbac_uid_t uid_i;
+    rsbac_uid_t uid_i = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
+    char * p = sourcename;
+    rsbac_um_set_t tmp_vset = RSBAC_UM_VIRTUAL_KEEP;
 
+    if(!sourcename)
+      return -RSBAC_EINVALIDPOINTER;
+    
+    while (*p && (*p != '/'))
+      p++;
+    if (*p) {
+              *p = 0;
+              tmp_vset = strtoul(sourcename, NULL, 0);
+              *p = '/';
+              p++;
+              sourcename = p;
+    }
+    
     if(!(user_info_p = getpwnam(sourcename)))
       {
         uid_i = strtoul(sourcename,0,10);
@@ -265,10 +280,10 @@ int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename)
           }
         if(name)
           {
-            if((user_info_p = getpwuid(uid_i)))
+            if((user_info_p = getpwuid(RSBAC_UID_NUM(uid_i))))
               strcpy(name, user_info_p->pw_name);
             else
-              sprintf(name, "%u", uid_i);
+              sprintf(name, "%u", RSBAC_UID_NUM(uid_i));
           }
       }
     else
@@ -277,6 +292,7 @@ int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename)
         if(name)
           strcpy(name, user_info_p->pw_name);
       }
+    uid_i = RSBAC_GEN_UID(tmp_vset, uid_i);
     if(uid)
       *uid = uid_i;
     return 0;
@@ -289,9 +305,9 @@ int rsbac_get_fullname(char * fullname, rsbac_uid_t uid)
 
     if(!fullname)
       return -RSBAC_EINVALIDPOINTER;
-    if(!(user_info_p = getpwuid(uid)))
+    if(!(user_info_p = getpwuid(RSBAC_UID_NUM(uid))))
       {
-        sprintf(fullname, "%u", uid);
+        sprintf(fullname, "%u", RSBAC_UID_NUM(uid));
       }
     else
       {
@@ -304,13 +320,13 @@ char * get_user_name(rsbac_uid_t user, char * name)
   {
     struct passwd * user_info_p;
 
-    if((user_info_p = getpwuid(user)))
+    if((user_info_p = getpwuid(RSBAC_UID_NUM(user))))
       {
         strcpy(name, user_info_p->pw_name);
       }
     else
       {
-        sprintf(name, "%u", user);
+        sprintf(name, "%u", RSBAC_UID_NUM(user));
       }
     return name;
   }
@@ -319,13 +335,13 @@ char * get_group_name(rsbac_gid_t group, char * name)
   {
     struct group * group_info_p;
 
-    if((group_info_p = getgrgid(group)))
+    if((group_info_p = getgrgid(RSBAC_GID_NUM(group))))
       {
         strcpy(name, group_info_p->gr_name);
       }
     else
       {
-        sprintf(name, "%u", group);
+        sprintf(name, "%u", RSBAC_GID_NUM(group));
       }
     return name;
   }
@@ -333,7 +349,22 @@ char * get_group_name(rsbac_gid_t group, char * name)
 int rsbac_get_gid_name(rsbac_gid_t * gid, char * name, char * sourcename)
   {
     struct group * group_info_p;
-    rsbac_gid_t gid_i;
+    rsbac_gid_t gid_i = RSBAC_GEN_GID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_GROUP);
+    char * p = sourcename;
+    rsbac_um_set_t tmp_vset = RSBAC_UM_VIRTUAL_KEEP;
+
+    if(!sourcename)
+      return -RSBAC_EINVALIDPOINTER;
+    
+    while (*p && (*p != '/'))
+      p++;
+    if (*p) {
+              *p = 0;
+              tmp_vset = strtoul(sourcename, NULL, 0);
+              *p = '/';
+              p++;
+              sourcename = p;
+    }
 
     if(!(group_info_p = getgrnam(sourcename)))
       {
@@ -346,10 +377,10 @@ int rsbac_get_gid_name(rsbac_gid_t * gid, char * name, char * sourcename)
           }
         if(name)
           {
-            if((group_info_p = getgrgid(gid_i)))
+            if((group_info_p = getgrgid(RSBAC_GID_NUM(gid_i))))
               strcpy(name, group_info_p->gr_name);
             else
-              sprintf(name, "%u", gid_i);
+              sprintf(name, "%u", RSBAC_GID_NUM(gid_i));
           }
       }
     else
@@ -358,6 +389,7 @@ int rsbac_get_gid_name(rsbac_gid_t * gid, char * name, char * sourcename)
         if(name)
           strcpy(name, group_info_p->gr_name);
       }
+    gid_i = RSBAC_GEN_GID(tmp_vset, gid_i);
     if(gid)
       *gid = gid_i;
     return 0;

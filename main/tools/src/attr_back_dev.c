@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -102,7 +102,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
             {
               case A_log_array_low:
               case A_log_array_high:
-                if (value.log_array_low != -1)
+                if (value.log_array_low != -1) {
                   if(backall)
                     fprintf(tfile,
                             "%s -V %u -d DEV \"%s\" %s %s\n",
@@ -119,10 +119,11 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             u64tostrlog(tmp2,value.log_array_low));
+                }
                 break;
               case A_security_level:
               case A_pm_object_type:
-                if(value.security_level != def_attr[j])
+                if(value.security_level != def_attr[j]) {
                   if(backall)
                     fprintf(tfile,
                             "%s -V %u -d DEV \"%s\" %s %u\n",
@@ -139,6 +140,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.security_level);
+                }
                 break;
               case A_rc_type:
                 if(backall)
@@ -171,7 +173,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                   }
                 break;
               default:
-                if(value.dummy != def_attr[j])
+                if(value.dummy != def_attr[j]) {
                   if(backall)
                     fprintf(tfile,
                             "%s -V %u -d DEV \"%s\" %s %i\n",
@@ -188,6 +190,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.dummy);
+                }
             }
       }
     if(   recurse
@@ -228,7 +231,7 @@ int main(int argc, char ** argv)
 {
   int res = 0;
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
-  FILE * listfile;
+  FILE * listfile = NULL;
   int i,j;
 
   locale_init();

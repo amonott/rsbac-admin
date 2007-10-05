@@ -1,14 +1,15 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <dirent.h>
@@ -54,7 +55,6 @@ int process(char * name, FILE * tfile)
     char tmp1[RSBAC_MAXNAMELEN];
     int i;
     struct stat buf;
-    enum rsbac_auth_cap_type_t cap_type;
 
     if(verbose)
       printf(gettext("Processing FILE/DIR '%s'\n"), name);
@@ -72,139 +72,152 @@ int process(char * name, FILE * tfile)
       }
     else
       {
+        rsbac_time_t now = time(NULL);
+
         if(verbose)
           printf("# %s: %i real caps\n", name, res);
         for(i=0;i<res;i++)
           if(ttllist[i])
             {
-              rsbac_time_t now = time(NULL);
-
               if(caplist[i].first == caplist[i].last)
                 fprintf(tfile,
-                        "%s -T %u FD add \"%s\" %u\n",
+                        "%s -T %u FD add \"%s\" %u/%u\n",
                         set_prog,
                         now + ttllist[i],
                         name,
-                        caplist[i].first);
+                        RSBAC_UID_SET(caplist[i].first),
+                        RSBAC_UID_NUM(caplist[i].first));
               else
                 fprintf(tfile,
-                        "%s -T %u FD add \"%s\" %u %u\n",
+                        "%s -T %u FD add \"%s\" %u/%u %u/%u\n",
                         set_prog,
                         now + ttllist[i],
                         name,
-                        caplist[i].first,
-                        caplist[i].last);
+                        RSBAC_UID_SET(caplist[i].first),
+                        RSBAC_UID_NUM(caplist[i].first),
+                        RSBAC_UID_SET(caplist[i].last),
+                        RSBAC_UID_NUM(caplist[i].last));
             }
           else
             {
               if(caplist[i].first == caplist[i].last)
                 fprintf(tfile,
-                        "%s FD add \"%s\" %u\n",
+                        "%s FD add \"%s\" %u/%u\n",
                         set_prog,
                         name,
-                        caplist[i].first);
+                        RSBAC_UID_SET(caplist[i].first),
+                        RSBAC_UID_NUM(caplist[i].first));
               else
                 fprintf(tfile,
-                        "%s FD add \"%s\" %u %u\n",
+                        "%s FD add \"%s\" %u/%u %u/%u\n",
                         set_prog,
                         name,
-                        caplist[i].first,
-                        caplist[i].last);
+                        RSBAC_UID_SET(caplist[i].first),
+                        RSBAC_UID_NUM(caplist[i].first),
+                        RSBAC_UID_SET(caplist[i].last),
+                        RSBAC_UID_NUM(caplist[i].last));
             }
       }
     res = rsbac_auth_get_f_caplist(ta_number, name, ACT_eff, caplist, ttllist, maxnum);
     if(res>0)
       {
+        rsbac_time_t now = time(NULL);
+
         if(verbose)
           printf("# %s: %i eff caps\n", name, res);
-        if(ttllist[i])
+        for(i=0;i<res;i++)
           {
-            rsbac_time_t now = time(NULL);
-
-            for(i=0;i<res;i++)
+            if(ttllist[i])
               {
                 if(caplist[i].first == caplist[i].last)
                   fprintf(tfile,
-                          "%s -e -T %u FD add \"%s\" %u\n",
+                          "%s -e -T %u FD add \"%s\" %u/%u\n",
                           set_prog,
                           now + ttllist[i],
                           name,
-                          caplist[i].first);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first));
                 else
                   fprintf(tfile,
-                          "%s -e -T %u FD add \"%s\" %u %u\n",
+                          "%s -e -T %u FD add \"%s\" %u/%u %u/%u\n",
                           set_prog,
                           now + ttllist[i],
                           name,
-                          caplist[i].first,
-                          caplist[i].last);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first),
+                          RSBAC_UID_SET(caplist[i].last),
+                          RSBAC_UID_NUM(caplist[i].last));
               }
-          }
-        else
-          {
-            for(i=0;i<res;i++)
+            else
               {
                 if(caplist[i].first == caplist[i].last)
                   fprintf(tfile,
-                          "%s -e FD add \"%s\" %u\n",
+                          "%s -e FD add \"%s\" %u/%u\n",
                           set_prog,
                           name,
-                          caplist[i].first);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first));
                 else
                   fprintf(tfile,
-                          "%s -e FD add \"%s\" %u %u\n",
+                          "%s -e FD add \"%s\" %u/%u %u/%u\n",
                           set_prog,
                           name,
-                          caplist[i].first,
-                          caplist[i].last);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first),
+                          RSBAC_UID_SET(caplist[i].last),
+                          RSBAC_UID_NUM(caplist[i].last));
               }
           }
       }
     res = rsbac_auth_get_f_caplist(ta_number, name, ACT_fs, caplist, ttllist, maxnum);
     if(res>0)
       {
+        rsbac_time_t now = time(NULL);
+
         if(verbose)
           printf("# %s: %i fs caps\n", name, res);
-        if(ttllist[i])
-          {
-            rsbac_time_t now = time(NULL);
 
-            for(i=0;i<res;i++)
-              {
-                if(caplist[i].first == caplist[i].last)
-                  fprintf(tfile,
-                          "%s -f -T %u FD add \"%s\" %u\n",
-                          set_prog,
-                          now + ttllist[i],
-                          name,
-                          caplist[i].first);
-                else
-                  fprintf(tfile,
-                          "%s -f -T %u FD add \"%s\" %u %u\n",
-                          set_prog,
-                          now + ttllist[i],
-                          name,
-                          caplist[i].first,
-                          caplist[i].last);
-              }
-          }
-        else
+        for(i=0;i<res;i++)
           {
-            for(i=0;i<res;i++)
+            if(ttllist[i])
               {
                 if(caplist[i].first == caplist[i].last)
                   fprintf(tfile,
-                          "%s -f FD add \"%s\" %u\n",
+                          "%s -f -T %u FD add \"%s\" %u/%u\n",
                           set_prog,
+                          now + ttllist[i],
                           name,
-                          caplist[i].first);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first));
                 else
                   fprintf(tfile,
-                          "%s -f FD add \"%s\" %u %u\n",
+                          "%s -f -T %u FD add \"%s\" %u/%u %u/%u\n",
+                          set_prog,
+                          now + ttllist[i],
+                          name,
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first),
+                          RSBAC_UID_SET(caplist[i].last),
+                          RSBAC_UID_NUM(caplist[i].last));
+              }
+            else
+              {
+                if(caplist[i].first == caplist[i].last)
+                  fprintf(tfile,
+                          "%s -f FD add \"%s\" %u/%u\n",
                           set_prog,
                           name,
-                          caplist[i].first,
-                          caplist[i].last);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first));
+                else
+                  fprintf(tfile,
+                          "%s -f FD add \"%s\" %u/%u %u/%u\n",
+                          set_prog,
+                          name,
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first),
+                          RSBAC_UID_SET(caplist[i].last),
+                          RSBAC_UID_NUM(caplist[i].last));
               }
           }
       }
@@ -223,139 +236,151 @@ int process(char * name, FILE * tfile)
       }
     else
       {
+        rsbac_time_t now = time(NULL);
+
         if(verbose)
           printf("# %s: %i group real caps\n", name, res);
         for(i=0;i<res;i++)
           if(ttllist[i])
             {
-              rsbac_time_t now = time(NULL);
-
               if(caplist[i].first == caplist[i].last)
                 fprintf(tfile,
-                        "%s -g -T %u FD add \"%s\" %u\n",
+                        "%s -g -T %u FD add \"%s\" %u/%u\n",
                         set_prog,
                         now + ttllist[i],
                         name,
-                        caplist[i].first);
+                        RSBAC_UID_SET(caplist[i].first),
+                        RSBAC_UID_NUM(caplist[i].first));
               else
                 fprintf(tfile,
-                        "%s -g -T %u FD add \"%s\" %u %u\n",
+                        "%s -g -T %u FD add \"%s\" %u/%u %u/%u\n",
                         set_prog,
                         now + ttllist[i],
                         name,
-                        caplist[i].first,
-                        caplist[i].last);
+                        RSBAC_UID_SET(caplist[i].first),
+                        RSBAC_UID_NUM(caplist[i].first),
+                        RSBAC_UID_SET(caplist[i].last),
+                        RSBAC_UID_NUM(caplist[i].last));
             }
           else
             {
               if(caplist[i].first == caplist[i].last)
                 fprintf(tfile,
-                        "%s -g FD add \"%s\" %u\n",
+                        "%s -g FD add \"%s\" %u/%u\n",
                         set_prog,
                         name,
-                        caplist[i].first);
+                        RSBAC_UID_SET(caplist[i].first),
+                        RSBAC_UID_NUM(caplist[i].first));
               else
                 fprintf(tfile,
-                        "%s -g FD add \"%s\" %u %u\n",
+                        "%s -g FD add \"%s\" %u/%u %u/%u\n",
                         set_prog,
                         name,
-                        caplist[i].first,
-                        caplist[i].last);
+                        RSBAC_UID_SET(caplist[i].first),
+                        RSBAC_UID_NUM(caplist[i].first),
+                        RSBAC_UID_SET(caplist[i].last),
+                        RSBAC_UID_NUM(caplist[i].last));
             }
       }
     res = rsbac_auth_get_f_caplist(ta_number, name, ACT_group_eff, caplist, ttllist, maxnum);
     if(res>0)
       {
+        rsbac_time_t now = time(NULL);
+
         if(verbose)
           printf("# %s: %i group eff caps\n", name, res);
-        if(ttllist[i])
+        for(i=0;i<res;i++)
           {
-            rsbac_time_t now = time(NULL);
-
-            for(i=0;i<res;i++)
+            if(ttllist[i])
               {
                 if(caplist[i].first == caplist[i].last)
                   fprintf(tfile,
-                          "%s -E -T %u FD add \"%s\" %u\n",
+                          "%s -E -T %u FD add \"%s\" %u/%u\n",
                           set_prog,
                           now + ttllist[i],
                           name,
-                          caplist[i].first);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first));
                 else
                   fprintf(tfile,
-                          "%s -E -T %u FD add \"%s\" %u %u\n",
+                          "%s -E -T %u FD add \"%s\" %u/%u %u/%u\n",
                           set_prog,
                           now + ttllist[i],
                           name,
-                          caplist[i].first,
-                          caplist[i].last);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first),
+                          RSBAC_UID_SET(caplist[i].last),
+                          RSBAC_UID_NUM(caplist[i].last));
               }
-          }
-        else
-          {
-            for(i=0;i<res;i++)
+            else
               {
                 if(caplist[i].first == caplist[i].last)
                   fprintf(tfile,
-                          "%s -E FD add \"%s\" %u\n",
+                          "%s -E FD add \"%s\" %u/%u\n",
                           set_prog,
                           name,
-                          caplist[i].first);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first));
                 else
                   fprintf(tfile,
-                          "%s -E FD add \"%s\" %u %u\n",
+                          "%s -E FD add \"%s\" %u/%u %u/%u\n",
                           set_prog,
                           name,
-                          caplist[i].first,
-                          caplist[i].last);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first),
+                          RSBAC_UID_SET(caplist[i].last),
+                          RSBAC_UID_NUM(caplist[i].last));
               }
           }
       }
     res = rsbac_auth_get_f_caplist(ta_number, name, ACT_group_fs, caplist, ttllist, maxnum);
     if(res>0)
       {
+        rsbac_time_t now = time(NULL);
+
         if(verbose)
           printf("# %s: %i group fs caps\n", name, res);
-        if(ttllist[i])
+        for(i=0;i<res;i++)
           {
-            rsbac_time_t now = time(NULL);
-
-            for(i=0;i<res;i++)
+            if(ttllist[i])
               {
                 if(caplist[i].first == caplist[i].last)
                   fprintf(tfile,
-                          "%s -F -T %u FD add \"%s\" %u\n",
+                          "%s -F -T %u FD add \"%s\" %u/%u\n",
                           set_prog,
                           now + ttllist[i],
                           name,
-                          caplist[i].first);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first));
                 else
                   fprintf(tfile,
-                          "%s -F -T %u FD add \"%s\" %u %u\n",
+                          "%s -F -T %u FD add \"%s\" %u/%u %u/%u\n",
                           set_prog,
                           now + ttllist[i],
                           name,
-                          caplist[i].first,
-                          caplist[i].last);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first),
+                          RSBAC_UID_SET(caplist[i].last),
+                          RSBAC_UID_NUM(caplist[i].last));
               }
-          }
-        else
-          {
-            for(i=0;i<res;i++)
+            else
               {
                 if(caplist[i].first == caplist[i].last)
                   fprintf(tfile,
-                          "%s -F FD add \"%s\" %u\n",
+                          "%s -F FD add \"%s\" %u/%u\n",
                           set_prog,
                           name,
-                          caplist[i].first);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first));
                 else
                   fprintf(tfile,
-                          "%s -F FD add \"%s\" %u %u\n",
+                          "%s -F FD add \"%s\" %u/%u %u/%u\n",
                           set_prog,
                           name,
-                          caplist[i].first,
-                          caplist[i].last);
+                          RSBAC_UID_SET(caplist[i].first),
+                          RSBAC_UID_NUM(caplist[i].first),
+                          RSBAC_UID_SET(caplist[i].last),
+                          RSBAC_UID_NUM(caplist[i].last));
               }
           }
       }
@@ -398,7 +423,7 @@ int main(int argc, char ** argv)
   int res = 0;
   int i;
   FILE * tfile;
-  FILE * listfile;
+  FILE * listfile = NULL;
 
   locale_init();
 

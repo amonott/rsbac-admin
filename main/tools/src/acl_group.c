@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 25/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -11,6 +11,7 @@
 #include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <time.h>
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
 #include <rsbac/acl_getname.h>
@@ -55,7 +56,7 @@ void use(void)
       printf(gettext("  get_group_members group-id\n"));
     }
 
-char * get_group_name(rsbac_acl_group_id_t group, char * name)
+char * acl_get_group_name(rsbac_acl_group_id_t group, char * name)
   {
     union  rsbac_acl_group_syscall_arg_t arg;
     struct rsbac_acl_group_entry_t entry;
@@ -261,10 +262,19 @@ int main(int argc, char ** argv)
               arg.change_group.name = argv[5];
               res = rsbac_acl_group(ta_number, call, &arg);
               error_exit(res);
-              if(verbose)
-                printf(gettext("Group %u changed to owner %u, type %s, name '%s'\n"),
-                       arg.change_group.id, arg.change_group.owner,
-                       argv[4], arg.change_group.name);
+              if(verbose) {
+                if (RSBAC_UID_SET(arg.change_group.owner))
+                  printf(gettext("Group %u changed to owner %u/%u, type %s, name '%s'\n"),
+                         arg.change_group.id,
+                         RSBAC_UID_SET(arg.change_group.owner),
+                         RSBAC_UID_NUM(arg.change_group.owner),
+                         argv[4], arg.change_group.name);
+                else
+                  printf(gettext("Group %u changed to owner %u, type %s, name '%s'\n"),
+                         arg.change_group.id,
+                         RSBAC_UID_NUM(arg.change_group.owner),
+                         argv[4], arg.change_group.name);
+              }
               break;
             }
 
@@ -279,7 +289,7 @@ int main(int argc, char ** argv)
                 }
               arg.remove_group.id = strtol(argv[2],0,10);
               if(verbose)
-                get_group_name(arg.remove_group.id, name);
+                acl_get_group_name(arg.remove_group.id, name);
               res = rsbac_acl_group(ta_number, call, &arg);
               error_exit(res);
               if(verbose)
@@ -309,16 +319,29 @@ int main(int argc, char ** argv)
                 type = 'G';
               if(scripting)
                 {
-                  if(numerical)
-                    printf("'%s'-%c-%u\n",
-                           entry.name, type, entry.owner);
-                  else
+                  if(numerical) {
+                    if (RSBAC_UID_SET(entry.owner))
+                      printf("'%s'-%c-%u/%u\n",
+                             entry.name, type,
+                             RSBAC_UID_SET(entry.owner),
+                             RSBAC_UID_NUM(entry.owner));
+                    else
+                      printf("'%s'-%c-%u\n",
+                             entry.name, type, RSBAC_UID_NUM(entry.owner));
+                  } else
                     printf("'%s'-%c-%s\n",
                            entry.name, type, get_user_name(entry.owner, tmp));
                 }
-              else
-                printf(gettext("Group %u: owner %u (%s), type %c, name '%s'\n"),
-                       entry.id, entry.owner, get_user_name(entry.owner, tmp), type, entry.name);
+              else {
+                if (RSBAC_UID_SET(entry.owner))
+                  printf(gettext("Group %u: owner %u/%u (%s), type %c, name '%s'\n"),
+                         entry.id, RSBAC_UID_SET(entry.owner),
+                         RSBAC_UID_NUM(entry.owner),
+                         get_user_name(entry.owner, tmp), type, entry.name);
+                else
+                  printf(gettext("Group %u: owner %u (%s), type %c, name '%s'\n"),
+                         entry.id, RSBAC_UID_NUM(entry.owner), get_user_name(entry.owner, tmp), type, entry.name);
+              }
               break;
             }
 
@@ -367,11 +390,20 @@ int main(int argc, char ** argv)
                                get_user_name(entry_array[i].owner, tmp),
                                type, entry_array[i].name);
                     }
-                  else
-                    printf(gettext("Group %u: owner %u (%s), type %c, name '%s'\n"),
-                           entry_array[i].id, entry_array[i].owner,
-                           get_user_name(entry_array[i].owner, tmp),
-                           type, entry_array[i].name);
+                  else {
+                    if (RSBAC_UID_SET(entry_array[i].owner))
+                      printf(gettext("Group %u: owner %u/%u (%s), type %c, name '%s'\n"),
+                             entry_array[i].id,
+                             RSBAC_UID_SET(entry_array[i].owner),
+                             RSBAC_UID_NUM(entry_array[i].owner),
+                             get_user_name(entry_array[i].owner, tmp),
+                             type, entry_array[i].name);
+                    else
+                      printf(gettext("Group %u: owner %u (%s), type %c, name '%s'\n"),
+                             entry_array[i].id, RSBAC_UID_NUM(entry_array[i].owner),
+                             get_user_name(entry_array[i].owner, tmp),
+                             type, entry_array[i].name);
+                  }
                 }
               if(res == MAX_ENTRIES)
                 fprintf(stderr, gettext("(truncated)\n"));
@@ -402,10 +434,18 @@ int main(int argc, char ** argv)
                     {
                       res = rsbac_acl_group(ta_number, call, &arg);
                       error_exit(res);
-                      if(verbose)
-                        printf(gettext("Member %u (%s) added to group %u '%s'\n"),
-                           arg.add_member.user, get_user_name(arg.add_member.user, tmp),
-                           arg.add_member.group, get_group_name(arg.add_member.group, name));
+                      if(verbose) {
+                        if (RSBAC_UID_SET(arg.add_member.user))
+                          printf(gettext("Member %u/%u (%s) added to group %u '%s'\n"),
+                            RSBAC_UID_SET(arg.add_member.user),
+                            RSBAC_UID_NUM(arg.add_member.user),
+                            get_user_name(arg.add_member.user, tmp),
+                            arg.add_member.group, acl_get_group_name(arg.add_member.group, name));
+                        else
+                          printf(gettext("Member %u (%s) added to group %u '%s'\n"),
+                            RSBAC_UID_NUM(arg.add_member.user), get_user_name(arg.add_member.user, tmp),
+                            arg.add_member.group, acl_get_group_name(arg.add_member.group, name));
+                      }
                     }
                 }
               break;
@@ -433,10 +473,18 @@ int main(int argc, char ** argv)
                     {
                       res = rsbac_acl_group(ta_number, call, &arg);
                       error_exit(res);
-                      if(verbose)
-                        printf(gettext("Member %u (%s) removed from group %u '%s'\n"),
-                               arg.remove_member.user, get_user_name(arg.remove_member.user, tmp),
-                               arg.remove_member.group, get_group_name(arg.remove_member.group, name));
+                      if(verbose) {
+                        if (RSBAC_UID_SET(arg.remove_member.user))
+                          printf(gettext("Member %u/%u (%s) removed from group %u '%s'\n"),
+                               RSBAC_UID_SET(arg.remove_member.user),
+                               RSBAC_UID_NUM(arg.remove_member.user),
+                               get_user_name(arg.remove_member.user, tmp),
+                               arg.remove_member.group, acl_get_group_name(arg.remove_member.group, name));
+                        else
+                          printf(gettext("Member %u (%s) removed from group %u '%s'\n"),
+                               RSBAC_UID_NUM(arg.remove_member.user), get_user_name(arg.remove_member.user, tmp),
+                               arg.remove_member.group, acl_get_group_name(arg.remove_member.group, name));
+                      }
                     }
                 }
               break;
@@ -449,7 +497,7 @@ int main(int argc, char ** argv)
                      char tmp[RSBAC_MAXNAMELEN];
 
               if(argc <= 2)
-                arg.get_user_groups.user = getuid();
+                arg.get_user_groups.user = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, getuid());
               else
                 if(rsbac_get_uid(&arg.get_user_groups.user, argv[2]))
                   {
@@ -464,16 +512,31 @@ int main(int argc, char ** argv)
               error_exit(res);
               if(verbose)
                 {
-                  if(res < MAX_ENTRIES)
-                    printf(gettext("%i group memberships for user %u (%s): "),
+                  if(res < MAX_ENTRIES) {
+                    if (RSBAC_UID_SET(arg.get_user_groups.user))
+                      printf(gettext("%i group memberships for user %u/%u (%s): "),
                            res,
-                           arg.get_user_groups.user,
+                           RSBAC_UID_SET(arg.get_user_groups.user),
+                           RSBAC_UID_NUM(arg.get_user_groups.user),
                            get_user_name(arg.get_user_groups.user, tmp));
-                  else
-                    printf(gettext("%i group memberships for user %u (%s) (list truncated): "),
+                    else
+                      printf(gettext("%i group memberships for user %u (%s): "),
                            res,
-                           arg.get_user_groups.user,
+                           RSBAC_UID_NUM(arg.get_user_groups.user),
                            get_user_name(arg.get_user_groups.user, tmp));
+                  } else {
+                    if (RSBAC_UID_SET(arg.get_user_groups.user))
+                      printf(gettext("%i group memberships for user %u/%u (%s) (list truncated): "),
+                           res,
+                           RSBAC_UID_SET(arg.get_user_groups.user),
+                           RSBAC_UID_NUM(arg.get_user_groups.user),
+                           get_user_name(arg.get_user_groups.user, tmp));
+                    else
+                      printf(gettext("%i group memberships for user %u (%s) (list truncated): "),
+                           res,
+                           RSBAC_UID_NUM(arg.get_user_groups.user),
+                           get_user_name(arg.get_user_groups.user, tmp));
+                  }
                 }
               for(i=0; i<res; i++)
                 {
@@ -512,12 +575,12 @@ int main(int argc, char ** argv)
                     printf(gettext("%i members of group %u '%s':\n"),
                            res,
                            arg.get_group_members.group,
-                           get_group_name(arg.get_group_members.group, name));
+                           acl_get_group_name(arg.get_group_members.group, name));
                   else
                     printf(gettext("%i members of group %u '%s' (list truncated):\n"),
                            res,
                            arg.get_group_members.group,
-                           get_group_name(arg.get_group_members.group, name));
+                           acl_get_group_name(arg.get_group_members.group, name));
                 }
               if(backup && (res>0))
                 {
@@ -531,10 +594,15 @@ int main(int argc, char ** argv)
                     {
                       if(!ttl_array[i])
                         {
-                          if(numerical)
-                            printf(" %u",
-                                   user_array[i]);
-                          else
+                          if(numerical) {
+                            if (RSBAC_UID_SET(user_array[i]))
+                              printf(" %u/%u",
+                                   RSBAC_UID_SET(user_array[i]),
+                                   RSBAC_UID_NUM(user_array[i]));
+                            else
+                              printf(" %u",
+                                   RSBAC_UID_NUM(user_array[i]));
+                          } else
                             printf(" %s",
                                    get_user_name(user_array[i], tmp));
                         }
@@ -544,14 +612,23 @@ int main(int argc, char ** argv)
                     {
                       if(ttl_array[i])
                         {
-                          if(numerical)
-                            printf("%s -V %u -T %u add_member %u %u\n",
+                          if(numerical) {
+                            if (RSBAC_UID_SET(user_array[i]))
+                              printf("%s -V %u -T %u add_member %u %u/%u\n",
                                    GROUP_PROG,
                                    RSBAC_VERSION_NR,
                                    ttl_array[i] + now,
                                    arg.get_group_members.group,
-                                   user_array[i]);
-                          else
+                                   RSBAC_UID_SET(user_array[i]),
+                                   RSBAC_UID_NUM(user_array[i]));
+                            else
+                              printf("%s -V %u -T %u add_member %u %u\n",
+                                   GROUP_PROG,
+                                   RSBAC_VERSION_NR,
+                                   ttl_array[i] + now,
+                                   arg.get_group_members.group,
+                                   RSBAC_UID_NUM(user_array[i]));
+                          } else
                             printf("%s -V %u -T %u add_member %u %s\n",
                                    GROUP_PROG,
                                    RSBAC_VERSION_NR,
@@ -568,7 +645,12 @@ int main(int argc, char ** argv)
                       {
                         for(i=0; i<res; i++)
                           {
-                            printf("%u\n", user_array[i]);
+                            if (RSBAC_UID_SET(user_array[i]))
+                              printf("%u/%u\n",
+                                RSBAC_UID_SET(user_array[i]),
+                                RSBAC_UID_NUM(user_array[i]));
+                            else
+                              printf("%u\n", RSBAC_UID_NUM(user_array[i]));
                           }
                       }
                     else
@@ -583,13 +665,29 @@ int main(int argc, char ** argv)
                   {
                     for(i=0; i<res; i++)
                       {
-                        if(ttl_array[i])
-                          printf("%u(ttl:%is)\t%s\n",
-                                 user_array[i],
+                        if(ttl_array[i]) {
+                          if (RSBAC_UID_SET(user_array[i]))
+                            printf("%u/%u(ttl:%is)\t%s\n",
+                                 RSBAC_UID_SET(user_array[i]),
+                                 RSBAC_UID_NUM(user_array[i]),
                                  ttl_array[i],
                                  get_user_name(user_array[i], tmp));
-                        else
-                          printf("%u\t\t%s\n", user_array[i], get_user_name(user_array[i], tmp));
+                          else
+                            printf("%u(ttl:%is)\t%s\n",
+                                 RSBAC_UID_NUM(user_array[i]),
+                                 ttl_array[i],
+                                 get_user_name(user_array[i], tmp));
+                        } else {
+                          if (RSBAC_UID_SET(user_array[i]))
+                            printf("%u/%u\t\t%s\n",
+                              RSBAC_UID_SET(user_array[i]),
+                              RSBAC_UID_NUM(user_array[i]),
+                              get_user_name(user_array[i], tmp));
+                          else
+                            printf("%u\t\t%s\n",
+                              RSBAC_UID_NUM(user_array[i]),
+                              get_user_name(user_array[i], tmp));
+                        }
                       }
                   }
               if(res == MAX_ENTRIES)
@@ -625,10 +723,15 @@ int main(int argc, char ** argv)
             break;
 
           case 'o':
-            if(numerical)
-              printf("%u\n",
-                     entry.owner);
-            else
+            if(numerical) {
+              if (RSBAC_UID_SET(entry.owner))
+                printf("%u/%u\n",
+                       RSBAC_UID_SET(entry.owner),
+                       RSBAC_UID_NUM(entry.owner));
+              else
+                printf("%u\n",
+                       RSBAC_UID_NUM(entry.owner));
+            } else
               printf("%s\n",
                      get_user_name(entry.owner, tmp));
             break;

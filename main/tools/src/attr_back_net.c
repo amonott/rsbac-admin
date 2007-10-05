@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -231,7 +231,7 @@ int main(int argc, char ** argv)
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
   int i,j;
   FILE * tfile;
-  FILE * listfile;
+  FILE * listfile = NULL;
   char * filelistname = NULL;
 
   locale_init();

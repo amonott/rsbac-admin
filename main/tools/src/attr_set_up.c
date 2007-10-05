@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -36,10 +36,9 @@ int main(int argc, char ** argv)
 {
   int res = 0;
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
-  char *key = (void *) 0;
   int i;
   int id;
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   union rsbac_attribute_value_t value;
   enum rsbac_target_t target;
   union rsbac_target_id_t tid;
@@ -291,7 +290,7 @@ int main(int argc, char ** argv)
           if (target == T_PROCESS)
             {
               id = strtol(argv[i+3],0,10);
-              printf(gettext("Processing process %i, attribute %s (No. %i), value %i\n"), id, argv[2], attr, value.dummy);
+              printf(gettext("Processing process %i, attribute %s (No. %u), value %i\n"), id, argv[2], attr, value.dummy);
               tid.process = id;
             }
           else
@@ -301,8 +300,12 @@ int main(int argc, char ** argv)
                   fprintf(stderr, "Invalid User %s!\n\n", argv[i+3]);
                   continue;
                 }
-              printf(gettext("Processing user %s (uid %i), attribute %s (No. %i), value %i\n"),
-                     argv[i+3], tid.user, argv[2], attr, value.dummy);
+              if (RSBAC_UID_SET(tid.user))
+                printf(gettext("Processing user %s (uid %u/%u), attribute %s (No. %u), value %i\n"),
+                       argv[i+3], RSBAC_UID_SET(tid.user), RSBAC_UID_NUM(tid.user), argv[2], attr, value.dummy);
+              else
+                printf(gettext("Processing user %s (uid %u), attribute %s (No. %u), value %i\n"),
+                       argv[i+3], RSBAC_UID_NUM(tid.user), argv[2], attr, value.dummy);
             }
           res = rsbac_set_attr(ta_number, module, target, &tid, attr, &value);
           show_error(res);

@@ -1,8 +1,8 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /* Generic lists - internal structures               */
-/* Last modified: 23/Aug/2006                        */
+/* Last modified: 13/Feb/2007                        */
 /*************************************************** */
 
 #ifndef __RSBAC_GEN_LISTS_H
@@ -19,6 +19,9 @@
  */
 
 #define RSBAC_LIST_MAX_NR_ITEMS 50000
+#define RSBAC_LIST_MAX_NR_SUBITEMS 50000
+
+#define RSBAC_LIST_MAX_NR_ITEMS_LIMIT 1000000
 
 #define RSBAC_LIST_DISK_VERSION 10003
 #define RSBAC_LIST_DISK_OLD_VERSION 10002
@@ -33,12 +36,16 @@
 
 /* If number of items per hashed list is bigger than this and flag
    RSBAC_LIST_AUTO_HASH_RESIZE is set, rehash */
-#define RSBAC_LIST_AUTO_REHASH_TRIGGER 100
+#define RSBAC_LIST_AUTO_REHASH_TRIGGER 50
 
 /* Rehashing interval in s - rehashing is triggered by rsbacd, so might happen
  * less frequently, if rsbacd wakes up later.
  */
 #define RSBAC_LIST_REHASH_INTERVAL 60
+
+/* Check lists every n seconds. Also called from rsbacd, so might take longer. */
+
+//#define RSBAC_LIST_CHECK_INTERVAL 1800
 
 /* Prototypes */
 
@@ -131,6 +138,7 @@ struct rsbac_list_reg_item_t {
 	rsbac_boolean_t no_write;
 	struct rsbac_nanotime_t lastchange;
 	u_int nr_hashes;
+	u_int max_items_per_hash;
 	rsbac_list_hash_function_t * hash_function;
 	char old_name_base[RSBAC_LIST_MAX_FILENAME + 1];
 #if defined(CONFIG_RSBAC_PROC) && defined(CONFIG_PROC_FS)
@@ -159,6 +167,8 @@ struct rsbac_list_lol_reg_item_t {
 	rsbac_boolean_t no_write;
 	struct rsbac_nanotime_t lastchange;
 	u_int nr_hashes;
+	u_int max_items_per_hash;
+	u_int max_subitems;
 	rsbac_list_hash_function_t * hash_function;
 	char old_name_base[RSBAC_LIST_MAX_FILENAME + 1];
 #if defined(CONFIG_RSBAC_PROC) && defined(CONFIG_PROC_FS)

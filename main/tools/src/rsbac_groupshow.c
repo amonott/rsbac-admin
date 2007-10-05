@@ -1,15 +1,16 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 24/Aug/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <time.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
@@ -26,6 +27,7 @@ int verbose = 0;
 int backup = 0;
 int showpass = 0;
 rsbac_list_ta_number_t ta_number = 0;
+rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
 const char   add_prog[] = "rsbac_groupadd";
 const char   mod_prog[] = "rsbac_groupmod";
@@ -39,6 +41,7 @@ void use(void)
       printf(gettext(" -v = verbose, -a = list all groups\n"));
       printf(gettext(" -l = short list all groups, -b = backup mode\n"));
       printf(gettext(" -p = also show encrypted password\n"));
+      printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
@@ -64,23 +67,37 @@ int process(rsbac_gid_t group)
          if(backup)
            {
              strcpy(groupname, data.string);
-             printf("%s -g %u %s\n", add_prog, group, groupname);
+             if (RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
+               printf("%s -S %u -g %u %s\n",
+                      add_prog, RSBAC_GID_SET(group), RSBAC_GID_NUM(group), groupname);
+             else
+               printf("%s -g %u %s\n", add_prog, RSBAC_GID_NUM(group), groupname);
            }
          else
            {
              printf("\n");
-             printf("Gid: %u\n", group);
+             if (RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
+               printf("Virtual Set: %u\n", RSBAC_GID_SET(group));
+             printf("Gid: %u\n", RSBAC_GID_NUM(group));
              printf("Name: %s\n", data.string);
            }
         }
       else
         {
-          fprintf(stderr, gettext("%s: Unknown group %u\n"), progname, group);
+          if (RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
+            fprintf(stderr, gettext("%s: Unknown group %u/%u\n"),
+                    progname, RSBAC_GID_SET(group), RSBAC_GID_NUM(group));
+          else
+            fprintf(stderr, gettext("%s: Unknown group %u\n"),
+                    progname, RSBAC_GID_NUM(group));
           exit(1);
         }
       if(backup)
         {
-          printf("%s", mod_prog);
+          if (RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
+            printf("%s -S %u", mod_prog, RSBAC_GID_SET(group));
+          else
+            printf("%s", mod_prog);
         }
       if(showpass)
         {
@@ -106,7 +123,7 @@ int process(rsbac_gid_t group)
           if(backup)
             {
               if(data.ttl)
-                printf(" -T %u", data.ttl + time(NULL));
+                printf(" -T %lu", data.ttl + time(NULL));
             }
           else
             printf("Group TTL: %u\n", data.ttl);
@@ -117,7 +134,7 @@ int process(rsbac_gid_t group)
         }
       else
         {
-          rsbac_uid_t * user_array = NULL;
+          rsbac_uid_num_t * user_array = NULL;
           int user_num = 0;
           int i;
 
@@ -150,8 +167,7 @@ int process(rsbac_gid_t group)
 int main(int argc, char ** argv)
 {
   int res = 0;
-  rsbac_gid_t group = RSBAC_NO_GROUP;
-  int err;
+  rsbac_gid_t group;
   int i;
   int list = 0;
 
@@ -196,7 +212,7 @@ int main(int argc, char ** argv)
                   int group_num = 0;
                   int i;
 
-                  group_num = rsbac_um_get_group_list(ta_number, NULL, 0);
+                  group_num = rsbac_um_get_group_list(ta_number, vset, NULL, 0);
                   error_exit(group_num);
                   group_num += ROOM;
                   group_array = malloc(group_num * sizeof(*group_array));
@@ -204,7 +220,7 @@ int main(int argc, char ** argv)
 	            {
                       error_exit(-RSBAC_ENOMEM);
 	            }
-                  group_num = rsbac_um_get_group_list(ta_number, group_array, group_num);
+                  group_num = rsbac_um_get_group_list(ta_number, vset, group_array, group_num);
                   error_exit(group_num);
                   if(group_num > 0)
                     {
@@ -216,9 +232,10 @@ int main(int argc, char ** argv)
                           for(i=0; i<group_num; i++)
                             {
                               res = rsbac_um_get_group_item(ta_number, group_array[i], UM_name, &data);
-                              if(!res)
+                              if(!res) {
                                 printf("%u %s\n",
-                                       group_array[i], data.string);
+                                       RSBAC_GID_NUM(group_array[i]), data.string);
+                              }
                             }
                         }
                       else
@@ -241,6 +258,19 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'S':
+                if(argc > 2)
+                  {
+                    vset = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
 
               default:
                 fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);
@@ -256,14 +286,29 @@ int main(int argc, char ** argv)
     {
       for(i=1; i<argc; i++)
         {
+          group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
           if(rsbac_um_get_gid(ta_number, argv[i], &group))
             {
-              group = strtoul(argv[i],0,0);
-              if(!group && strcmp(argv[i],"0"))
+              char * tmp_name = argv[i];
+              char * p = tmp_name;
+              rsbac_um_set_t tmp_vset = vset;
+
+              while (*p && (*p != '/'))
+                p++;
+              if (*p) {
+                    *p = 0;
+                    tmp_vset = strtoul(tmp_name, NULL, 0);
+                    *p = '/';
+                    p++;
+                    tmp_name = p;
+              }
+              group = strtoul(tmp_name, NULL, 0);
+              if(!group && strcmp(tmp_name,"0"))
                 {
                   fprintf(stderr, gettext("%s: Unknown group %s\n"), progname, argv[i]);
-                  continue;
+                  return 1;
                 }
+              group = RSBAC_GEN_GID(tmp_vset, group);
             }
           process(group);
         }

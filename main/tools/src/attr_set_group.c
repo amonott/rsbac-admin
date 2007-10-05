@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 08/Jul/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -40,13 +40,10 @@ int main(int argc, char ** argv)
   int res = 0;
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
   int j;
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   union rsbac_attribute_value_t value;
   union rsbac_target_id_t tid;
   enum rsbac_attribute_t attr;
-  u_int position, catval;
-  rsbac_res_limit_t res_limit;
-  __u64 k;
   int verbose = 0;
   int printall = 0;
   int add = 0;

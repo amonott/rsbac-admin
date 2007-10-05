@@ -396,15 +396,6 @@ union   rsbac_pm_function_param_t
 /*******************/
 
 #ifdef __KERNEL__
-struct rsbac_pm_old_tkt_data_t
-    {
-             rsbac_pm_tkt_id_t                       id;
-             rsbac_old_uid_t                         issuer;
-      enum   rsbac_pm_tkt_function_type_t            function_type;
-      union  rsbac_pm_tkt_internal_function_param_t  function_param;
-             rsbac_pm_time_stamp_t                   valid_until;
-    };
-
 struct rsbac_pm_tkt_data_t
     {
              rsbac_pm_tkt_id_t                       id;

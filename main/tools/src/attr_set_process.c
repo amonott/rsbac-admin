@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 09/Feb/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -44,7 +44,7 @@ int main(int argc, char ** argv)
   int j;
   int position, catval;
   rsbac_mac_category_vector_t k;
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   union rsbac_attribute_value_t value;
   union rsbac_target_id_t tid;
   enum rsbac_attribute_t attr;

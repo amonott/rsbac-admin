@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 25/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -77,6 +77,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
 
     if(name && !strcmp(name,":DEFAULT:"))
       {
+        def_mask = 0;
         switch(target)
           {
             case T_FILE:
@@ -177,6 +178,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                 }
               else
                 arg.tid.user = uid;
+              def_mask = RSBAC_ACL_DEFAULT_U_MASK;
               break;
             case T_GROUP:
               if(rsbac_get_gid(&arg.tid.group, name))
@@ -185,6 +187,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                           progname, name);
                   exit(1);
                 }
+              def_mask = RSBAC_ACL_DEFAULT_G_MASK;
               break;
             case T_NETDEV:
               strncpy((char *)arg.tid.netdev, name, RSBAC_IFNAMSIZ);
@@ -209,6 +212,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
             default:
               fprintf(stderr, gettext("Invalid target %u for %s, skipped!\n"),
                       target, name);
+              def_mask = 0;
               return(1);
           }
       }
@@ -323,8 +327,13 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                 else
                 if(desc_p)
                   printf(" %s \"%s\"\n", target_n, devdesctostr(tmp1, *desc_p));
-                else
-                  printf(" %s %u\n", target_n, uid);
+                else {
+                  if (RSBAC_UID_SET(uid))
+                    printf(" %s %u/%u\n", target_n,
+                      RSBAC_UID_SET(uid), RSBAC_UID_NUM(uid));
+                  else
+                    printf(" %s %u\n", target_n, RSBAC_UID_NUM(uid));
+                }
               }
           }
         else /* no backup */
@@ -338,10 +347,17 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               printf("%s: %s\n",
                      devdesctostr(tmp2, *desc_p),
                      u64tostracl(tmp1, rights_vector));
-            else
-              printf("%u: %s\n",
-                     uid,
+            else {
+              if (RSBAC_UID_SET(uid))
+                printf("%u/%u: %s\n",
+                     RSBAC_UID_SET(uid),
+                     RSBAC_UID_NUM(uid),
                      u64tostracl(tmp1, rights_vector));
+              else
+                printf("%u: %s\n",
+                     RSBAC_UID_NUM(uid),
+                     u64tostracl(tmp1, rights_vector));
+            }
             if(printall)
               {
                 int i;

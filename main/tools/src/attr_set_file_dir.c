@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -12,6 +12,8 @@
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
+#include <rsbac/pax_getname.h>
+#include <rsbac/res_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -47,7 +49,7 @@ int main(int argc, char ** argv)
   u_int position,catval;
   rsbac_res_limit_t res_limit;
   union rsbac_attribute_value_t value,value2;
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   enum rsbac_target_t target;
   union rsbac_target_id_t tid;
   enum rsbac_attribute_t attr;

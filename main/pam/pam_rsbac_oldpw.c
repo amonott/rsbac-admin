@@ -185,7 +185,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
 {
     int retval;
     const char *user=NULL;
-    rsbac_uid_t uid;
+    rsbac_uid_t uid = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
     char * p_old;
     unsigned int ctrl = 0;
     struct pam_message msg[3], *pmsg[3];

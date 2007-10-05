@@ -1,13 +1,14 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 20/Dec/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
@@ -51,13 +52,11 @@ int main(int argc, char ** argv)
   u_int position;
   int i;
   char tmp2[RSBAC_MAXNAMELEN];
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   union rsbac_attribute_value_t value;
   union rsbac_target_id_t tid;
   enum rsbac_ipc_type_t ipc_target;
   enum rsbac_attribute_t attr;
-  rsbac_pid_t pid;
-  int    sid;
   rsbac_list_ta_number_t ta_number = 0;
 
   progname = argv[0];
@@ -99,7 +98,7 @@ int main(int argc, char ** argv)
                       qsort(id_array, count, sizeof(*id_array), rsbac_user_compare);
                       for(i=0; i < count ; i++)
                         {
-                          printf("%s %u\n",
+                          printf("%s %lu\n",
 				get_ipc_target_name(tmp, id_array[i].type),
 				id_array[i].id.id_nr);
                         }

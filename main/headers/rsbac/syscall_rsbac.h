@@ -34,4 +34,5 @@ static inline _syscall3(int, rsbac,
 		union rsbac_syscall_arg_t *, arg_p);
 
 #define sys_rsbac(a,b,c) rsbac(a,b,c)
+
 #endif

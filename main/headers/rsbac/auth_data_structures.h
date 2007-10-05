@@ -1,9 +1,9 @@
 /**************************************/
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2006:          */
+/* Author and (c) 1999-2007:          */
 /*   Amon Ott <ao@rsbac.org> */
 /* Data structures / AUTH             */
-/* Last modified: 12/Jan/2006         */
+/* Last modified: 16/Sep/2007         */
 /**************************************/
 
 #ifndef __RSBAC_AUTH_DATA_STRUC_H
@@ -45,12 +45,19 @@
 #define RSBAC_AUTH_NR_CAP_GROUP_FD_LISTS 4
 #define RSBAC_AUTH_NR_CAP_GROUP_EFF_FD_LISTS 2
 #define RSBAC_AUTH_NR_CAP_GROUP_FS_FD_LISTS 2
-#define RSBAC_AUTH_FD_LIST_VERSION 1
-#define RSBAC_AUTH_FD_EFF_LIST_VERSION 1
-#define RSBAC_AUTH_FD_FS_LIST_VERSION 1
-#define RSBAC_AUTH_FD_GROUP_LIST_VERSION 1
-#define RSBAC_AUTH_FD_GROUP_EFF_LIST_VERSION 1
-#define RSBAC_AUTH_FD_GROUP_FS_LIST_VERSION 1
+
+#define RSBAC_AUTH_FD_LIST_VERSION 2
+#define RSBAC_AUTH_FD_EFF_LIST_VERSION 2
+#define RSBAC_AUTH_FD_FS_LIST_VERSION 2
+#define RSBAC_AUTH_FD_GROUP_LIST_VERSION 2
+#define RSBAC_AUTH_FD_GROUP_EFF_LIST_VERSION 2
+#define RSBAC_AUTH_FD_GROUP_FS_LIST_VERSION 2
+#define RSBAC_AUTH_FD_OLD_LIST_VERSION 1
+#define RSBAC_AUTH_FD_EFF_OLD_LIST_VERSION 1
+#define RSBAC_AUTH_FD_FS_OLD_LIST_VERSION 1
+#define RSBAC_AUTH_FD_GROUP_OLD_LIST_VERSION 1
+#define RSBAC_AUTH_FD_GROUP_EFF_OLD_LIST_VERSION 1
+#define RSBAC_AUTH_FD_GROUP_FS_OLD_LIST_VERSION 1
 
 /* The list of devices is also a double linked list, so we define list    */
 /* items and a list head.                                                 */

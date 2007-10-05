@@ -4,7 +4,7 @@
  * Copyright (c) 2001 by Joerg Wendland, Bret Mogilefsky
  * see included file COPYING for details
  *
- * Copyright (c) 2004-2005 by Amon Ott
+ * Copyright (c) 2004-2007 by Amon Ott
  * see included file COPYING for license details
  *
  */
@@ -20,10 +20,10 @@
 
 static pthread_mutex_t  lock;
 
-static rsbac_uid_t user_index = 0;
+static int user_index = 0;
 static rsbac_uid_t * user_array = NULL;
 static int user_num = 0;
-static rsbac_gid_t group_index = 0;
+static int group_index = 0;
 static rsbac_gid_t * group_array = NULL;
 static int group_num = 0;
 
@@ -35,7 +35,7 @@ _nss_rsbac_setspent(void)
 	pthread_mutex_lock(&lock);
 	if(user_array)
 	  free(user_array);
-	user_num = rsbac_um_get_user_list(0, NULL, 0);
+	user_num = rsbac_um_get_user_list(0, RSBAC_UM_VIRTUAL_KEEP, NULL, 0);
 	if(user_num < 0)
 	  {
             pthread_mutex_unlock(&lock);
@@ -49,7 +49,7 @@ _nss_rsbac_setspent(void)
             return NSS_STATUS_UNAVAIL;
           }
 	
-	user_num = rsbac_um_get_user_list(0, user_array, user_num);
+	user_num = rsbac_um_get_user_list(0, RSBAC_UM_VIRTUAL_KEEP, user_array, user_num);
 	if(user_num < 0)
 	  {
             pthread_mutex_unlock(&lock);
@@ -71,7 +71,7 @@ _nss_rsbac_setpwent(void)
 	pthread_mutex_lock(&lock);
 	if(user_array)
 	  free(user_array);
-	user_num = rsbac_um_get_user_list(0, NULL, 0);
+	user_num = rsbac_um_get_user_list(0, RSBAC_UM_VIRTUAL_KEEP, NULL, 0);
 	if(user_num < 0)
 	  {
             pthread_mutex_unlock(&lock);
@@ -85,7 +85,7 @@ _nss_rsbac_setpwent(void)
             return NSS_STATUS_UNAVAIL;
           }
 	
-	user_num = rsbac_um_get_user_list(0, user_array, user_num);
+	user_num = rsbac_um_get_user_list(0, RSBAC_UM_VIRTUAL_KEEP, user_array, user_num);
 	if(user_num < 0)
 	  {
             pthread_mutex_unlock(&lock);
@@ -178,7 +178,7 @@ static enum nss_status
 	if(!result || !buffer || !errnop || !buflen)
 	  return NSS_STATUS_UNAVAIL;
 	*errnop = 0;
-	result->pw_uid = user;
+	result->pw_uid = RSBAC_UID_NUM(user);
 	buffer[0] = 0;
 	result->pw_passwd = buffer;
 	buffer++;
@@ -364,7 +364,7 @@ _nss_rsbac_getpwnam_r(char *pwnam,
 			 int *errnop)
 {
 	enum nss_status retval = NSS_STATUS_UNAVAIL;
-	rsbac_uid_t user;
+	rsbac_uid_t user = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
 	int res;
 
 	pthread_mutex_lock(&lock);
@@ -395,7 +395,7 @@ _nss_rsbac_getpwuid_r(uid_t uid,
 	enum nss_status retval = NSS_STATUS_UNAVAIL;
 
 	pthread_mutex_lock(&lock);
-        retval = fill_passwd(uid,
+        retval = fill_passwd(RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP,uid),
                              result,
 	                     buffer,
 		             buflen,
@@ -483,12 +483,12 @@ static enum nss_status
 		int *errnop)
 {
 	enum nss_status retval = NSS_STATUS_UNAVAIL;
-	rsbac_uid_t * g_user_array;
+	rsbac_uid_num_t * g_user_array;
 	int member_count;
 
 	if(!result || !buffer || !errnop)
 	  return retval;
-	result->gr_gid = group;
+	result->gr_gid = RSBAC_GID_NUM(group);
 	buffer[0] = 0;
 	result->gr_passwd = buffer;
 	buffer++;
@@ -533,7 +533,11 @@ static enum nss_status
                     buflen -= (member_count + 1) * sizeof(char *);
                     for(i=0; i<member_count; i++)
                       {
-                        res = rsbac_um_get_user_item(0, g_user_array[i], UM_name, &data);
+                        res = rsbac_um_get_user_item(
+                        	0,
+                        	RSBAC_GEN_UID(RSBAC_GID_SET(group),g_user_array[i]),
+                        	UM_name,
+                        	&data);
                         if(res < 0)
                           continue;
                         len = strlen(data.string);
@@ -578,7 +582,7 @@ _nss_rsbac_setgrent(void)
 	pthread_mutex_lock(&lock);
 	if(group_array)
 	  free(group_array);
-	group_num = rsbac_um_get_group_list(0, NULL, 0);
+	group_num = rsbac_um_get_group_list(0, RSBAC_UM_VIRTUAL_KEEP, NULL, 0);
 	if(group_num < 0)
 	  {
             pthread_mutex_unlock(&lock);
@@ -592,7 +596,7 @@ _nss_rsbac_setgrent(void)
             return NSS_STATUS_UNAVAIL;
           }
 	
-	group_num = rsbac_um_get_group_list(0, group_array, group_num);
+	group_num = rsbac_um_get_group_list(0, RSBAC_UM_VIRTUAL_KEEP, group_array, group_num);
 	if(group_num < 0)
 	  {
             pthread_mutex_unlock(&lock);
@@ -667,9 +671,9 @@ _nss_rsbac_getgrnam_r(const char *grnam,
 			 int *errnop)
 {
 	enum nss_status retval = NSS_STATUS_UNAVAIL;
-	rsbac_gid_t group;
+	rsbac_gid_t group = RSBAC_GEN_GID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_GROUP);
 
-	 pthread_mutex_lock(&lock);
+	pthread_mutex_lock(&lock);
         if(rsbac_um_get_gid(0, (char *) grnam, &group))
           {
             pthread_mutex_unlock(&lock);
@@ -686,16 +690,16 @@ _nss_rsbac_getgrnam_r(const char *grnam,
 }
 
 enum nss_status
-_nss_rsbac_getgrgid_r(uid_t gid,
-							 struct group *result,
-							 char *buffer,
-							 size_t buflen,
-							 int *errnop)
+_nss_rsbac_getgrgid_r(gid_t gid,
+			 struct group *result,
+			 char *buffer,
+			 size_t buflen,
+			 int *errnop)
 {
 	enum nss_status retval = NSS_STATUS_UNAVAIL;
 
 	pthread_mutex_lock(&lock);
-        retval = fill_group(gid,
+        retval = fill_group(RSBAC_GEN_GID(RSBAC_UM_VIRTUAL_KEEP, gid),
                             result,
 	                    buffer,
 		            buflen,
@@ -715,8 +719,8 @@ _nss_rsbac_initgroups_dyn(char *user,
 			  int *errnop)
 {
 	enum nss_status retval = NSS_STATUS_UNAVAIL;
-	rsbac_uid_t   uid;
-	rsbac_gid_t * gm_array;
+	rsbac_uid_t   uid = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
+	rsbac_gid_num_t * gm_array;
 	gid_t *groups = *groupsp;
 	int gm_num;
 

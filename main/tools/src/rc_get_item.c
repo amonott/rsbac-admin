@@ -1,14 +1,15 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 18/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <rsbac/types.h>
 #include <rsbac/rc_data_structures.h>
 #include <rsbac/getname.h>
@@ -58,7 +59,6 @@ void print_html_rights(rsbac_rc_rights_vector_t rights, enum rsbac_target_t targ
 {
   int k;
   rsbac_rc_rights_vector_t vector;
-  rsbac_rc_rights_vector_t valid;
   char tmp1[RSBAC_MAXNAMELEN];
 
   switch(target) {
@@ -105,7 +105,7 @@ void print_html_rights(rsbac_rc_rights_vector_t rights, enum rsbac_target_t targ
       vector = RSBAC_RC_RIGHTS_VECTOR(k);
       if(rights & vector)
         {
-          if(!vector & valid)
+          if(!vector)
             printf(" <font color=\"#501515\">%s</font>", get_request_name(tmp1,k));
           else
           if(vector & RSBAC_READ_REQUEST_VECTOR)
@@ -215,7 +215,6 @@ char * print_type_name(char * string,
 int main(int argc, char ** argv)
 {
   int res = 0;
-  int comp_type;
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN];
   enum rsbac_adf_request_t rc_right;
   int j,i;
@@ -757,7 +756,7 @@ int main(int argc, char ** argv)
                          RSBAC_VERSION, htmltitle);
                 else
                   printf("<html><title>RSBAC %s RC Configuration</title></html>\n", RSBAC_VERSION);
-                printf("<body bgcolor=\"#ffffff\" text=\"#000000\" link=\"#303030\" vlink=\"#202020\">\n<a name=\"top\"></a>\n", RSBAC_VERSION);
+                printf("<body bgcolor=\"#ffffff\" text=\"#000000\" link=\"#303030\" vlink=\"#202020\">\n<a name=\"top\"></a>\n");
                 if(htmltitle)
                   printf("<h1><font color=\"0000FF\"><a href=\"http://www.rsbac.org\">RSBAC</a> %s RC Configuration - %s</font></h1>\n", RSBAC_VERSION, htmltitle);
                 else
@@ -1521,7 +1520,7 @@ int main(int argc, char ** argv)
                           {
                             if(   (role_array[j]<3)
                                || value.admin_type
-                              )
+                              ) {
                               if(doprint)
                                 printf("admin_type: %u\n",
                                        value.admin_type);
@@ -1541,6 +1540,7 @@ int main(int argc, char ** argv)
                                        SETPROG, RSBAC_VERSION_NR,
                                        role_array[j],
                                        value.admin_type);
+                            }
                           }
                         else
                           if(errno != RSBAC_ENOTFOUND)
@@ -2058,7 +2058,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -2087,6 +2087,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typefd%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -2119,6 +2120,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typefd%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -2196,6 +2198,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -2247,7 +2250,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -2276,6 +2279,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typedev%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -2308,6 +2312,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typedev%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -2385,6 +2390,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -2436,7 +2442,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -2465,6 +2471,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeipc%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -2497,6 +2504,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeipc%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -2574,6 +2582,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -2625,7 +2634,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -2654,6 +2663,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typescd%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -2686,6 +2696,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typescd%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -2763,6 +2774,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -2814,7 +2826,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -2843,6 +2855,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeuser%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -2875,6 +2888,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeuser%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -2952,6 +2966,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -3003,7 +3018,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -3032,6 +3047,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeprocess%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -3064,6 +3080,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeprocess%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -3141,6 +3158,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -3192,7 +3210,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -3221,6 +3239,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typegroup%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -3253,6 +3272,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typegroup%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -3330,6 +3350,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -3381,7 +3402,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -3410,6 +3431,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenetdev%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -3442,6 +3464,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenetdev%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -3519,6 +3542,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -3570,7 +3594,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -3599,6 +3623,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenettemp%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -3631,6 +3656,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenettemp%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -3708,6 +3734,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)
@@ -3759,7 +3786,7 @@ int main(int argc, char ** argv)
                                            || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
                                                && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
                                               )
-                                          )
+                                          ) {
                                           if(printall)
                                             {
                                               if(ttl_array[i])
@@ -3788,6 +3815,7 @@ int main(int argc, char ** argv)
                                                              ttl_array[i]);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenetobj%u\">%u</a> (ttl %us)</td><td>",
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              ttl_array[i]);
                                                   }
@@ -3820,6 +3848,7 @@ int main(int argc, char ** argv)
                                                              value2.name);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenetobj%u\">%u</a></td><td>",
+                                                             sub_array[i],
                                                              sub_array[i]);
                                                   }
                                                 else
@@ -3897,6 +3926,7 @@ int main(int argc, char ** argv)
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
+                                        }
                                       }
                                   }
                                 if(htmlprint)

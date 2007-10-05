@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2006:           */
+/* Author and (c) 1999-2007:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 13/Jun/2006          */
+/* Last modified: 24/Sep/2007          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -874,7 +874,7 @@ int rsbac_um_add_group(
 int rsbac_um_add_gm(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t uid,
-  rsbac_gid_t gid,
+  rsbac_gid_num_t gid,
   rsbac_time_t ttl)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -971,7 +971,7 @@ int rsbac_um_remove_group(
 int rsbac_um_remove_gm(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t uid,
-  rsbac_gid_t gid)
+  rsbac_gid_num_t gid)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1018,12 +1018,14 @@ int rsbac_um_get_next_user(
 
 int rsbac_um_get_user_list(
   rsbac_list_ta_number_t ta_number,
+  rsbac_um_set_t vset,
   rsbac_uid_t user_array[],
   u_int       maxnum)
   {
     union rsbac_syscall_arg_t s_arg;
 
     s_arg.um_get_user_list.ta_number = ta_number;
+    s_arg.um_get_user_list.vset = vset;
     s_arg.um_get_user_list.user_array = user_array;
     s_arg.um_get_user_list.maxnum = maxnum;
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_user_list, &s_arg);
@@ -1032,7 +1034,7 @@ int rsbac_um_get_user_list(
 int rsbac_um_get_gm_list(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t user,
-  rsbac_gid_t group_array[],
+  rsbac_gid_num_t group_array[],
   u_int       maxnum)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -1047,7 +1049,7 @@ int rsbac_um_get_gm_list(
 int rsbac_um_get_gm_user_list(
   rsbac_list_ta_number_t ta_number,
   rsbac_gid_t group,
-  rsbac_uid_t user_array[],
+  rsbac_uid_num_t user_array[],
   u_int       maxnum)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -1061,12 +1063,14 @@ int rsbac_um_get_gm_user_list(
 
 int rsbac_um_get_group_list(
   rsbac_list_ta_number_t ta_number,
+  rsbac_um_set_t vset,
   rsbac_gid_t group_array[],
   u_int       maxnum)
   {
     union rsbac_syscall_arg_t s_arg;
 
     s_arg.um_get_group_list.ta_number = ta_number;
+    s_arg.um_get_group_list.vset = vset;
     s_arg.um_get_group_list.group_array = group_array;
     s_arg.um_get_group_list.maxnum = maxnum;
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_group_list, &s_arg);
@@ -1146,6 +1150,14 @@ int rsbac_um_check_account_name(char * name)
 
     s_arg.um_check_account_name.name = name;
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_check_account_name, &s_arg);
+  }
+
+int rsbac_um_select_vset(rsbac_um_set_t vset)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_select_vset.vset = vset;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_select_vset, &s_arg);
   }
 
 int rsbac_list_ta_begin(rsbac_time_t ttl,

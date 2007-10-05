@@ -1,13 +1,14 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -45,7 +46,6 @@ int main(int argc, char ** argv)
   char * useraddstring = NULL;
   char * userdelstring = NULL;
   int verbose = 0;
-  int err;
   char * new_pass;
   char * new_pass2;
   rsbac_list_ta_number_t ta_number = 0;
@@ -195,12 +195,32 @@ int main(int argc, char ** argv)
 //                  printf("String %s, value %u\n", m, user);
                   m = p;
                 }
-              if(verbose)
-                printf("Adding group %u member %u\n", group, user);
-              res = rsbac_um_add_gm(ta_number, user, group, 0);
+              if(verbose) {
+                if (RSBAC_GID_SET(group))
+                  printf("Adding group %u/%u member %u\n",
+                         RSBAC_GID_SET(group),
+                         RSBAC_GID_NUM(group),
+                         RSBAC_UID_NUM(user));
+                else
+                  printf("Adding group %u member %u\n",
+                         RSBAC_GID_NUM(group),
+                         RSBAC_UID_NUM(user));
+              }
+              res = rsbac_um_add_gm(ta_number,
+                                    RSBAC_GEN_UID(RSBAC_GID_SET(group), user),
+                                    RSBAC_GID_NUM(group),
+                                    0);
               if(res)
                 {
-                  fprintf(stderr, "group %u membership %u: ", group, user);
+                  if (RSBAC_GID_SET(group))
+                    fprintf(stderr, "group %u/%u membership %u: ",
+                            RSBAC_GID_SET(group),
+                            RSBAC_GID_NUM(group),
+                            RSBAC_UID_NUM(user));
+                  else
+                    fprintf(stderr, "group %u membership %u: ",
+                            RSBAC_GID_NUM(group),
+                            RSBAC_UID_NUM(user));
                   show_error(res);
                 }
             }
@@ -251,12 +271,31 @@ int main(int argc, char ** argv)
 //                  printf("String %s, value %u\n", m, user);
                   m = p;
                 }
-              if(verbose)
-                printf("Removing group %u member %u\n", group, user);
-              res = rsbac_um_remove_gm(ta_number, user, group);
+              if(verbose) {
+                if (RSBAC_GID_SET(group))
+                  printf("Removing group %u/%u member %u\n",
+                         RSBAC_GID_SET(group),
+                         RSBAC_GID_NUM(group),
+                         RSBAC_UID_NUM(user));
+                else
+                  printf("Removing group %u member %u\n",
+                         RSBAC_GID_NUM(group),
+                         RSBAC_UID_NUM(user));
+              }
+              res = rsbac_um_remove_gm(ta_number,
+                                    RSBAC_GEN_UID(RSBAC_GID_SET(group), user),
+                                    RSBAC_GID_NUM(group));
               if(res)
                 {
-                  fprintf(stderr, "group %u membership %u: ", group, user);
+                  if (RSBAC_GID_SET(group))
+                    fprintf(stderr, "group %u/%u membership %u: ",
+                            RSBAC_GID_SET(group),
+                            RSBAC_GID_NUM(group),
+                            RSBAC_UID_NUM(user));
+                  else
+                    fprintf(stderr, "group %u membership %u: ",
+                            RSBAC_GID_NUM(group),
+                            RSBAC_UID_NUM(user));
                   show_error(res);
                 }
             }

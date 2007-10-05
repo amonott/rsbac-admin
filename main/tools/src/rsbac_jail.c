@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 29/Jan/2007                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <asm/unistd.h>
@@ -42,8 +42,7 @@ void use(void)
       printf(gettext("ip address IP and then execute prog with args\n"));
       printf(gettext("-I addr = limit to IP address,\n"));
       printf(gettext("-R dir  = chroot to dir,\n"));
-//      printf(gettext("-V set  = use virtual set,\n"));
-//      printf(gettext("-U uid  = setuid to this id (default is current uid),\n"));
+      printf(gettext("-V set  = use virtual user set,\n"));
       printf(gettext("-N = enclose process in its private namespace,\n"));
       printf(gettext("-C cap-list  = limit Linux capabilities for jailed processes,\n"));
       printf(gettext("               use bit-vector, numeric value or list names of desired caps,\n"));
@@ -87,7 +86,6 @@ struct clone_args {
 int rsbac_jail_ns(void * args)
 {
 	int res;
-	int status;
 	struct clone_args * a = (struct clone_args *) args;
 	
 	res = rsbac_jail(a->version, a->rootdir, a->ip,
@@ -114,10 +112,10 @@ int main(int argc, char ** argv)
   rsbac_jail_ip_t ip = 0;
   char * rootdir = NULL;
 //  rsbac_um_set_id_t um_set = RSBAC_UM_SET_AUTO;
-  rsbac_uid_t new_uid = getuid();
   rsbac_cap_vector_t max_caps = -1;
   rsbac_jail_scd_vector_t scd_get = 0;
   rsbac_jail_scd_vector_t scd_modify = 0;
+  rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
   int err;
   unsigned int namespace = 0;
 
@@ -316,25 +314,7 @@ int main(int argc, char ** argv)
               case 'V':
                 if(argc > 2)
                   {
-#if 0
-                    um_set = strtol(argv[2],0,0);
-                    if(!um_set) {
-                      fprintf(stderr, gettext("%s: cannot switch to virtual set 0\n"), progname);
-                      exit(1);
-                    }
-#endif
-                    argc--;
-                    argv++;
-                  }
-                else {
-                  fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
-                  exit(1);
-                }
-                break;
-              case 'U':
-                if(argc > 2)
-                  {
-                    new_uid = strtol(argv[2],0,0);
+                    vset = strtol(argv[2],0,0);
                     argc--;
                     argv++;
                   }
@@ -441,9 +421,9 @@ int main(int argc, char ** argv)
 
   if (argc > 1)
     {
-      if(verbose)
+      if(verbose) {
         if(rootdir)
-          printf(gettext("%s: executing %s in jail at %s with IP %s, flags %u, caps %u, scd_get %u, scd_modify %u, namespace %u, uid %u\n"),
+          printf(gettext("%s: executing %s in jail at %s with IP %s, flags %u, caps %u, scd_get %u, scd_modify %u, namespace %u, vset %u\n"),
                  progname,
                  argv[1],
                  rootdir,
@@ -453,9 +433,9 @@ int main(int argc, char ** argv)
                  scd_get,
                  scd_modify,
 		 namespace,
-		 new_uid);
+		 vset);
         else
-          printf(gettext("%s: executing %s in jail (no chroot) with IP %s, flags %u, caps %u, scd_get %u, scd_modify %u, namespace %u, uid %u\n"),
+          printf(gettext("%s: executing %s in jail (no chroot) with IP %s, flags %u, caps %u, scd_get %u, scd_modify %u, namespace %u, vset %u\n"),
                  progname,
                  argv[1],
                  inet_ntoa(addr),
@@ -464,9 +444,10 @@ int main(int argc, char ** argv)
                  scd_get,
                  scd_modify,
 		 namespace,
-		 new_uid);
+		 vset);
+      }
       if (namespace) {
-	      pid_t pid, p;
+	      pid_t pid;
 	      int status;
 	      struct clone_args args;
 	      args.version = RSBAC_JAIL_VERSION;
@@ -491,12 +472,10 @@ int main(int argc, char ** argv)
 			      exit(EXIT_SUCCESS);
 	      }
       }
-#if 0
-      if(um_set != RSBAC_UM_SET_AUTO) {
-	res = rsbac_um_select_set(new_uid, um_set);
+      if(vset != RSBAC_UM_VIRTUAL_KEEP) {
+	res = rsbac_um_select_vset(vset);
 	error_exit(res);
       }
-#endif
       res = rsbac_jail(RSBAC_JAIL_VERSION, rootdir, ip,
                        jail_flags, max_caps, scd_get, scd_modify);
       error_exit(res);

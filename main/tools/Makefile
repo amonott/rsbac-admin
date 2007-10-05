@@ -6,7 +6,7 @@
 # Configuration
 #
 
-VERSION		:= 1.3.5
+VERSION		:= 1.4.0-pre1
 PACKAGE		:= rsbac-tools
 
 INSTALL		:= install
@@ -31,7 +31,7 @@ DIR_RBIN	:= /bin
 
 NLS		:= 1
 
-CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
+CFLAGS		:= -fPIC -O2 -fomit-frame-pointer -Wall
 CFLAGS		+= -Isrc -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=

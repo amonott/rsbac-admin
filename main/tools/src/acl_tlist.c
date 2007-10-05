@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -13,6 +13,7 @@
 #include <sys/types.h>
 #include <dirent.h>
 #include <pwd.h>
+#include <time.h>
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
@@ -69,7 +70,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
     int res = 0;
     char tmp1[RSBAC_MAXNAMELEN], tmp2[RSBAC_MAXNAMELEN];
     struct stat buf;
-    char * i_name;
+    char * i_name = NULL;
     struct rsbac_acl_entry_t entry_array[NR_ENTRIES];
     rsbac_time_t ttl_array[NR_ENTRIES];
     union rsbac_target_id_t tid;
@@ -167,14 +168,14 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                 }
               break;
             case T_USER:
-              if(name)
+              if(name) {
                 if(rsbac_get_uid(&tid.user, name))
                   {
                     fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                             progname, name);
                     exit(1);
                   }
-              else
+              } else
                 tid.user = uid;
               break;
             case T_GROUP:
@@ -259,21 +260,41 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
 
                 for(j=0; j<res; j++)
                   {
-                    if(ttl_array[j])
-                      printf("%s -V %u -vs%c -T %u %s %u",
+                    if(ttl_array[j]) {
+                      if (RSBAC_UID_SET(entry_array[j].subj_id))
+                        printf("%s -V %u -vs%c -T %u %s %u/%u",
                              GRANT_PROG,
                              RSBAC_VERSION_NR,
                              numdev ? 'd' : ' ',
                              ttl_array[j] + now,
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
-                             entry_array[j].subj_id);
-                    else
-                      printf("%s -V %u -vs%c %s %u",
+                             RSBAC_UID_SET(entry_array[j].subj_id),
+                             RSBAC_UID_NUM(entry_array[j].subj_id));
+                      else
+                        printf("%s -V %u -vs%c -T %u %s %u",
+                             GRANT_PROG,
+                             RSBAC_VERSION_NR,
+                             numdev ? 'd' : ' ',
+                             ttl_array[j] + now,
+                             get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
+                             RSBAC_UID_NUM(entry_array[j].subj_id));
+                    } else {
+                      if (RSBAC_UID_SET(entry_array[j].subj_id))
+                        printf("%s -V %u -vs%c %s %u/%u",
                              GRANT_PROG,
                              RSBAC_VERSION_NR,
                              numdev ? 'd' : ' ',
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
-                             entry_array[j].subj_id);
+                             RSBAC_UID_SET(entry_array[j].subj_id),
+                             RSBAC_UID_NUM(entry_array[j].subj_id));
+                      else
+                        printf("%s -V %u -vs%c %s %u",
+                             GRANT_PROG,
+                             RSBAC_VERSION_NR,
+                             numdev ? 'd' : ' ',
+                             get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
+                             RSBAC_UID_NUM(entry_array[j].subj_id));
+                    }
                     for (i=0; i<R_NONE; i++)
                       if(entry_array[j].rights & ((rsbac_acl_rights_vector_t) 1 << i))
                         printf(" %s", get_request_name(tmp1,i));
@@ -291,25 +312,49 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               {
                 for(j=0; j<res; j++)
                   {
-                    if(ttl_array[j])
-                      printf("%s -V %u -vsb%c -T %u %s %u %s %s ",
+                    if(ttl_array[j]) {
+                      if (RSBAC_UID_SET(entry_array[j].subj_id))
+                        printf("%s -V %u -vsb%c -T %u %s %u/%u %s %s ",
                              GRANT_PROG,
                              RSBAC_VERSION_NR,
                              numdev ? 'd' : ' ',
                              ttl_array[j] + now,
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
-                             entry_array[j].subj_id,
+                             RSBAC_UID_SET(entry_array[j].subj_id),
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
                              u64tostracl(tmp2, entry_array[j].rights),
                              target_n);
-                    else
-                      printf("%s -V %u -vsb%c %s %u %s %s ",
+                      else
+                        printf("%s -V %u -vsb%c -T %u %s %u %s %s ",
+                             GRANT_PROG,
+                             RSBAC_VERSION_NR,
+                             numdev ? 'd' : ' ',
+                             ttl_array[j] + now,
+                             get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
+                             u64tostracl(tmp2, entry_array[j].rights),
+                             target_n);
+                    } else {
+                      if (RSBAC_UID_SET(entry_array[j].subj_id))
+                        printf("%s -V %u -vsb%c %s %u/%u %s %s ",
                              GRANT_PROG,
                              RSBAC_VERSION_NR,
                              numdev ? 'd' : ' ',
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
-                             entry_array[j].subj_id,
+                             RSBAC_UID_SET(entry_array[j].subj_id),
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
                              u64tostracl(tmp2, entry_array[j].rights),
                              target_n);
+                      else
+                        printf("%s -V %u -vsb%c %s %u %s %s ",
+                             GRANT_PROG,
+                             RSBAC_VERSION_NR,
+                             numdev ? 'd' : ' ',
+                             get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
+                             u64tostracl(tmp2, entry_array[j].rights),
+                             target_n);
+                    }
                     if(name)
                       printf("\"%s\"\n", name);
                     else
@@ -324,15 +369,29 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               {
                 for(j=0; j<res; j++)
                   {
-                    if(ttl_array[j])
-                      printf("%s %u(ttl:%us)\n",
+                    if(ttl_array[j]) {
+                      if (RSBAC_UID_SET(entry_array[j].subj_id))
+                        printf("%s %u/%u(ttl:%us)\n",
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
-                             entry_array[j].subj_id,
+                             RSBAC_UID_SET(entry_array[j].subj_id),
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
                              ttl_array[j]);
-                    else
-                      printf("%s %u\n",
+                      else
+                        printf("%s %u(ttl:%us)\n",
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
-                             entry_array[j].subj_id);
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
+                             ttl_array[j]);
+                    } else {
+                      if (RSBAC_UID_SET(entry_array[j].subj_id))
+                        printf("%s %u/%u\n",
+                             get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
+                             RSBAC_UID_SET(entry_array[j].subj_id),
+                             RSBAC_UID_NUM(entry_array[j].subj_id));
+                      else
+                        printf("%s %u\n",
+                             get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
+                             RSBAC_UID_NUM(entry_array[j].subj_id));
+                    }
                     if(printall)
                       {
                         int i;
@@ -357,17 +416,33 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                          devdesctostr(tmp1, *desc_p), res);
                 for(j=0; j<res; j++)
                   {
-                    if(ttl_array[j])
-                      printf("  %s %u:\t%s (ttl: %us)\n",
+                    if(ttl_array[j]) {
+                      if (RSBAC_UID_SET(entry_array[j].subj_id))
+                        printf("  %s %u/%u:\t%s (ttl: %us)\n",
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
-                             entry_array[j].subj_id,
+                             RSBAC_UID_SET(entry_array[j].subj_id),
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
                              u64tostracl(tmp2, entry_array[j].rights),
                              ttl_array[j]);
-                    else
-                      printf("  %s %u:\t%s\n",
+                      else
+                        printf("  %s %u:\t%s (ttl: %us)\n",
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
-                             entry_array[j].subj_id,
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
+                             u64tostracl(tmp2, entry_array[j].rights),
+                             ttl_array[j]);
+                    } else {
+                      if (RSBAC_UID_SET(entry_array[j].subj_id))
+                        printf("  %s %u/%u:\t%s\n",
+                             get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
+                             RSBAC_UID_SET(entry_array[j].subj_id),
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
                              u64tostracl(tmp2, entry_array[j].rights));
+                      else
+                        printf("  %s %u:\t%s\n",
+                             get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
+                             RSBAC_UID_NUM(entry_array[j].subj_id),
+                             u64tostracl(tmp2, entry_array[j].rights));
+                    }
                     if(printall)
                       {
                         int i;
@@ -384,7 +459,6 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
           }
       }
 
-do_recurse:
     if(   name
        && !lstat(name,&buf)
        && S_ISDIR(buf.st_mode)

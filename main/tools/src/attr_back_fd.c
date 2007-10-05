@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 06/Nov/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -14,6 +14,8 @@
 #include <dirent.h>
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
+#include <rsbac/res_getname.h>
+#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -67,7 +69,8 @@ __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       RSBAC_PAX_DEF_FLAGS, /* pax_flags */
       FR_off, /* fake_root_uid */
       RSBAC_NO_USER, /* auid_exempt */
-      DEFAULT_DAZ_FD_DO_SCAN /* daz_do_scan */
+      DEFAULT_DAZ_FD_DO_SCAN, /* daz_do_scan */
+      RSBAC_UM_VIRTUAL_KEEP /* vset */
   };
 
 void use(void)
@@ -99,7 +102,7 @@ int process(char * name, FILE * tfile)
     if(   exrdat
        && !strcmp(name, "rsbac.dat")
       )
-      return;
+      return 0;
     for (j=0;j < RSBAC_FD_NR_ATTRIBUTES;j++)
       {
         value.dummy = -1;
@@ -164,14 +167,25 @@ int process(char * name, FILE * tfile)
                           value.ff_flags);
                 break;
               case A_auid_exempt:
-                if (value.auid_exempt != def_attr[j])
-                  fprintf(tfile,
+                if (value.auid_exempt != def_attr[j]) {
+                  if (RSBAC_UID_SET(value.auid_exempt))
+                    fprintf(tfile,
+                          "%s -V %u FD \"%s\" %s %u/%u\n",
+                          set_prog,
+                          RSBAC_VERSION_NR,
+                          name,
+                          get_attribute_name(tmp1,attr_list[j]),
+                          RSBAC_UID_SET(value.auid_exempt),
+                          RSBAC_UID_NUM(value.auid_exempt));
+                  else
+                    fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u\n",
                           set_prog,
                           RSBAC_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
-                          value.auid_exempt);
+                          RSBAC_UID_NUM(value.auid_exempt));
+                }
                 break;
               case A_rc_type_fd:
               case A_rc_force_role:
@@ -257,6 +271,16 @@ int process(char * name, FILE * tfile)
                             tmp2);
                   }
                 break;
+              case A_vset:
+                if (value.vset != def_attr[j])
+                  fprintf(tfile,
+                          "%s -V %u FD \"%s\" %s %u\n",
+                          set_prog,
+                          RSBAC_VERSION_NR,
+                          name,
+                          get_attribute_name(tmp1,attr_list[j]),
+                          value.vset);
+                break;
               default:
                 if(value.dummy != def_attr[j])
                   fprintf(tfile,
@@ -298,7 +322,7 @@ int process(char * name, FILE * tfile)
           }
         closedir(dir_stream_p);
       }
-    return(0);
+    return 0;
   }
 
 int main(int argc, char ** argv)
@@ -307,7 +331,7 @@ int main(int argc, char ** argv)
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
   int i,j;
   FILE * tfile;
-  FILE * listfile;
+  FILE * listfile = NULL;
 
   locale_init();
   

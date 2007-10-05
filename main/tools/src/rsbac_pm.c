@@ -8,6 +8,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <linux/kdev_t.h>
 #include <rsbac/types.h>
 #include <rsbac/syscalls.h>

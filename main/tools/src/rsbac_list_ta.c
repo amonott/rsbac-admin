@@ -1,16 +1,18 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 7/Sept/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <linux/kdev_t.h>
+#include <grp.h>
 #include <sys/resource.h>
+#include <sys/mman.h>
 #include <rsbac/types.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/getname.h>
@@ -48,6 +50,7 @@ int env_init(void)
 	rlimit.rlim_cur = 0;
 	rlimit.rlim_max = 0;
 	setrlimit(RLIMIT_CORE, &rlimit);
+	return 0;
 }
 
 int main(int argc, char ** argv)

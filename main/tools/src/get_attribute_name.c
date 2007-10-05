@@ -1,15 +1,16 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
+#include <rsbac/helpers.h>
 #include "nls.h"
 #ifdef HAVE_CONFIG_H
 #include "config.h"

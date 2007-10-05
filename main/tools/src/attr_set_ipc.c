@@ -1,13 +1,14 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 20/Dec/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
@@ -45,14 +46,12 @@ int main(int argc, char ** argv)
 {
   int res = 0;
   char tmp2[RSBAC_MAXNAMELEN];
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   union rsbac_attribute_value_t value;
   union rsbac_target_id_t tid;
-  enum rsbac_ipc_type_t ipc_target;
+  enum rsbac_ipc_type_t ipc_target = I_none;
   enum rsbac_attribute_t attr;
   struct rsbac_ipc_t ipc_id;
-  rsbac_pid_t pid;
-  int    sid;
   u_int position, catval;
   __u64 k;
   rsbac_list_ta_number_t ta_number = 0;

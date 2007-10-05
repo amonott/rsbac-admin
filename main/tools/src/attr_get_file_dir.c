@@ -1,19 +1,22 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 06/Nov/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
 #include <rsbac/cap_getname.h>
+#include <rsbac/res_getname.h>
+#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -49,7 +52,7 @@ int main(int argc, char ** argv)
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
   int j;
   union rsbac_attribute_value_t value,value2;
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   enum rsbac_target_t target;
   enum rsbac_attribute_t attr;
   enum rsbac_adf_request_t request;
@@ -99,7 +102,6 @@ int main(int argc, char ** argv)
                 break;
               case 'n':
                 {
-                  char tmp[RSBAC_MAXNAMELEN];
                   int i;
                   rsbac_request_vector_t rvector = -1;
 
@@ -355,6 +357,7 @@ int main(int argc, char ** argv)
               printf("%s\n", tmp1);
               break;
             case A_auid_exempt:
+            case A_vset:
               printf("%u\n",value.u_dummy);
               break;
             default:

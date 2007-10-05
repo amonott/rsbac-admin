@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -274,7 +274,6 @@ int process(char * name)
           }
       }
 
-do_recurse:
     if(   !lstat(name,&buf)
        && S_ISDIR(buf.st_mode)
        && recurse)
@@ -311,7 +310,6 @@ do_recurse:
 int main(int argc, char ** argv)
 {
   int i;
-  struct passwd * user_info_p;
   char none_name[] = "FD";
 
   locale_init();
@@ -446,8 +444,17 @@ int main(int argc, char ** argv)
                   subj_id = uid;
                 }
                 subj_type = ACLS_USER;
-                if(!scripting)
-                  printf(gettext("%s: User %u\n"), progname, subj_id);
+                if(!scripting) {
+                  if (RSBAC_UID_SET(subj_id))
+                    printf(gettext("%s: User %u/%u\n"),
+                           progname,
+                           RSBAC_UID_SET(subj_id),
+                           RSBAC_UID_NUM(subj_id));
+                  else
+                    printf(gettext("%s: User %u\n"),
+                           progname,
+                           RSBAC_UID_NUM(subj_id));
+                }
                 argv++;
                 argc--;
                 break;
@@ -460,7 +467,9 @@ int main(int argc, char ** argv)
                 subj_type = ACLS_GROUP;
                 subj_id = strtol(argv[2],0,10);
                 if(!scripting)
-                  printf(gettext("%s: Group %u\n"), progname, subj_id);
+                  printf(gettext("%s: Group %u\n"),
+                         progname,
+                         RSBAC_GID_NUM(subj_id));
                 argv++;
                 argc--;
                 break;
@@ -473,7 +482,7 @@ int main(int argc, char ** argv)
                 subj_type = ACLS_ROLE;
                 subj_id = strtol(argv[2],0,10);
                 if(!scripting)
-                  printf(gettext("%s: Role %u\n"), progname, subj_id);
+                  printf(gettext("%s: Role %u\n"), progname, RSBAC_UID_NUM(subj_id));
                 argv++;
                 argc--;
                 break;
@@ -509,8 +518,17 @@ int main(int argc, char ** argv)
                       subj_id = uid;
                     }
                     subj_type = ACLS_USER;
-                    if(!scripting)
-                      printf("%s: User %u\n", progname, subj_id);
+                    if(!scripting) {
+                      if (RSBAC_UID_SET(subj_id))
+                        printf("%s: User %u/%u\n",
+                               progname,
+                               RSBAC_UID_SET(subj_id),
+                               RSBAC_UID_NUM(subj_id));
+                      else
+                        printf("%s: User %u\n",
+                               progname,
+                               RSBAC_UID_NUM(subj_id));
+                    }
                     argv++;
                     argc--;
                     pos+=4;
@@ -527,7 +545,7 @@ int main(int argc, char ** argv)
                     subj_type = ACLS_GROUP;
                     subj_id = strtol(argv[2],0,10);
                     if(!scripting)
-                      printf(gettext("%s: Group %u\n"), progname, subj_id);
+                      printf(gettext("%s: Group %u\n"), progname, RSBAC_UID_NUM(subj_id));
                     argv++;
                     argc--;
                     pos+=5;
@@ -544,7 +562,7 @@ int main(int argc, char ** argv)
                     subj_type = ACLS_ROLE;
                     subj_id = strtol(argv[2],0,10);
                     if(!scripting)
-                      printf(gettext("%s: Role %u\n"), progname, subj_id);
+                      printf(gettext("%s: Role %u\n"), progname, RSBAC_UID_NUM(subj_id));
                     argv++;
                     argc--;
                     pos+=4;

@@ -1,15 +1,16 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
-#include <pwd.h>
+#include <time.h>
 #include <sys/types.h>
 #include <rsbac/types.h>
 #include <rsbac/syscalls.h>
@@ -46,7 +47,6 @@ int main(int argc, char ** argv)
   rsbac_pid_t pid=0;
   rsbac_uid_t uid=RSBAC_NO_USER;
   enum rsbac_target_t target;
-  struct passwd * user_info_p;
   rsbac_boolean_t remove = FALSE;
   int verbose = 0;
   rsbac_version_t version=RSBAC_VERSION_NR;
@@ -247,11 +247,17 @@ int main(int argc, char ** argv)
         for(i=0; i<res; i++)
           if(ttllist[i])
             {
-              printf("%u(ttl:%us) ", userlist[i], ttllist[i]);
+              if (RSBAC_UID_SET(userlist[i]))
+                printf("%u/%u(ttl:%us) ", RSBAC_UID_SET(userlist[i]), RSBAC_UID_NUM(userlist[i]), ttllist[i]);
+              else
+                printf("%u(ttl:%us) ", RSBAC_UID_NUM(userlist[i]), ttllist[i]);
             }
           else
             {
-              printf("%u ", userlist[i]);
+              if (RSBAC_UID_SET(userlist[i]))
+                printf("%u/%u ", RSBAC_UID_SET(userlist[i]), RSBAC_UID_NUM(userlist[i]));
+              else
+                printf("%u ", RSBAC_UID_NUM(userlist[i]));
             }
         printf("\n");
     }

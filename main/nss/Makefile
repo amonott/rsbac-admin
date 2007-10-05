@@ -39,7 +39,7 @@ NSS_LIB		:= libnss_rsbac.la
 
 QUIET		:= > /dev/null
 
-DVERSION	:= 1.0.0
+DVERSION	:= 1.0.1
 
 DPACKAGE	:= libnss-rsbac
 

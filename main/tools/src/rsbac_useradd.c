@@ -1,14 +1,15 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 01/Sep/2005                        */
+/* Last modified: 27/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <time.h>
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -29,6 +30,7 @@
 #endif
 
 #define MAX_TRIES 3
+#define ROOM 20
 
   char * progname;
   char password[RSBAC_MAXNAMELEN] = "";
@@ -45,6 +47,9 @@
   int createhome = 0;
   int askpass = 0;
   rsbac_list_ta_number_t ta_number = 0;
+  rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
+  rsbac_gid_num_t * egroup_array = NULL;
+  int egroup_num = 0;
 
 void use(void)
     {
@@ -71,6 +76,8 @@ void use(void)
       printf(gettext(" -D = set relative time-to-live in days (role/type comp, admin, assign only)\n"));
       printf(gettext(" -o = use values from old passwd/shadow entry,\n"));
       printf(gettext(" -O = add all existing users (implies -o)\n"));
+      printf(gettext(" -C user = copy existing user\n"));
+      printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
@@ -267,7 +274,7 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
               fprintf(stderr, "%s: old entry not found!\n", name);
               return -RSBAC_ENOTFOUND;
             }
-          user = pwentry->pw_uid;
+          user = RSBAC_GEN_UID(vset, pwentry->pw_uid);
           entry.group = pwentry->pw_gid;
           strncpy(entry.fullname, pwentry->pw_gecos, RSBAC_UM_FULLNAME_LEN);
           entry.fullname[RSBAC_UM_FULLNAME_LEN - 1] = 0;
@@ -322,13 +329,23 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
             }
           #endif
 
-          if(verbose)
-            printf("Adding old user %s\n", name);
+          if(verbose) {
+            if (RSBAC_UID_SET(user) == RSBAC_UM_VIRTUAL_KEEP)
+              printf("Adding old user %u:%s\n", RSBAC_UID_NUM(user), name);
+            else
+              printf("Adding old user %u/%u:%s\n",
+                     RSBAC_UID_SET(user), RSBAC_UID_NUM(user), name);
+          }
         }
       else
         {
-          if(verbose)
-            printf("Adding user %s\n", name);
+          if(verbose) {
+            if (RSBAC_UID_SET(user) == RSBAC_UM_VIRTUAL_KEEP)
+              printf("Adding user %u:%s\n", RSBAC_UID_NUM(user), name);
+            else
+              printf("Adding user %u/%u:%s\n",
+                     RSBAC_UID_SET(user), RSBAC_UID_NUM(user), name);
+          }
           if(askpass)
             get_pass(name, &my_int_pass);
         }
@@ -389,6 +406,22 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
             }
         }
 
+      if ((egroup_num > 0) && egroup_array)
+        {
+          int i;
+
+          for (i=0; i<egroup_num; i++)
+            {
+              if(verbose)
+                printf("Adding user %s group membership %u\n", name, egroup_array[i]);
+              res = rsbac_um_add_gm(ta_number, user, egroup_array[i], 0);
+              if(res)
+                {
+                  fprintf(stderr, "%s group membership %u: ", name, egroup_array[i]);
+                  show_error(res);
+                }
+            }
+        }
       if(moregroups)
         {
           char * p;
@@ -403,6 +436,7 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
             {
               while(*p && (*p != ','))
                 p++;
+              group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
               if(*p)
                 {
                   *p = 0;
@@ -417,7 +451,7 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
                           continue;
                         }
                     }
-                  printf("String %s, value %u\n", m, group);
+                  printf("String %s, value %u\n", m, RSBAC_GID_NUM(group));
                   p++;
                   m = p;
                 }
@@ -433,15 +467,15 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
                           continue;
                         }
                     }
-                  printf("String %s, value %u\n", m, group);
+                  printf("String %s, value %u\n", m, RSBAC_GID_NUM(group));
                   m = p;
                 }
               if(verbose)
-                printf("Adding user %s group membership %u\n", name, group);
+                printf("Adding user %s group membership %u\n", name, RSBAC_GID_NUM(group));
               res = rsbac_um_add_gm(ta_number, user, group, 0);
               if(res)
                 {
-                  fprintf(stderr, "%s group membership %u: ", name, group);
+                  fprintf(stderr, "%s group membership %u: ", name, RSBAC_GID_NUM(group));
                   show_error(res);
                 }
             }
@@ -465,12 +499,75 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
       return 0;
     }
 
+int fill_entry(rsbac_uid_t user, struct rsbac_um_user_entry_t * entry_p)
+{
+  union rsbac_um_mod_data_t data;
+  int res;
+
+  res = rsbac_um_get_user_item(ta_number, user, UM_name, &data);
+  if(!res)
+    strcpy(entry_p->name, data.string);
+  else
+    return res;
+  res = rsbac_um_get_user_item(ta_number, user, UM_fullname, &data);
+  if(!res)
+    strcpy(entry_p->fullname, data.string);
+  res = rsbac_um_get_user_item(ta_number, user, UM_shell, &data);
+  if(!res)
+    strcpy(entry_p->shell, data.string);
+  res = rsbac_um_get_user_item(ta_number, user, UM_homedir, &data);
+  if(!res) {
+    strcpy(entry_p->homedir, data.string);
+    homedirgiven = TRUE;
+  }
+  res = rsbac_um_get_user_item(ta_number, user, UM_group, &data);
+  if(!res)
+    entry_p->group = data.group;
+
+  egroup_num = rsbac_um_get_gm_list(ta_number, user, NULL, 0);
+  if(egroup_num > 0)
+    {
+      egroup_num += ROOM;
+      egroup_array = malloc(egroup_num * sizeof(*egroup_array));
+      if(!egroup_array)
+        return -RSBAC_ENOMEM;
+      egroup_num = rsbac_um_get_gm_list(ta_number, user, egroup_array, egroup_num);
+      if(egroup_num < 0) {
+        egroup_num = 0;
+        free(egroup_array);
+        egroup_array = NULL;
+        return -RSBAC_EREADFAILED;
+      }
+    }
+              
+  res = rsbac_um_get_user_item(ta_number, user, UM_lastchange, &data);
+  if(!res)
+    entry_p->lastchange = data.days;
+  res = rsbac_um_get_user_item(ta_number, user, UM_minchange, &data);
+  if(!res)
+    entry_p->minchange = data.days;
+  res = rsbac_um_get_user_item(ta_number, user, UM_maxchange, &data);
+  if(!res)
+    entry_p->maxchange = data.days;
+  res = rsbac_um_get_user_item(ta_number, user, UM_warnchange, &data);
+  if(!res)
+    entry_p->warnchange = data.days;
+  res = rsbac_um_get_user_item(ta_number, user, UM_inactive, &data);
+  if(!res)
+    entry_p->inactive = data.days;
+  res = rsbac_um_get_user_item(ta_number, user, UM_expire, &data);
+  if(!res)
+    entry_p->expire = data.days;
+  res = rsbac_um_get_user_item(ta_number, user, UM_ttl, &data);
+  if(!res)
+    ttl = data.ttl;
+  return 0;
+}
 
 int main(int argc, char ** argv)
 {
-  int res = 0;
   struct rsbac_um_user_entry_t entry = DEFAULT_UM_U_ENTRY;
-  rsbac_uid_t user = RSBAC_NO_USER;
+  rsbac_uid_t user = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
 
   locale_init();
 
@@ -502,6 +599,46 @@ int main(int argc, char ** argv)
               case 'O':
                 addallold = 1;
                 useold = 1;
+                break;
+              case 'C':
+                if(argc > 2)
+                  {
+                    rsbac_uid_t euser = RSBAC_GEN_UID(vset, RSBAC_NO_USER);
+
+                    if(rsbac_um_get_uid(ta_number, argv[2], &euser))
+                      {
+                        char * tmp_name = argv[2];
+                        char * p = tmp_name;
+                        rsbac_um_set_t tmp_vset = vset;
+
+                        while (*p && (*p != '/'))
+                          p++;
+                        if (*p) {
+                          *p = 0;
+                          tmp_vset = strtoul(tmp_name, NULL, 0);
+                          *p = '/';
+                          p++;
+                          tmp_name = p;
+                        }
+                        euser = strtoul(tmp_name, NULL, 0);
+                        if(!euser && strcmp(tmp_name,"0"))
+                          {
+                            fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, argv[2]);
+                            return 1;
+                          }
+                        euser = RSBAC_GEN_UID(tmp_vset, euser);
+                      }
+                    if (fill_entry (euser, &entry)) {
+                      fprintf(stderr, gettext("%s: Reading user %s (%u/%u) failed, exiting!\n"),
+                              progname, argv[2], RSBAC_UID_SET(euser), RSBAC_UID_NUM(euser));
+                      return 1;
+                    }
+                    user = euser;
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
                 break;
               case 'c':
                 if(argc > 2)
@@ -577,7 +714,10 @@ int main(int argc, char ** argv)
               case 'g':
                 if(argc > 2)
                   {
-                    if(rsbac_um_get_gid(ta_number, argv[2], &entry.group))
+                    rsbac_gid_t tmp_gid;
+
+                    tmp_gid = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
+                    if(rsbac_um_get_gid(ta_number, argv[2], &tmp_gid))
                       {
                         entry.group = strtoul(argv[2],0,0);
                         if(!entry.group && strcmp(argv[2],"0"))
@@ -586,6 +726,8 @@ int main(int argc, char ** argv)
                             exit(1);
                           }
                       }
+                    else
+                      entry.group = RSBAC_GID_NUM(tmp_gid);
                     argc--;
                     argv++;
                   }
@@ -605,7 +747,7 @@ int main(int argc, char ** argv)
               case 'u':
                 if(argc > 2)
                   {
-                    user = strtoul(argv[2],0,0);
+                    user = RSBAC_GEN_UID(vset, strtoul(argv[2],0,0));
                     argc--;
                     argv++;
                   }
@@ -758,6 +900,20 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'S':
+                if(argc > 2)
+                  {
+                    vset = strtoul(argv[2], 0, 10);
+                    user = RSBAC_GEN_UID(vset, user);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
 
               default:
                 fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);
@@ -797,7 +953,20 @@ int main(int argc, char ** argv)
 
       for(i=1; i< argc; i++)
         {
-          process(argv[i], user, entry);
+          char * tmp_name = argv[i];
+          char * p = tmp_name;
+          rsbac_um_set_t tmp_vset = vset;
+
+          while (*p && (*p != '/'))
+            p++;
+          if (*p) {
+            *p = 0;
+            tmp_vset = strtoul(tmp_name, NULL, 0);
+            *p = '/';
+            p++;
+            tmp_name = p;
+          }
+          process(tmp_name, RSBAC_GEN_UID(tmp_vset, user), entry);
         }
       memset(password, 0, RSBAC_MAXNAMELEN);
       munlock(&password, RSBAC_MAXNAMELEN);

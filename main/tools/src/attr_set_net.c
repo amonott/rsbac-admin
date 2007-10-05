@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -55,7 +55,6 @@ int process(u_int request, char * tvalue, char * name)
   {
     int res = 0;
     char tmp1[120];
-    char tmp2[256];
     union rsbac_target_id_t tid;
 
     switch(target)

@@ -1,8 +1,8 @@
 /**************************************/
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2006: Amon Ott */
+/* Author and (c) 1999-2007: Amon Ott */
 /* Data structures                    */
-/* Last modified: 30/Oct/2006         */
+/* Last modified: 17/Sep/2007         */
 /**************************************/
 
 #ifndef __RSBAC_DATA_STRUC_H
@@ -68,17 +68,17 @@
 /* max size for write_chunks */
 #define RSBAC_MAX_WRITE_CHUNK ((1 << 15) - 1)
 
-#define RSBAC_GEN_NR_FD_LISTS  4
-#define RSBAC_MAC_NR_FD_LISTS  8
-#define RSBAC_PM_NR_FD_LISTS   4
+#define RSBAC_GEN_NR_FD_LISTS  2
+#define RSBAC_MAC_NR_FD_LISTS  4
+#define RSBAC_PM_NR_FD_LISTS   2
 #define RSBAC_DAZ_NR_FD_LISTS   2
-#define RSBAC_DAZ_SCANNED_NR_FD_LISTS 8
+#define RSBAC_DAZ_SCANNED_NR_FD_LISTS 4
 #define RSBAC_FF_NR_FD_LISTS   4
-#define RSBAC_RC_NR_FD_LISTS   8
+#define RSBAC_RC_NR_FD_LISTS   4
 #define RSBAC_AUTH_NR_FD_LISTS 2
-#define RSBAC_CAP_NR_FD_LISTS  4
+#define RSBAC_CAP_NR_FD_LISTS  2
 #define RSBAC_PAX_NR_FD_LISTS  2
-#define RSBAC_RES_NR_FD_LISTS  4
+#define RSBAC_RES_NR_FD_LISTS  2
 
 #ifdef CONFIG_RSBAC_INIT_THREAD
 /* Check and set init timeout */
@@ -107,7 +107,20 @@
 
 /* Caution: whenever ACI changes, version and old_version should be increased!            */
 
-#define RSBAC_GEN_FD_ACI_VERSION 7
+// #define CONFIG_RSBAC_FD_CACHE 1
+
+#ifdef CONFIG_RSBAC_FD_CACHE
+#define RSBAC_FD_CACHE_NAME       "fd_cache."
+#define RSBAC_FD_CACHE_VERSION 1
+#define RSBAC_FD_CACHE_KEY 3626114
+//#define RSBAC_FD_CACHE_TTL 3600
+struct rsbac_fd_cache_desc_t {
+	__u32            device;
+	rsbac_inode_nr_t inode;
+};
+#endif
+
+#define RSBAC_GEN_FD_ACI_VERSION 8
 #define RSBAC_GEN_FD_ACI_KEY 1001
 struct rsbac_gen_fd_aci_t {
 	rsbac_log_array_t log_array_low;	/* file/dir based logging, */
@@ -120,6 +133,7 @@ struct rsbac_gen_fd_aci_t {
 	rsbac_enum_t linux_dac_disable;
 	rsbac_fake_root_uid_int_t fake_root_uid;
 	rsbac_uid_t auid_exempt;
+	rsbac_um_set_t vset;
 };
 #define DEFAULT_GEN_FD_ACI \
     { \
@@ -147,20 +161,20 @@ struct rsbac_gen_fd_aci_t {
       .auid_exempt = RSBAC_NO_USER, \
     }
 
-#define RSBAC_GEN_FD_OLD_ACI_VERSION 6
+#define RSBAC_GEN_FD_OLD_ACI_VERSION 7
 struct rsbac_gen_fd_old_aci_t {
 	rsbac_log_array_t log_array_low;	/* file/dir based logging, */
 	rsbac_log_array_t log_array_high;	/* high and low bits */
 	rsbac_request_vector_t log_program_based;	/* Program based logging */
+	rsbac_enum_t symlink_add_remote_ip;
 	rsbac_enum_t symlink_add_uid;
 	rsbac_enum_t symlink_add_mac_level;
 	rsbac_enum_t symlink_add_rc_role;
 	rsbac_enum_t linux_dac_disable;
 	rsbac_fake_root_uid_int_t fake_root_uid;
-	rsbac_uid_t auid_exempt;
+	rsbac_old_uid_t auid_exempt;
 };
-
-#define RSBAC_GEN_FD_OLD_OLD_ACI_VERSION 5
+#define RSBAC_GEN_FD_OLD_OLD_ACI_VERSION 6
 struct rsbac_gen_fd_old_old_aci_t {
 	rsbac_log_array_t log_array_low;	/* file/dir based logging, */
 	rsbac_log_array_t log_array_high;	/* high and low bits */
@@ -170,9 +184,10 @@ struct rsbac_gen_fd_old_old_aci_t {
 	rsbac_enum_t symlink_add_rc_role;
 	rsbac_enum_t linux_dac_disable;
 	rsbac_fake_root_uid_int_t fake_root_uid;
+	rsbac_old_uid_t auid_exempt;
 };
 
-#define RSBAC_GEN_FD_OLD_OLD_OLD_ACI_VERSION 4
+#define RSBAC_GEN_FD_OLD_OLD_OLD_ACI_VERSION 5
 struct rsbac_gen_fd_old_old_old_aci_t {
 	rsbac_log_array_t log_array_low;	/* file/dir based logging, */
 	rsbac_log_array_t log_array_high;	/* high and low bits */
@@ -181,6 +196,7 @@ struct rsbac_gen_fd_old_old_old_aci_t {
 	rsbac_enum_t symlink_add_mac_level;
 	rsbac_enum_t symlink_add_rc_role;
 	rsbac_enum_t linux_dac_disable;
+	rsbac_fake_root_uid_int_t fake_root_uid;
 };
 
 #if defined(CONFIG_RSBAC_MAC)
@@ -419,7 +435,7 @@ struct rsbac_res_fd_aci_t {
     }
 #endif
 
-#define RSBAC_FD_NR_ATTRIBUTES 33
+#define RSBAC_FD_NR_ATTRIBUTES 34
 #define RSBAC_FD_ATTR_LIST { \
       A_security_level, \
       A_mac_categories, \
@@ -453,7 +469,8 @@ struct rsbac_res_fd_aci_t {
       A_pax_flags, \
       A_fake_root_uid, \
       A_auid_exempt, \
-      A_daz_do_scan \
+      A_daz_do_scan, \
+      A_vset \
       }
 
 #ifdef __KERNEL__
@@ -493,6 +510,10 @@ struct rsbac_fd_list_handles_t {
 
 /* The list of devices is also a double linked list, so we define list    */
 /* items and a list head.                                                 */
+
+/* Hash size. Must be power of 2. */
+
+#define RSBAC_NR_DEVICE_LISTS 8
 
 struct rsbac_device_list_item_t {
 	kdev_t id;
@@ -702,7 +723,8 @@ struct rsbac_ipc_handles_t {
 #define RSBAC_PAX_ACI_USER_NAME   "u_pax"
 #define RSBAC_RES_ACI_USER_NAME   "u_res"
 
-#define RSBAC_GEN_USER_ACI_VERSION 1
+#define RSBAC_GEN_USER_ACI_VERSION 2
+#define RSBAC_GEN_USER_OLD_ACI_VERSION 1
 #define RSBAC_GEN_USER_ACI_KEY 1001
 struct rsbac_gen_user_aci_t {
 	rsbac_pseudo_t pseudo;
@@ -797,7 +819,8 @@ struct rsbac_mac_user_old_old_old_aci_t {
 #endif
 
 #if defined(CONFIG_RSBAC_PM)
-#define RSBAC_PM_USER_ACI_VERSION 1
+#define RSBAC_PM_USER_ACI_VERSION 2
+#define RSBAC_PM_USER_OLD_ACI_VERSION 1
 #define RSBAC_PM_USER_ACI_KEY 1001
 struct rsbac_pm_user_aci_t {
 	rsbac_pm_task_set_id_t pm_task_set;
@@ -831,18 +854,21 @@ struct rsbac_pm_user_aci_t {
 #endif
 
 #if defined(CONFIG_RSBAC_DAZ)
-#define RSBAC_DAZ_USER_ACI_VERSION 1
+#define RSBAC_DAZ_USER_ACI_VERSION 2
+#define RSBAC_DAZ_USER_OLD_ACI_VERSION 1
 #define RSBAC_DAZ_USER_ACI_KEY 1001
 #endif
 
 #if defined(CONFIG_RSBAC_FF)
-#define RSBAC_FF_USER_ACI_VERSION 1
+#define RSBAC_FF_USER_ACI_VERSION 2
+#define RSBAC_FF_USER_OLD_ACI_VERSION 1
 #define RSBAC_FF_USER_ACI_KEY 1001
 #endif
 
 #if defined(CONFIG_RSBAC_RC)
-#define RSBAC_RC_USER_ACI_VERSION 2
-#define RSBAC_RC_USER_OLD_ACI_VERSION 1
+#define RSBAC_RC_USER_ACI_VERSION 3
+#define RSBAC_RC_USER_OLD_ACI_VERSION 2
+#define RSBAC_RC_USER_OLD_OLD_ACI_VERSION 1
 #define RSBAC_RC_USER_ACI_KEY 1001
 struct rsbac_rc_user_aci_t {
 	rsbac_rc_role_id_t rc_role;
@@ -871,14 +897,16 @@ struct rsbac_rc_user_aci_t {
 #endif
 
 #if defined(CONFIG_RSBAC_AUTH)
-#define RSBAC_AUTH_USER_ACI_VERSION 1
+#define RSBAC_AUTH_USER_ACI_VERSION 2
+#define RSBAC_AUTH_USER_OLD_ACI_VERSION 1
 #define RSBAC_AUTH_USER_ACI_KEY 1001
 
 #endif				/* AUTH */
 
 #if defined(CONFIG_RSBAC_CAP)
-#define RSBAC_CAP_USER_ACI_VERSION 2
-#define RSBAC_CAP_USER_OLD_ACI_VERSION 1
+#define RSBAC_CAP_USER_ACI_VERSION 3
+#define RSBAC_CAP_USER_OLD_ACI_VERSION 2
+#define RSBAC_CAP_USER_OLD_OLD_ACI_VERSION 1
 #define RSBAC_CAP_USER_ACI_KEY 1001
 struct rsbac_cap_user_aci_t {
 	rsbac_system_role_int_t cap_role;	/* System role for CAP administration */
@@ -924,17 +952,20 @@ struct rsbac_cap_user_old_aci_t {
 #endif
 
 #if defined(CONFIG_RSBAC_JAIL)
-#define RSBAC_JAIL_USER_ACI_VERSION 1
+#define RSBAC_JAIL_USER_ACI_VERSION 2
+#define RSBAC_JAIL_USER_OLD_ACI_VERSION 1
 #define RSBAC_JAIL_USER_ACI_KEY 1001
 #endif
 
 #if defined(CONFIG_RSBAC_PAX)
-#define RSBAC_PAX_USER_ACI_VERSION 1
+#define RSBAC_PAX_USER_ACI_VERSION 2
+#define RSBAC_PAX_USER_OLD_ACI_VERSION 1
 #define RSBAC_PAX_USER_ACI_KEY 1001221
 #endif
 
 #if defined(CONFIG_RSBAC_RES)
-#define RSBAC_RES_USER_ACI_VERSION 1
+#define RSBAC_RES_USER_ACI_VERSION 2
+#define RSBAC_RES_USER_OLD_ACI_VERSION 1
 #define RSBAC_RES_USER_ACI_KEY 1002
 struct rsbac_res_user_aci_t {
 	rsbac_system_role_int_t res_role;	/* System role for RES administration */
@@ -1148,6 +1179,7 @@ struct rsbac_gen_process_aci_t {
 	rsbac_uid_t auid_exempt;
 	__u32 remote_ip;
 	rsbac_boolean_t kernel_thread;
+	rsbac_um_set_t vset;
 };
 #define DEFAULT_GEN_P_ACI \
     { \
@@ -1157,7 +1189,9 @@ struct rsbac_gen_process_aci_t {
       .auid_exempt = RSBAC_NO_USER, \
       .remote_ip = 0, \
       .kernel_thread = 0, \
+      .vset = 0, \
     }
+
 
 #if defined(CONFIG_RSBAC_MAC) || defined(CONFIG_RSBAC_MAC_MAINT)
 #define RSBAC_MAC_PROCESS_ACI_VERSION 1
@@ -1368,7 +1402,7 @@ struct rsbac_jail_process_aci_t {
     }
 #endif
 
-#define RSBAC_PROCESS_NR_ATTRIBUTES 38
+#define RSBAC_PROCESS_NR_ATTRIBUTES 39
 #define RSBAC_PROCESS_ATTR_LIST { \
       A_security_level, \
       A_min_security_level, \
@@ -1407,7 +1441,8 @@ struct rsbac_jail_process_aci_t {
       A_audit_uid, \
       A_auid_exempt, \
       A_auth_last_auth, \
-      A_remote_ip \
+      A_remote_ip, \
+      A_vset \
       }
 
 #ifdef __KERNEL__

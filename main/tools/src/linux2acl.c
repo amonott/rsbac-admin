@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -70,7 +70,7 @@ void use(void)
 int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
   {
     int res = 0;
-    char tmp1[120], tmp2[120];
+    char tmp1[120];
     enum rsbac_target_t type=T_NONE;
     char type_n[8] = "";
     struct stat buf;
@@ -750,7 +750,6 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
         printf(" %s %s\n", type_n, name);
       }
 
-do_recurse:
     if (   (type == T_DIR)
         && recurse)
       {

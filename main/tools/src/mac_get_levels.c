@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -35,7 +35,6 @@ void use(void)
 int main(int argc, char ** argv)
 {
   int res = 0;
-  int j;
   rsbac_security_level_t seclevel;
   rsbac_mac_category_vector_t categories;
   char tmp[RSBAC_MAXNAMELEN];

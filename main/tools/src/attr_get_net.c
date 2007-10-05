@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -56,7 +56,6 @@ int process(char * name, u_int request)
   {
     int res = 0;
     char tmp1[120];
-    char tmp2[256];
     union rsbac_target_id_t tid;
 
     switch(target)
@@ -104,10 +103,10 @@ int process(char * name, u_int request)
             if(request <= RSBAC_MAC_MAX_CAT)
               if(verbose)
                 printf(gettext("%s: Returned value: %u\n"),
-                       name, (value.mac_categories & RSBAC_MAC_CAT_VECTOR(request)) >> request);
+                       name, (u_int) (value.mac_categories & RSBAC_MAC_CAT_VECTOR(request)) >> request);
               else
                 printf("%u\n",
-                       (value.mac_categories & RSBAC_MAC_CAT_VECTOR(request)) >> request);
+                       (u_int) (value.mac_categories & RSBAC_MAC_CAT_VECTOR(request)) >> request);
             else
               if(verbose)
                 printf(gettext("%s: Returned value: %s\n"),
@@ -261,7 +260,7 @@ int main(int argc, char ** argv)
                     error_exit(-ENOMEM);
                   count = rsbac_net_list_all_netdev(ta_number, netdev_array, count);
                   if(verbose)
-                    printf("%u entries:\n", count);
+                    printf("%li entries:\n", count);
                   for(i = 0; i< count ; i++)
                     printf("%s\n", netdev_array[i]);
                   free(netdev_array);

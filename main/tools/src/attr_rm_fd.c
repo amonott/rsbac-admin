@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -61,7 +61,6 @@ int process(char * name)
           fprintf(stderr, gettext("%s: error: %s\n"), name, tmp1);
       }
 
-do_recurse:
     if(   !lstat(name,&buf)
        && S_ISDIR(buf.st_mode)
        && recurse)

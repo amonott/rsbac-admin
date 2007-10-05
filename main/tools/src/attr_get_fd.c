@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 06/Nov/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -15,6 +15,7 @@
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
+#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -123,6 +124,11 @@ int process(char * name)
             pax_print_flags(tmp1,value.pax_flags);
             printf(gettext("%s: Returned value: %s\n"),
                    name, tmp1);
+            break;
+          case A_auid_exempt:
+          case A_vset:
+            printf("%s: Returned value: %u\n",
+                   name, value.u_dummy);
             break;
           default:
             printf(gettext("%s: Returned value: %i\n"),

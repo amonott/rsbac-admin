@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 01/Sep/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <string.h>
@@ -14,6 +14,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <time.h>
+#include <sys/mman.h>
 #include <rsbac/types.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
@@ -31,6 +32,7 @@ rsbac_list_ta_number_t ta_number = 0;
 const char   add_prog[] = "rsbac_useradd";
 const char   mod_prog[] = "rsbac_usermod";
 
+rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
 #define ROOM 20
 
@@ -39,14 +41,15 @@ void use(void)
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] username\n"), progname);
       printf(gettext(" -v = verbose, -a = list all users\n"));
-      printf(gettext(" -l = short list all groups, -b = backup mode\n"));
+      printf(gettext(" -l = short list all users, -b = backup mode\n"));
       printf(gettext(" -p = also show encrypted password\n"));
       printf(gettext(" -D = print dates as yyyymmdd, not day number\n"));
       printf(gettext(" -u = list calling user\n"));
+      printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
-void pass_print(__u8 * pass, u_int len)
+void pass_print(char * pass, u_int len)
   {
     u_int i;
 
@@ -68,25 +71,40 @@ int process(rsbac_uid_t user)
           strcpy(username, data.string);
           if(backup)
             {
-              printf("%s -u %u %s\n", add_prog, user, username);
+              if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
+                printf("%s -S %u -u %u %s\n",
+                       add_prog, RSBAC_UID_SET(user), RSBAC_UID_NUM(user), username);
+              else
+                printf("%s -u %u %s\n", add_prog, RSBAC_UID_NUM(user), username);
             }
           else
             {
               printf("\n");
-              printf("Uid: %u\n", user);
+              if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
+                printf("Virtual Set: %u\n", RSBAC_UID_SET(user));
+              printf("Uid: %u\n", RSBAC_UID_NUM(user));
               printf("Name: %s\n", data.string);
             }
         }
       else
         {
-          fprintf(stderr, gettext("%s: Unknown user %u\n"), progname, user);
+          if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
+            fprintf(stderr, gettext("%s: Unknown user %u/%u\n"),
+                    progname, RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+          else
+            fprintf(stderr, gettext("%s: Unknown user %u\n"),
+                    progname, RSBAC_UID_NUM(user));
           exit(1);
         }
       res = rsbac_um_get_user_item(ta_number, user, UM_fullname, &data);
       if(!res)
         {
-          if(backup)
-            printf("%s -c \"%s\"", mod_prog, data.string);
+          if(backup) {
+            if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
+              printf("%s -S %u -c \"%s\"", mod_prog, RSBAC_UID_SET(user), data.string);
+            else
+              printf("%s -c \"%s\"", mod_prog, data.string);
+          }
           else
             printf("Fullname: %s\n", data.string);
         }
@@ -110,7 +128,7 @@ int process(rsbac_uid_t user)
         {
           res = mlock(&data, RSBAC_UM_PASS_LEN);
 	  if (res) {
-		  fprintf(stderr, gettext("Unable to lock password into physical memory!\n"));
+		  fprintf(stderr, gettext("Unable to lock password into physical memory, continue anyway!\n"));
 	  }
 	  res = rsbac_um_get_user_item(ta_number, user, UM_pass, &data);
           if(!res)
@@ -139,7 +157,7 @@ int process(rsbac_uid_t user)
             printf("Group: %u\n", data.group);
         }
       {
-        rsbac_gid_t * group_array = NULL;
+        rsbac_gid_num_t * group_array = NULL;
         int group_num = 0;
         int i;
 
@@ -263,7 +281,7 @@ int process(rsbac_uid_t user)
           if(backup)
             {
               if(data.ttl)
-                printf(" -T %u", data.ttl + time(NULL));
+                printf(" -T %lu", data.ttl + time(NULL));
             }
           else
             printf("Account TTL: %u\n", data.ttl);
@@ -279,8 +297,6 @@ int process(rsbac_uid_t user)
 int main(int argc, char ** argv)
 {
   int res = 0;
-  rsbac_uid_t user = RSBAC_NO_USER;
-  int err;
   int i;
   int list = 0;
 
@@ -322,7 +338,7 @@ int main(int argc, char ** argv)
                 break;
 
               case 'u':
-                process(getuid());
+                process(RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP,getuid()));
                 exit(0);
 
               case 'l':
@@ -334,7 +350,7 @@ int main(int argc, char ** argv)
                   int user_num = 0;
                   int i;
 
-                  user_num = rsbac_um_get_user_list(ta_number, NULL, 0);
+                  user_num = rsbac_um_get_user_list(ta_number, vset, NULL, 0);
                   error_exit(user_num);
                   user_num += ROOM;
                   user_array = malloc(user_num * sizeof(*user_array));
@@ -342,7 +358,7 @@ int main(int argc, char ** argv)
 	            {
                       error_exit(-RSBAC_ENOMEM);
 	            }
-                  user_num = rsbac_um_get_user_list(ta_number, user_array, user_num);
+                  user_num = rsbac_um_get_user_list(ta_number, vset, user_array, user_num);
                   error_exit(user_num);
                   if(user_num > 0)
                     {
@@ -356,7 +372,7 @@ int main(int argc, char ** argv)
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res)
                                 printf("%u %s\n",
-                                       user_array[i], data.string);
+                                       RSBAC_UID_NUM(user_array[i]), data.string);
                             }
                         }
                       else
@@ -379,6 +395,19 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'S':
+                if(argc > 2)
+                  {
+                    vset = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
 
               default:
                 fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);
@@ -394,14 +423,29 @@ int main(int argc, char ** argv)
     {
       for(i=1; i<argc; i++)
         {
+          rsbac_uid_t user = RSBAC_GEN_UID(vset, RSBAC_NO_USER);
           if(rsbac_um_get_uid(ta_number, argv[i], &user))
             {
-              user = strtoul(argv[i],0,0);
-              if(!user && strcmp(argv[i],"0"))
+              char * tmp_name = argv[i];
+              char * p = tmp_name;
+              rsbac_um_set_t tmp_vset = vset;
+
+              while (*p && (*p != '/'))
+                p++;
+              if (*p) {
+                    *p = 0;
+                    tmp_vset = strtoul(tmp_name, NULL, 0);
+                    *p = '/';
+                    p++;
+                    tmp_name = p;
+              }
+              user = strtoul(tmp_name, NULL, 0);
+              if(!user && strcmp(tmp_name,"0"))
                 {
                   fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, argv[i]);
-                  continue;
+                  return 1;
                 }
+              user = RSBAC_GEN_UID(tmp_vset, user);
             }
           process(user);
         }

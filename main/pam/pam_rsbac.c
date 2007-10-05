@@ -463,7 +463,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
 {
     int retval;
     const char *user=NULL;
-    rsbac_uid_t uid;
+    rsbac_uid_t uid = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
     char * p_old;
     char * p_new;
     unsigned int ctrl = 0;
@@ -625,7 +625,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
       }
     else
       {
-        uid = getuid();
+        uid = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, getuid());
         retval = rsbac_um_set_pass(uid, p_old, p_new);
       }
     

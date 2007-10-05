@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -35,10 +35,9 @@ int main(int argc, char ** argv)
 {
   int res = 0;
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN];
-  char *key = (void *) 0;
   int i;
   int id;
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   union rsbac_attribute_value_t value;
   enum rsbac_target_t target;
   union rsbac_target_id_t tid;
@@ -171,8 +170,12 @@ int main(int argc, char ** argv)
                   fprintf(stderr, gettext("Invalid user %s!\n\n"), argv[i+2]);
                   continue;
                 }
-              printf(gettext("Processing user %s (uid %i), attribute %s (No. %i)\n"),
-                     argv[i+2], tid.user, argv[2], attr);
+              if(RSBAC_UID_SET(tid.user))
+                printf(gettext("Processing user %s (uid %u/%u), attribute %s (No. %i)\n"),
+                       argv[i+2], RSBAC_UID_SET(tid.user), RSBAC_UID_NUM(tid.user), argv[2], attr);
+              else
+                printf(gettext("Processing user %s (uid %u), attribute %s (No. %i)\n"),
+                       argv[i+2], RSBAC_UID_NUM(tid.user), argv[2], attr);
             }
 
           res = rsbac_get_attr(ta_number, module, target, &tid, attr, &value, inherit);

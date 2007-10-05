@@ -1,15 +1,16 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 21/Jun/2006                        */
+/* Last modified: 20/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <termios.h>
 #include <unistd.h>
+#include <grp.h>
 #include <sys/mman.h>
 #include <string.h>
 #include <sys/socket.h>
@@ -29,7 +30,7 @@ int main(int argc, char ** argv)
 {
 	int res = 0;
 	char * progname;
-	rsbac_uid_t user = RSBAC_NO_USER;
+	rsbac_uid_t user = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
 	char hostname[RSBAC_MAXNAMELEN + 1];
 	int verbose = 0;
 	int preserve = 0;
@@ -37,7 +38,7 @@ int main(int argc, char ** argv)
 	char * pass;
 	char * username;
 	union rsbac_um_mod_data_t um_data;
-	rsbac_gid_t * group_array;
+	rsbac_gid_num_t * group_array;
 	struct termios old_term;
 	struct termios tmp_term;
 
@@ -100,14 +101,12 @@ int main(int argc, char ** argv)
 		}
 	}
 
-	rsbac_um_get_uid(0, username, &user);
-
 	pass = malloc(255);
 	if(!pass)
 		error_exit(-ENOMEM);
 	res = mlock(pass, 255);
 	if (res) {
-		fprintf(stderr, gettext("Unable to lock password into physical memory!\n"));
+		fprintf(stderr, gettext("Unable to lock password into physical memory, continue anyway!\n"));
 	}
 	printf("%s's RSBAC password: ", username);
 	if(isatty(STDIN_FILENO))
@@ -123,7 +122,7 @@ int main(int argc, char ** argv)
 	if(isatty(STDIN_FILENO))
 		tcsetattr(STDIN_FILENO, TCSAFLUSH, &old_term);
 	printf("\n");
-	if((rsbac_um_auth_uid(user, pass) != 0) || (res <= 0)) {
+	if((rsbac_um_auth_name(username, pass) != 0) || (res <=0)) {
 		memset(pass, 0, 255);
 		munlock(pass, 255);
 		fprintf(stderr, gettext("Login incorrect\n"));
@@ -131,6 +130,9 @@ int main(int argc, char ** argv)
 	}
 	memset(pass, 0, 255);
 	munlock(pass, 255);
+	res = rsbac_um_get_uid(0, username, &user);
+//	printf("Uid: %u/%u\n", RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+	error_exit(res);
 	res = rsbac_um_get_user_item(0, user, UM_group, &um_data);
 	error_exit(res);
 	res = setgid(um_data.group);
@@ -151,10 +153,13 @@ int main(int argc, char ** argv)
 	}
 	res = rsbac_um_get_user_item(0, user, UM_homedir, &um_data);
 	error_exit(res);
-	res = setuid(user);
+	res = setuid(RSBAC_UID_NUM(user));
 	error_exit(res);
 	res = chdir(um_data.string);
-	show_error(res);
+	if(res) {
+		fprintf(stderr, "Could not chdir to home dir %s: ", um_data.string);
+		show_error(res);
+	}
 	res = rsbac_um_get_user_item(0, user, UM_shell, &um_data);
 	error_exit(res);
 	{

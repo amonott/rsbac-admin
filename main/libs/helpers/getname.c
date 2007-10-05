@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2006:           */
+/* Author and (c) 1999-2007:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 30/Oct/2006          */
+/* Last modified: 17/Sep/2007          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -189,6 +189,7 @@ static rsbac_switch_target_int_t attr_mod_list[A_none + 1] = {
 	SW_GEN,			/* remote_ip */
 	SW_CAP,                 /* cap_ld_env */
 	SW_DAZ,                 /* daz_do_scan */
+	SW_GEN,			/* vset */
 #ifdef __KERNEL__
 	/* adf-request helpers */
 	SW_NONE,		/* group */
@@ -327,6 +328,7 @@ static char attribute_list[A_none + 1][23] = {
 	"remote_ip",
 	"cap_ld_env",
 	"daz_do_scan",
+	"vset",
 #ifdef __KERNEL__
 	/* adf-request helpers */
 	"owner",
@@ -583,7 +585,8 @@ static char attribute_param_list[A_none + 1][194] = {
 	"-3 = unset, uid otherwise", /* auth_last_auth */
 	"32 Bit value in network byte order", /* remote_ip */
 	"0 = disallow executing of program file with LD_ variables set,\n\t1 = do not care (default)", /* cap_ld_env */
-	"0 = never, 1 = registered, 2 = always, 3 = inherit",
+	"0 = never, 1 = registered, 2 = always, 3 = inherit", /* daz_do_scan */
+	"non-negative virtual set number, 0 = default main set",
 	"INVALID!"
 };
 #endif
@@ -806,9 +809,20 @@ char *get_attribute_value_name(char *attr_val_name,
 			break;
 		case A_auth_add_f_cap:
 		case A_auth_remove_f_cap:
+#ifdef CONFIG_RSBAC_UM_VIRTUAL
+			if(   RSBAC_UID_SET(attr_val_p->auth_cap_range.first)
+			   || RSBAC_UID_SET(attr_val_p->auth_cap_range.last)
+			  )
+			  sprintf(attr_val_name, "%u/%u:%u/%u",
+				RSBAC_UID_SET(attr_val_p->auth_cap_range.first),
+				RSBAC_UID_NUM(attr_val_p->auth_cap_range.first),
+				RSBAC_UID_SET(attr_val_p->auth_cap_range.last),
+				RSBAC_UID_NUM(attr_val_p->auth_cap_range.last));
+			else
+#endif
 			sprintf(attr_val_name, "%u:%u",
-				attr_val_p->auth_cap_range.first,
-				attr_val_p->auth_cap_range.last);
+				RSBAC_UID_NUM(attr_val_p->auth_cap_range.first),
+				RSBAC_UID_NUM(attr_val_p->auth_cap_range.last));
 			break;
 		case A_switch_target:
 			get_switch_target_name(attr_val_name,
@@ -835,8 +849,15 @@ char *get_attribute_value_name(char *attr_val_name,
 		case A_auth_start_uid:
 		case A_auth_start_euid:
 #endif
+#ifdef CONFIG_RSBAC_UM_VIRTUAL
+			if(RSBAC_UID_SET(attr_val_p->auth_last_auth))
+			  sprintf(attr_val_name, "%u/%u",
+				RSBAC_UID_SET(attr_val_p->auth_last_auth),
+				RSBAC_UID_NUM(attr_val_p->auth_last_auth));
+			else
+#endif
 			sprintf(attr_val_name, "%u",
-				attr_val_p->auth_last_auth);
+				RSBAC_UID_NUM(attr_val_p->auth_last_auth));
 			break;
 #endif
 #ifdef CONFIG_RSBAC_AUTH_GROUP
@@ -844,8 +865,15 @@ char *get_attribute_value_name(char *attr_val_name,
 #ifdef CONFIG_RSBAC_AUTH_DAC_GROUP
 		case A_auth_start_egid:
 #endif
+#ifdef CONFIG_RSBAC_UM_VIRTUAL
+			if(RSBAC_GID_SET(attr_val_p->auth_last_auth))
+			  sprintf(attr_val_name, "%u/%u",
+				RSBAC_GID_SET(attr_val_p->auth_last_auth),
+				RSBAC_GID_NUM(attr_val_p->auth_last_auth));
+			else
+#endif
 			sprintf(attr_val_name, "%u",
-				attr_val_p->auth_start_gid);
+				RSBAC_GID_NUM(attr_val_p->auth_start_gid));
 			break;
 #endif
 		default:
@@ -1336,8 +1364,16 @@ char *get_target_name(char *target_type_name,
 		break;
 	case T_USER:
 		strcpy(target_type_name, "USER");
-		if (target_id_name)
-			sprintf(target_id_name, "%u", tid.user);
+		if (target_id_name) {
+#ifdef CONFIG_RSBAC_UM_VIRTUAL
+			if(RSBAC_UID_SET(tid.user))
+			  sprintf(target_id_name, "%u/%u",
+				RSBAC_UID_SET(tid.user),
+				RSBAC_UID_NUM(tid.user));
+			else
+#endif
+			sprintf(target_id_name, "%u", RSBAC_UID_NUM(tid.user));
+		}
 		break;
 	case T_PROCESS:
 		strcpy(target_type_name, "PROCESS");
@@ -1346,8 +1382,16 @@ char *get_target_name(char *target_type_name,
 		break;
 	case T_GROUP:
 		strcpy(target_type_name, "GROUP");
-		if (target_id_name)
-			sprintf(target_id_name, "%u", tid.group);
+		if (target_id_name) {
+#ifdef CONFIG_RSBAC_UM_VIRTUAL
+			if(RSBAC_GID_SET(tid.group))
+			  sprintf(target_id_name, "%u/%u",
+				RSBAC_GID_SET(tid.group),
+				RSBAC_GID_NUM(tid.group));
+			else
+#endif
+			sprintf(target_id_name, "%u", RSBAC_GID_NUM(tid.group));
+		}
 		break;
 	case T_NETDEV:
 		strcpy(target_type_name, "NETDEV");

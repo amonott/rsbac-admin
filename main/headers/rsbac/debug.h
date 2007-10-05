@@ -1,9 +1,9 @@
 /******************************* */
 /* Rule Set Based Access Control */
-/* Author and (c) 1999-2006:     */
+/* Author and (c) 1999-2007:     */
 /*   Amon Ott <ao@rsbac.org>     */
 /* debug definitions             */
-/* Last modified: 19/Jun/2006    */
+/* Last modified: 11/Apr/2007    */
 /******************************* */
 
 #ifndef __RSBAC_DEBUG_H
@@ -11,6 +11,24 @@
 
 #include <linux/init.h>
 //#include <rsbac/types.h>
+
+#define set_rsbac_softmode 1
+#define set_rsbac_softmode_once 2
+#define set_rsbac_softmode_never 4
+#define set_rsbac_freeze 8
+#define set_rsbac_um_no_excl 16
+#define set_rsbac_auth_learn 32
+#define set_rsbac_acl_learn_fd 64
+#define set_rsbac_cap_log_missing 128
+#define set_rsbac_jail_log_missing 256
+#define set_rsbac_dac_disable 512
+#define set_rsbac_no_delay_init 1024
+#define set_rsbac_no_defaults 2048
+#define set_rsbac_nosyslog 4096
+#define set_rsbac_cap_process_hiding 8192
+
+extern unsigned long int rsbac_flags;
+extern void rsbac_flags_set(unsigned long int);
 
 extern int rsbac_debug_no_write;
 
@@ -64,6 +82,15 @@ extern int  rsbac_ind_softmode[SW_NONE];
 extern int rsbac_freeze;
 #endif
 
+#ifdef CONFIG_RSBAC_FD_CACHE
+extern rsbac_time_t rsbac_fd_cache_ttl;
+extern u_int rsbac_fd_cache_disable;
+#endif
+
+#if defined(CONFIG_RSBAC_AUTO_WRITE) && (CONFIG_RSBAC_AUTO_WRITE > 0)
+extern rsbac_time_t rsbac_list_check_interval;
+#endif
+
 #if defined(CONFIG_RSBAC_CAP_PROC_HIDE)
 extern int rsbac_cap_process_hiding;
 #endif
@@ -105,6 +132,20 @@ extern int rsbac_printk(const char *, ...);
 #else
 #define rsbac_pr_debug(type, fmt, arg...) do { } while (0)
 #endif
+
+#define rsbac_pr_get_error(attr) \
+	do { rsbac_ds_get_error (__FUNCTION__, attr); \
+	} while (0)
+#define rsbac_pr_set_error(attr) \
+	do { rsbac_ds_set_error (__FUNCTION__, attr); \
+	} while (0)
+
+#define rsbac_rc_pr_get_error(item) \
+	do { rsbac_rc_ds_get_error (__FUNCTION__, item); \
+	} while (0)
+#define rsbac_rc_pr_set_error(item) \
+	do { rsbac_rc_ds_set_error (__FUNCTION__, item); \
+	} while (0)
 
 #define RSBAC_LOG_MAXLINE 2040
 

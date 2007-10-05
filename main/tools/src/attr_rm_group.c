@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 14/Jul/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -88,8 +88,12 @@ int main(int argc, char ** argv)
               fprintf(stderr, gettext("Invalid Group %s!\n\n"), argv[i]);
               continue;
             }
-          printf(gettext("Processing group %s (gid %i)\n"),
-                 argv[i], tid.group);
+          if (RSBAC_GID_SET(tid.group))
+            printf(gettext("Processing group %s (gid %u/%u)\n"),
+                 argv[i], RSBAC_GID_SET(tid.group), RSBAC_GID_NUM(tid.group));
+          else
+            printf(gettext("Processing group %s (gid %u)\n"),
+                 argv[i], RSBAC_GID_NUM(tid.group));
 
           res = rsbac_remove_target(ta_number, T_GROUP, &tid);
           show_error(res);

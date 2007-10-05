@@ -1,15 +1,16 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <time.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
@@ -23,6 +24,7 @@
 
 char * progname;
 char password[RSBAC_MAXNAMELEN] = "";
+rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
 void use(void)
     {
@@ -35,6 +37,7 @@ void use(void)
       printf(gettext(" -t = set relative time-to-live in secs (role/type comp, admin, assign only)\n"));
       printf(gettext(" -T = set absolute time-to-live in secs (role/type comp, admin, assign only)\n"));
       printf(gettext(" -D = set relative time-to-live in days (role/type comp, admin, assign only)\n"));
+      printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
@@ -80,8 +83,7 @@ void mod_show_error(int res, char * item)
 int main(int argc, char ** argv)
 {
   int res = 0;
-  struct rsbac_um_group_entry_t entry = DEFAULT_UM_G_ENTRY;
-  rsbac_gid_t group = RSBAC_NO_GROUP;
+  rsbac_gid_t group;
   int verbose = 0;
   int err;
   union rsbac_um_mod_data_t data;
@@ -92,6 +94,7 @@ int main(int argc, char ** argv)
   int do_ttl = 0;
   rsbac_time_t ttl = 0;
   rsbac_list_ta_number_t ta_number = 0;
+  int i;
 
   locale_init();
 
@@ -211,6 +214,20 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'S':
+                if(argc > 2)
+                  {
+                    vset = strtoul(argv[2], 0, 10);
+                    group = RSBAC_GEN_GID(vset, group);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
 
               default:
                 fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);
@@ -224,55 +241,74 @@ int main(int argc, char ** argv)
 
   if (argc > 1)
     {
-      if(rsbac_um_get_gid(ta_number, argv[1], &group))
+      for(i=1; i< argc; i++)
         {
-          group = strtoul(argv[1],0,0);
-          if(!group && strcmp(argv[1],"0"))
+          rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
+          if(rsbac_um_get_gid(ta_number, argv[i], &group))
             {
-              fprintf(stderr, gettext("%s: Unknown group %s\n"), progname, argv[1]);
+              char * tmp_name = argv[i];
+              char * p = tmp_name;
+              rsbac_um_set_t tmp_vset = vset;
+    
+              while (*p && (*p != '/'))
+                p++;
+              if (*p) {
+                        *p = 0;
+                        tmp_vset = strtoul(tmp_name, NULL, 0);
+                        *p = '/';
+                        p++;
+                        tmp_name = p;
+              }
+              group = strtoul(tmp_name, NULL, 0);
+              if(!group && strcmp(tmp_name,"0"))
+                {
+                  fprintf(stderr, gettext("%s: Unknown group %s\n"), progname, argv[i]);
+                  return 1;
+                }
+              group = RSBAC_GEN_GID(tmp_vset, group);
+            }
+         group = RSBAC_GEN_GID(vset, RSBAC_GID_NUM(group));
+         res = rsbac_um_get_group_item(ta_number, group, UM_name, &data);
+          if(res)
+            {
+              fprintf(stderr, gettext("%s: Unknown group %s\n"), progname, argv[i]);
               exit(1);
             }
-        }
-      res = rsbac_um_get_group_item(ta_number, group, UM_name, &data);
-      if(res)
-        {
-          fprintf(stderr, gettext("%s: Unknown group %s\n"), progname, argv[1]);
-          exit(1);
-        }
-      if(do_pass)
-        {
-          if(crypt_pass)
+          if(do_pass)
             {
-              memcpy(data.string, crypt_pass, RSBAC_UM_PASS_LEN);
-              memset(crypt_pass, 0, RSBAC_UM_PASS_LEN);
-              res = rsbac_um_mod_group(ta_number, group, UM_cryptpass, &data);
-              memset(&data, 0, sizeof(data));
+              if(crypt_pass)
+                {
+                  memcpy(data.string, crypt_pass, RSBAC_UM_PASS_LEN);
+                  memset(crypt_pass, 0, RSBAC_UM_PASS_LEN);
+                  res = rsbac_um_mod_group(ta_number, group, UM_cryptpass, &data);
+                  memset(&data, 0, sizeof(data));
+                }
+              else
+              if(pass)
+                {
+                  strncpy(data.string, pass, RSBAC_MAXNAMELEN);
+                  data.string[RSBAC_MAXNAMELEN - 1] = 0;
+                  memset(pass, 0, strlen(pass));
+                  res = rsbac_um_mod_group(ta_number, group, UM_pass, &data);
+                  memset(&data, 0, sizeof(data));
+                }
+              else
+                res = rsbac_um_mod_group(ta_number, group, UM_pass, NULL);
+              mod_show_error(res, "Password");
             }
-          else
-          if(pass)
+          if(name)
             {
-              strncpy(data.string, pass, RSBAC_MAXNAMELEN);
+              strncpy(data.string, name, RSBAC_MAXNAMELEN);
               data.string[RSBAC_MAXNAMELEN - 1] = 0;
-              memset(pass, 0, strlen(pass));
-              res = rsbac_um_mod_group(ta_number, group, UM_pass, &data);
-              memset(&data, 0, sizeof(data));
+              res = rsbac_um_mod_group(ta_number, group, UM_name, &data);
+              mod_show_error(res, "Groupname");
             }
-          else
-            res = rsbac_um_mod_group(ta_number, group, UM_pass, NULL);
-          mod_show_error(res, "Password");
-        }
-      if(name)
-        {
-          strncpy(data.string, name, RSBAC_MAXNAMELEN);
-          data.string[RSBAC_MAXNAMELEN - 1] = 0;
-          res = rsbac_um_mod_group(ta_number, group, UM_name, &data);
-          mod_show_error(res, "Groupname");
-        }
-      if(do_ttl)
-        {
-          data.ttl = ttl;
-          res = rsbac_um_mod_group(ta_number, group, UM_ttl, &data);
-          mod_show_error(res, "TTL");
+          if(do_ttl)
+            {
+              data.ttl = ttl;
+              res = rsbac_um_mod_group(ta_number, group, UM_ttl, &data);
+              mod_show_error(res, "TTL");
+            }
         }
       exit(0);
     }

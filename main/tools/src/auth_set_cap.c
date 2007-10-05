@@ -1,15 +1,16 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
-#include <pwd.h>
+#include <time.h>
 #include <sys/types.h>
 #include <rsbac/types.h>
 #include <rsbac/syscalls.h>
@@ -52,7 +53,6 @@ int main(int argc, char ** argv)
   rsbac_pid_t pid=0;
   struct rsbac_auth_cap_range_t cap_range;
   enum rsbac_target_t target;
-  struct passwd * user_info_p;
   rsbac_boolean_t remove = FALSE;
   int verbose = 0;
   rsbac_version_t version=RSBAC_VERSION_NR;
@@ -225,14 +225,14 @@ int main(int argc, char ** argv)
               }
             if(cap_range.last < cap_range.first)
               {
-                fprintf(stderr, gettext("%s: Warning: first user %u after last user %u, exiting!\n\n"),
-                        progname, cap_range.first, cap_range.last);
+                fprintf(stderr, gettext("%s: Warning: first user %u/%u after last user %u/%u, exiting!\n\n"),
+                        progname, RSBAC_UID_SET(cap_range.first), RSBAC_UID_NUM(cap_range.first), RSBAC_UID_SET(cap_range.last), RSBAC_UID_NUM(cap_range.last));
                 exit(2);
               }
-            if(cap_range.last > RSBAC_AUTH_MAX_RANGE_UID)
+            if(RSBAC_UID_NUM(cap_range.last) > RSBAC_AUTH_MAX_RANGE_UID)
               {
-                fprintf(stderr, gettext("%s: Warning: last user %u is special user ID, exiting!\n\n"),
-                        progname, cap_range.first);
+                fprintf(stderr, gettext("%s: Warning: last user %u/%u uses special user ID, exiting!\n\n"),
+                        progname, RSBAC_UID_SET(cap_range.last), RSBAC_UID_NUM(cap_range.last));
                 exit(2);
               }
           }
@@ -292,17 +292,31 @@ int main(int argc, char ** argv)
         for(i=0; i<res; i++)
           if(ttllist[i])
             {
-              if(caplist[i].first != caplist[i].last)
-                printf("%u:%u(ttl:%us) ", caplist[i].first, caplist[i].last, ttllist[i]);
-              else
-                printf("%u(ttl:%us) ", caplist[i].first, ttllist[i]);
+              if(caplist[i].first != caplist[i].last) {
+                if(RSBAC_UID_SET(caplist[i].first) || RSBAC_UID_SET(caplist[i].last))
+                  printf("%u/%u:%u/%u(ttl:%us) ", RSBAC_UID_SET(caplist[i].first), RSBAC_UID_NUM(caplist[i].first), RSBAC_UID_SET(caplist[i].last), RSBAC_UID_NUM(caplist[i].last), ttllist[i]);
+                else
+                  printf("%u:%u(ttl:%us) ", RSBAC_UID_NUM(caplist[i].first), RSBAC_UID_NUM(caplist[i].last), ttllist[i]);
+              } else {
+                if(RSBAC_UID_SET(caplist[i].first))
+                  printf("%u/%u(ttl:%us) ", RSBAC_UID_SET(caplist[i].first), RSBAC_UID_NUM(caplist[i].first), ttllist[i]);
+                else
+                  printf("%u(ttl:%us) ", RSBAC_UID_NUM(caplist[i].first), ttllist[i]);
+              }
             }
           else
             {
-              if(caplist[i].first != caplist[i].last)
-                printf("%u:%u ", caplist[i].first, caplist[i].last);
-              else
-                printf("%u ", caplist[i].first);
+              if(caplist[i].first != caplist[i].last) {
+                if(RSBAC_UID_SET(caplist[i].first) || RSBAC_UID_SET(caplist[i].last))
+                  printf("%u/%u:%u/%u ", RSBAC_UID_SET(caplist[i].first), RSBAC_UID_NUM(caplist[i].first), RSBAC_UID_SET(caplist[i].last), RSBAC_UID_NUM(caplist[i].last));
+                else
+                  printf("%u:%u ", RSBAC_UID_NUM(caplist[i].first), RSBAC_UID_NUM(caplist[i].last));
+              } else {
+                if(RSBAC_UID_SET(caplist[i].first))
+                  printf("%u/%u ", RSBAC_UID_SET(caplist[i].first), RSBAC_UID_NUM(caplist[i].first));
+                else
+                  printf("%u ", RSBAC_UID_NUM(caplist[i].first));
+              }
             }
         printf("\n");
         break;

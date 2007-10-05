@@ -1,13 +1,14 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 08/Jul/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/types.h>
 #include <pwd.h>
 #include <grp.h>
@@ -39,10 +40,9 @@ int main(int argc, char ** argv)
 {
   int attr_list[RSBAC_GROUP_NR_ATTRIBUTES] = RSBAC_GROUP_ATTR_LIST;
   int res = 0;
-  u_int position;
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
   int j;
-  enum rsbac_switch_target_t module;
+  enum rsbac_switch_target_t module = SW_NONE;
   union rsbac_attribute_value_t value;
   union rsbac_target_id_t tid;
   enum rsbac_attribute_t attr;
@@ -52,7 +52,6 @@ int main(int argc, char ** argv)
   int bothr = 0;
   int printall = 0;
   int scripting = 0;
-  rsbac_boolean_t use_ori = FALSE;
   rsbac_list_ta_number_t ta_number = 0;
 
   progname = argv[0];
@@ -144,7 +143,10 @@ int main(int argc, char ** argv)
                                 progname, argv[2]);
                         exit(1);
                       }
-                    printf("%u\n", gid);
+                    if (RSBAC_GID_SET(gid))
+                      printf("%u/%u\n", RSBAC_GID_SET(gid), RSBAC_GID_NUM(gid));
+                    else
+                      printf("%u\n", RSBAC_GID_NUM(gid));
                     exit(0);
                   }
                 else
@@ -217,7 +219,10 @@ int main(int argc, char ** argv)
           }
         if(!strcmp("group_nr",argv[2]))
           {
-            printf("%i\n", tid.group);
+            if (RSBAC_GID_SET(tid.group))
+              printf("%u/%u\n", RSBAC_GID_SET(tid.group), RSBAC_GID_NUM(tid.group));
+            else
+              printf("%u\n", RSBAC_GID_NUM(tid.group));
             exit(0);
           }
         if(!strcmp("group_name",argv[2]))

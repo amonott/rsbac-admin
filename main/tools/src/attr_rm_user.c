@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -88,8 +88,12 @@ int main(int argc, char ** argv)
               fprintf(stderr, gettext("Invalid User %s!\n\n"), argv[i]);
               continue;
             }
-          printf(gettext("Processing user %s (uid %i)\n"),
-                 argv[i], tid.user);
+          if (RSBAC_UID_SET(tid.user))
+            printf(gettext("Processing user %s (uid %u/%u)\n"),
+                   argv[i], RSBAC_UID_SET(tid.user), RSBAC_UID_NUM(tid.user));
+          else
+            printf(gettext("Processing user %s (uid %u)\n"),
+                   argv[i], RSBAC_UID_NUM(tid.user));
 
           res = rsbac_remove_target(ta_number, T_USER, &tid);
           show_error(res);

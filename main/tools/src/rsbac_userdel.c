@@ -1,13 +1,14 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -24,6 +25,7 @@ char * progname;
 int verbose = 0;
 int delhome = 0;
 rsbac_list_ta_number_t ta_number = 0;
+rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
 void use(void)
     {
@@ -31,6 +33,7 @@ void use(void)
       printf(gettext("Use: %s [flags] user [user2 ...]\n"), progname);
       printf(gettext(" -v = verbose,\n"));
       printf(gettext(" -r = remove user's home dir\n"));
+      printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
@@ -38,26 +41,48 @@ int process(char * name)
   {
       int res = 0;
       int dh_tmp = delhome;
-      rsbac_uid_t user = RSBAC_NO_USER;
+      rsbac_uid_t user = RSBAC_GEN_UID(vset, RSBAC_NO_USER);
       union rsbac_um_mod_data_t data;
 
       if(rsbac_um_get_uid(ta_number, name, &user))
         {
-          user = strtoul(name,0,0);
+          char * p = name;
+          rsbac_um_set_t tmp_vset = vset;
+
+          while (*p && (*p != '/'))
+            p++;
+          if (*p) {
+                    *p = 0;
+                    tmp_vset = strtoul(name, NULL, 0);
+                    *p = '/';
+                    p++;
+                    name = p;
+          }
+          user = strtoul(name, NULL, 0);
           if(!user && strcmp(name,"0"))
             {
               fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, name);
               return 1;
             }
+          user = RSBAC_GEN_UID(tmp_vset, user);
         }
-      if(verbose)
-        printf("Deleting user %s, uid %u\n", name, user);
+      if(verbose) {
+        if (vset != RSBAC_UM_VIRTUAL_KEEP)
+          printf("Deleting user %s, uid %u/%u\n",
+                 name, RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+        else
+          printf("Deleting user %s, uid %u\n", name, RSBAC_UID_NUM(user));
+      }
       if(dh_tmp)
         {
           res = rsbac_um_get_user_item(ta_number, user, UM_homedir, &data);
           if(res < 0)
             {
-              fprintf(stderr, "Getting user %s homedir failed with error", name);
+              if (vset != RSBAC_UM_VIRTUAL_KEEP)
+                fprintf(stderr, "Getting user %u/%s homedir failed with error",
+                        RSBAC_UID_SET(user), name);
+              else
+                fprintf(stderr, "Getting user %s homedir failed with error", name);
               show_error(res);
               fprintf(stderr, ", homedir will not be deleted!\n");
               dh_tmp = 0;
@@ -66,7 +91,10 @@ int process(char * name)
       res = rsbac_um_remove_user(ta_number, user);
       if(res)
         {
-          fprintf(stderr, "%s: ", name);
+          if (vset != RSBAC_UM_VIRTUAL_KEEP)
+            fprintf(stderr, "%u/%s: ", RSBAC_UID_SET(user), name);
+          else
+            fprintf(stderr, "%s: ", name);
           show_error(res);
           return res;
         }
@@ -80,7 +108,11 @@ int process(char * name)
           pfile = popen(command, "w");
           if(!pfile)
             {
-              fprintf(stderr, "Removing user %s homedir %s failed with error", name, data.string);
+              if (vset != RSBAC_UM_VIRTUAL_KEEP)
+                fprintf(stderr, "Removing user %u/%s homedir %s failed with error",
+                        RSBAC_UID_SET(user), name, data.string);
+              else
+                fprintf(stderr, "Removing user %s homedir %s failed with error", name, data.string);
               show_error(res);
               fprintf(stderr, "\n");
             }
@@ -95,8 +127,6 @@ int process(char * name)
 
 int main(int argc, char ** argv)
 {
-  int res = 0;
-
   locale_init();
 
   progname = argv[0];
@@ -134,6 +164,19 @@ int main(int argc, char ** argv)
                 else
                   {
                     fprintf(stderr, gettext("%s: missing transaction number value for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
+              case 'S':
+                if(argc > 2)
+                  {
+                    vset = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
                     exit(1);
                   }
                 break;

@@ -96,7 +96,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.3.5"
+then BACKTITLE="RSBAC Administration Tools 1.4.0"
 fi
 TITLE="`whoami`@`hostname`: RSBAC Process Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC Process Administration Help"
@@ -374,6 +374,12 @@ show_help_english () {
         $RSBACPATH""attr_get_process -A pax_flags
       ;;
 
+    'Virtual UM Set:')
+        echo "Set Virtual User Management Set id of this process."
+        echo ""
+        $RSBACPATH""attr_get_process -A vset
+      ;;
+
     'IPC Attributes:')
         echo "Go to IPC attribute menu."
       ;;
@@ -467,6 +473,7 @@ get_attributes () {
            FAKERUID=`$RSBACPATH""attr_get_process $1 fake_root_uid`
            AUDITUID=`$RSBACPATH""attr_get_process $1 audit_uid`
            AUIDEXEM=`$RSBACPATH""attr_get_process $1 auid_exempt`
+           VSET=`$RSBACPATH""attr_get_process $1 vset`
          fi
   fi
 }
@@ -835,7 +842,7 @@ get_attributes $PROCESS
     echo "    $DIALOG --title \"$TITLE\" \\"
     echo '       --backtitle "$BACKTITLE" \'
     echo '       --help-button --default-item "$CHOICE" \'
-    echo '       --menu "Main Process Menu" $BL $BC `gl 44` \'
+    echo '       --menu "Main Process Menu" $BL $BC `gl 45` \'
     echo '            "Process List:" "Choose process from list" \'
     echo '            "-------------------" " " \'
     echo '            "Process:" "$PROCESS / `list_item $PROCESS`" \'
@@ -899,6 +906,7 @@ get_attributes $PROCESS
       echo '            "Fake Root UID:" "$FAKERUID / `get_vname fakeruid $FAKERUID`" \'
       echo '            "Audit UID:" "$AUDITUID" \'
       echo '            "Audit UID Exempt:" "$AUIDEXEM" \'
+      echo '            "Virtual UM Set:" "$VSET" \'
     fi
     echo '            "----------------" " " \'
     echo '            "IPC Attributes:" "Go to IPC attribute menu" \'
@@ -2090,6 +2098,34 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "Audit UID Exempt: No process specified!" 5 $BC
+        fi
+      ;;
+
+    'Virtual UM Set:')
+        if test "$PROCESS" != ""
+        then \
+           if $DIALOG --title "$TITLE" \
+                     --backtitle "$BACKTITLE" \
+                     --inputbox "Virtual UM Set: for process $PROCESS (0 for main set)" $BL $BC "$VSET" \
+              2>$TMPFILE
+          then TMP=`cat $TMPFILE`
+               if $RSBACPATH""attr_set_process $PROCESS vset $TMP &>$TMPFILE
+               then
+                 VSET=$TMP
+                 if test -n "$RSBACLOGFILE"
+                 then
+                   echo $RSBACPATH""attr_set_process $PROCESS vset $TMP >>"$RSBACLOGFILE"
+                 fi
+               else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+               fi
+          fi
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Virtual UM Set: No process specified!" 5 $BC
         fi
       ;;
 

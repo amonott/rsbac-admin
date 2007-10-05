@@ -13,6 +13,7 @@
 #include <sys/types.h>
 #include <dirent.h>
 #include <pwd.h>
+#include <time.h>
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
@@ -290,7 +291,6 @@ int main(int argc, char ** argv)
 {
   int i;
   enum  rsbac_acl_special_rights_t right;
-  struct passwd * user_info_p;
   rsbac_boolean_t rused = FALSE;
   rsbac_boolean_t wused = FALSE;
   char none_name[] = "FD";
@@ -660,27 +660,54 @@ int main(int argc, char ** argv)
           switch(call)
             {
               case ACLC_set_acl_entry:
-                printf(gettext("Set rights: %s\nfor %s %u\n"),
+                if (RSBAC_UID_SET(subj_id))
+                  printf(gettext("Set rights: %s\nfor %s %u/%u\n"),
                        u64tostracl(tmp1, rights_vector),
                        get_acl_subject_type_name(tmp2, subj_type),
-                       subj_id);
+                       RSBAC_UID_SET(subj_id),
+                       RSBAC_UID_NUM(subj_id));
+                else
+                  printf(gettext("Set rights: %s\nfor %s %u\n"),
+                       u64tostracl(tmp1, rights_vector),
+                       get_acl_subject_type_name(tmp2, subj_type),
+                       RSBAC_UID_NUM(subj_id));
                 break;
               case ACLC_add_to_acl_entry:
-                printf(gettext("Add rights: %s\nfor %s %u\n"),
+                if (RSBAC_UID_SET(subj_id))
+                  printf(gettext("Add rights: %s\nfor %s %u/%u\n"),
                        u64tostracl(tmp1, rights_vector),
                        get_acl_subject_type_name(tmp2, subj_type),
-                       subj_id);
+                       RSBAC_UID_SET(subj_id),
+                       RSBAC_UID_NUM(subj_id));
+                else
+                  printf(gettext("Add rights: %s\nfor %s %u\n"),
+                       u64tostracl(tmp1, rights_vector),
+                       get_acl_subject_type_name(tmp2, subj_type),
+                       RSBAC_UID_NUM(subj_id));
                 break;
               case ACLC_remove_from_acl_entry:
-                printf(gettext("Revoke rights: %s\nfor %s %u\n"),
+                if (RSBAC_UID_SET(subj_id))
+                  printf(gettext("Revoke rights: %s\nfor %s %u/%u\n"),
                        u64tostracl(tmp1, rights_vector),
                        get_acl_subject_type_name(tmp2, subj_type),
-                       subj_id);
+                       RSBAC_UID_SET(subj_id),
+                       RSBAC_UID_NUM(subj_id));
+                else
+                  printf(gettext("Revoke rights: %s\nfor %s %u\n"),
+                       u64tostracl(tmp1, rights_vector),
+                       get_acl_subject_type_name(tmp2, subj_type),
+                       RSBAC_UID_NUM(subj_id));
                 break;
               case ACLC_remove_acl_entry:
-                printf(gettext("Remove entry for %s %u.\n"),
+                if (RSBAC_UID_SET(subj_id))
+                  printf(gettext("Remove entry for %s %u/%u.\n"),
                        get_acl_subject_type_name(tmp2, subj_type),
-                       subj_id);
+                       RSBAC_UID_SET(subj_id),
+                       RSBAC_UID_NUM(subj_id));
+                else
+                  printf(gettext("Remove entry for %s %u.\n"),
+                       get_acl_subject_type_name(tmp2, subj_type),
+                       RSBAC_UID_NUM(subj_id));
                 break;
               default:
                 fprintf(stderr, gettext("%s: Internal error in call switch!\n"), progname);

@@ -1,14 +1,15 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <dirent.h>
@@ -77,20 +78,37 @@ int process(char * name, FILE * tfile)
             {
               rsbac_time_t now = time(NULL);
 
-              fprintf(tfile,
-                      "%s -T %u FILE add \"%s\" %u\n",
-                      set_prog,
-                      now + ttllist[i],
-                      name,
-                      userlist[i]);
+              if (RSBAC_UID_SET(userlist[i]))
+                fprintf(tfile,
+                        "%s -T %u FILE add \"%s\" %u/%u\n",
+                        set_prog,
+                        now + ttllist[i],
+                        name,
+                        RSBAC_UID_SET(userlist[i]),
+                        RSBAC_UID_NUM(userlist[i]));
+              else
+                fprintf(tfile,
+                        "%s -T %u FILE add \"%s\" %u\n",
+                        set_prog,
+                        now + ttllist[i],
+                        name,
+                        RSBAC_UID_NUM(userlist[i]));
             }
           else
             {
-              fprintf(tfile,
-                      "%s FILE add \"%s\" %u\n",
-                      set_prog,
-                      name,
-                      userlist[i]);
+              if (RSBAC_UID_SET(userlist[i]))
+                fprintf(tfile,
+                        "%s FILE add \"%s\" %u/%u\n",
+                        set_prog,
+                        name,
+                        RSBAC_UID_SET(userlist[i]),
+                        RSBAC_UID_NUM(userlist[i]));
+              else
+                fprintf(tfile,
+                        "%s FILE add \"%s\" %u\n",
+                        set_prog,
+                        name,
+                        RSBAC_UID_NUM(userlist[i]));
             }
       }
     if(   recurse

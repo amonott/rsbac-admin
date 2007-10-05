@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 01/Feb/2007        */
+/* Last modified: 21/Sep/2007        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -14,10 +14,10 @@
 #ifdef CONFIG_MODULES
 #endif
 
-#define RSBAC_VERSION "1.3.5"
+#define RSBAC_VERSION "1.4.0-pre1"
 #define RSBAC_VERSION_MAJOR 1
-#define RSBAC_VERSION_MID 3
-#define RSBAC_VERSION_MINOR 5
+#define RSBAC_VERSION_MID 4
+#define RSBAC_VERSION_MINOR 0
 #define RSBAC_VERSION_NR \
  ((RSBAC_VERSION_MAJOR << 16) | (RSBAC_VERSION_MID << 8) | RSBAC_VERSION_MINOR)
 #define RSBAC_VERSION_MAKE_NR(x,y,z) \
@@ -31,12 +31,25 @@
 #endif
 
 typedef __u32 rsbac_version_t;
-typedef __u32 rsbac_uid_t;                   /* Same as user in Linux kernel */
-typedef __u32 rsbac_gid_t;                   /* Same as group in Linux kernel */
-typedef __u16 rsbac_old_uid_t;               /* Same as user in Linux kernel */
-typedef __u16 rsbac_old_gid_t;               /* Same as group in Linux kernel */
-typedef __u32 rsbac_time_t;                  /* Same as time_t in Linux kernel */
-typedef __u32 rsbac_cap_vector_t;            /* Same as kernel_cap_t in Linux kernel */
+typedef __u64 rsbac_uid_t;           /* High 32 Bit virtual set, low uid */
+typedef __u64 rsbac_gid_t;           /* High 32 Bit virtual set, low gid */
+typedef __u32 rsbac_old_uid_t;       /* Same as user in Linux kernel */
+typedef __u32 rsbac_uid_num_t;       /* Same as user in Linux kernel */
+typedef __u32 rsbac_old_gid_t;       /* Same as group in Linux kernel */
+typedef __u32 rsbac_gid_num_t;       /* Same as user in Linux kernel */
+typedef __u32 rsbac_um_set_t;
+typedef __u32 rsbac_time_t;          /* Same as time_t in Linux kernel */
+typedef __u32 rsbac_cap_vector_t;    /* Same as kernel_cap_t in Linux kernel */
+
+#define RSBAC_UID_SET(x) ((rsbac_um_set_t) (x >> 32))
+#define RSBAC_UID_NUM(x) ((rsbac_uid_num_t) (x & (rsbac_uid_num_t) -1))
+#define RSBAC_GEN_UID(x,y) ((rsbac_uid_t) x << 32 | RSBAC_UID_NUM(y))
+#define RSBAC_GID_SET(x) ((rsbac_um_set_t) (x >> 32))
+#define RSBAC_GID_NUM(x) ((rsbac_gid_num_t) (x & (rsbac_gid_num_t) -1))
+#define RSBAC_GEN_GID(x,y) ((rsbac_gid_t) x << 32 | RSBAC_GID_NUM(y))
+#define RSBAC_UM_VIRTUAL_KEEP ((rsbac_um_set_t) -1)
+#define RSBAC_UM_VIRTUAL_ALL ((rsbac_um_set_t) -2)
+#define RSBAC_UM_VIRTUAL_MAX ((rsbac_um_set_t) -10)
 
 typedef __u32 rsbac_list_ta_number_t;
 
@@ -116,10 +129,10 @@ static inline void rsbac_get_current_nanotime(struct rsbac_nanotime_t * nanotime
 
 #define RSBAC_OLD_NO_USER 65533
 #define RSBAC_OLD_ALL_USERS 65532
-#define RSBAC_NO_USER ((rsbac_uid_t) -3)
-#define RSBAC_ALL_USERS ((rsbac_uid_t) -4)
-#define RSBAC_NO_GROUP ((rsbac_gid_t) -3)
-#define RSBAC_ALL_GROUPS ((rsbac_gid_t) -4)
+#define RSBAC_NO_USER ((rsbac_uid_num_t) -3)
+#define RSBAC_ALL_USERS ((rsbac_uid_num_t) -4)
+#define RSBAC_NO_GROUP ((rsbac_gid_num_t) -3)
+#define RSBAC_ALL_GROUPS ((rsbac_gid_num_t) -4)
 
 #ifndef FALSE
 #define FALSE 0
@@ -372,18 +385,22 @@ typedef __u16 rsbac_ff_flags_t;
 /**** AUTH ****/
 /* special cap value, replaced by process owner at execute time */
 #define RSBAC_AUTH_MAX_MAXNUM 1000000
-#define RSBAC_AUTH_OLD_OWNER_F_CAP (rsbac_old_uid_t) -3
-#define RSBAC_AUTH_OWNER_F_CAP ((rsbac_uid_t) -3)
-#define RSBAC_AUTH_DAC_OWNER_F_CAP ((rsbac_uid_t) -4)
-#define RSBAC_AUTH_MAX_RANGE_UID ((rsbac_uid_t) -10)
-#define RSBAC_AUTH_GROUP_F_CAP ((rsbac_gid_t) -3)
-#define RSBAC_AUTH_DAC_GROUP_F_CAP ((rsbac_gid_t) -4)
-#define RSBAC_AUTH_MAX_RANGE_GID ((rsbac_gid_t) -10)
+#define RSBAC_AUTH_OWNER_F_CAP ((rsbac_uid_num_t) -3)
+#define RSBAC_AUTH_DAC_OWNER_F_CAP ((rsbac_uid_num_t) -4)
+#define RSBAC_AUTH_MAX_RANGE_UID ((rsbac_uid_num_t) -10)
+#define RSBAC_AUTH_GROUP_F_CAP ((rsbac_uid_num_t) -3)
+#define RSBAC_AUTH_DAC_GROUP_F_CAP ((rsbac_uid_num_t) -4)
+#define RSBAC_AUTH_MAX_RANGE_GID ((rsbac_uid_num_t) -10)
 typedef struct rsbac_fs_file_t rsbac_auth_file_t;
 struct rsbac_auth_cap_range_t
   {
     rsbac_uid_t first;
     rsbac_uid_t last;
+  };
+struct rsbac_auth_old_cap_range_t
+  {
+    rsbac_old_uid_t first;
+    rsbac_old_uid_t last;
   };
 enum    rsbac_auth_cap_type_t {ACT_real, ACT_eff, ACT_fs, 
                                ACT_group_real, ACT_group_eff, ACT_group_fs,
@@ -624,7 +641,7 @@ struct rsbac_create_data_t
   };
 #endif
 
-enum   rsbac_attribute_t
+enum rsbac_attribute_t
   {
     A_pseudo,
     A_security_level,
@@ -724,6 +741,7 @@ enum   rsbac_attribute_t
     A_remote_ip,
     A_cap_ld_env,
     A_daz_do_scan,
+    A_vset,
 #ifdef __KERNEL__
     /* adf-request helpers */
     A_owner,
@@ -764,13 +782,14 @@ enum   rsbac_attribute_t
 #endif
     A_none};
 
-union  rsbac_attribute_value_t
+union rsbac_attribute_value_t
   {
          rsbac_uid_t                 owner;           /* process owner */
          rsbac_pseudo_t              pseudo;
+         rsbac_system_role_int_t     system_role;
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_MAC)
          rsbac_security_level_t      security_level;
          rsbac_mac_category_vector_t mac_categories;
-         rsbac_system_role_int_t     system_role;
          rsbac_security_level_t      current_sec_level;
          rsbac_security_level_t      min_write_open;
          rsbac_security_level_t      max_read_open;
@@ -780,6 +799,8 @@ union  rsbac_attribute_value_t
          rsbac_mac_auto_int_t        mac_auto;
          rsbac_boolean_t             mac_check;
          rsbac_boolean_t             mac_prop_trusted;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_PM)
          rsbac_pm_role_int_t         pm_role;
          rsbac_pm_process_type_int_t pm_process_type;
          rsbac_pm_task_id_t          pm_current_task;
@@ -789,33 +810,55 @@ union  rsbac_attribute_value_t
          rsbac_pm_program_type_int_t pm_program_type;
          rsbac_pm_tp_id_t            pm_tp;
          rsbac_pm_task_set_id_t      pm_task_set;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_DAZ)
          rsbac_daz_scanned_t         daz_scanned;
          rsbac_daz_scanner_t         daz_scanner;
+         rsbac_daz_do_scan_t         daz_do_scan;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_FF)
          rsbac_ff_flags_t            ff_flags;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_RC)
          rsbac_rc_type_id_t          rc_type;
          rsbac_rc_type_id_t          rc_type_fd;
          rsbac_rc_role_id_t          rc_force_role;
          rsbac_rc_role_id_t          rc_initial_role;
          rsbac_rc_role_id_t          rc_role;
          rsbac_rc_role_id_t          rc_def_role;
+         rsbac_rc_type_id_t          rc_select_type;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_AUTH)
          rsbac_auth_may_setuid_int_t auth_may_setuid;
          rsbac_boolean_t             auth_may_set_cap;
          rsbac_pid_t                 auth_p_capset;
          rsbac_inode_nr_t            auth_f_capset;
          rsbac_boolean_t             auth_learn;
+         rsbac_uid_t                 auth_last_auth;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_CAP)
          rsbac_cap_vector_t          min_caps;
          rsbac_cap_vector_t          max_caps;
          rsbac_cap_vector_t          max_caps_user;
          rsbac_cap_vector_t          max_caps_program;
+         rsbac_cap_process_hiding_int_t cap_process_hiding;
+         rsbac_cap_ld_env_int_t      cap_ld_env;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_JAIL)
          rsbac_jail_id_t             jail_id;
          rsbac_jail_id_t             jail_parent;
          rsbac_jail_ip_t             jail_ip;
          rsbac_jail_flags_t          jail_flags;
-         rsbac_cap_vector_t          jail_max_caps;
          rsbac_jail_scd_vector_t     jail_scd_get;
          rsbac_jail_scd_vector_t     jail_scd_modify;
+         rsbac_cap_vector_t          jail_max_caps;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_PAX)
          rsbac_pax_flags_t           pax_flags;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_RES)
          rsbac_res_array_t           res_array;
+#endif
          rsbac_log_array_t           log_array_low;
          rsbac_log_array_t           log_array_high;
          rsbac_request_vector_t      log_program_based;
@@ -826,17 +869,13 @@ union  rsbac_attribute_value_t
          rsbac_boolean_t             symlink_add_rc_role;
          rsbac_linux_dac_disable_int_t linux_dac_disable;
 //         rsbac_net_temp_id_t         net_temp;
-         rsbac_cap_process_hiding_int_t    cap_process_hiding;
          rsbac_fake_root_uid_int_t   fake_root_uid;
          rsbac_uid_t                 audit_uid;
          rsbac_uid_t                 auid_exempt;
-         rsbac_uid_t                 auth_last_auth;
          __u32                       remote_ip;
-         rsbac_cap_ld_env_int_t      cap_ld_env;
-         rsbac_rc_type_id_t          rc_select_type;
-         rsbac_daz_do_scan_t         daz_do_scan;
+         rsbac_um_set_t             vset;
 #ifdef __KERNEL__
-         rsbac_gid_t                 group;        /* process/fd group */
+         rsbac_gid_num_t             group;        /* process/fd group */
     struct sockaddr                * sockaddr_p; /* socket address */
          long                        signal;        /* signal for kill */
          int                         mode;    /* mode for create/mount */
@@ -879,6 +918,67 @@ union  rsbac_attribute_value_t
          u_long                      u_long_dummy;
        };
 
+/* List all values possibly used in FD Cache to find data size */
+
+#ifdef CONFIG_RSBAC_FD_CACHE
+union rsbac_attribute_value_cache_t
+  {
+         rsbac_uid_t                 owner;           /* process owner */
+         rsbac_pseudo_t              pseudo;
+         rsbac_system_role_int_t     system_role;
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_MAC)
+         rsbac_security_level_t      security_level;
+         rsbac_mac_category_vector_t mac_categories;
+         rsbac_security_level_t      current_sec_level;
+         rsbac_security_level_t      min_write_open;
+         rsbac_security_level_t      max_read_open;
+         rsbac_mac_user_flags_t      mac_user_flags;
+         rsbac_mac_process_flags_t   mac_process_flags;
+         rsbac_mac_file_flags_t      mac_file_flags;
+         rsbac_mac_auto_int_t        mac_auto;
+         rsbac_boolean_t             mac_check;
+         rsbac_boolean_t             mac_prop_trusted;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_DAZ)
+         rsbac_daz_scanned_t         daz_scanned;
+         rsbac_daz_scanner_t         daz_scanner;
+         rsbac_daz_do_scan_t         daz_do_scan;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_FF)
+         rsbac_ff_flags_t            ff_flags;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_RC)
+         rsbac_rc_type_id_t          rc_type;
+         rsbac_rc_type_id_t          rc_type_fd;
+         rsbac_rc_role_id_t          rc_force_role;
+         rsbac_rc_role_id_t          rc_initial_role;
+         rsbac_rc_role_id_t          rc_role;
+         rsbac_rc_role_id_t          rc_def_role;
+         rsbac_rc_type_id_t          rc_select_type;
+#endif
+         rsbac_log_array_t           log_array_low;
+         rsbac_log_array_t           log_array_high;
+         rsbac_request_vector_t      log_program_based;
+         rsbac_request_vector_t      log_user_based;
+         rsbac_enum_t                symlink_add_remote_ip;
+         rsbac_boolean_t             symlink_add_uid;
+         rsbac_boolean_t             symlink_add_mac_level;
+         rsbac_boolean_t             symlink_add_rc_role;
+         rsbac_linux_dac_disable_int_t linux_dac_disable;
+//         rsbac_net_temp_id_t         net_temp;
+         rsbac_fake_root_uid_int_t   fake_root_uid;
+         rsbac_uid_t                 audit_uid;
+         rsbac_uid_t                 auid_exempt;
+         __u32                       remote_ip;
+         rsbac_um_set_t              vset;
+         u_char                      u_char_dummy;
+         u_short                     u_short_dummy;
+         int                         dummy;
+         u_int                       u_dummy;
+         long                        long_dummy;
+         u_long                      u_long_dummy;
+       };
+#endif
 
 /**** ACL + UM ****/
 

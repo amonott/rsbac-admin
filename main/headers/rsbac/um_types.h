@@ -1,8 +1,8 @@
 /**************************************/
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2004: Amon Ott */
+/* Author and (c) 1999-2007: Amon Ott */
 /* User Management Data structures    */
-/* Last modified: 29/Sep/2005         */
+/* Last modified: 16/Sep/2007         */
 /**************************************/
 
 #ifndef __RSBAC_UM_TYPES_H
@@ -30,14 +30,16 @@
 #define RSBAC_UM_NR_GROUP_LISTS  8
 #define RSBAC_UM_NR_USER_PWHISTORY_LISTS  8
 
-#define RSBAC_UM_USER_LIST_VERSION 1
-#define RSBAC_UM_GROUP_LIST_VERSION 1
-#define RSBAC_UM_USER_PWHISTORY_LIST_VERSION 1
+#define RSBAC_UM_USER_LIST_VERSION 2
+#define RSBAC_UM_GROUP_LIST_VERSION 2
+#define RSBAC_UM_USER_PWHISTORY_LIST_VERSION 2
+#define RSBAC_UM_USER_OLD_LIST_VERSION 1
+#define RSBAC_UM_GROUP_OLD_LIST_VERSION 1
+#define RSBAC_UM_USER_PWHISTORY_OLD_LIST_VERSION 1
 
 #define RSBAC_UM_USER_LIST_KEY 6363636
 #define RSBAC_UM_GROUP_LIST_KEY 9847298
 #define RSBAC_UM_USER_PWHISTORY_LIST_KEY 8854687
-
 
 #define RSBAC_UM_NAME_LEN 16
 #define RSBAC_UM_PASS_LEN 24
@@ -55,7 +57,7 @@ enum rsbac_um_mod_t { UM_name, UM_pass, UM_fullname, UM_homedir, UM_shell,
 
 union rsbac_um_mod_data_t {
 	char string[RSBAC_MAXNAMELEN];
-	rsbac_gid_t group;
+	rsbac_gid_num_t group;
 	rsbac_um_days_t days;
 	rsbac_time_t ttl;
 };
@@ -66,7 +68,7 @@ struct rsbac_um_user_entry_t {
 	char fullname[RSBAC_UM_FULLNAME_LEN];
 	char homedir[RSBAC_UM_HOMEDIR_LEN];
 	char shell[RSBAC_UM_SHELL_LEN];
-	rsbac_gid_t group;
+	rsbac_gid_num_t group;
 	rsbac_um_days_t lastchange;
 	rsbac_um_days_t minchange;
 	rsbac_um_days_t maxchange;

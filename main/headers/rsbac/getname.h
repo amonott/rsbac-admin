@@ -1,15 +1,18 @@
 /******************************** */
 /* Rule Set Based Access Control  */
-/* Author and (c) 1999-2005:      */
+/* Author and (c) 1999-2007:      */
 /* Amon Ott <ao@rsbac.org>        */
 /* Getname functions for all parts*/
-/* Last modified: 27/May/2005     */
+/* Last modified: 17/Sep/2007     */
 /******************************** */
 
 #ifndef __RSBAC_GETNAME_H
 #define __RSBAC_GETNAME_H
 
 #include <rsbac/types.h>
+#ifdef CONFIG_RSBAC_XSTATS
+#include <rsbac/syscalls.h>
+#endif
 
 #if defined(__KERNEL__) && defined(CONFIG_RSBAC_LOG_FULL_PATH)
 #include <linux/fs.h>
@@ -88,5 +91,10 @@ char * get_cap_name(char * name,
                     u_int value);
 
 int get_cap_nr(const char * name);
+
+#ifdef CONFIG_RSBAC_XSTATS
+char *get_syscall_name(char *syscall_name,
+                       enum rsbac_syscall_t syscall);
+#endif
 
 #endif

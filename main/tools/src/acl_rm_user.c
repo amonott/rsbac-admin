@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 25/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -85,7 +85,6 @@ int main(int argc, char ** argv)
     }
   if (argc > 1)
     {
-      struct passwd * user_info_p;
       struct rsbac_acl_syscall_arg_t   arg;
       char            yn;
 
@@ -100,8 +99,14 @@ int main(int argc, char ** argv)
       arg.subj_id = arg.tid.user;
       if(!allyes)
         {
-          printf(gettext("Remove all groups and memberships of user %u '%s' [y/n]\n"),
-                 arg.tid.user,
+          if (RSBAC_UID_SET(arg.tid.user))
+            printf(gettext("Remove all groups and memberships of user %u/%u '%s' [y/n]\n"),
+                 RSBAC_UID_SET(arg.tid.user),
+                 RSBAC_UID_NUM(arg.tid.user),
+                 argv[1]);
+          else
+            printf(gettext("Remove all groups and memberships of user %u '%s' [y/n]\n"),
+                 RSBAC_UID_NUM(arg.tid.user),
                  argv[1]);
           yn = getchar();
           if(yn != 'y')

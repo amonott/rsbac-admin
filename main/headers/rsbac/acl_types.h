@@ -1,10 +1,10 @@
 /************************************ */
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2005:          */
+/* Author and (c) 1999-2007:          */
 /*   Amon Ott <ao@rsbac.org>          */
 /* API: Data types for attributes     */
 /*      and standard module calls     */
-/* Last modified: 09/Feb/2005         */
+/* Last modified: 25/Sep/2007         */
 /************************************ */
 
 #ifndef __RSBAC_ACL_TYPES_H
@@ -19,7 +19,8 @@
 enum rsbac_acl_subject_type_t {ACLS_USER, ACLS_ROLE, ACLS_GROUP, ACLS_NONE};
 
 typedef __u8 rsbac_acl_int_subject_type_t;
-typedef __u32 rsbac_acl_subject_id_t;
+typedef __u64 rsbac_acl_subject_id_t;
+typedef __u32 rsbac_acl_old_subject_id_t;
 
 #define RSBAC_ACL_GROUP_EVERYONE 0
 
@@ -101,6 +102,12 @@ struct rsbac_acl_entry_desc_t
   {
     rsbac_acl_int_subject_type_t subj_type;  /* enum rsbac_acl_subject_type_t */
     rsbac_acl_subject_id_t       subj_id;
+  };
+
+struct rsbac_acl_old_entry_desc_t
+  {
+    rsbac_acl_int_subject_type_t subj_type;  /* enum rsbac_acl_subject_type_t */
+    rsbac_acl_old_subject_id_t   subj_id;
   };
 
 enum rsbac_acl_group_type_t {ACLG_GLOBAL, ACLG_PRIVATE, ACLG_NONE};

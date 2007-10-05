@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2006:           */
+/* Author and (c) 1999-2007:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 13/Jul/2006          */
+/* Last modified: 26/Sep/2007          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -115,6 +115,7 @@ enum rsbac_syscall_t
     RSYS_acl_list_all_group,
     RSYS_list_all_ipc,
     RSYS_rc_select_fd_create_type,
+    RSYS_um_select_vset,
     RSYS_none
   };
 
@@ -580,7 +581,7 @@ struct rsys_um_add_gm_t
   {
            rsbac_list_ta_number_t ta_number;
            rsbac_uid_t  uid;
-           rsbac_gid_t  gid;
+           rsbac_gid_num_t  gid;
            rsbac_time_t ttl;
   };
 
@@ -632,7 +633,7 @@ struct rsys_um_remove_gm_t
   {
           rsbac_list_ta_number_t ta_number;
           rsbac_uid_t  uid;
-          rsbac_gid_t  gid;
+          rsbac_gid_num_t  gid;
   };
 
 struct rsys_um_user_exists_t
@@ -657,6 +658,7 @@ struct rsys_um_get_next_user_t
 struct rsys_um_get_user_list_t
   {
           rsbac_list_ta_number_t ta_number;
+          rsbac_um_set_t vset;
           rsbac_uid_t * user_array;
           u_int         maxnum;
   };
@@ -665,7 +667,7 @@ struct rsys_um_get_gm_list_t
   {
           rsbac_list_ta_number_t ta_number;
           rsbac_uid_t   user;
-          rsbac_gid_t * group_array;
+          rsbac_gid_num_t * group_array;
           u_int         maxnum;
   };
 
@@ -673,13 +675,14 @@ struct rsys_um_get_gm_user_list_t
   {
           rsbac_list_ta_number_t ta_number;
           rsbac_gid_t   group;
-          rsbac_uid_t * user_array;
+          rsbac_uid_num_t * user_array;
           u_int         maxnum;
   };
 
 struct rsys_um_get_group_list_t
   {
           rsbac_list_ta_number_t ta_number;
+          rsbac_um_set_t vset;
           rsbac_gid_t * group_array;
           u_int         maxnum;
   };
@@ -726,6 +729,11 @@ struct rsys_um_check_account_t
 struct rsys_um_check_account_name_t
   {
     char * name;
+  };
+
+struct rsys_um_select_vset_t
+  {
+    rsbac_um_set_t vset;
   };
 
 struct rsys_list_ta_begin_t
@@ -902,6 +910,7 @@ union rsbac_syscall_arg_t
     struct rsys_acl_list_all_group_t acl_list_all_group;
     struct rsys_list_all_ipc_t list_all_ipc;
     struct rsys_rc_select_fd_create_type_t rc_select_fd_create_type;
+    struct rsys_um_select_vset_t um_select_vset;
            int dummy;
   };
 
@@ -1102,7 +1111,7 @@ int rsbac_rc_get_eff_rights_n(
 
 int rsbac_rc_get_current_role (rsbac_rc_role_id_t * role_p);
 
-int rsbac_rc_sys_select_fd_create_type(rsbac_rc_type_id_t type);
+int rsbac_rc_select_fd_create_type(rsbac_rc_type_id_t type);
 
 /************** AUTH ***************/
 
@@ -1260,7 +1269,7 @@ int rsbac_um_add_group(
 int rsbac_um_add_gm(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t uid,
-  rsbac_gid_t gid,
+  rsbac_gid_num_t gid,
   rsbac_time_t ttl);
 
 int rsbac_um_mod_user(
@@ -1298,7 +1307,7 @@ int rsbac_um_remove_group(
 int rsbac_um_remove_gm(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t uid,
-  rsbac_gid_t gid);
+  rsbac_gid_num_t gid);
 
 int rsbac_um_user_exists(
   rsbac_list_ta_number_t ta_number,
@@ -1315,23 +1324,25 @@ int rsbac_um_get_next_user(
 
 int rsbac_um_get_user_list(
   rsbac_list_ta_number_t ta_number,
+  rsbac_um_set_t vset,
   rsbac_uid_t user_array[],
   u_int       maxnum);
 
 int rsbac_um_get_gm_list(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t user,
-  rsbac_gid_t group_array[],
+  rsbac_gid_num_t group_array[],
   u_int       maxnum);
 
 int rsbac_um_get_gm_user_list(
   rsbac_list_ta_number_t ta_number,
   rsbac_gid_t group,
-  rsbac_uid_t user_array[],
+  rsbac_uid_num_t user_array[],
   u_int       maxnum);
 
 int rsbac_um_get_group_list(
   rsbac_list_ta_number_t ta_number,
+  rsbac_um_set_t vset,
   rsbac_gid_t group_array[],
   u_int       maxnum);
 
@@ -1359,6 +1370,8 @@ int rsbac_um_set_group_pass(rsbac_gid_t gid,
 int rsbac_um_check_account(rsbac_uid_t uid);
 
 int rsbac_um_check_account_name(char * name);
+
+int rsbac_um_select_vset(rsbac_um_set_t vset);
 
 int rsbac_list_ta_begin(rsbac_time_t ttl,
                         rsbac_list_ta_number_t * ta_number_p,

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -67,12 +67,20 @@ int process(rsbac_gid_t group, char * name)
       {
         if(name)
           printf(gettext("# Processing group %s\n"), name);
-        else
-          printf(gettext("# Processing group %u\n"), group);
+        else {
+          if (RSBAC_GID_SET(group))
+            printf(gettext("# Processing group %u/%u\n"),
+                   RSBAC_GID_SET(group), RSBAC_GID_NUM(group));
+          else
+            printf(gettext("# Processing group %u\n"), RSBAC_GID_NUM(group));
+        }
       }
-    if(numeric || !name)
-      sprintf(intname, "%u", group);
-    else
+    if(numeric || !name) {
+      if (RSBAC_GID_SET(group))
+        sprintf(intname, "%u/%u", RSBAC_GID_SET(group), RSBAC_GID_NUM(group));
+      else
+        sprintf(intname, "%u", RSBAC_GID_NUM(group));
+    } else
       strcpy(intname,name);
     for (j=0;j < RSBAC_GROUP_NR_ATTRIBUTES;j++)
       {
@@ -118,7 +126,7 @@ int main(int argc, char ** argv)
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
   rsbac_gid_t group;
   int i,j;
-  FILE * listfile;
+  FILE * listfile = NULL;
   char * filelistname = NULL;
 
   locale_init();

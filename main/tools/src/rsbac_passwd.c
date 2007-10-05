@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 30/Aug/2005                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -30,7 +30,6 @@ int main(int argc, char ** argv)
   rsbac_uid_t user = RSBAC_NO_USER;
   int verbose = 0;
   int noold = 0;
-  int err;
   char * old_pass;
   char * new_pass;
   char * new_pass2;
@@ -109,10 +108,20 @@ int main(int argc, char ** argv)
           res = tcsetattr(STDIN_FILENO, TCSAFLUSH, &tmp_term);
           error_exit(res);
         }
-      if(argc > 1)
-        printf("Old RSBAC password for user %s (uid %u): ", argv[1], user);
-      else
-        printf("Old RSBAC password for user %u: ", user);
+      if(argc > 1) {
+        if (RSBAC_UID_SET(user))
+          printf("Old RSBAC password for user %s (uid %u/%u): ",
+                 argv[1], RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+        else
+          printf("Old RSBAC password for user %s (uid %u): ",
+                 argv[1], RSBAC_UID_NUM(user));
+      } else {
+        if (RSBAC_UID_SET(user))
+          printf("Old RSBAC password for user %u/%u: ",
+                 RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+        else
+          printf("Old RSBAC password for user %u: ", RSBAC_UID_NUM(user));
+      }
       res = scanf("%254s", old_pass);
       if(isatty(STDIN_FILENO))
         tcsetattr(STDIN_FILENO, TCSAFLUSH, &old_term);
@@ -126,14 +135,24 @@ int main(int argc, char ** argv)
   new_pass = malloc(RSBAC_MAXNAMELEN);
   res = mlock(new_pass, RSBAC_MAXNAMELEN);
   if (res) {
-	  fprintf(stderr, gettext("Unable to lock new password into physical memory!\n"));
+	  fprintf(stderr, gettext("Unable to lock new password into physical memory, continue anyway!\n"));
   }
   if(noold)
     {
-      if(argc > 1)
-        printf("New RSBAC password for user %s (uid %u): ", argv[1], user);
-      else
-        printf("New RSBAC password for user %u: ", user);
+      if(argc > 1) {
+        if (RSBAC_UID_SET(user))
+          printf("New RSBAC password for user %s (uid %u/%u): ",
+                 argv[1], RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+        else
+          printf("New RSBAC password for user %s (uid %u): ",
+                 argv[1], RSBAC_UID_NUM(user));
+      } else {
+        if (RSBAC_UID_SET(user))
+          printf("New RSBAC password for user %u/%u: ",
+                 RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+        else
+          printf("New RSBAC password for user %u: ", RSBAC_UID_NUM(user));
+      }
     }
   else
     printf("New password: ");
@@ -154,7 +173,7 @@ int main(int argc, char ** argv)
   new_pass2 = malloc(RSBAC_MAXNAMELEN);
   res = mlock(new_pass2, RSBAC_MAXNAMELEN);
   if (res) {
-	  fprintf(stderr, gettext("Unable to lock retyped new password into physical memory!\n"));
+	  fprintf(stderr, gettext("Unable to lock retyped new password into physical memory, continue anyway!\n"));
   }
   printf("Repeat new password: ");
   if(isatty(STDIN_FILENO))

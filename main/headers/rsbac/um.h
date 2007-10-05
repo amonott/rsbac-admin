@@ -1,10 +1,10 @@
 /************************************ */
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2005:          */
+/* Author and (c) 1999-2007:          */
 /*   Amon Ott <ao@rsbac.org>          */
 /* API: Data structures               */
 /* and functions for User Management  */
-/* Last modified: 08/Jul/2005         */
+/* Last modified: 20/Sep/2007         */
 /************************************ */
 
 #ifndef __RSBAC_UM_H
@@ -60,7 +60,7 @@ int rsbac_um_add_group(
 int rsbac_um_add_gm(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t user,
-  rsbac_gid_t group,
+  rsbac_gid_num_t group,
   rsbac_time_t ttl);
 
 int rsbac_um_mod_user(
@@ -106,7 +106,7 @@ int rsbac_um_remove_group(
 int rsbac_um_remove_gm(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t user,
-  rsbac_gid_t group);
+  rsbac_gid_num_t group);
 
 int rsbac_um_get_next_user(
   rsbac_list_ta_number_t ta_number,
@@ -115,20 +115,22 @@ int rsbac_um_get_next_user(
 
 int rsbac_um_get_user_list(
   rsbac_list_ta_number_t ta_number,
+  rsbac_um_set_t vset,
   rsbac_uid_t ** list_pp);
 
 int rsbac_um_get_gm_list(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t user,
-  rsbac_gid_t ** list_pp);
+  rsbac_gid_num_t ** list_pp);
 
 int rsbac_um_get_gm_user_list(
   rsbac_list_ta_number_t ta_number,
   rsbac_gid_t group,
-  rsbac_uid_t ** list_pp);
+  rsbac_uid_num_t ** list_pp);
 
 int rsbac_um_get_group_list(
   rsbac_list_ta_number_t ta_number,
+  rsbac_um_set_t vset,
   rsbac_gid_t ** list_pp);
 
 int rsbac_um_get_user_entry(

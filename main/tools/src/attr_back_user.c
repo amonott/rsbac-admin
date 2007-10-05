@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/May/2007                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -15,6 +15,8 @@
 #include <dirent.h>
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
+#include <rsbac/res_getname.h>
+#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -92,12 +94,20 @@ int process(rsbac_uid_t user, char * name)
       {
         if(name)
           printf(gettext("# Processing user %s\n"), name);
-        else
-          printf(gettext("# Processing user %u\n"), user);
+        else {
+          if (RSBAC_UID_SET(user))
+            printf(gettext("# Processing user %u/%u\n"),
+                   RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+          else
+            printf(gettext("# Processing user %u\n"), RSBAC_UID_NUM(user));
+        }
       }
-    if(numeric || !name)
-      sprintf(intname, "%u", user);
-    else
+    if(numeric || !name) {
+      if (RSBAC_UID_SET(user))
+        sprintf(intname, "%u/%u", RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+      else
+        sprintf(intname, "%u", RSBAC_UID_NUM(user));
+    } else
       strcpy(intname,name);
     for (j=0;j < RSBAC_USER_NR_ATTRIBUTES;j++)
       {
@@ -252,8 +262,7 @@ int main(int argc, char ** argv)
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
   rsbac_uid_t user;
   int i,j;
-  struct passwd * user_info_p;
-  FILE * listfile;
+  FILE * listfile = NULL;
   char * filelistname = NULL;
 
   locale_init();

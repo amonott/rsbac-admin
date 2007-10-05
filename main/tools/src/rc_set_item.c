@@ -1,14 +1,15 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2006: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Jul/2006                        */
+/* Last modified: 26/Sep/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <rsbac/types.h>
 #include <rsbac/rc_data_structures.h>
 #include <rsbac/getname.h>
@@ -55,7 +56,6 @@ void use(void)
 int main(int argc, char ** argv)
 {
   int res = 0;
-  int comp_type;
   enum rsbac_adf_request_t right;
   rsbac_rc_rights_vector_t rights_vector = 0;
   rsbac_time_t ttl=RSBAC_LIST_TTL_KEEP;
@@ -181,7 +181,7 @@ int main(int argc, char ** argv)
                       get_rc_item_param(tmp2,role_entry_item_list[j]);
                       printf("%s\t%s\n",tmp1,tmp2);
                     }
-                  printf("remove_role\t\tRemove role, no value\n",tmp1);
+                  printf("remove_role\t\tRemove role, no value\n");
                   printf("\n- TYPE:\n");
                   for (j=0;j<RSBAC_RC_NR_TYPE_ENTRY_ITEMS;j++)
                     {
