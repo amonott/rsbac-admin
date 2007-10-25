@@ -301,7 +301,6 @@ int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename)
 int rsbac_get_fullname(char * fullname, rsbac_uid_t uid)
   {
     struct passwd * user_info_p;
-    rsbac_uid_t uid_i;
 
     if(!fullname)
       return -RSBAC_EINVALIDPOINTER;
