@@ -25,7 +25,7 @@ DIR_SBIN	:= $(PREFIX)/sbin
 DIR_MAN		:= $(PREFIX)/share/man/man8
 
 CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
-CFLAGS		+= -Isrc -I. -I../headers -I/usr/include -I/usr/local/include \
+INCLUDES	:= -Isrc -I. -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
 
@@ -57,19 +57,19 @@ all: rklogd rklogd-viewer
 
 rklogd: $(FILES_RKLOGD:.c=.o)
 	$(E) "CC\t\t$@"
-	$(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS)  $(FILES_RKLOGD:.c=.o) -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) $(LIBS)  $(FILES_RKLOGD:.c=.o) -o $@
 
 $(FILES_RKLOGD:.c=): $(FILES_RKLOGD)
 	$(E) "CC\t\t$@"
-	$(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) -c $@.c -o $@.o
+	$(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) -c $@.c -o $@.o
 
 rklogd-viewer: $(FILES_RKLOGDV:.c=.o)
 	$(E) "CC\t\t$@"
-	$(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) -lncurses  $(FILES_RKLOGDV:.c=.o) -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) $(LIBS) -lncurses  $(FILES_RKLOGDV:.c=.o) -o $@
 
 $(FILES_RKLOGDV:.c=): $(FILES_RKLOGDV)
 	$(E) "CC\t\t$@"
-	$(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) -c $@.c -o $@.o
+	$(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) -c $@.c -o $@.o
 	
 clean:
 	$(E) "CLEAN\t\t$(FILES_RKLOGD:.c=.o)"

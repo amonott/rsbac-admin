@@ -27,7 +27,7 @@ LIBDIR		:= $(DIR_NSS)
 endif
 
 CFLAGS		:= -O2 -fomit-frame-pointer
-CFLAGS		+= -I../headers -I/usr/include -I/usr/local/include \
+INCLUDES	:= -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
 
@@ -64,9 +64,9 @@ all: $(NSS_LIB)
 
 $(NSS_LIB): $(FILES_NSS)
 	$(E) "CC\t\t$(FILES_NSS)"
-	$(LIBTOOL) --mode=compile $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) -c $< $(QUIET)
+	$(LIBTOOL) --mode=compile $(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) -c $< $(QUIET)
 	$(E) "LD\t\t$(NSS_LIB)"
-	$(LIBTOOL) --mode=link $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) \
+	$(LIBTOOL) --mode=link $(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) $(LIBS) \
 	-o $@ $(FILES_NSS:.c=.lo) -rpath $(LIBDIR) -version-info $(LIBVERSION) \
 	$(QUIET)
 

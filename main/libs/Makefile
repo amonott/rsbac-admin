@@ -31,7 +31,7 @@ RSBACLIB 	:= librsbac.la
 NLS		:= 1
 
 CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
-CFLAGS		+= -I../headers -I/usr/include -I/usr/local/include  \
+INCLUDES	:= -I../headers -I/usr/include -I/usr/local/include  \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
 DEFINES		:= -DPACKAGE=\"rsbac-admin\" \
@@ -55,7 +55,7 @@ FILES_LIBS	:= $(wildcard helpers/*.c)
 
 ASM_DIR		:= asm-arches/asm-$(ARCH)/unistd.h
 
-CFLAGS		+= -include ./$(ASM_DIR)
+INCLUDES	+= -include ./$(ASM_DIR)
 
 #
 # Nice make. Use make VERBOSE=1 to verbose compilation.
@@ -76,9 +76,9 @@ all: $(RSBACLIB)
 
 $(RSBACLIB): $(FILES_LIBS)
 	$(foreach f, $(FILES_LIBS), $(ECHO) -e "  CC\t\t$(f)"; \
-	$(LIBTOOL) --mode=compile $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) -c $(f) $(QUIET) -o $(f:.c=.lo);)
+	$(LIBTOOL) --mode=compile $(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) -c $(f) $(QUIET) -o $(f:.c=.lo);)
 	$(E) "LD\t\t$(RSBACLIB)"
-	$(LIBTOOL) --mode=link $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) \
+	$(LIBTOOL) --mode=link $(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) $(LIBS) \
 	-o $@ $(FILES_LIBS:.c=.lo) -rpath $(LIBDIR) -version-info $(LIBVERSION) \
 	$(QUIET)
         

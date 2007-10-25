@@ -27,7 +27,7 @@ DIR_PO		:= de fr
 NLS		:= 1
 
 CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
-CFLAGS		+= -shared -I../headers -I/usr/include -I/usr/local/include \
+INCLUDES	:= -shared -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
 
@@ -56,7 +56,7 @@ endif
 all: $(FILES_PAM:.c=.so) $(FILES_PO:.po=.mo)
 $(FILES_PAM:.c=.so): $(FILES_PAM)
 	$(foreach f, $(FILES_PAM), $(ECHO) -e "  LIB\t\t$(f)"; \
-	$(CC) $(LDFLAGS) $(CFLAGS) $(DEFINES) $(LIBS) -o $(f:.c=.so) $(f);)
+	$(CC) $(LDFLAGS) $(CFLAGS) $(INCLUDES) $(DEFINES) $(LIBS) -o $(f:.c=.so) $(f);)
 
 $(FILES_PO:.po=.mo): $(FILES_PO)
 ifeq ($(NLS), 1)
