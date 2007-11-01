@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 01/Nov/2007                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -43,6 +43,7 @@ void use(void)
     printf(gettext(" -v = verbose, -p = print right names,\n"));
     printf(gettext(" -i = list items and values,\n"));
     printf(gettext(" -r = remove role before restore (backup only)\n"));
+    printf(gettext(" -0 = explicitely set no rights (backup only)\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     printf(gettext(" rc-target-type = ROLE or TYPE,\n"));
     printf(gettext(" id-nr = ROLE or TYPE number,\n"));
@@ -231,6 +232,7 @@ int main(int argc, char ** argv)
   int verbose=0;
   int printall=0;
   int remove=0;
+  int norights=0;
 
   progname = argv[0];
   locale_init();
@@ -261,6 +263,9 @@ int main(int argc, char ** argv)
                 break;
               case 'r':
                 remove=1;
+                break;
+              case '0':
+                norights=1;
                 break;
               case 'i':
                 if(   (argc > 2)
@@ -2049,7 +2054,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_fd, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -2241,7 +2247,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_dev, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -2433,7 +2440,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_ipc, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -2625,7 +2633,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_scd, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -2817,7 +2826,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_user, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -3009,7 +3019,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_process, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -3201,7 +3212,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_group, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -3393,7 +3405,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netdev, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -3585,7 +3598,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_nettemp, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
@@ -3777,7 +3791,8 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netobj, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   (   (role_array[j] < 3)
+                                        if(   norights                                        
+                                           || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
                                            || (   value.rights
