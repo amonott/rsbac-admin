@@ -380,10 +380,6 @@ show_help_english () {
         $RSBACPATH""attr_get_process -A vset
       ;;
 
-    'IPC Attributes:')
-        echo "Go to IPC attribute menu."
-      ;;
-
     'ACL Menu:')
         echo "Go to ACL menu."
       ;;
@@ -908,10 +904,9 @@ get_attributes $PROCESS
       echo '            "Audit UID Exempt:" "$AUIDEXEM" \'
       echo '            "Virtual UM Set:" "$VSET" \'
     fi
-    echo '            "----------------" " " \'
-    echo '            "IPC Attributes:" "Go to IPC attribute menu" \'
     if test "$SHOW_ACL" = "yes"
     then
+      echo '            "----------------" " " \'
       echo '            "ACL Menu:" "Go to ACL menu" \'
     fi
     echo '            "----------------" " " \'
@@ -2127,10 +2122,6 @@ while true
                         --backtitle "$BACKTITLE" \
                         --msgbox "Virtual UM Set: No process specified!" 5 $BC
         fi
-      ;;
-
-    'IPC Attributes:')
-        $RSBACPATH""rsbac_ipc_menu $PROCESS
       ;;
 
     'ACL Menu:')
