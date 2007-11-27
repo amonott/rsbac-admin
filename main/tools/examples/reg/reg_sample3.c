@@ -5,7 +5,6 @@
  */
 
 /* general stuff */
-#include <linux/config.h>
 #include <linux/module.h>
 #include <linux/types.h>
 #include <linux/kernel.h>
@@ -43,24 +42,42 @@ MODULE_AUTHOR("Amon Ott");
 MODULE_DESCRIPTION("RSBAC REG sample decision module 3");
 MODULE_LICENSE("GPL");
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)
+static char * name = NULL;
+static char * syscall_name = NULL;
+static u_int listkey = 133457;
+static long handle = 133457;
+static long syscall_registration_handle = 754331;
+static long syscall_dispatcher_handle = 3;
+
+module_param(name, charp, 0000);
+MODULE_PARM_DESC(name, "Name");
+module_param(syscall_name, charp, 0000);
+MODULE_PARM_DESC(syscall_name, "Syscall name");
+module_param(listkey, int, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+MODULE_PARM_DESC(listkey, "List key");
+module_param(handle, long, S_IRUSR);
+MODULE_PARM_DESC(handle, "Handle");
+module_param(syscall_registration_handle, long, S_IRUSR);
+MODULE_PARM_DESC(syscall_registration_handle, "Syscall registration handle");
+module_param(syscall_dispatcher_handle, long, S_IRUSR);
+MODULE_PARM_DESC(syscall_dispatcher_handle, "Syscall dispatcher handle");
+#else
 MODULE_PARM(name, "s");
 static char * name = NULL;
 static char dummy_buf[70]="To protect against wrong insmod params";
-
 MODULE_PARM(syscall_name, "s");
 static char * syscall_name = NULL;
 static char dummy_buf2[70]="To protect against wrong insmod params";
-
 MODULE_PARM(listkey, "l");
 static u_int listkey = 133457;
-
 MODULE_PARM(handle, "l");
 static long handle = 133457;
-
 MODULE_PARM(syscall_registration_handle, "l");
 static long syscall_registration_handle = 754331;
 MODULE_PARM(syscall_dispatcher_handle, "l");
 static long syscall_dispatcher_handle = 3;
+#endif
 
 /* Filename for persistent data in /rsbac dir of ROOT_DEV (max 7 chars) */
 #define FILENAME "regsmp3"
@@ -295,13 +312,13 @@ int init_module(void)
   /* clearing registration entries */
   memset(&entry, 0, sizeof(entry));
   memset(&syscall_entry, 0, sizeof(syscall_entry));
-
+#if LINUX_VERSION_CODE <= KERNEL_VERSION(2,6,0)
   if((dummy_buf[0] != 'T') || (dummy_buf2[0] != 'T'))
     {
       rsbac_printk(KERN_WARNING "RSBAC REG decision module sample 3: Not loaded due to invalid param string.\n");
       return -ENOEXEC;
     }
-
+#endif
   /* Register a generic list */
   list_info.version = LIST_VERSION;
   list_info.key = listkey;
