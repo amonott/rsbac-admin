@@ -29,7 +29,7 @@ BINDIR		:= $(PREFIX)/bin
 
 CC		:= gcc 
 
-CFLAGS		:= -O2 -Wall -DCONFIG_RSBAC 
+CFLAGS		:= -O2 -DCONFIG_RSBAC 
 SFLAGS 		:= -lrsbac
 MFLAGS 		:= -D__KERNEL__ -DMODULE -DCONFIG_RSBAC_REG
 CFLAGS 		+= -I$(PREFIX)/include -I/usr/include -I $(KERNSOURCE)/include
@@ -49,7 +49,7 @@ endif
 
 obj-m 		:= reg_sample1.o reg_sample3.o
 MODULES		:= reg_sample1.o reg_sample3.o
-PROGS		:= reg_syscall
+PROG		:= reg_syscall
 
 LIBS 		:= 
 
@@ -61,20 +61,21 @@ ifeq ($(KERNVER), 2.4)
 else
 	@make -C $(KERNSOURCE) SUBDIRS=$(PWD) modules
 endif
-install : $(MODULES) $(PROGS)
+	gcc $(CFLAGS) $(SFLAGS) reg_syscall.c -o $(PROG)
+install : $(MODULES) $(PROG)
 	-bash -c "if test ! -d $(MODDIR) ; then mkdir $(MODDIR) ; fi"
 	install -m 644 $(MODULES) $(MODDIR)
 	-depmod -a
 	-bash -c "if test ! -d $(BINDIR) ; then mkdir $(BINDIR) ; fi"
-	install -m 644 $(PROGS) $(BINDIR)
+	install -m 644 $(PROG) $(BINDIR)
 
 uninstall :
 	-bash -c "cd $(MODDIR) && rm $(MODULES)"
-	-bash -c "cd $(BINDIR) && rm $(PROGS)"
+	-bash -c "cd $(BINDIR) && rm $(PROG)"
 
 clean :
 ifeq ($(KERNVER), 2.4)
-	rm -f $(MODULES) $(PROGS)
+	rm -f $(MODULES) $(PROG)
 else
 	@make -C $(KERNSOURCE) SUBDIRS=$(PWD) clean
 endif
