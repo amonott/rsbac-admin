@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 13/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -27,7 +27,8 @@ int main(int argc, char ** argv)
 {
   int res = 0;
   char * progname;
-  rsbac_uid_t user = RSBAC_NO_USER;
+  rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
+  rsbac_uid_t user = RSBAC_GEN_UID(vset, RSBAC_NO_USER);
   int verbose = 0;
   int noold = 0;
   char * old_pass;
@@ -58,9 +59,25 @@ int main(int argc, char ** argv)
               case 'h':
                 printf(gettext("%s (RSBAC %s)\n***\n"), argv[0], VERSION);
                 printf(gettext("Use: %s [flags] [username]\n"), progname);
-                printf(gettext("  -v = verbose,\n"));
-                printf(gettext("  -n = do not ask for old password\n"));
+                printf(gettext(" -v = verbose,\n"));
+                printf(gettext(" -n = do not ask for old password\n"));
+                printf(gettext(" -S n = virtual user set n\n"));
                 exit(0);
+
+              case 'S':
+                if(argc > 2)
+                  {
+                    vset = strtoul(argv[2], 0, 10);
+                    user = RSBAC_GEN_UID(vset, user);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
 
               default:
                 fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);
@@ -85,7 +102,7 @@ int main(int argc, char ** argv)
         }
     }
   else
-    user=getuid();
+    user = RSBAC_GEN_UID(vset, getuid());
 
   if(isatty(STDIN_FILENO))
     {

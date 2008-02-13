@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 13/Feb/2008                        */
 /*************************************************** */
 
 #include <string.h>
@@ -370,9 +370,16 @@ int main(int argc, char ** argv)
                           for(i=0; i<user_num; i++)
                             {
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
-                              if(!res)
-                                printf("%u %s\n",
+                              if(!res) {
+                                if (RSBAC_UID_SET(user_array[i]) > 0)
+                                  printf("%u/%u %s\n",
+                                       RSBAC_UID_SET(user_array[i]),
+                                       RSBAC_UID_NUM(user_array[i]),
+                                       data.string);
+                                else
+                                  printf("%u %s\n",
                                        RSBAC_UID_NUM(user_array[i]), data.string);
+                              }
                             }
                         }
                       else
