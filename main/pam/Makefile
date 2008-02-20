@@ -6,7 +6,7 @@
 # Configuration
 #
 
-VERSION		:= 1.1
+VERSION		:= 1.0
 PACKAGE		:= pam_rsbac
 
 INSTALL		:= install
@@ -16,10 +16,15 @@ ECHO		:= $(shell which echo)
 ifeq ($(ECHO),)
 ECHO		:= echo
 endif
+HOST		:= $(shell uname -m)
 
 DESTDIR		:= 
 PREFIX		:= /usr/local
+ifeq ($(HOST), x86_64)
+LIBDIR		:= /lib64
+else
 LIBDIR		:= /lib
+endif
 DIR_PAM		:= $(LIBDIR)/security
 LOCALEDIR	:= $(PREFIX)/share/locale
 DIR_PO		:= de fr
@@ -27,7 +32,7 @@ DIR_PO		:= de fr
 NLS		:= 1
 
 CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
-INCLUDES	:= -shared -I../headers -I/usr/include -I/usr/local/include \
+CFLAGS		+= -shared -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
 
@@ -56,7 +61,7 @@ endif
 all: $(FILES_PAM:.c=.so) $(FILES_PO:.po=.mo)
 $(FILES_PAM:.c=.so): $(FILES_PAM)
 	$(foreach f, $(FILES_PAM), $(ECHO) -e "  LIB\t\t$(f)"; \
-	$(CC) $(LDFLAGS) $(CFLAGS) $(INCLUDES) $(DEFINES) $(LIBS) -o $(f:.c=.so) $(f);)
+	$(CC) $(LDFLAGS) $(CFLAGS) $(DEFINES) $(LIBS) -o $(f:.c=.so) $(f);)
 
 $(FILES_PO:.po=.mo): $(FILES_PO)
 ifeq ($(NLS), 1)

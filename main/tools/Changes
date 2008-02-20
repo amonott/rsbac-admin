@@ -1,5 +1,13 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.0:
+	- Added support for VUM
+	Upports from 1.3:
+	- Autodetect if architecture is x86_64, in which case LIBDIR becomes /lib64 by default. (User setting still can override this).
+	- Removed the IPC menu call from rsbac_process_menu.
+	- Updated REG samples to par with the kernel.
+	- Added missing request to group request groups.
+
 1.3.5:
 	- Libs install again in /usr. Distros will have to link and move files around. Sorry FHS, libtool doesn't like you :)
 	- Add tools version strings to rsbac_version output.

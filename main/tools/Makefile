@@ -6,7 +6,7 @@
 # Configuration
 #
 
-VERSION		:= 1.4.0-pre1
+VERSION		:= 1.4.0
 PACKAGE		:= rsbac-tools
 
 INSTALL		:= install
@@ -31,8 +31,8 @@ DIR_RBIN	:= /bin
 
 NLS		:= 1
 
-CFLAGS		:= -fPIC -O2 -fomit-frame-pointer -Wall
-INCLUDES	:= -Isrc -I../headers -I/usr/include -I/usr/local/include \
+CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
+CFLAGS		+= -Isrc -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
 DEFINES		:= -DPACKAGE=\"$(PACKAGE)\" \
@@ -68,7 +68,7 @@ all: $(FILES_TOOLS:.c=) $(FILES_PO:.po=.mo)
 
 $(FILES_TOOLS:.c=): % : %.c
 	$(E) "CC\t\t$@"
-	$(CC) $(CFLAGS) $(INCLUDES) $(LDFLAGS) $(DEFINES) $(LIBS) $@.c -o $@
+	$(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) $@.c -o $@
 
 $(FILES_PO:.po=.mo): $(FILES_PO)
 ifeq ($(NLS), 1)

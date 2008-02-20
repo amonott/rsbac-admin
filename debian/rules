@@ -25,7 +25,7 @@ else
 	CFLAGS += -O2
 endif
 
-#Architecture 
+#Architecture
 build: build-arch build-indep
 
 build-arch: build-arch-stamp
@@ -46,15 +46,15 @@ clean:
 	rm -f build-arch-stamp build-indep-stamp
 
 	# Add here commands to clean up after the build process.
-	-$(MAKE) distclean
+	$(MAKE) distclean
 
-	dh_clean 
+	dh_clean
 
 install: install-indep install-arch
 install-indep:
 	dh_testdir
 	dh_testroot
-	dh_clean -k -i 
+	dh_clean -k -i
 	dh_installdirs -i
 
 	# Add here commands to install the indep part of the package into
@@ -66,21 +66,21 @@ install-indep:
 install-arch:
 	dh_testdir
 	dh_testroot
-	dh_clean -k -s 
+	dh_clean -k -s
 	dh_installdirs -s
 
-	$(MAKE) install PREFIX=/usr DESTDIR=$(CURDIR)/debian/tmp PAM_DIR=/lib/security
-	
+	$(MAKE) install PREFIX=/usr DESTDIR=$(CURDIR)/debian/tmp DIR_PAM=/lib/security
+
 	# Installing rsbac.conf
 	mkdir -p $(CURDIR)/debian/tmp/etc
 	install -m 644 debian/rsbac.conf $(CURDIR)/debian/tmp/etc
 	# Move critical libraries to /lib (and link from /usr/lib for compiling)
 	mv $(CURDIR)/debian/tmp/usr/lib/librsbac*.so* $(CURDIR)/debian/tmp/lib
 	mv $(CURDIR)/debian/tmp/usr/lib/libnss_rsbac*.so* $(CURDIR)/debian/tmp/lib
+	mv $(CURDIR)/debian/tmp/usr/bin/user_aci.sh $(CURDIR)/debian/tmp/usr/bin/user_aci
 	ln -s /lib/librsbac.so $(CURDIR)/debian/tmp/usr/lib/librsbac.so
 	ln -s /lib/libnss_rsbac.so $(CURDIR)/debian/tmp/usr/lib/libnss_rsbac.so
 
-	
 	dh_install --sourcedir=debian/tmp
 
 
@@ -90,7 +90,7 @@ install-arch:
 binary-common:
 	dh_testdir
 	dh_testroot
-	dh_installchangelogs 
+	dh_installchangelogs main/tools/Changes
 	dh_installdocs
 	dh_installexamples
 	dh_installmenu
@@ -98,7 +98,7 @@ binary-common:
 	dh_installman
 	dh_link
 	dh_strip
-	dh_compress 
+	dh_compress
 	dh_fixperms
 	dh_makeshlibs
 	dh_installdeb

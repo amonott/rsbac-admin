@@ -3,7 +3,8 @@ Section: admin
 Priority: optional
 Maintainer: Amon Ott <ao@m-privacy.de>
 Build-Depends: debhelper (>= 5.0.0), libpam-dev, libncurses5-dev, libtool
-Standards-Version: 3.7.2
+Standards-Version: 3.7.3
+Homepage: http://www.rsbac.org
 
 Package: rsbac-admin
 Architecture: any
@@ -13,9 +14,9 @@ Description: Rule Set Based Access Control administrative utilities
  mandatory access models to the Linux kernel. These models can be used to
  enhance the security of a Linux system.
  .
- The rsbac-admin utilities provide a
- way to set security properties for these modules. You need these utilities
- to be able to use these advanced security functions.
+ The rsbac-admin utilities provide a way to set security properties for
+ these modules. You need these utilities to be able to use these advanced
+ security functions.
 
 Package: librsbac1
 Section: libs
@@ -32,7 +33,7 @@ Description: Rule Set Based Access Control administrative utilities
 Package: librsbac-dev
 Section: libdevel
 Architecture: any
-Depends: ${shlibs:Depends}, librsbac1 (= ${Source-Version}), libnss-rsbac2 (= ${Source-Version}), libc6-dev, linux-kernel-headers
+Depends: librsbac1 (= ${binary:Version}), libnss-rsbac2 (= ${binary:Version}), libc6-dev, linux-kernel-headers
 Conflicts: rsbac-dev (<< 1.3.5)
 Description: RSBAC development library
  RSBAC (Rule Set Based Access Control) is a kernel patch which adds several
@@ -91,11 +92,12 @@ Description: RSBAC NSS module
  This package contains the RSBAC NSS module to use RSBAC User Management.
 
 Package: rsbac-doc
+Section: doc
 Architecture: all
 Description: RSBAC documentation
  RSBAC (Rule Set Based Access Control) is a kernel patch which adds several
  mandatory access models to the Linux kernel. These models can be used to
  enhance the security of a Linux system.
  .
- This package contains RSBAC documentation
+ This package contains RSBAC documentation.
 

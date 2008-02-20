@@ -64,13 +64,18 @@ or
 $ make PREFIX=/usr DESTDIR=/chroot/another_install/
 the above will install into /chroot/another_install/usr (like, /chroot/another_install/usr/bin)
 
-If not detected correctly, you can also select the architecture you are compiling RSBAC libraries for with the ARCH flag:
+If not detected correctly, you can also select the architecture you are compiling RSBAC libraries for with the ARCH setting. Warning, ARCH is only used for this very case. The tradionnal HOST setting is used in other cases.
 $ make ARCH=i386
 
 Make sure to check your architecture exists in ``main/libs/asm-arches' first. You can guess it by running either:
 $ uname -m
 or
 $ gcc -dumpmachine
+
+Likewise, LIBDIR is set automatically to /lib64 if your system is listed as a 64bit architecture. This detection ignore the ARCH setting, but not the HOST setting. You can override this by setting LIBDIR manually, for example:
+$ make LIBDIR=/lib
+or
+$ make LIBDIR=/lib64
 
 If you wish to debug the build process, use:
 $ make VERBOSE=1
