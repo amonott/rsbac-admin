@@ -252,9 +252,9 @@ void show_error(int error)
 int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename)
   {
     struct passwd * user_info_p;
-    rsbac_uid_t uid_i = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
+    rsbac_uid_t uid_i = RSBAC_NO_USER;
     char * p = sourcename;
-    rsbac_um_set_t tmp_vset = RSBAC_UM_VIRTUAL_KEEP;
+    rsbac_um_set_t tmp_vset = 0;
 
     if(!sourcename)
       return -RSBAC_EINVALIDPOINTER;
@@ -348,9 +348,9 @@ char * get_group_name(rsbac_gid_t group, char * name)
 int rsbac_get_gid_name(rsbac_gid_t * gid, char * name, char * sourcename)
   {
     struct group * group_info_p;
-    rsbac_gid_t gid_i = RSBAC_GEN_GID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_GROUP);
+    rsbac_gid_t gid_i = RSBAC_NO_GROUP;
     char * p = sourcename;
-    rsbac_um_set_t tmp_vset = RSBAC_UM_VIRTUAL_KEEP;
+    rsbac_um_set_t tmp_vset = 0;
 
     if(!sourcename)
       return -RSBAC_EINVALIDPOINTER;
