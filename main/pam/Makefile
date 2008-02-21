@@ -30,14 +30,21 @@ LOCALEDIR	:= $(PREFIX)/share/locale
 DIR_PO		:= de fr
 
 NLS		:= 1
+RSBAC_PROMPT	:= 0
 
 CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
 CFLAGS		+= -shared -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
 
-DEFINES		:= -DENABLE_NLS=$(NLS) \
-		   -DPACKAGE=\"$(PACKAGE)\"
+DEFINES		:= -DPACKAGE=\"$(PACKAGE)\"
+
+ifeq ($(RSBAC_PROMPT), 1)
+DEFINES 	+= -DENABLE_RSBAC_PROMPT
+endif
+ifeq ($(NLS), 1)
+DEFINES		+= -DENABLE_NLS
+endif
 
 LIBS		:= -L../libs/.libs -L$(PREFIX)/lib -lrsbac
 

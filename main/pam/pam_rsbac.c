@@ -234,8 +234,13 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
 	char * token = NULL;
 
 	/* prepare to converse */
+#ifdef ENABLE_RSBAC_PROMPT
         snprintf(prompt1, RSBAC_MAXNAMELEN - 1, _("%s's RSBAC password: "), user);
+#else
+	snprintf(prompt1, RSBAC_MAXNAMELEN, _("Password:"));
+#endif
         prompt1[RSBAC_MAXNAMELEN - 1] = 0;
+
 	if (comment != NULL) {
 		pmsg[0] = &msg[0];
 		msg[0].msg_style = PAM_TEXT_INFO;
@@ -294,16 +299,12 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                     _("User not authenticated"));
         pam_set_item (pamh, PAM_AUTHTOK, NULL);
         return PAM_AUTH_ERR;
       case RSBAC_ENOTFOUND:
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                     _("User not authenticated"));
         return PAM_USER_UNKNOWN;
 
       case RSBAC_EINVALIDMODULE:
@@ -471,8 +472,11 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
     struct pam_response *resp;
     int i, replies;
     char prompt1[RSBAC_MAXNAMELEN];
-    char * prompt2 = _("Repeat new password: ");
+    char prompt2[RSBAC_MAXNAMELEN];
     char * token = NULL;
+
+    snprintf(prompt2, RSBAC_MAXNAMELEN, _("Repeat new password: "));
+    prompt2[RSBAC_MAXNAMELEN - 1] = 0;
 
     retval = pam_get_user(pamh, &user, NULL);
     if (retval != PAM_SUCCESS) {
@@ -637,15 +641,11 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                     _("User not authenticated"));
         return PAM_AUTH_ERR;
       case RSBAC_ENOTFOUND:
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                     _("User not authenticated"));
         return PAM_USER_UNKNOWN;
       case RSBAC_EWEAKPASSWORD:
         _log_err(LOG_NOTICE, pamh,
