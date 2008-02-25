@@ -405,7 +405,11 @@ int main(int argc, char ** argv)
               case 'S':
                 if(argc > 2)
                   {
-                    vset = strtoul(argv[2], 0, 10);
+                    if (rsbac_get_vset_num(argv[2], &vset))
+                      {
+                        fprintf(stderr, gettext("%s: invalid virtual set number for parameter %c\n"), progname, *pos);
+                        exit(1);
+                      }
                     argc--;
                     argv++;
                   }
@@ -441,7 +445,11 @@ int main(int argc, char ** argv)
                 p++;
               if (*p) {
                     *p = 0;
-                    tmp_vset = strtoul(tmp_name, NULL, 0);
+                    if (rsbac_get_vset_num(tmp_name, &tmp_vset))
+                      {
+                        fprintf(stderr, gettext("%s: invalid virtual set number %s, skipping\n"), tmp_name);
+                        continue;
+                      }
                     *p = '/';
                     p++;
                     tmp_name = p;

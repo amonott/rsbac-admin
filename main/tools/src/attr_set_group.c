@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -174,7 +174,7 @@ int main(int argc, char ** argv)
             fprintf(stderr, gettext("%s: Invalid Attribute %s!\n"), progname, argv[2]);
             exit(1);
           }
-        if(rsbac_get_gid(&tid.group, argv[1]))
+        if(rsbac_get_gid(ta_number, &tid.group, argv[1]))
           {
             fprintf(stderr, gettext("%s: Invalid Group %s!\n"),
                     progname, argv[1]);

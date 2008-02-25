@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 13/Feb/2008                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -67,7 +67,11 @@ int main(int argc, char ** argv)
               case 'S':
                 if(argc > 2)
                   {
-                    vset = strtoul(argv[2], 0, 10);
+                    if (rsbac_get_vset_num(argv[2], &vset))
+                      {
+                        fprintf(stderr, gettext("%s: invalid virtual set number for parameter %c\n"), progname, *pos);
+                        exit(1);
+                      }
                     user = RSBAC_GEN_UID(vset, user);
                     argc--;
                     argv++;
@@ -93,12 +97,31 @@ int main(int argc, char ** argv)
     {
       if(rsbac_um_get_uid(0, argv[1], &user))
         {
-          user = strtoul(argv[1],0,0);
-          if(!user && strcmp(argv[1],"0"))
-            {
-              fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, argv[1]);
-              exit(1);
-            }
+              char * tmp_name = argv[1];
+              char * p = tmp_name;
+              rsbac_um_set_t tmp_vset = vset;
+
+              while (*p && (*p != '/'))
+                p++;
+              if (*p) {
+                    *p = 0;
+                    if (rsbac_get_vset_num(tmp_name, &tmp_vset))
+                      {
+                        fprintf(stderr, gettext("%s: invalid virtual set number %s\n"), tmp_name);
+                        exit(1);
+                      }
+                    tmp_vset = strtoul(tmp_name, NULL, 0);
+                    *p = '/';
+                    p++;
+                    tmp_name = p;
+              }
+              user = strtoul(tmp_name, NULL, 0);
+              if(!user && strcmp(tmp_name,"0"))
+                {
+                  fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, tmp_name);
+                  return 1;
+                }
+              user = RSBAC_GEN_UID(tmp_vset, user);
         }
     }
   else

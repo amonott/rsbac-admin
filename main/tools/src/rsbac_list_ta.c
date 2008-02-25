@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 12/Feb/2008                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -119,7 +119,7 @@ int main(int argc, char ** argv)
               case 'u':
                 if(argc > 2)
                   {
-                    if(rsbac_get_uid(&commit_uid, argv[2]))
+                    if(rsbac_get_uid(ta_number, &commit_uid, argv[2]))
                       {
                         fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                                 progname, argv[2]);

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -171,7 +171,7 @@ int process(char * name)
                 }
               break;
             case T_USER:
-              if(rsbac_get_uid(&arg.tid.user, name))
+              if(rsbac_get_uid(ta_number, &arg.tid.user, name))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, name);
@@ -179,7 +179,7 @@ int process(char * name)
                 }
               break;
             case T_GROUP:
-              if(rsbac_get_gid(&arg.tid.group, name))
+              if(rsbac_get_gid(ta_number, &arg.tid.group, name))
                 {
                   fprintf(stderr, gettext("%s: Invalid Group %s!\n"),
                           progname, name);
@@ -447,7 +447,7 @@ int main(int argc, char ** argv)
         {
           rsbac_uid_t uid;
 
-          if(rsbac_get_uid(&uid, argv[1]))
+          if(rsbac_get_uid(ta_number, &uid, argv[1]))
             {
               fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                       progname, argv[1]);

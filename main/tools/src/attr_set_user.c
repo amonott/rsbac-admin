@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <string.h>
@@ -172,7 +172,7 @@ int main(int argc, char ** argv)
       rsbac_request_vector_t request_vector = 0;
 
       value.log_user_based = 0;
-      if(rsbac_get_uid(&tid.user, argv[1]))
+      if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
         {
           fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                   progname, argv[1]);
@@ -341,7 +341,7 @@ int main(int argc, char ** argv)
       rsbac_cap_vector_t cap_vector = 0;
 
       value.log_user_based = 0;
-      if(rsbac_get_uid(&tid.user, argv[1]))
+      if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
         {
           fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                   progname, argv[1]);
@@ -448,7 +448,7 @@ int main(int argc, char ** argv)
             fprintf(stderr, gettext("%s: Invalid Attribute %s!\n"), progname, argv[2]);
             exit(1);
           }
-        if(rsbac_get_uid(&tid.user, argv[1]))
+        if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[1]);
@@ -580,7 +580,7 @@ int main(int argc, char ** argv)
         exit(0);
 
       case 5:
-        if(rsbac_get_uid(&tid.user, argv[1]))
+        if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[1]);

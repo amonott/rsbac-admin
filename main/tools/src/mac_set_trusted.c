@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -187,7 +187,7 @@ int main(int argc, char ** argv)
           pid=strtol(argv[3],0,10);
         for(i=4 ; i<argc; i++)
           {
-            if(rsbac_get_uid(&uid, argv[i]))
+            if(rsbac_get_uid(ta_number, &uid, argv[i]))
               {
                 fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                         progname, argv[i]);

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -243,7 +243,7 @@ int main(int argc, char ** argv)
                   exit(1);
                 }
               arg.change_group.id = strtol(argv[2],0,10);
-              if(rsbac_get_uid(&arg.change_group.owner, argv[3]))
+              if(rsbac_get_uid(ta_number, &arg.change_group.owner, argv[3]))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, argv[3]);
@@ -425,7 +425,7 @@ int main(int argc, char ** argv)
               arg.add_member.ttl = ttl;
               for(i=3;i<argc;i++)
                 {
-                  if(rsbac_get_uid(&arg.add_member.user, argv[i]))
+                  if(rsbac_get_uid(ta_number, &arg.add_member.user, argv[i]))
                     {
                       fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                               progname, argv[i]);
@@ -464,7 +464,7 @@ int main(int argc, char ** argv)
               arg.remove_member.group = strtol(argv[2],0,10);
               for(i=3;i<argc;i++)
                 {
-                  if(rsbac_get_uid(&arg.remove_member.user, argv[i]))
+                  if(rsbac_get_uid(ta_number, &arg.remove_member.user, argv[i]))
                     {
                       fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                               progname, argv[i]);
@@ -499,7 +499,7 @@ int main(int argc, char ** argv)
               if(argc <= 2)
                 arg.get_user_groups.user = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, getuid());
               else
-                if(rsbac_get_uid(&arg.get_user_groups.user, argv[2]))
+                if(rsbac_get_uid(ta_number, &arg.get_user_groups.user, argv[2]))
                   {
                     fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                             progname, argv[2]);

@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2005:           */
+/* Author and (c) 1999-2008:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 13/Jun/2005          */
+/* Last modified: 25/Feb/2008          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -36,6 +36,30 @@
 #include <pwd.h>
 #include <grp.h>
 #endif
+
+int rsbac_get_vset_num(char * sourcename, rsbac_um_set_t * vset_p)
+  {
+    if (!sourcename || !vset_p)
+      return -RSBAC_EINVALIDPOINTER;
+    if (!strcmp(sourcename,"all")) {
+      *vset_p = RSBAC_UM_VIRTUAL_ALL;
+      return 0;
+    }
+    if (!strcmp(sourcename,"auto") || !strcmp(sourcename,"keep")) {
+      *vset_p = RSBAC_UM_VIRTUAL_KEEP;
+      return 0;
+    }
+#ifdef __KERNEL__
+    *vset_p = simple_strtoul(sourcename, NULL, 0);
+#else
+    *vset_p = strtoul(sourcename, NULL, 0);
+#endif
+    if(!*vset_p && strcmp(sourcename,"0"))
+      return -RSBAC_EINVALIDVALUE;
+    if (*vset_p > RSBAC_UM_VIRTUAL_MAX)
+      return -RSBAC_EINVALIDVALUE;
+    return 0;
+  }
 
 #ifndef __KERNEL__
 int rsbac_u32_compare(__u32 * a, __u32 * b)
@@ -249,12 +273,12 @@ void show_error(int error)
       }
   }
 
-int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename)
+int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
+    rsbac_uid_t * uid, char * name, char * sourcename)
   {
     struct passwd * user_info_p;
     rsbac_uid_t uid_i = RSBAC_NO_USER;
     char * p = sourcename;
-    rsbac_um_set_t tmp_vset = 0;
 
     if(!sourcename)
       return -RSBAC_EINVALIDPOINTER;
@@ -262,11 +286,43 @@ int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename)
     while (*p && (*p != '/'))
       p++;
     if (*p) {
-              *p = 0;
-              tmp_vset = strtoul(sourcename, NULL, 0);
-              *p = '/';
+              rsbac_um_set_t tmp_vset = 0;
+
+              uid_i = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
+              if(rsbac_um_get_uid(ta_number, sourcename, &uid_i))
+                {
+                  int err;
+
+                  *p = 0;
+                  err = rsbac_get_vset_num(sourcename, &tmp_vset);
+		  if (err)
+			return err;
+                  *p = '/';
+                  p++;
+                  if (!strcmp(p, "ALL"))
+                    uid_i = RSBAC_ALL_USERS;
+                  else
+                    {
+                      uid_i = strtoul(p, NULL, 0);
+                      if(!uid_i && strcmp(p,"0"))
+                        {
+                          return -RSBAC_EINVALIDVALUE;
+                        }
+                    }
+                  uid_i = RSBAC_GEN_UID(tmp_vset, uid_i);
+                  if(uid)
+                    *uid = uid_i;
+                  return 0;
+                }
               p++;
-              sourcename = p;
+              if(name) {
+                sprintf(name, "%u/%s",
+                        RSBAC_UID_SET(uid_i),
+                        p);
+              }
+              if(uid)
+                *uid = uid_i;
+              return 0;
     }
     
     if(!(user_info_p = getpwnam(sourcename)))
@@ -292,7 +348,6 @@ int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename)
         if(name)
           strcpy(name, user_info_p->pw_name);
       }
-    uid_i = RSBAC_GEN_UID(tmp_vset, uid_i);
     if(uid)
       *uid = uid_i;
     return 0;
@@ -345,12 +400,12 @@ char * get_group_name(rsbac_gid_t group, char * name)
     return name;
   }
 
-int rsbac_get_gid_name(rsbac_gid_t * gid, char * name, char * sourcename)
+int rsbac_get_gid_name(rsbac_list_ta_number_t ta_number,
+    rsbac_gid_t * gid, char * name, char * sourcename)
   {
     struct group * group_info_p;
     rsbac_gid_t gid_i = RSBAC_NO_GROUP;
     char * p = sourcename;
-    rsbac_um_set_t tmp_vset = 0;
 
     if(!sourcename)
       return -RSBAC_EINVALIDPOINTER;
@@ -358,11 +413,43 @@ int rsbac_get_gid_name(rsbac_gid_t * gid, char * name, char * sourcename)
     while (*p && (*p != '/'))
       p++;
     if (*p) {
-              *p = 0;
-              tmp_vset = strtoul(sourcename, NULL, 0);
-              *p = '/';
+              rsbac_um_set_t tmp_vset = 0;
+
+              gid_i = RSBAC_GEN_GID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_GROUP);
+              if(rsbac_um_get_gid(ta_number, sourcename, &gid_i))
+                {
+                  int err;
+
+                  *p = 0;
+                  err = rsbac_get_vset_num(sourcename, &tmp_vset);
+		  if (err)
+			return err;
+                  *p = '/';
+                  p++;
+                  if (!strcmp(p, "ALL"))
+                    gid_i = RSBAC_ALL_GROUPS;
+                  else
+                    {
+                      gid_i = strtoul(p, NULL, 0);
+                      if(!gid_i && strcmp(p,"0"))
+                        {
+                          return -RSBAC_EINVALIDVALUE;
+                        }
+                    }
+                  gid_i = RSBAC_GEN_GID(tmp_vset, gid_i);
+                  if(gid)
+                    *gid = gid_i;
+                  return 0;
+                }
               p++;
-              sourcename = p;
+              if(name) {
+                sprintf(name, "%u/%s",
+                        RSBAC_GID_SET(gid_i),
+                        p);
+              }
+              if(gid)
+                *gid = gid_i;
+              return 0;
     }
 
     if(!(group_info_p = getgrnam(sourcename)))
@@ -388,7 +475,6 @@ int rsbac_get_gid_name(rsbac_gid_t * gid, char * name, char * sourcename)
         if(name)
           strcpy(name, group_info_p->gr_name);
       }
-    gid_i = RSBAC_GEN_GID(tmp_vset, gid_i);
     if(gid)
       *gid = gid_i;
     return 0;

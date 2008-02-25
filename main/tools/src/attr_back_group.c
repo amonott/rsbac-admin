@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -277,7 +277,7 @@ int main(int argc, char ** argv)
             }
           for (i=1;i < argc;i++)
             {
-              if(rsbac_get_gid_name(&group, tmp1, argv[i]))
+              if(rsbac_get_gid_name(ta_number, &group, tmp1, argv[i]))
                 {
                   fprintf(stderr, gettext("%s: Invalid Group %s!\n"),
                           progname, argv[i]);
@@ -301,7 +301,7 @@ int main(int argc, char ** argv)
                     item[last] = 0;
                   if(*item)
                     {
-                      if(rsbac_get_gid_name(&group, tmp1, item))
+                      if(rsbac_get_gid_name(ta_number, &group, tmp1, item))
                         {
                           fprintf(stderr, gettext("%s: Invalid Group %s!\n"),
                                   progname, item);

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -165,7 +165,7 @@ int main(int argc, char ** argv)
             }
           else
             {
-              if(rsbac_get_uid(&tid.user, argv[i+2]))
+              if(rsbac_get_uid(ta_number, &tid.user, argv[i+2]))
                 {
                   fprintf(stderr, gettext("Invalid user %s!\n\n"), argv[i+2]);
                   continue;

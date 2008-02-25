@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -169,7 +169,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               break;
             case T_USER:
               if(name) {
-                if(rsbac_get_uid(&tid.user, name))
+                if(rsbac_get_uid(ta_number, &tid.user, name))
                   {
                     fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                             progname, name);
@@ -179,7 +179,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                 tid.user = uid;
               break;
             case T_GROUP:
-              if(rsbac_get_gid(&tid.group, name))
+              if(rsbac_get_gid(ta_number, &tid.group, name))
                 {
                   fprintf(stderr, gettext("%s: Invalid Group %s!\n"),
                           progname, name);

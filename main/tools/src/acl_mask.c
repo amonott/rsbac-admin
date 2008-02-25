@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -170,7 +170,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               def_mask = RSBAC_ACL_DEFAULT_SCD_MASK;
               break;
             case T_USER:
-              if(name && rsbac_get_uid(&uid, name))
+              if(name && rsbac_get_uid(ta_number, &uid, name))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, name);
@@ -181,7 +181,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               def_mask = RSBAC_ACL_DEFAULT_U_MASK;
               break;
             case T_GROUP:
-              if(rsbac_get_gid(&arg.tid.group, name))
+              if(rsbac_get_gid(ta_number, &arg.tid.group, name))
                 {
                   fprintf(stderr, gettext("%s: Invalid Group %s!\n"),
                           progname, name);

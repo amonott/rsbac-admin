@@ -42,23 +42,29 @@ char * get_user_name(rsbac_uid_t user, char * name);
 
 char * get_group_name(rsbac_gid_t group, char * name);
 
-int rsbac_get_uid_name(rsbac_uid_t * uid, char * name, char * sourcename);
+int rsbac_get_vset_num(char * sourcename, rsbac_um_set_t * vset_p);
+
+int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
+    rsbac_uid_t * uid, char * name, char * sourcename);
 
 int rsbac_get_fullname(char * fullname, rsbac_uid_t uid);
 
-static inline int rsbac_get_uid(rsbac_uid_t * uid, char * sourcename)
+static inline int rsbac_get_uid(rsbac_list_ta_number_t ta_number,
+    rsbac_uid_t * uid, char * sourcename)
   {
-    return rsbac_get_uid_name(uid, NULL, sourcename);
+    return rsbac_get_uid_name(ta_number, uid, NULL, sourcename);
   }
 
-int rsbac_get_gid_name(rsbac_gid_t * gid, char * name, char * sourcename);
+int rsbac_get_gid_name(rsbac_list_ta_number_t ta_number,
+    rsbac_gid_t * gid, char * name, char * sourcename);
 
-static inline int rsbac_get_gid(rsbac_gid_t * gid, char * sourcename)
+static inline int rsbac_get_gid(rsbac_list_ta_number_t ta_number,
+    rsbac_gid_t * gid, char * sourcename)
   {
-    return rsbac_get_gid_name(gid, NULL, sourcename);
+    return rsbac_get_gid_name(ta_number, gid, NULL, sourcename);
   }
 
-/* covert u_long_long to binary string representation for log array */
+/* convert u_long_long to binary string representation for log array */
 char * u64tostrlog(char[], __u64);
 /* and back */
 __u64 strtou64log(char[], __u64 *);
@@ -67,12 +73,12 @@ __u64 strtou64log(char[], __u64 *);
 /* and back */
 __u64 strtou64mac(char[], __u64 *);
 
-/* covert u_long_long to binary string representation for RC module */
+/* convert u_long_long to binary string representation for RC module */
 char * u64tostrrc(char[], __u64);
 /* and back */
 __u64 strtou64rc(char[], __u64 *);
 
-/* covert u_long_long to binary string representation for RC module / rights */
+/* convert u_long_long to binary string representation for RC module / rights */
 char * u64tostrrcr(char[], __u64);
 /* and back */
 __u64 strtou64rcr(char[], __u64 *);
@@ -85,7 +91,7 @@ char * devdesctostr(char * str, struct rsbac_dev_desc_t dev);
 int strtodevdesc(char * str, struct rsbac_dev_desc_t * dev_p);
 #endif
 
-/* covert u_long_long to binary string representation for ACL module */
+/* convert u_long_long to binary string representation for ACL module */
 char * u64tostracl(char[], __u64);
 
 char * longtostr(char[], long);

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -53,7 +53,11 @@ int process(char * name)
             p++;
           if (*p) {
                     *p = 0;
-                    tmp_vset = strtoul(name, NULL, 0);
+                    if (rsbac_get_vset_num(name, &tmp_vset))
+                      {
+                        fprintf(stderr, gettext("%s: invalid virtual set number %s, skipping\n"), name);
+                        return 1;
+                      }
                     *p = '/';
                     p++;
                     name = p;
@@ -170,7 +174,11 @@ int main(int argc, char ** argv)
               case 'S':
                 if(argc > 2)
                   {
-                    vset = strtoul(argv[2], 0, 10);
+                    if (rsbac_get_vset_num(argv[2], &vset))
+                      {
+                        fprintf(stderr, gettext("%s: invalid virtual set number for parameter %c\n"), progname, *pos);
+                        exit(1);
+                      }
                     argc--;
                     argv++;
                   }

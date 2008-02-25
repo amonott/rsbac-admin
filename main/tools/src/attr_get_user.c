@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -144,7 +144,7 @@ int main(int argc, char ** argv)
                   {
                     rsbac_uid_t uid;
 
-                    if(rsbac_get_uid(&uid, argv[2]))
+                    if(rsbac_get_uid(ta_number, &uid, argv[2]))
                       {
                         fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                                 progname, argv[2]);
@@ -240,7 +240,7 @@ int main(int argc, char ** argv)
            || !strcmp("group_name",argv[2])
           )
           {
-            if(rsbac_get_gid_name(&tid.group, tmp1, argv[1]))
+            if(rsbac_get_gid_name(ta_number, &tid.group, tmp1, argv[1]))
               {
                 fprintf(stderr, gettext("%s: Invalid Group %s!\n"),
                         progname, argv[1]);
@@ -261,7 +261,7 @@ int main(int argc, char ** argv)
               }
           }
         value.dummy = -1;
-        if(rsbac_get_uid_name(&tid.user, tmp1, argv[1]))
+        if(rsbac_get_uid_name(ta_number, &tid.user, tmp1, argv[1]))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[1]);
@@ -381,7 +381,7 @@ int main(int argc, char ** argv)
 
       case 4:
         attr = get_attribute_nr(argv[2]);
-        if(rsbac_get_uid(&tid.user, argv[1]))
+        if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[1]);
