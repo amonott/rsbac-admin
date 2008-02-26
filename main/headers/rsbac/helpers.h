@@ -38,16 +38,19 @@ int rsbac_nettemp_id_compare(const void * a, const void * b);
 int rsbac_dev_compare(const void * desc1,
                       const void * desc2);
 
-char * get_user_name(rsbac_uid_t user, char * name);
+char * get_user_name(rsbac_list_ta_number_t ta_number,
+    rsbac_uid_t user, char * name);
 
-char * get_group_name(rsbac_gid_t group, char * name);
+char * get_group_name(rsbac_list_ta_number_t ta_number,
+    rsbac_gid_t group, char * name);
 
 int rsbac_get_vset_num(char * sourcename, rsbac_um_set_t * vset_p);
 
 int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
     rsbac_uid_t * uid, char * name, char * sourcename);
 
-int rsbac_get_fullname(char * fullname, rsbac_uid_t uid);
+int rsbac_get_fullname(rsbac_list_ta_number_t ta_number,
+    char * fullname, rsbac_uid_t uid);
 
 static inline int rsbac_get_uid(rsbac_list_ta_number_t ta_number,
     rsbac_uid_t * uid, char * sourcename)

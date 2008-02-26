@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 26/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -33,6 +33,7 @@ __s64 attr_list[RSBAC_USER_NR_ATTRIBUTES] = RSBAC_USER_ATTR_LIST;
 int alluser = 0;
 int verbose = 0;
 int numeric = 0;
+rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_ALL;
 rsbac_list_ta_number_t ta_number = 0;
 FILE * tfile;
 char * filename = NULL;
@@ -79,6 +80,7 @@ void use()
       printf(gettext(" -n = show numeric uid not username,\n"));
       printf(gettext(" -o target-file = write to file, not stdout,\n"));
       printf(gettext(" -A = list attributes and values,\n"));
+      printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
@@ -324,6 +326,23 @@ int main(int argc, char ** argv)
                     printf("[%-4s] %s\n\t%s\n",tmp1,tmp2,tmp3);
                   }
                 exit(0);
+              case 'S':
+                if(argc > 2)
+                  {
+                    if (rsbac_get_vset_num(argv[2], &vset))
+                      {
+                        fprintf(stderr, gettext("%s: invalid virtual set number for parameter %c\n"), progname, *pos);
+                        exit(1);
+                      }
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing virtual set number for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
               case 'N':
                 if(argc > 2)
                   {
@@ -421,10 +440,15 @@ int main(int argc, char ** argv)
               qsort(id_array, count, sizeof(*id_array), rsbac_user_compare);
               for(i=0; i < count ; i++)
                 {
-                  if(get_user_name(id_array[i], tmp1))
-                    process(id_array[i], tmp1);
-                  else
-                    process(id_array[i], NULL);
+                  if (   (vset == RSBAC_UM_VIRTUAL_ALL)
+                      || (vset == RSBAC_UID_SET(id_array[i]))
+                     )
+                    {
+                      if(get_user_name(ta_number, id_array[i], tmp1))
+                        process(id_array[i], tmp1);
+                      else
+                        process(id_array[i], NULL);
+                    }
                 }
             }
         }
@@ -450,7 +474,7 @@ int main(int argc, char ** argv)
             }
           for (i=1;i < argc;i++)
             {
-              if(rsbac_get_uid_name(ta_number,&user, tmp1, argv[i]))
+              if(rsbac_get_uid_name(ta_number, &user, tmp1, argv[i]))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, argv[i]);

@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2008:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 25/Feb/2008          */
+/* Last modified: 26/Feb/2008          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -310,11 +310,9 @@ int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
                         }
                     }
                   uid_i = RSBAC_GEN_UID(tmp_vset, uid_i);
-                  if(uid)
-                    *uid = uid_i;
-                  return 0;
                 }
-              p++;
+              else
+                p++;
               if(name) {
                 sprintf(name, "%u/%s",
                         RSBAC_UID_SET(uid_i),
@@ -353,49 +351,89 @@ int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
     return 0;
   }
 
-int rsbac_get_fullname(char * fullname, rsbac_uid_t uid)
+int rsbac_get_fullname(rsbac_list_ta_number_t ta_number, char * fullname, rsbac_uid_t uid)
   {
-    struct passwd * user_info_p;
-
     if(!fullname)
       return -RSBAC_EINVALIDPOINTER;
-    if(!(user_info_p = getpwuid(RSBAC_UID_NUM(uid))))
+    if(!RSBAC_UID_SET(uid))
       {
-        sprintf(fullname, "%u", RSBAC_UID_NUM(uid));
+        struct passwd * user_info_p;
+
+        if(!(user_info_p = getpwuid(RSBAC_UID_NUM(uid))))
+          {
+            sprintf(fullname, "%u", RSBAC_UID_NUM(uid));
+          }
+        else
+          {
+            strcpy(fullname, user_info_p->pw_gecos);
+          }
       }
     else
       {
-        strcpy(fullname, user_info_p->pw_gecos);
+        union rsbac_um_mod_data_t data;
+
+        if(!rsbac_um_get_user_item(ta_number, uid, UM_fullname, &data))
+          strcpy(fullname, data.string);
+        else
+          sprintf(fullname, "%u", RSBAC_UID_NUM(uid));
       }
     return 0;
   }
 
-char * get_user_name(rsbac_uid_t user, char * name)
+char * get_user_name(rsbac_list_ta_number_t ta_number, rsbac_uid_t user, char * name)
   {
-    struct passwd * user_info_p;
-
-    if((user_info_p = getpwuid(RSBAC_UID_NUM(user))))
+    if(!name)
+      return NULL;
+    if(!RSBAC_UID_SET(user))
       {
-        strcpy(name, user_info_p->pw_name);
+        struct passwd * user_info_p;
+
+        if(!(user_info_p = getpwuid(RSBAC_UID_NUM(user))))
+          {
+            sprintf(name, "%u", RSBAC_UID_NUM(user));
+          }
+        else
+          {
+            strcpy(name, user_info_p->pw_name);
+          }
       }
     else
       {
-        sprintf(name, "%u", RSBAC_UID_NUM(user));
+        union rsbac_um_mod_data_t data;
+
+        if(!rsbac_um_get_user_item(ta_number, user, UM_name, &data))
+          sprintf(name, "%u/%s", RSBAC_UID_SET(user), data.string);
+        else
+          sprintf(name, "%u/%u", RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
       }
     return name;
   }
 
-char * get_group_name(rsbac_gid_t group, char * name)
+char * get_group_name(rsbac_list_ta_number_t ta_number, rsbac_gid_t group, char * name)
   {
-    struct group * group_info_p;
-
-    if((group_info_p = getgrgid(RSBAC_GID_NUM(group))))
+    if(!name)
+      return NULL;
+    if(!RSBAC_GID_SET(group))
       {
-        strcpy(name, group_info_p->gr_name);
+        struct group * group_info_p;
+
+        if(!(group_info_p = getgrgid(RSBAC_GID_NUM(group))))
+          {
+            sprintf(name, "%u", RSBAC_GID_NUM(group));
+          }
+        else
+          {
+            strcpy(name, group_info_p->gr_name);
+          }
       }
     else
       {
-        sprintf(name, "%u", RSBAC_GID_NUM(group));
+        union rsbac_um_mod_data_t data;
+
+        if(!rsbac_um_get_group_item(ta_number, group, UM_name, &data))
+          sprintf(name, "%u/%s", RSBAC_GID_SET(group), data.string);
+        else
+          sprintf(name, "%u/%u", RSBAC_GID_SET(group), RSBAC_GID_NUM(group));
       }
     return name;
   }
@@ -437,9 +475,6 @@ int rsbac_get_gid_name(rsbac_list_ta_number_t ta_number,
                         }
                     }
                   gid_i = RSBAC_GEN_GID(tmp_vset, gid_i);
-                  if(gid)
-                    *gid = gid_i;
-                  return 0;
                 }
               p++;
               if(name) {
@@ -817,7 +852,7 @@ __u32 strtou32cap(char * str, __u32 * i_p)
       }
     *i_p = res;
     return(res);
-  };
+  }
 
 
 #ifdef __KERNEL__

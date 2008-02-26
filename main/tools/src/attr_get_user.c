@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 26/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -282,7 +282,7 @@ int main(int argc, char ** argv)
           }
         if(!strcmp("full_name",argv[2]))
           {
-            if(!rsbac_get_fullname(tmp2, tid.user))
+            if(!rsbac_get_fullname(ta_number, tmp2, tid.user))
               printf("%s\n", tmp2);
             exit(0);
           }

@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 26/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -766,7 +766,7 @@ int main(int argc, char ** argv)
               target_n = "USER";
               for(i=0; i < count ; i++)
                 {
-                  if(get_user_name(id_array[i], tmp))
+                  if(get_user_name(ta_number, id_array[i], tmp))
                     process(tmp, NULL, id_array[i]);
                   else
                     process(NULL, NULL, id_array[i]);

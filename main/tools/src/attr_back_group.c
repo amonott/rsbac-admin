@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 26/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -248,7 +248,7 @@ int main(int argc, char ** argv)
               qsort(id_array, count, sizeof(*id_array), rsbac_group_compare);
               for(i=0; i < count ; i++)
                 {
-                  if(!get_group_name(id_array[i], tmp1))
+                  if(!get_group_name(ta_number, id_array[i], tmp1))
                     process(id_array[i], tmp1);
                   else
                     process(id_array[i], NULL);
