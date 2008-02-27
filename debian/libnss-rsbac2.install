@@ -1,0 +1,2 @@
+lib/libnss_rsbac.so.*
+usr/lib/libnss_rsbac.la
