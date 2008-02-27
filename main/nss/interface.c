@@ -413,7 +413,7 @@ _nss_rsbac_getspnam_r(char *pwnam,
 			 int *errnop)
 {
 	enum nss_status retval = NSS_STATUS_UNAVAIL;
-	rsbac_uid_t user;
+	rsbac_uid_t user = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_USER);
 	int res;
 
 	pthread_mutex_lock(&lock);

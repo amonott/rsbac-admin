@@ -843,6 +843,10 @@ get_attributes $PROCESS
     echo '            "-------------------" " " \'
     echo '            "Process:" "$PROCESS / `list_item $PROCESS`" \'
     echo '            "Owner:" "$OWNER / $OWNERNAME / `full_name $OWNER`" \'
+    if test "$SHOW_GEN" = "yes"
+    then
+      echo '            "Virtual UM Set:" "$VSET" \'
+    fi
     if test "$SHOW_MAC" = "yes"
     then
       echo '            "Owner Security Level:" "$SECLEVEL / `get_vname seclevel $SECLEVEL`" \'
@@ -902,7 +906,6 @@ get_attributes $PROCESS
       echo '            "Fake Root UID:" "$FAKERUID / `get_vname fakeruid $FAKERUID`" \'
       echo '            "Audit UID:" "$AUDITUID" \'
       echo '            "Audit UID Exempt:" "$AUIDEXEM" \'
-      echo '            "Virtual UM Set:" "$VSET" \'
     fi
     if test "$SHOW_ACL" = "yes"
     then
