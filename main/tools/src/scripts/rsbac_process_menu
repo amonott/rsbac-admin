@@ -405,11 +405,28 @@ get_attributes () {
 #         if test -z "$OWNER"
 #         then OWNER=`ps axu|cut -c 1-14|grep ' '$1'$'|cut -f 1 -d ' '`
 #         fi
-         OWNER=`ps axu|cut -c 1-14|grep ' '$1'$'|cut -f 1 -d ' '`
-         if $RSBACPATH""attr_get_user $OWNER user_nr >$TMPFILE
-         then OWNER=`cat $TMPFILE`
-              OWNERNAME=`$RSBACPATH""attr_get_user $OWNER user_name`
+         if test "$SHOW_GEN" = "yes"
+         then
+           LOGPROG=`$RSBACPATH""attr_get_process $1 log_program_based`
+           FAKERUID=`$RSBACPATH""attr_get_process $1 fake_root_uid`
+           AUDITUID=`$RSBACPATH""attr_get_process $1 audit_uid`
+           AUIDEXEM=`$RSBACPATH""attr_get_process $1 auid_exempt`
+           VSET=`$RSBACPATH""attr_get_process $1 vset`
          fi
+         OWNER=`ps axu|cut -c 1-14|grep ' '$1'$'|cut -f 1 -d ' '`
+         if test -n "VSET"
+         then
+           if $RSBACPATH""attr_get_user $VSET/$OWNER user_nr >$TMPFILE
+           then
+             OWNER=`cat $TMPFILE`
+           fi
+         else
+           if $RSBACPATH""attr_get_user $OWNER user_nr >$TMPFILE
+           then
+             OWNER=`cat $TMPFILE`
+           fi
+         fi
+         OWNERNAME=`$RSBACPATH""attr_get_user $OWNER user_name`
          if test "$SHOW_MAC" = "yes"
          then
            SECLEVEL=`$RSBACPATH""attr_get_process $1 security_level`
@@ -462,14 +479,6 @@ get_attributes () {
          if test "$SHOW_PAX" = "yes"
          then
            PAXFLAGS=`$RSBACPATH""attr_get_process $1 pax_flags`
-         fi
-         if test "$SHOW_GEN" = "yes"
-         then
-           LOGPROG=`$RSBACPATH""attr_get_process $1 log_program_based`
-           FAKERUID=`$RSBACPATH""attr_get_process $1 fake_root_uid`
-           AUDITUID=`$RSBACPATH""attr_get_process $1 audit_uid`
-           AUIDEXEM=`$RSBACPATH""attr_get_process $1 auid_exempt`
-           VSET=`$RSBACPATH""attr_get_process $1 vset`
          fi
   fi
 }
@@ -842,7 +851,7 @@ get_attributes $PROCESS
     echo '            "Process List:" "Choose process from list" \'
     echo '            "-------------------" " " \'
     echo '            "Process:" "$PROCESS / `list_item $PROCESS`" \'
-    echo '            "Owner:" "$OWNER / $OWNERNAME / `full_name $OWNER`" \'
+    echo '            "Owner:" "$OWNER | $OWNERNAME | `full_name $OWNER`" \'
     if test "$SHOW_GEN" = "yes"
     then
       echo '            "Virtual UM Set:" "$VSET" \'

@@ -685,7 +685,7 @@ then
 fi
 
 if test "$1" != ""
-then USERID=$1
+then USERID=$(attr_get_user $1 user_name)
      get_attributes $USERID
 fi
 
@@ -698,7 +698,7 @@ fi
     echo '       --menu "Main User Menu" $BL $BC `gl 32` \'
     echo '              "Userlist:" "Choose user from list" \'
     echo '               "-------------------" " " \'
-    echo '              "User:" "$USERID / `get_uid $USERID` / `full_name $USERID`" \'
+    echo '              "User:" "$USERID | `get_uid $USERID` | `full_name $USERID`" \'
     if test "$SHOW_MAC" = "yes"
     then
       echo '              "MAC Security Level:" "$SECLEVEL / `get_value_name seclevel $SECLEVEL`" \'

@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Feb/2008                        */
+/* Last modified: 28/Feb/2008                        */
 /*************************************************** */
 
 #include <stdio.h>

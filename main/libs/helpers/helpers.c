@@ -310,14 +310,26 @@ int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
                         }
                     }
                   uid_i = RSBAC_GEN_UID(tmp_vset, uid_i);
+                  if(name) {
+                    union rsbac_um_mod_data_t data;
+
+                    if(!rsbac_um_get_user_item(ta_number, uid_i, UM_name, &data))
+                      sprintf(name,"%u/%s", RSBAC_UID_SET(uid_i), data.string);
+                    else
+                      sprintf(name, "%u/%s",
+                            RSBAC_UID_SET(uid_i),
+                            p);
+                  }
                 }
               else
-                p++;
-              if(name) {
-                sprintf(name, "%u/%s",
-                        RSBAC_UID_SET(uid_i),
-                        p);
-              }
+                {
+                  p++;
+                  if(name) {
+                    sprintf(name, "%u/%s",
+                            RSBAC_UID_SET(uid_i),
+                            p);
+                  }
+                }
               if(uid)
                 *uid = uid_i;
               return 0;
