@@ -46,6 +46,7 @@
   int homedirgiven = 0;
   int createhome = 0;
   int askpass = 0;
+  int copy_pass = 0;
   rsbac_list_ta_number_t ta_number = 0;
   rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
   rsbac_gid_num_t * egroup_array = NULL;
@@ -76,7 +77,8 @@ void use(void)
       printf(gettext(" -D = set relative time-to-live in days (role/type comp, admin, assign only)\n"));
       printf(gettext(" -o = use values from old passwd/shadow entry,\n"));
       printf(gettext(" -O = add all existing users (implies -o)\n"));
-      printf(gettext(" -C user = copy existing user\n"));
+      printf(gettext(" -C user = copy existing user without password\n"));
+      printf(gettext(" -K user = copy existing user with password\n"));
       printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
@@ -499,7 +501,8 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
       return 0;
     }
 
-int fill_entry(rsbac_uid_t user, struct rsbac_um_user_entry_t * entry_p)
+int fill_entry(rsbac_uid_t user,
+    struct rsbac_um_user_entry_t * entry_p)
 {
   union rsbac_um_mod_data_t data;
   int res;
@@ -519,6 +522,14 @@ int fill_entry(rsbac_uid_t user, struct rsbac_um_user_entry_t * entry_p)
   if(!res) {
     strcpy(entry_p->homedir, data.string);
     homedirgiven = TRUE;
+  }
+  if (copy_pass) {
+    res = rsbac_um_get_user_item(ta_number, user, UM_pass, &data);
+    if(!res) {
+      crypt_pass = malloc(RSBAC_UM_PASS_LEN);
+      if (crypt_pass)
+        memcpy(crypt_pass, data.string, RSBAC_UM_PASS_LEN);
+    }
   }
   res = rsbac_um_get_user_item(ta_number, user, UM_group, &data);
   if(!res)
@@ -600,6 +611,9 @@ int main(int argc, char ** argv)
                 addallold = 1;
                 useold = 1;
                 break;
+              case 'K':
+                copy_pass = 1;
+                /* fall through */
               case 'C':
                 if(argc > 2)
                   {
