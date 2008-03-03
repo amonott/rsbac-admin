@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 03/Mar/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -31,6 +31,10 @@ int main(int argc, char ** argv)
   rsbac_uid_t user = RSBAC_GEN_UID(vset, RSBAC_NO_USER);
   int verbose = 0;
   int noold = 0;
+  int onetime = 0;
+  int removeonetime = 0;
+  int countonetime = 0;
+  rsbac_time_t ttl = 0;
   char * old_pass;
   char * new_pass;
   char * new_pass2;
@@ -56,13 +60,73 @@ int main(int argc, char ** argv)
                 noold = 1;
                 break;
 
+              case 'o':
+                onetime = 1;
+                break;
+
+              case 'O':
+                removeonetime = 1;
+                break;
+
+              case 'C':
+                countonetime = 1;
+                break;
+
               case 'h':
                 printf(gettext("%s (RSBAC %s)\n***\n"), argv[0], VERSION);
                 printf(gettext("Use: %s [flags] [username]\n"), progname);
                 printf(gettext(" -v = verbose,\n"));
                 printf(gettext(" -n = do not ask for old password\n"));
                 printf(gettext(" -S n = virtual user set n\n"));
+                printf(gettext(" -o = add a onetime password, do not change main password\n"));
+                printf(gettext(" -O = remove all onetime passwords, do not change main password\n"));
+                printf(gettext(" -C = count onetime passwords\n"));
+                printf(gettext(" -t = set relative time-to-live of one-time password in secs\n"));
+                printf(gettext(" -T = set absolute time-to-live of one-time password in secs\n"));
+                printf(gettext(" -D = set relative time-to-live of one-time password in days\n"));
                 exit(0);
+
+              case 't':
+                if(argc > 2)
+                  {
+                    ttl = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing ttl value for parameter %c\n"), progname, *pos);
+                break;
+              case 'D':
+                if(argc > 2)
+                  {
+                    ttl = 86400 * strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing ttl value for parameter %c\n"), progname, *pos);
+                break;
+              case 'T':
+                if(argc > 2)
+                  {
+                    rsbac_time_t now = time(NULL);
+                    ttl = strtoul(argv[2], 0, 10);
+                    if(ttl > now)
+                      {
+                        ttl -= now;
+                        argc--;
+                        argv++;
+                      }
+                    else
+                      {
+                        fprintf(stderr,
+                                gettext("%s: ttl value for parameter %c is in the past, exiting\n"), progname, *pos);
+                        exit(1);
+                      }
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing ttl value for parameter %c\n"), progname, *pos);
+                break;
 
               case 'S':
                 if(argc > 2)
@@ -141,7 +205,7 @@ int main(int argc, char ** argv)
      old_pass = malloc(RSBAC_MAXNAMELEN);
      res = mlock(old_pass, RSBAC_MAXNAMELEN);
      if (res) {
-	     fprintf(stderr, gettext("Unable to lock old password into physical memory!\n"));
+	     fprintf(stderr, gettext("Unable to lock old password into physical memory, continue anyway!\n"));
      }
      if(isatty(STDIN_FILENO))
         {
@@ -156,7 +220,7 @@ int main(int argc, char ** argv)
           printf("Old RSBAC password for user %s (uid %u): ",
                  argv[1], RSBAC_UID_NUM(user));
       } else {
-        if (RSBAC_UID_SET(user))
+        if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
           printf("Old RSBAC password for user %u/%u: ",
                  RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
         else
@@ -172,22 +236,40 @@ int main(int argc, char ** argv)
           exit(1);
         }
     }
+  if(countonetime)
+    {
+      res = rsbac_um_count_onetime(user, old_pass);
+      error_exit(res);
+      printf("%u one-time passwords\n", res);
+      if (!onetime && !removeonetime)
+        exit(0);
+    }
+  if(removeonetime)
+    {
+      if(verbose)
+        printf("Removing all one-time passwords\n");
+      error_exit(rsbac_um_remove_all_onetime(user, old_pass));
+      if (!onetime)
+        exit(0);
+    }
   new_pass = malloc(RSBAC_MAXNAMELEN);
   res = mlock(new_pass, RSBAC_MAXNAMELEN);
   if (res) {
 	  fprintf(stderr, gettext("Unable to lock new password into physical memory, continue anyway!\n"));
   }
+  if(onetime)
+    printf("Add one-time password: ");
   if(noold)
     {
       if(argc > 1) {
-        if (RSBAC_UID_SET(user))
+        if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
           printf("New RSBAC password for user %s (uid %u/%u): ",
                  argv[1], RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
         else
           printf("New RSBAC password for user %s (uid %u): ",
                  argv[1], RSBAC_UID_NUM(user));
       } else {
-        if (RSBAC_UID_SET(user))
+        if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
           printf("New RSBAC password for user %u/%u: ",
                  RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
         else
@@ -233,8 +315,10 @@ int main(int argc, char ** argv)
       exit(1);
     }
 
-  res = rsbac_um_set_pass(user, old_pass, new_pass);
+  if(onetime)
+    res = rsbac_um_add_onetime(user, old_pass, new_pass, ttl);
+  else
+    res = rsbac_um_set_pass(user, old_pass, new_pass);
   error_exit(res);
   exit(0);
-  return (res);
 }

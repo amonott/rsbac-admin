@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2007:           */
+/* Author and (c) 1999-2008:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 24/Sep/2007          */
+/* Last modified: 03/Mar/2008          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -1124,6 +1124,74 @@ int rsbac_um_set_pass_name(char * name,
     s_arg.um_set_pass_name.old_pass = old_pass;
     s_arg.um_set_pass_name.new_pass = new_pass;
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_pass_name, &s_arg);
+  }
+
+int rsbac_um_add_onetime(rsbac_uid_t uid,
+                      char * old_pass,
+                      char * new_pass,
+                      rsbac_time_t ttl)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_add_onetime.uid = uid;
+    s_arg.um_add_onetime.old_pass = old_pass;
+    s_arg.um_add_onetime.new_pass = new_pass;
+    s_arg.um_add_onetime.ttl = ttl;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_add_onetime, &s_arg);
+  }
+
+int rsbac_um_add_onetime_name(char * name,
+                           char * old_pass,
+                           char * new_pass,
+                           rsbac_time_t ttl)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_add_onetime_name.name = name;
+    s_arg.um_add_onetime_name.old_pass = old_pass;
+    s_arg.um_add_onetime_name.new_pass = new_pass;
+    s_arg.um_add_onetime_name.ttl = ttl;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_add_onetime_name, &s_arg);
+  }
+
+int rsbac_um_remove_all_onetime(rsbac_uid_t uid,
+                      char * old_pass)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_remove_all_onetime.uid = uid;
+    s_arg.um_remove_all_onetime.old_pass = old_pass;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_remove_all_onetime, &s_arg);
+  }
+
+int rsbac_um_remove_all_onetime_name(char * name,
+                           char * old_pass)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_remove_all_onetime_name.name = name;
+    s_arg.um_remove_all_onetime_name.old_pass = old_pass;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_remove_all_onetime_name, &s_arg);
+  }
+
+int rsbac_um_count_onetime(rsbac_uid_t uid,
+                      char * old_pass)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_count_onetime.uid = uid;
+    s_arg.um_count_onetime.old_pass = old_pass;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_count_onetime, &s_arg);
+  }
+
+int rsbac_um_count_onetime_name(char * name,
+                           char * old_pass)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_count_onetime_name.name = name;
+    s_arg.um_count_onetime_name.old_pass = old_pass;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_count_onetime_name, &s_arg);
   }
 
 int rsbac_um_set_group_pass(rsbac_gid_t gid,

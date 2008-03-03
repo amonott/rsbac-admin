@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2007:           */
+/* Author and (c) 1999-2008:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 26/Sep/2007          */
+/* Last modified: 03/Mar/2008          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -116,6 +116,12 @@ enum rsbac_syscall_t
     RSYS_list_all_ipc,
     RSYS_rc_select_fd_create_type,
     RSYS_um_select_vset,
+    RSYS_um_add_onetime,
+    RSYS_um_add_onetime_name,
+    RSYS_um_remove_all_onetime,
+    RSYS_um_remove_all_onetime_name,
+    RSYS_um_count_onetime,
+    RSYS_um_count_onetime_name,
     RSYS_none
   };
 
@@ -715,6 +721,46 @@ struct rsys_um_set_pass_name_t
     char * new_pass;
   };
 
+struct rsys_um_add_onetime_t
+  {
+    rsbac_uid_t   uid;
+    char        * old_pass;
+    char        * new_pass;
+    rsbac_time_t  ttl;
+  };
+
+struct rsys_um_add_onetime_name_t
+  {
+    char * name;
+    char * old_pass;
+    char * new_pass;
+    rsbac_time_t ttl;
+  };
+
+struct rsys_um_remove_all_onetime_t
+  {
+    rsbac_uid_t   uid;
+    char        * old_pass;
+  };
+
+struct rsys_um_remove_all_onetime_name_t
+  {
+    char * name;
+    char * old_pass;
+  };
+
+struct rsys_um_count_onetime_t
+  {
+    rsbac_uid_t   uid;
+    char        * old_pass;
+  };
+
+struct rsys_um_count_onetime_name_t
+  {
+    char * name;
+    char * old_pass;
+  };
+
 struct rsys_um_set_group_pass_t
   {
     rsbac_gid_t   gid;
@@ -895,6 +941,12 @@ union rsbac_syscall_arg_t
     struct rsys_um_get_gid_t um_get_gid;
     struct rsys_um_set_pass_t um_set_pass;
     struct rsys_um_set_pass_name_t um_set_pass_name;
+    struct rsys_um_add_onetime_t um_add_onetime;
+    struct rsys_um_add_onetime_name_t um_add_onetime_name;
+    struct rsys_um_remove_all_onetime_t um_remove_all_onetime;
+    struct rsys_um_remove_all_onetime_name_t um_remove_all_onetime_name;
+    struct rsys_um_count_onetime_t um_count_onetime;
+    struct rsys_um_count_onetime_name_t um_count_onetime_name;
     struct rsys_um_set_group_pass_t um_set_group_pass;
     struct rsys_um_check_account_t um_check_account;
     struct rsys_um_check_account_name_t um_check_account_name;
@@ -1363,6 +1415,28 @@ int rsbac_um_set_pass(rsbac_uid_t uid,
 int rsbac_um_set_pass_name(char * name,
                       char * old_pass,
                       char * new_pass);
+
+int rsbac_um_add_onetime(rsbac_uid_t uid,
+                      char * old_pass,
+                      char * new_pass,
+                      rsbac_time_t ttl);
+
+int rsbac_um_add_onetime_name(char * name,
+                      char * old_pass,
+                      char * new_pass,
+                      rsbac_time_t ttl);
+
+int rsbac_um_remove_all_onetime(rsbac_uid_t uid,
+                      char * old_pass);
+
+int rsbac_um_remove_all_onetime_name(char * name,
+                      char * old_pass);
+
+int rsbac_um_count_onetime(rsbac_uid_t uid,
+                      char * old_pass);
+
+int rsbac_um_count_onetime_name(char * name,
+                      char * old_pass);
 
 int rsbac_um_set_group_pass(rsbac_gid_t gid,
                             char * new_pass);
