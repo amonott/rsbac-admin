@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-02-28 12:52+0100\n"
+"POT-Creation-Date: 2008-02-21 16:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,63 +16,65 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: pam_rsbac.c:35
+#: pam_rsbac.c:37
 msgid "Sorry, passwords do not match!"
 msgstr ""
 
-#: pam_rsbac.c:235
+#: pam_rsbac.c:238
 #, c-format
 msgid "%s's RSBAC password: "
 msgstr ""
 
-#: pam_rsbac.c:296 pam_rsbac.c:304 pam_rsbac.c:639 pam_rsbac.c:646
-msgid "User not authenticated"
+#: pam_rsbac.c:240
+#, c-format
+msgid "Password:"
 msgstr ""
 
-#: pam_rsbac.c:312 pam_rsbac.c:391 pam_rsbac.c:393 pam_rsbac.c:661
+#: pam_rsbac.c:315 pam_rsbac.c:394 pam_rsbac.c:396 pam_rsbac.c:663
 msgid "RSBAC user management not available"
 msgstr ""
 
-#: pam_rsbac.c:320 pam_rsbac.c:401 pam_rsbac.c:669
+#: pam_rsbac.c:323 pam_rsbac.c:404 pam_rsbac.c:671
 msgid "Incompatible RSBAC version"
 msgstr ""
 
-#: pam_rsbac.c:328 pam_rsbac.c:417 pam_rsbac.c:677
+#: pam_rsbac.c:331 pam_rsbac.c:420 pam_rsbac.c:679
 msgid "Your account has expired, please contact system administrator"
 msgstr ""
 
-#: pam_rsbac.c:340 pam_rsbac.c:446 pam_rsbac.c:688
+#: pam_rsbac.c:343 pam_rsbac.c:449 pam_rsbac.c:690
 #, c-format
 msgid "Unhandled error %s, please contact system administrator!"
 msgstr ""
 
-#: pam_rsbac.c:385
+#: pam_rsbac.c:388
 msgid "Cannot lookup your account data"
 msgstr ""
 
-#: pam_rsbac.c:409
+#: pam_rsbac.c:412
 msgid "You are required to change your password immediately"
 msgstr ""
 
-#: pam_rsbac.c:431
+#: pam_rsbac.c:434
 #, c-format
 msgid "Warning: your password will expire in %d day%.2s"
 msgstr ""
 
-#: pam_rsbac.c:472
+#: pam_rsbac.c:478
+#, c-format
 msgid "Repeat new password: "
 msgstr ""
 
-#: pam_rsbac.c:517 pam_rsbac_oldpw.c:239
+#: pam_rsbac.c:523 pam_rsbac_oldpw.c:239
 #, c-format
 msgid "Old password for user %s: "
 msgstr ""
 
-#: pam_rsbac.c:565
+#: pam_rsbac.c:571
 #, c-format
 msgid "New password for user %s: "
 msgstr ""
 
-#: pam_rsbac.c:653
+#: pam_rsbac.c:655
 msgid "New password is too weak"
 msgstr ""

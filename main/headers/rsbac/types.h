@@ -14,7 +14,7 @@
 #ifdef CONFIG_MODULES
 #endif
 
-#define RSBAC_VERSION "1.4.0-pre1"
+#define RSBAC_VERSION "1.4.0-pre3"
 #define RSBAC_VERSION_MAJOR 1
 #define RSBAC_VERSION_MID 4
 #define RSBAC_VERSION_MINOR 0

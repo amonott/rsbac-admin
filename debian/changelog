@@ -1,4 +1,10 @@
-rsbac-admin (1.4.0pre2-1) unstable; urgency=low
+rsbac-admin (1.4.0pre3) unstable; urgency=low
+
+  * Version bump.
+
+ -- kang <kang@rsbac.org>  Wed, 05 Mar 2008 12:17:43 +0100
+
+rsbac-admin (1.4.0pre2-1 ) unstable; urgency=low
 
   * Fix installation of library symlinks 
 
