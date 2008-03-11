@@ -84,6 +84,7 @@ Package: libnss-rsbac2
 Section: libs
 Architecture: any
 Depends: ${shlibs:Depends}
+Conflicts: rsbac-nss
 Description: RSBAC NSS module
  RSBAC (Rule Set Based Access Control) is a kernel patch which adds several
  mandatory access models to the Linux kernel. These models can be used to
