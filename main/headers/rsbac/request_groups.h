@@ -191,7 +191,8 @@
   ((rsbac_request_vector_t) 1 << R_CONNECT) | \
   ((rsbac_request_vector_t) 1 << R_SEND) | \
   ((rsbac_request_vector_t) 1 << R_RECEIVE) | \
-  ((rsbac_request_vector_t) 1 << R_IOCTL) \
+  ((rsbac_request_vector_t) 1 << R_IOCTL) | \
+  ((rsbac_request_vector_t) 1 << R_LOCK) \
   )
 
 #define RSBAC_SCD_REQUEST_VECTOR (\

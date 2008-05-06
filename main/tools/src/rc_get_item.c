@@ -1332,6 +1332,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<tr><td>Compatible roles</td><td>");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     if(ttl_array[i])
@@ -1403,6 +1404,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<tr><td>Admninistrated roles</td><td>");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     if(ttl_array[i])
@@ -1474,6 +1476,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<tr><td>Assignable roles</td><td>");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     if(ttl_array[i])
@@ -1610,6 +1613,7 @@ int main(int argc, char ** argv)
                                     else
                                       printf("<tr><td>Default FD Ind Create Type</td><td>");
                                   }
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -2048,6 +2052,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>FD Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -2241,6 +2246,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>DEV Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -2434,6 +2440,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>IPC Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -2627,6 +2634,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>SCD Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -2820,6 +2828,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>USER Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -3013,6 +3022,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>PROCESS Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -3206,6 +3216,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>GROUP Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -3399,6 +3410,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>NETDEV Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -3592,6 +3604,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>NETTEMP Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
@@ -3785,6 +3798,7 @@ int main(int argc, char ** argv)
                                 else
                                 if(htmlprint)
                                   printf("<h3>NETOBJ Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
