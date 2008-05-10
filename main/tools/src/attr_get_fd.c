@@ -107,7 +107,7 @@ int process(char * name)
             break;
           case A_min_caps:
           case A_max_caps:
-            u32tostrcap(tmp1,value.min_caps);
+            kcaptostrcap(tmp1,value.min_caps);
             printf(gettext("%s: Returned value: %s\n"),
                    name, tmp1);
             break;

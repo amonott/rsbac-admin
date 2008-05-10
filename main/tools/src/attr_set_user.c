@@ -22,6 +22,8 @@
 #include "config.h"
 #endif
 
+#define CAP_TO_INDEX(x)     ((x) >> 5)        /* 1 << 5 == bits in __u32 */
+
 char * progname;
 
 void use(void)
@@ -338,7 +340,9 @@ int main(int argc, char ** argv)
     )
     {
       int cap;
-      rsbac_cap_vector_t cap_vector = 0;
+      rsbac_cap_vector_t cap_vector;
+      cap_vector.cap[0] = (__u32) 0;
+      cap_vector.cap[1] = (__u32) 0;
 
       value.log_user_based = 0;
       if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
@@ -348,7 +352,8 @@ int main(int argc, char ** argv)
           exit(1);
         }
       attr = get_attribute_nr(argv[2]);
-      value.min_caps = 0;
+      value.min_caps.cap[0] = (__u32) 0;
+      value.min_caps.cap[1] = (__u32) 0;
       argv+=2;
       argc-=2;
       if(add || remove)
@@ -371,8 +376,9 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: Invalid cap vector %s\n"), progname, argv[1]);
                     exit(1);
                   }
-              strtou32cap(argv[1], &tmp_cv);
-              cap_vector |= tmp_cv;
+              strcaptokcap(argv[1], &tmp_cv);
+	      cap_vector.cap[0] |= tmp_cv.cap[0];
+	      cap_vector.cap[1] |= tmp_cv.cap[1];
               argv++;
               argc--;
               continue;
@@ -389,17 +395,19 @@ int main(int argc, char ** argv)
                 {
                   if(!strcmp(argv[1],"A"))
                     {
-                      cap_vector = -1;
+			    cap_vector.cap[0] = (__u32) -1;
+			    cap_vector.cap[1] = (__u32) -1;
                     }
                   else
                   if(!strcmp(argv[1],"UA"))
                     {
-                      cap_vector = 0;
+			    cap_vector.cap[0] = (__u32) 0;
+			    cap_vector.cap[1] = (__u32) 0;
                     }
                   else
                   if(!strcmp(argv[1],"FS_MASK"))
-                    {
-                      cap_vector |= CAP_FS_MASK;
+                    { /* one day we're going to have problem here. look attr_set_file_dir.c */
+                      cap_vector.cap[0] |= CAP_FS_MASK;
                     }
                   else
                     { /* end of requests */
@@ -409,22 +417,22 @@ int main(int argc, char ** argv)
             }
           else
             {
-              cap_vector |= ((rsbac_cap_vector_t) 1 << cap);
+		    cap_vector.cap[CAP_TO_INDEX(cap)] |= ((__u32) 1 << cap);
             }
           argv++;
           argc--;
         }
       if(remove)
-          value.min_caps &= ~cap_vector;
+	      value.min_caps.cap[CAP_TO_INDEX(cap)] &= ~cap_vector.cap[CAP_TO_INDEX(cap)];
       else
-          value.max_caps |= cap_vector;
+	      value.min_caps.cap[CAP_TO_INDEX(cap)] |= cap_vector.cap[CAP_TO_INDEX(cap)];
 
       if(printall)
         {
           int i;
 
           for (i=0; i<CAP_NONE; i++)
-            if(value.min_caps & ((rsbac_cap_vector_t) 1 << i))
+		  if((value.min_caps.cap[0] & ((__u32) 1 << i)) || (value.min_caps.cap[1] & ((__u32) 1 << i)))
               printf(" %s\n", get_cap_name(tmp1,i));
         }
       res = rsbac_set_attr(ta_number, module, T_USER, &tid, attr, &value);

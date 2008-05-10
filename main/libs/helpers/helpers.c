@@ -37,6 +37,8 @@
 #include <grp.h>
 #endif
 
+#define CAP_TO_INDEX(x)     ((x) >> 5)        /* 1 << 5 == bits in __u32 */
+
 int rsbac_get_vset_num(char * sourcename, rsbac_um_set_t * vset_p)
   {
     if (!sourcename || !vset_p)
@@ -866,6 +868,77 @@ __u32 strtou32cap(char * str, __u32 * i_p)
     return(res);
   }
 
+int kcaptostrcap(char * str, rsbac_cap_vector_t i)
+  {
+    int    j = 0;
+    int off;
+    __u32  k;
+
+    if(!str)
+      return(-1);
+
+    k = 1;
+    for(j = CAP_NONE - 1;j >= 32;j--)
+      {
+        if (i.cap[1] & k)
+          str[j-32] = '1';
+        else
+          str[j-32] = '0';
+        k<<=1;
+      };
+    k = 1;
+    off = CAP_NONE-32;
+    for(j = 31+off;j >= off;j--)
+      {
+        if (i.cap[0] & k)
+          str[j] = '1';
+        else
+          str[j] = '0';
+        k<<=1;
+      };
+
+    str[CAP_NONE] = 0;
+
+    return 0;
+  };
+
+int strcaptokcap(char * str, rsbac_cap_vector_t * i)
+  {
+    int    j;
+    int    res;
+    int    off;
+    __u32  k = 1;
+    
+    if(!str)
+      return(-1);
+    if (strlen(str) < CAP_NONE)
+      return(-1);
+
+    for(j = CAP_NONE-1; j >= 32; j--)
+      {
+        if(str[j-32] != '0')
+          {
+            i->cap[1] |= k;
+          }
+        k <<= 1;
+      }
+    k = 1;
+    off = CAP_NONE-32;
+	for(j =31+off ;j >= off; j--) {
+		if(str[j] != '0') {
+			i->cap[0] |= k;
+		}
+		k <<= 1;
+	}
+/*    for(j=CAP_NONE;j<32;j++)
+      {
+        res |= k;
+        k <<= 1;
+      }*/
+/*    *i_p = res;*/
+
+    return(res);
+  }
 
 #ifdef __KERNEL__
 

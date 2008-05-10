@@ -28,6 +28,15 @@
 #else
 #include <asm/types.h>
 #include <sys/types.h>
+#define _LINUX_CAPABILITY_VERSION_1  0x19980330
+#define _LINUX_CAPABILITY_U32S_1     1
+#define _LINUX_CAPABILITY_VERSION_2  0x20071026
+#define _LINUX_CAPABILITY_U32S_2     2
+#define _LINUX_CAPABILITY_VERSION    _LINUX_CAPABILITY_VERSION_2
+#define _LINUX_CAPABILITY_U32S       _LINUX_CAPABILITY_U32S_2
+typedef struct kernel_cap_struct {
+	        __u32 cap[_LINUX_CAPABILITY_U32S];
+} kernel_cap_t;
 #endif
 
 typedef __u32 rsbac_version_t;
@@ -39,7 +48,8 @@ typedef __u32 rsbac_old_gid_t;       /* Same as group in Linux kernel */
 typedef __u32 rsbac_gid_num_t;       /* Same as user in Linux kernel */
 typedef __u32 rsbac_um_set_t;
 typedef __u32 rsbac_time_t;          /* Same as time_t in Linux kernel */
-typedef __u32 rsbac_cap_vector_t;    /* Same as kernel_cap_t in Linux kernel */
+typedef kernel_cap_t rsbac_cap_vector_t;    /* Same as kernel_cap_t in Linux kernel */
+typedef __u32 rsbac_cap_old_vector_t;    /* Same as kernel_cap_t in Linux kernel */
 
 #define RSBAC_UID_SET(x) ((rsbac_um_set_t) (x >> 32))
 #define RSBAC_UID_NUM(x) ((rsbac_uid_num_t) (x & (rsbac_uid_num_t) -1))
@@ -427,7 +437,7 @@ typedef rsbac_enum_t rsbac_cap_ld_env_int_t;
 #define RSBAC_CAP_DEFAULT_MAX ((rsbac_cap_vector_t) -1)
 
 #include <linux/capability.h>
-#define CAP_NONE 29
+#define CAP_NONE 34
 #define RSBAC_CAP_MAX CAP_NONE
 
 /**** JAIL ****/

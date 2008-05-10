@@ -346,12 +346,12 @@ int main(int argc, char ** argv)
                   int i;
 
                   for (i=0; i<CAP_NONE; i++)
-                    if(value.min_caps & ((rsbac_cap_vector_t) 1 << i))
+                    if((value.min_caps.cap[0] & ((__u32) 1 << i)) || (value.min_caps.cap[1] & ((__u32) 1 << i)))
                       printf(" %s\n", get_cap_name(tmp1,i));
                 }
               else
                 {
-                  u32tostrcap(tmp1,value.min_caps);
+                  kcaptostrcap(tmp1,value.min_caps);
                   printf("%s\n", tmp1);
                 }
               break;

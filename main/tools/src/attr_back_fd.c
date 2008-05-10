@@ -62,7 +62,7 @@ __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       FALSE, /* symlink_add_rc_role */
       LDD_inherit, /* linux_dac_disable */
       0,     /* min_caps */
-      (rsbac_cap_vector_t) -1, /* max_caps */
+      (__u32) -1, /* max_caps */
       LD_keep, /* cap_ld_env */
       0, /* res_min (not used) */
       0, /* res_max (not used) */
@@ -212,9 +212,9 @@ int process(char * name, FILE * tfile)
                 break;
               case A_max_caps:
               case A_min_caps:
-                if (value.max_caps != def_attr[j])
+                if ((value.max_caps.cap[0] != def_attr[j]) || (value.max_caps.cap[1] != def_attr[j]))
                   {
-                    u32tostrcap(tmp2,value.max_caps);
+                    kcaptostrcap(tmp2, value.max_caps);
                     fprintf(tfile,
                             "%s -V %u FD \"%s\" %s %s\n",
                             set_prog,

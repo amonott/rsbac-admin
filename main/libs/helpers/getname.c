@@ -629,6 +629,11 @@ static char cap_list[RSBAC_CAP_MAX + 1][17] = {
 	"SYS_TTY_CONFIG",
 	"MKNOD",
 	"LEASE",
+	"AUDIT_WRITE",
+	"AUDIT_CONTROL",
+	"SETFCAP",
+	"MAC_OVERRIDE",
+	"MAC_ADMIN",
 	"NONE"
 };
 
@@ -1651,7 +1656,7 @@ int get_cap_nr(const char *name)
 	if (!name)
 		return (RT_NONE);
 	for (i = 0; i < CAP_NONE; i++) {
-		if (!strcmp(name, cap_list[i])) {
+		if (!strcasecmp(name, cap_list[i])) {
 			return (i);
 		}
 	}

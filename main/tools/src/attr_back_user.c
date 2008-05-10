@@ -64,7 +64,7 @@ int def_attr[RSBAC_USER_NR_ATTRIBUTES] = {
       RSBAC_RC_GENERAL_ROLE, /* rc_def_role */
       RSBAC_RC_GENERAL_TYPE, /* rc_type */
       0, /* min_caps */
-      (rsbac_cap_vector_t) -1, /* max_caps */
+      (__u32) -1, /* max_caps */
       SR_user, /* cap_role */
       LD_keep, /* cap_ld_env */
       SR_user, /* jail_role */
@@ -179,14 +179,14 @@ int process(rsbac_uid_t user, char * name)
                   break;
               case A_max_caps:
               case A_min_caps:
-                  if (value.max_caps != def_attr[j])
+                  if ((value.max_caps.cap[0] != def_attr[j]) || (value.max_caps.cap[1] != def_attr[j]))
                     fprintf(tfile,
                             "%s -V %u %s %s %s\n",
                             set_prog,
                             RSBAC_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
-                            u32tostrcap(tmp2,value.max_caps));
+                            kcaptostrcap(tmp2, value.max_caps));
                 break;
               case A_mac_categories:
               case A_mac_initial_categories:

@@ -146,6 +146,7 @@ struct rsbac_gen_fd_aci_t {
       .linux_dac_disable = LDD_inherit, \
       .fake_root_uid = FR_off, \
       .auid_exempt = RSBAC_NO_USER, \
+      .vset = RSBAC_UM_VIRTUAL_KEEP, \
     }
 
 #define DEFAULT_GEN_ROOT_DIR_ACI \
@@ -159,6 +160,7 @@ struct rsbac_gen_fd_aci_t {
       .linux_dac_disable = LDD_false, \
       .fake_root_uid = FR_off, \
       .auid_exempt = RSBAC_NO_USER, \
+      .vset = RSBAC_UM_VIRTUAL_KEEP, \
     }
 
 #define RSBAC_GEN_FD_OLD_ACI_VERSION 7
@@ -370,8 +372,8 @@ struct rsbac_auth_fd_old_aci_t {
 #endif
 
 #if defined(CONFIG_RSBAC_CAP)
-#define RSBAC_CAP_FD_ACI_VERSION 2
-#define RSBAC_CAP_FD_OLD_ACI_VERSION 1
+#define RSBAC_CAP_FD_ACI_VERSION 3
+#define RSBAC_CAP_FD_OLD_ACI_VERSION 2
 #define RSBAC_CAP_FD_ACI_KEY 1001
 struct rsbac_cap_fd_aci_t {
 	rsbac_cap_vector_t min_caps;	/* Program forced minimum Linux capabilities */
@@ -380,14 +382,17 @@ struct rsbac_cap_fd_aci_t {
 };
 
 struct rsbac_cap_fd_old_aci_t {
-	rsbac_cap_vector_t min_caps;    /* Program forced minimum Linux capabilities */
-	rsbac_cap_vector_t max_caps;    /* Program max Linux capabilities */
+        rsbac_cap_old_vector_t min_caps;    /* Program forced minimum Linux capabilities */
+        rsbac_cap_old_vector_t max_caps;    /* Program max Linux capabilities */
+        rsbac_cap_ld_env_int_t cap_ld_env;
 };
 
 #define DEFAULT_CAP_FD_ACI \
     { \
-      .min_caps = RSBAC_CAP_DEFAULT_MIN, \
-      .max_caps = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[0] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[0] = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[1] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[1] = RSBAC_CAP_DEFAULT_MAX, \
       .cap_ld_env = LD_keep, \
     }
 #endif
@@ -737,10 +742,11 @@ struct rsbac_gen_user_aci_t {
     }
 
 #if defined(CONFIG_RSBAC_MAC)
-#define RSBAC_MAC_USER_ACI_VERSION 4
-#define RSBAC_MAC_USER_OLD_ACI_VERSION 3
-#define RSBAC_MAC_USER_OLD_OLD_ACI_VERSION 2
-#define RSBAC_MAC_USER_OLD_OLD_OLD_ACI_VERSION 1
+#define RSBAC_MAC_USER_ACI_VERSION 5
+#define RSBAC_MAC_USER_OLD_ACI_VERSION 4
+#define RSBAC_MAC_USER_OLD_OLD_ACI_VERSION 3
+#define RSBAC_MAC_USER_OLD_OLD_OLD_ACI_VERSION 2
+#define RSBAC_MAC_USER_OLD_OLD_OLD_OLD_ACI_VERSION 1
 #define RSBAC_MAC_USER_ACI_KEY 1001
 struct rsbac_mac_user_aci_t {
 	rsbac_security_level_t security_level;	/* maximum level */
@@ -904,9 +910,8 @@ struct rsbac_rc_user_aci_t {
 #endif				/* AUTH */
 
 #if defined(CONFIG_RSBAC_CAP)
-#define RSBAC_CAP_USER_ACI_VERSION 3
-#define RSBAC_CAP_USER_OLD_ACI_VERSION 2
-#define RSBAC_CAP_USER_OLD_OLD_ACI_VERSION 1
+#define RSBAC_CAP_USER_ACI_VERSION 4
+#define RSBAC_CAP_USER_OLD_ACI_VERSION 3
 #define RSBAC_CAP_USER_ACI_KEY 1001
 struct rsbac_cap_user_aci_t {
 	rsbac_system_role_int_t cap_role;	/* System role for CAP administration */
@@ -917,36 +922,45 @@ struct rsbac_cap_user_aci_t {
 
 struct rsbac_cap_user_old_aci_t {
 	rsbac_system_role_int_t cap_role;       /* System role for CAP administration */
-	rsbac_cap_vector_t min_caps;            /* User forced minimum Linux capabilities */
-	rsbac_cap_vector_t max_caps;            /* User max Linux capabilities */
+	rsbac_cap_old_vector_t min_caps;            /* User forced minimum Linux capabilities */
+	rsbac_cap_old_vector_t max_caps;            /* User max Linux capabilities */
+	rsbac_cap_ld_env_int_t cap_ld_env;
 };
 
 #define DEFAULT_CAP_U_ACI \
     { \
       .cap_role = SR_user, \
-      .min_caps = RSBAC_CAP_DEFAULT_MIN, \
-      .max_caps = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[0] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[0] = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[1] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[1] = RSBAC_CAP_DEFAULT_MAX, \
       .cap_ld_env = LD_keep, \
     }
 #define DEFAULT_CAP_U_SYSADM_ACI \
     { \
       .cap_role = SR_administrator, \
-      .min_caps = RSBAC_CAP_DEFAULT_MIN, \
-      .max_caps = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[0] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[0] = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[1] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[1] = RSBAC_CAP_DEFAULT_MAX, \
       .cap_ld_env = LD_keep, \
     }
 #define DEFAULT_CAP_U_SECOFF_ACI \
     { \
       .cap_role = SR_security_officer, \
-      .min_caps = RSBAC_CAP_DEFAULT_MIN, \
-      .max_caps = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[0] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[0] = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[1] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[1] = RSBAC_CAP_DEFAULT_MAX, \
       .cap_ld_env = LD_keep, \
     }
 #define DEFAULT_CAP_U_AUDITOR_ACI \
     { \
       .cap_role = SR_auditor, \
-      .min_caps = RSBAC_CAP_DEFAULT_MIN, \
-      .max_caps = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[0] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[0] = RSBAC_CAP_DEFAULT_MAX, \
+      .min_caps.cap[1] = RSBAC_CAP_DEFAULT_MIN, \
+      .max_caps.cap[1] = RSBAC_CAP_DEFAULT_MAX, \
       .cap_ld_env = LD_keep, \
     }
 #endif
@@ -1365,8 +1379,10 @@ struct rsbac_cap_process_aci_t {
 #define DEFAULT_CAP_P_ACI \
     { \
       .cap_process_hiding = PH_off, \
-      .max_caps_user = RSBAC_CAP_DEFAULT_MAX, \
-      .max_caps_program = RSBAC_CAP_DEFAULT_MAX, \
+      .max_caps_user.cap[0] = RSBAC_CAP_DEFAULT_MAX, \
+      .max_caps_user.cap[1] = RSBAC_CAP_DEFAULT_MAX, \
+      .max_caps_program.cap[0] = RSBAC_CAP_DEFAULT_MAX, \
+      .max_caps_program.cap[1] = RSBAC_CAP_DEFAULT_MAX, \
       .cap_ld_env = LD_allow, \
     }
 #else
@@ -1396,7 +1412,8 @@ struct rsbac_jail_process_aci_t {
       .parent = 0, \
       .ip = 0, \
       .flags = 0, \
-      .max_caps = -1, \
+      .max_caps.cap[0] = -1, \
+      .max_caps.cap[1] = -1, \
       .scd_get = 0, \
       .scd_modify = 0, \
     }

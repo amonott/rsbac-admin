@@ -32,6 +32,8 @@
 #define CLONE_NEWNS 0x00020000
 #endif
 
+#define CAP_TO_INDEX(x)     ((x) >> 5)        /* 1 << 5 == bits in __u32 */
+
 char * progname;
 
 void use(void)
@@ -112,7 +114,9 @@ int main(int argc, char ** argv)
   rsbac_jail_ip_t ip = 0;
   char * rootdir = NULL;
 //  rsbac_um_set_id_t um_set = RSBAC_UM_SET_AUTO;
-  rsbac_cap_vector_t max_caps = -1;
+  rsbac_cap_vector_t max_caps;
+  max_caps.cap[0] = -1;
+  max_caps.cap[1] = -1;
   rsbac_jail_scd_vector_t scd_get = 0;
   rsbac_jail_scd_vector_t scd_modify = 0;
   rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
@@ -328,7 +332,8 @@ int main(int argc, char ** argv)
                   {
                     int cap;
 
-                    max_caps = 0;
+                    max_caps.cap[0] = (__u32) 0;
+		    max_caps.cap[1] = (__u32) 0;
                     while(argc > 2)
                       {
                         if(strlen(argv[2]) == CAP_NONE)
@@ -343,8 +348,9 @@ int main(int argc, char ** argv)
                               {
                                 break;
                               }
-                            strtou32cap(argv[2], &tmp_cv);
-                            max_caps |= tmp_cv;
+                            strcaptokcap(argv[2], &tmp_cv);
+                            max_caps.cap[0] |= tmp_cv.cap[0];
+			    max_caps.cap[1] |= tmp_cv.cap[1];
                             argv++;
                             argc--;
                             continue;
@@ -361,17 +367,19 @@ int main(int argc, char ** argv)
                               {
                                 if(!strcmp(argv[2],"A"))
                                   {
-                                    max_caps = -1;
+                                    max_caps.cap[0] = (__u32) -1;
+				    max_caps.cap[1] = (__u32) -1;
                                   }
                                 else
                                 if(!strcmp(argv[2],"UA"))
                                   {
-                                    max_caps = 0;
+                                    max_caps.cap[0] = (__u32) 0;
+				    max_caps.cap[1] = (__u32) 0;
                                   }
                                 else
                                 if(!strcmp(argv[2],"FS_MASK"))
-                                  {
-                                    max_caps |= CAP_FS_MASK;
+                                  { /* famous problem here */
+                                    max_caps.cap[0] |= CAP_FS_MASK;
                                   }
                                 else
                                   { /* end of caps */
@@ -381,7 +389,7 @@ int main(int argc, char ** argv)
                           }
                         else
                           {
-                            max_caps |= ((rsbac_cap_vector_t) 1 << cap);
+                            max_caps.cap[CAP_TO_INDEX(cap)] |= ((__u32) 1 << cap);
                           }
                         argv++;
                         argc--;

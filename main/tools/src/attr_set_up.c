@@ -249,14 +249,14 @@ int main(int argc, char ** argv)
             case A_cap_process_hiding:
               value.cap_process_hiding = strtoul(argv[3],0,10);
               break;
-            case A_min_caps:
+/*            case A_min_caps:
               value.min_caps = strtoul(argv[3],0,10);
               break;
             case A_max_caps:
             case A_max_caps_user:
             case A_max_caps_program:
               value.max_caps = strtoul(argv[3],0,10);
-              break;
+              break;*/
             case A_jail_id:
               value.jail_id = strtoul(argv[3],0,10);
               break;
@@ -266,9 +266,9 @@ int main(int argc, char ** argv)
             case A_jail_flags:
               value.jail_flags = strtoul(argv[3],0,10);
               break;
-            case A_jail_max_caps:
+/*            case A_jail_max_caps:
               value.jail_max_caps = strtoul(argv[3],0,10);
-              break;
+              break;*/
             case A_fake_root_uid:
               value.fake_root_uid = strtoul(argv[3],0,10);
               break;

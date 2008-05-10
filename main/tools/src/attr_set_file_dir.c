@@ -22,6 +22,8 @@
 #include "config.h"
 #endif
 
+#define CAP_TO_INDEX(x)     ((x) >> 5)        /* 1 << 5 == bits in __u32 */
+
 char * progname;
 
 void use(void)
@@ -368,11 +370,14 @@ int main(int argc, char ** argv)
     {
       char * filename = argv[2];
       int cap;
-      rsbac_cap_vector_t cap_vector = 0;
+      rsbac_cap_vector_t cap_vector;
+      cap_vector.cap[0] = (__u32) 0;
+      cap_vector.cap[1] = (__u32) 0;
 
       target = get_target_nr(argv[1]);
       attr = get_attribute_nr(argv[3]);
-      value.min_caps = 0;
+      value.min_caps.cap[0] = (__u32) 0;
+      value.min_caps.cap[1] = (__u32) 0;
       argv+=3;
       argc-=3;
       if(add || remove)
@@ -399,8 +404,9 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: Invalid cap vector %s\n"), progname, argv[1]);
                     exit(1);
                   }
-              strtou32cap(argv[1], &tmp_cv);
-              cap_vector |= tmp_cv;
+              strcaptokcap(argv[1], &tmp_cv);
+              cap_vector.cap[0] |= tmp_cv.cap[0];
+	      cap_vector.cap[1] |= tmp_cv.cap[1];
               argv++;
               argc--;
               continue;
@@ -417,17 +423,27 @@ int main(int argc, char ** argv)
                 {
                   if(!strcmp(argv[1],"A"))
                     {
-                      cap_vector = -1;
+                      cap_vector.cap[0] = (__u32) -1;
+		      cap_vector.cap[1] = (__u32) -1;
                     }
                   else
                   if(!strcmp(argv[1],"UA"))
                     {
-                      cap_vector = 0;
+                      cap_vector.cap[0] = (__u32) 0;
+		      cap_vector.cap[1] = (__u32) 0;
                     }
                   else
                   if(!strcmp(argv[1],"FS_MASK"))
-                    {
-                      cap_vector |= CAP_FS_MASK;
+                    { /* one day we're going to have problem here.
+			 it only works now because all that capabilities
+			 in CAP_FS_MASK are in the lower (old) half
+			 of capabilities structure. if someday a new fs cap
+			 is added it's going to be in the upper (new) half
+			 and we will have to put some logic in here.
+			 CAP_TO_INDEX() macro will be necesary
+			 - for all bits in this vector.
+			 actualy, isn't FCAP such a one? */
+                      cap_vector.cap[0] |= CAP_FS_MASK;
                     }
                   else
                     { /* end of caps */
@@ -437,22 +453,22 @@ int main(int argc, char ** argv)
             }
           else
             {
-              cap_vector |= ((rsbac_cap_vector_t) 1 << cap);
+              cap_vector.cap[CAP_TO_INDEX(cap)] |= ((__u32) 1 << cap);
             }
           argv++;
           argc--;
         }
       if(remove)
-          value.min_caps &= ~cap_vector;
+          value.min_caps.cap[CAP_TO_INDEX(cap)] &= ~cap_vector.cap[CAP_TO_INDEX(cap)];
       else
-          value.min_caps |= cap_vector;
+          value.min_caps.cap[CAP_TO_INDEX(cap)] |= cap_vector.cap[CAP_TO_INDEX(cap)];
 
       if(printall)
         {
           int i;
 
           for (i=0; i<CAP_NONE; i++)
-            if(value.min_caps & ((rsbac_cap_vector_t) 1 << i))
+            if((value.min_caps.cap[0] & ((__u32) 1 << i)) || (value.min_caps.cap[1] & ((__u32) 1 << i)))
               printf(" %s\n", get_cap_name(tmp1,i));
         }
       res = rsbac_set_attr_n(ta_number, module, target, filename, attr, &value);
@@ -675,13 +691,13 @@ int main(int argc, char ** argv)
               value.linux_dac_disable = strtoul(argv[4],0,10);
               break;
 
-            case A_min_caps:
+/*            case A_min_caps:
               value.min_caps = strtoul(argv[4],0,10);
               break;
 
             case A_max_caps:
               value.max_caps = strtoul(argv[4],0,10);
-              break;
+              break;*/
 
             case A_pax_flags:
               if(add || remove)

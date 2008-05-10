@@ -370,13 +370,13 @@ int main(int argc, char ** argv)
             value.linux_dac_disable = strtoul(argv[3],0,10);
             break;
 
-          case A_min_caps:
+/*          case A_min_caps:
             value.min_caps = strtoul(argv[3],0,10);
-            break;
+            break;*/
 
-          case A_max_caps:
+/*          case A_max_caps:
             value.max_caps = strtoul(argv[3],0,10);
-            break;
+            break;*/
 
           case A_pax_flags:
             value.pax_flags = pax_strtoflags(argv[3], RSBAC_PAX_DEF_FLAGS);
