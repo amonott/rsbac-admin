@@ -31,6 +31,9 @@ extern char * rsbac_get_net_family_name(char * name,
 extern char * rsbac_get_net_protocol_name(char * name,
                                     u_int value);
 
+extern char * rsbac_get_netlink_protocol_name(char * name,
+                                    u_int value);
+
 extern char * rsbac_get_net_type_name(char * name,
                                 u_int value);
 

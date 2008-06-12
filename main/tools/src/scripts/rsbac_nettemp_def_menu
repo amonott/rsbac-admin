@@ -399,10 +399,12 @@ template_menu () {
         ;;
 
       "Protocol")
-        if $DIALOG --title "$TITLE" \
+        case "$ADDRFAM" in
+          INET)
+            if $DIALOG --title "$TITLE" \
                    --backtitle "$BACKTITLE" \
                    --default-item "$PROTO" \
-                   --menu "Choose Protocol for Template $TEMPLATE / $NAME" $BL $BC `gl 27` \
+                   --menu "Choose INET Protocol for Template $TEMPLATE / $NAME" $BL $BC `gl 27` \
                       "ANY"		"0 Match any Socket Type" \
                       "ICMP"		"1 Internet Control Message Protocol" \
                       "IGMP" 		"2 Internet Group Management Protocol" \
@@ -421,21 +423,69 @@ template_menu () {
                       "COMP"		"108 Compression Header protocol" \
                       "RAW"		"255 Raw IP packets" \
                       "MAX"		"256 Maximum Value - never matched" \
-          2>$TMPFILE
-        then TMP=`cat $TMPFILE`
-             if $RSBACPATH""net_temp set_protocol $TEMPLATE $TMP &>$TMPFILE
-             then
-               PROTO=$TMP
-               if test -n "$RSBACLOGFILE"
-               then
-                 echo $RSBACPATH""net_temp set_protocol $TEMPLATE $TMP >>"$RSBACLOGFILE"
-               fi
-             else \
-               $DIALOG --title "$ERRTITLE" \
-                       --backtitle "$BACKTITLE" \
-                       --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-             fi
-        fi
+              2>$TMPFILE
+            then TMP=`cat $TMPFILE`
+              if $RSBACPATH""net_temp set_protocol $TEMPLATE $TMP &>$TMPFILE
+              then
+                PROTO=$TMP
+                if test -n "$RSBACLOGFILE"
+                then
+                  echo $RSBACPATH""net_temp set_protocol $TEMPLATE $TMP >>"$RSBACLOGFILE"
+                fi
+              else \
+                $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+              fi
+            fi
+            ;;
+          NETLINK)
+            if $DIALOG --title "$TITLE" \
+                   --backtitle "$BACKTITLE" \
+                   --default-item "$PROTO" \
+                   --menu "Choose NETLINK Protocol for Template $TEMPLATE / $NAME" $BL $BC `gl 20` \
+		"ROUTE" "0 Routing/device hook" \
+		"UNUSED" "1 Unused number" \
+		"USERSOCK" "2 Reserved for user mode socket protocols" \
+		"FIREWALL" "3 Firewalling hook" \
+		"INET_DIAG" "4 INET socket monitoring" \
+		"NFLOG" "5 netfilter/iptables ULOG" \
+		"XFRM",	"6 ipsec" \
+		"SELINUX" "7 SELinux event notifications" \
+		"ISCSI" "8 Open-iSCSI" \
+		"AUDIT" "9 auditing" \
+		"FIB_LOOKUP" "10 FIB Lookup" \
+		"CONNECTOR" "11 Connector" \
+		"NETFILTER" "12 netfilter subsystem" \
+		"IP6_FW" "13 IPv6 Firewall" \
+		"DNRTMSG" "14 DECnet routing messages" \
+		"KOBJECT_UEVENT" "15 Kernel messages to userspace" \
+		"GENERIC" "16 Generic for various uses" \
+		"DM", "17 (DM Events)" \
+		"SCSITRANSPORT" "18 SCSI Transports" \
+		"ECRYPTFS" "19 ECryptFS" \
+              2>$TMPFILE
+            then TMP=`cat $TMPFILE`
+              if $RSBACPATH""net_temp set_protocol $TEMPLATE $TMP &>$TMPFILE
+              then
+                PROTO=$TMP
+                if test -n "$RSBACLOGFILE"
+                then
+                  echo $RSBACPATH""net_temp set_protocol $TEMPLATE $TMP >>"$RSBACLOGFILE"
+                fi
+              else \
+                $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+              fi
+            fi
+            ;;
+          *)
+            $DIALOG --title "$ERRTITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --msgbox "Cannot set protocol for $ADDRFAM address family!" $BL $BC
+            ;;
+        esac
         ;;
 
       "Network Device")

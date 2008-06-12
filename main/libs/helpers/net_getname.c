@@ -107,7 +107,32 @@ static struct proto_desc_t net_protocol_list[NR_PROTO] = {
 	{"AH", 51},		/* Authentication Header protocol */
 	{"COMP", 108},		/* Compression Header protocol */
 	{"RAW", 255},		/* Raw IP packets */
-	{"MAX", RSBAC_NET_PROTO_MAX}
+	{"MAX", RSBAC_NET_PROTO_MAX},
+};
+
+#define NR_NL_PROTO 20
+
+static struct proto_desc_t net_netlink_protocol_list[NR_NL_PROTO] = {
+	{"ROUTE",0},		/* 0 Routing/device hook				*/
+	{"UNUSED",1},		/* 1 Unused number				*/
+	{"USERSOCK",2},		/* 2 Reserved for user mode socket protocols 	*/
+	{"FIREWALL",3},		/* 3 Firewalling hook				*/
+	{"INET_DIAG",4},		/* 4 INET socket monitoring			*/
+	{"NFLOG",5},		/* 5 netfilter/iptables ULOG */
+	{"XFRM",6},			/* 6 ipsec */
+	{"SELINUX",7},		/* 7 SELinux event notifications */
+	{"ISCSI",8},		/* 8 Open-iSCSI */
+	{"AUDIT",9},		/* 9 auditing */
+	{"FIB_LOOKUP",10},		
+	{"CONNECTOR",11},	
+	{"NETFILTER",12},		/* 12 netfilter subsystem */
+	{"IP6_FW",13},		
+	{"DNRTMSG",14},		/* 14 DECnet routing messages */
+	{"KOBJECT_UEVENT",15},	/* 15 Kernel messages to userspace */
+	{"GENERIC",16},		
+	{"DM",17},			/* 17 (DM Events) */
+	{"SCSITRANSPORT",18},	/* 18 SCSI Transports */
+	{"ECRYPTFS",19}
 };
 
 static char rsbac_net_type_list[RSBAC_NET_TYPE_MAX + 1][19] = {
@@ -217,6 +242,26 @@ char *rsbac_get_net_protocol_name(char *name, u_int value)
 	return (name);
 };
 
+char *rsbac_get_netlink_protocol_name(char *name, u_int value)
+{
+	int i;
+
+	if (!name)
+		return (NULL);
+	if (value >= RSBAC_NET_PROTO_MAX)
+		strcpy(name, "ERROR!");
+	else {
+		for (i = 0; i < NR_NL_PROTO; i++) {
+			if (net_netlink_protocol_list[i].nr == value) {
+				strcpy(name, net_netlink_protocol_list[i].name);
+				return name;
+			}
+		}
+		sprintf(name, "%u", value);
+	}
+	return (name);
+};
+
 #ifndef __KERNEL__
 int rsbac_get_net_protocol_nr(const char *name)
 {
@@ -227,6 +272,20 @@ int rsbac_get_net_protocol_nr(const char *name)
 	for (i = 0; i < NR_PROTO; i++) {
 		if (!strcmp(name, net_protocol_list[i].name)) {
 			return (net_protocol_list[i].nr);
+		}
+	}
+	return (RSBAC_NET_PROTO_MAX);
+};
+
+int rsbac_get_netlink_protocol_nr(const char *name)
+{
+	int i;
+
+	if (!name)
+		return (RSBAC_NET_PROTO_MAX);
+	for (i = 0; i < NR_NL_PROTO; i++) {
+		if (!strcmp(name, net_netlink_protocol_list[i].name)) {
+			return (net_netlink_protocol_list[i].nr);
 		}
 	}
 	return (RSBAC_NET_PROTO_MAX);

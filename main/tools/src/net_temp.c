@@ -154,15 +154,27 @@ void list_template(rsbac_net_temp_id_t id)
 				rsbac_get_net_family_name(tmp, data2.address_family));
       }
     error_exit(rsbac_net_template(ta_number, NTS_get_protocol, id, &data));
+    switch(data2.address_family)
+      {
+        case AF_INET:
+          rsbac_get_net_protocol_name(tmp, data.protocol);
+          break;
+        case AF_NETLINK:
+          rsbac_get_netlink_protocol_name(tmp, data.protocol);
+          break;
+        default:
+          strcpy(tmp, "ANY");
+          break;
+      }
     if(backup)
       printf("%s -V %u set_protocol %u %s\n",
              SETPROG,
              RSBAC_VERSION_NR,
              id,
-             rsbac_get_net_protocol_name(tmp, data.protocol));
+             tmp);
     else
       printf("Protocol:\t%s\n",
-             rsbac_get_net_protocol_name(tmp, data.protocol));
+             tmp);
     error_exit(rsbac_net_template(ta_number, NTS_get_netdev, id, &data));
     if(backup)
       printf("%s -V %u set_netdev %u \"%s\"\n",
@@ -507,6 +519,8 @@ int main(int argc, char ** argv)
                 u_int proto;
                 proto = rsbac_get_net_protocol_nr(argv[3]);
                 if(proto == RSBAC_NET_PROTO_MAX)
+                  proto = rsbac_get_netlink_protocol_nr(argv[3]);
+                if(proto == RSBAC_NET_PROTO_MAX)
                   proto = strtoul(argv[3],0,10);
                 if(proto >= RSBAC_NET_PROTO_MAX)
                   error_exit(-RSBAC_EINVALIDVALUE);
@@ -681,12 +695,29 @@ int main(int argc, char ** argv)
                    rsbac_get_net_type_name(tmp, data.type));
             exit(0);
           case NTS_get_protocol:
-            if(verbose)
-              printf("Getting protocol of template %u\n",
-                     id);
-            error_exit(rsbac_net_template(ta_number, call, id, &data));
-            printf("%s\n",
-                   rsbac_get_net_protocol_name(tmp, data.protocol));
+            {
+              union rsbac_net_temp_syscall_data_t data2;
+
+              if(verbose)
+                printf("Getting protocol of template %u\n",
+                       id);
+              error_exit(rsbac_net_template(ta_number, call, id, &data));
+              error_exit(rsbac_net_template(ta_number, NTS_get_address_family, id, &data2));
+              switch(data2.address_family)
+                {
+                  case AF_INET:
+                    printf("%s\n",
+                           rsbac_get_net_protocol_name(tmp, data.protocol));
+                    break;
+                  case AF_NETLINK:
+                    printf("%s\n",
+                           rsbac_get_netlink_protocol_name(tmp, data.protocol));
+                    break;
+                  default:
+                    printf("(address family not supported)\n");
+                }
+              exit(0);
+            }
             exit(0);
           case NTS_get_netdev:
             if(verbose)
