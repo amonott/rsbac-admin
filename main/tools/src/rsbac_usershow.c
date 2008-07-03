@@ -49,7 +49,7 @@ void use(void)
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
-void pass_print(char * pass, u_int len)
+void pass_print(__u8 * pass, u_int len)
   {
     u_int i;
 
@@ -372,13 +372,13 @@ int main(int argc, char ** argv)
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res) {
                                 if (RSBAC_UID_SET(user_array[i]) > 0)
-                                  printf("%u/%u %s\n",
+                                  printf("%u/%s %u\n",
                                        RSBAC_UID_SET(user_array[i]),
-                                       RSBAC_UID_NUM(user_array[i]),
-                                       data.string);
+                                       data.string,
+                                       RSBAC_UID_NUM(user_array[i]));
                                 else
-                                  printf("%u %s\n",
-                                       RSBAC_UID_NUM(user_array[i]), data.string);
+                                  printf("%s %u\n",
+                                       data.string, RSBAC_UID_NUM(user_array[i]));
                               }
                             }
                         }

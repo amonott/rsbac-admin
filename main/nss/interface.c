@@ -149,12 +149,15 @@ static enum nss_status get_copy_user_string(rsbac_uid_t user,
         return NSS_STATUS_UNAVAIL;
       }
     len = strlen(data.string);
-    if((*buflen_p) < len+1)
+    if((*buflen_p) < len+11)
       {
         *errnop = ENOMEM;
         return NSS_STATUS_TRYAGAIN;
       }
-    strncpy((*buffer_p), data.string, len);
+    if ((mod == UM_name) && (RSBAC_UID_SET(user) > 0) && (RSBAC_UID_SET(user) <= RSBAC_UM_VIRTUAL_MAX))
+      len=sprintf((*buffer_p), "%u/%s", RSBAC_UID_SET(user), data.string);
+    else
+      strncpy((*buffer_p), data.string, len);
     (*buffer_p)[len] = 0;
     (*pw_item_p) = (*buffer_p);
     (*buffer_p) += len+1;

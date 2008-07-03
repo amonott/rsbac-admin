@@ -718,7 +718,6 @@ int main(int argc, char ** argv)
                 }
               exit(0);
             }
-            exit(0);
           case NTS_get_netdev:
             if(verbose)
               printf("Getting netdev of template %u\n",
