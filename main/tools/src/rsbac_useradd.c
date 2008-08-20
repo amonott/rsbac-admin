@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 18/Aug/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -728,20 +728,14 @@ int main(int argc, char ** argv)
               case 'g':
                 if(argc > 2)
                   {
-                    rsbac_gid_t tmp_gid;
+                    rsbac_gid_t tmp_group = RSBAC_GEN_GID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_GROUP);
 
-                    tmp_gid = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
-                    if(rsbac_um_get_gid(ta_number, argv[2], &tmp_gid))
+                    if(rsbac_get_gid_name(ta_number, &tmp_group, NULL, argv[2]))
                       {
-                        entry.group = strtoul(argv[2],0,0);
-                        if(!entry.group && strcmp(argv[2],"0"))
-                          {
-                            fprintf(stderr, gettext("%s: Unknown group %s\n"), progname, argv[2]);
-                            exit(1);
-                          }
+                        fprintf(stderr, gettext("%s: Unknown group %s\n"), progname, argv[2]);
+                        return 1;
                       }
-                    else
-                      entry.group = RSBAC_GID_NUM(tmp_gid);
+                    entry.group = RSBAC_GID_NUM(tmp_group);
                     argc--;
                     argv++;
                   }
