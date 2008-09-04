@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 28/Feb/2008                        */
+/* Last modified: 04/Sep/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -345,8 +345,11 @@ int main(int argc, char ** argv)
                 {
                   int i;
 
-                  for (i=0; i<CAP_NONE; i++)
-                    if((value.min_caps.cap[0] & ((__u32) 1 << i)) || (value.min_caps.cap[1] & ((__u32) 1 << i)))
+                  for (i=0; i<32; i++)
+                    if(value.min_caps.cap[0] & ((__u32) 1 << i))
+                      printf(" %s\n", get_cap_name(tmp1,i));
+                  for (i=32; i<CAP_NONE; i++)
+                    if(value.min_caps.cap[1] & ((__u32) 1 << (i - 32)))
                       printf(" %s\n", get_cap_name(tmp1,i));
                 }
               else

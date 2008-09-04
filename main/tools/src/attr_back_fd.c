@@ -80,7 +80,7 @@ void use(void)
       printf(gettext("Use: %s [options] file/dirname(s)\n"), progname);  
       printf(gettext("- should be called by user with full attribute read access,\n  e.g. root with all modules off\n"));
       printf(gettext(" -r = recurse in subdirs, -v = verbose, no symlinks followed,\n"));
-      printf(gettext(" -s = ignore daz_scanned,\n"));
+      printf(gettext(" -p = print requests, -s = ignore daz_scanned,\n"));
       printf(gettext(" -T file = read target list from file (- for stdin),\n"));
       printf(gettext(" -i = use MAC non-inherit values as default values,\n"));
       printf(gettext(" -P flags = use these PaX flags as default, preset is PeMRxS,\n"));
