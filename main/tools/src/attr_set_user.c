@@ -390,7 +390,13 @@ int main(int argc, char ** argv)
                 if (mincalled == TRUE)
                   tmp_cv.cap[1] = (__u32) 0;
                 else
-                  tmp_cv.cap[1] = (__u32) -1;
+                  {
+                    int i;
+
+                    for (i=CAP_NONE_OLD; i<32; i++)
+                      tmp_cv.cap[0] |= (1 << i);
+                    tmp_cv.cap[1] = (__u32) -1;
+                  }
               } else {
                 strcaptokcap(argv[1], &tmp_cv);
               }
