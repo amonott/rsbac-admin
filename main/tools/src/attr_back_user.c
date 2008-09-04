@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Feb/2008                        */
+/* Last modified: 04/Sep/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -32,6 +32,7 @@ const char   set_prog[] = "attr_set_user";
 __s64 attr_list[RSBAC_USER_NR_ATTRIBUTES] = RSBAC_USER_ATTR_LIST;
 int alluser = 0;
 int verbose = 0;
+int printall = 0;
 int numeric = 0;
 rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_ALL;
 rsbac_list_ta_number_t ta_number = 0;
@@ -77,7 +78,7 @@ void use()
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] [username(s)]\n"), progname);  
       printf(gettext(" -a = process all users, -v = verbose,\n"));
-      printf(gettext(" -n = show numeric uid not username,\n"));
+      printf(gettext(" -p = print requests, -n = show numeric uid not username,\n"));
       printf(gettext(" -o target-file = write to file, not stdout,\n"));
       printf(gettext(" -A = list attributes and values,\n"));
       printf(gettext(" -S n = virtual user set n\n"));
@@ -180,13 +181,36 @@ int process(rsbac_uid_t user, char * name)
               case A_max_caps:
               case A_min_caps:
                   if ((value.max_caps.cap[0] != def_attr[j]) || (value.max_caps.cap[1] != def_attr[j]))
-                    fprintf(tfile,
+                    {
+                      if (printall)
+                        {
+                          int i;
+
+                          fprintf(tfile,
+                            "%s -V %u %s %s",
+                            set_prog,
+                            RSBAC_VERSION_NR,
+                            intname,
+                            get_attribute_name(tmp1,attr_list[j]));
+                          for (i=0; i<32; i++)
+                            if(value.min_caps.cap[0] & ((__u32) 1 << i))
+                              fprintf(tfile, " %s", get_cap_name(tmp1,i));
+                          for (i=32; i<CAP_NONE; i++)
+                            if(value.min_caps.cap[1] & ((__u32) 1 << (i - 32)))
+                              fprintf(tfile, " %s", get_cap_name(tmp1,i));
+                          fprintf(tfile, "\n");
+                        }
+                      else
+                        {
+                          fprintf(tfile,
                             "%s -V %u %s %s %s\n",
                             set_prog,
                             RSBAC_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             kcaptostrcap(tmp2, value.max_caps));
+                        }
+                    }
                 break;
               case A_mac_categories:
               case A_mac_initial_categories:
@@ -289,6 +313,9 @@ int main(int argc, char ** argv)
                 return 0;
               case 'v':
                 verbose++;
+                break;
+              case 'p':
+                printall=1;
                 break;
               case 'a':
                 alluser=1;

@@ -1654,7 +1654,7 @@ int get_cap_nr(const char *name)
 	int i;
 
 	if (!name)
-		return (RT_NONE);
+		return (CAP_NONE);
 	for (i = 0; i < CAP_NONE; i++) {
 		if (!strcasecmp(name, cap_list[i])) {
 			return (i);

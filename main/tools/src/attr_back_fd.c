@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 04/Sep/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -29,6 +29,7 @@ const char   set_prog[] = "attr_set_file_dir";
 enum rsbac_attribute_t attr_list[RSBAC_FD_NR_ATTRIBUTES] = RSBAC_FD_ATTR_LIST;
 int recurse = 0;
 int verbose = 0;
+int printall = 0;
 int exrdat = 0;
 char * filename = NULL;
 char * filelistname = NULL;
@@ -214,14 +215,35 @@ int process(char * name, FILE * tfile)
               case A_min_caps:
                 if ((value.max_caps.cap[0] != def_attr[j]) || (value.max_caps.cap[1] != def_attr[j]))
                   {
-                    kcaptostrcap(tmp2, value.max_caps);
-                    fprintf(tfile,
+                    if (printall)
+                      {
+                        int i;
+
+                        fprintf(tfile,
+                            "%s -V %u FD \"%s\" %s",
+                            set_prog,
+                            RSBAC_VERSION_NR,
+                            name,
+                            get_attribute_name(tmp1,attr_list[j]));
+                        for (i=0; i<32; i++)
+                          if(value.min_caps.cap[0] & ((__u32) 1 << i))
+                            fprintf(tfile, " %s", get_cap_name(tmp1,i));
+                        for (i=32; i<CAP_NONE; i++)
+                          if(value.min_caps.cap[1] & ((__u32) 1 << (i - 32)))
+                            fprintf(tfile, " %s", get_cap_name(tmp1,i));
+                        fprintf(tfile, "\n");
+                      }
+                    else
+                      {
+                        kcaptostrcap(tmp2, value.max_caps);
+                        fprintf(tfile,
                             "%s -V %u FD \"%s\" %s %s\n",
                             set_prog,
                             RSBAC_VERSION_NR,
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             tmp2);
+                      }
                   }
                 break;
               case A_mac_auto:
@@ -355,6 +377,9 @@ int main(int argc, char ** argv)
                 return 0;
               case 'v':
                 verbose++;
+                break;
+              case 'p':
+                printall=1;
                 break;
               case 'r':
                 recurse=1;

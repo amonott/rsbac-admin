@@ -48,7 +48,9 @@ typedef __u32 rsbac_old_gid_t;       /* Same as group in Linux kernel */
 typedef __u32 rsbac_gid_num_t;       /* Same as user in Linux kernel */
 typedef __u32 rsbac_um_set_t;
 typedef __u32 rsbac_time_t;          /* Same as time_t in Linux kernel */
-typedef kernel_cap_t rsbac_cap_vector_t;    /* Same as kernel_cap_t in Linux kernel */
+typedef struct {
+  __u32 cap[2];
+} rsbac_cap_vector_t;    /* Same as kernel_cap_t in newer Linux 2.6 kernel */
 typedef __u32 rsbac_cap_old_vector_t;    /* Same as kernel_cap_t in Linux kernel */
 
 #define RSBAC_UID_SET(x) ((rsbac_um_set_t) (x >> 32))
@@ -438,6 +440,7 @@ typedef rsbac_enum_t rsbac_cap_ld_env_int_t;
 
 #include <linux/capability.h>
 #define CAP_NONE 34
+#define CAP_NONE_OLD 29
 #define RSBAC_CAP_MAX CAP_NONE
 
 /**** JAIL ****/

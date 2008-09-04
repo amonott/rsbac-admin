@@ -868,14 +868,14 @@ __u32 strtou32cap(char * str, __u32 * i_p)
     return(res);
   }
 
-int kcaptostrcap(char * str, rsbac_cap_vector_t i)
+char * kcaptostrcap(char * str, rsbac_cap_vector_t i)
   {
     int    j = 0;
     int off;
     __u32  k;
 
     if(!str)
-      return(-1);
+      return NULL;
 
     k = 1;
     for(j = CAP_NONE - 1;j >= 32;j--)
@@ -899,8 +899,8 @@ int kcaptostrcap(char * str, rsbac_cap_vector_t i)
 
     str[CAP_NONE] = 0;
 
-    return 0;
-  };
+    return str;
+  }
 
 int strcaptokcap(char * str, rsbac_cap_vector_t * i)
   {

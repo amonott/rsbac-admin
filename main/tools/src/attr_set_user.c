@@ -340,11 +340,18 @@ int main(int argc, char ** argv)
     )
     {
       int cap;
+      int bitlen;
+      rsbac_boolean_t mincalled;
       rsbac_cap_vector_t cap_vector;
+
       cap_vector.cap[0] = (__u32) 0;
       cap_vector.cap[1] = (__u32) 0;
 
-      value.log_user_based = 0;
+      if (!strcmp(argv[2],"min_caps"))
+        mincalled = TRUE;
+      else
+        mincalled = FALSE;
+
       if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
         {
           fprintf(stderr, gettext("%s: Invalid User %s!\n"),
@@ -363,12 +370,14 @@ int main(int argc, char ** argv)
         }
       while(argc > 1)
         {
-          if(strlen(argv[1]) == CAP_NONE)
+          /* Bit string: Allow for backwards compatibility */
+          bitlen = strlen(argv[1]);
+          if((bitlen == CAP_NONE) || (bitlen == CAP_NONE_OLD))
             {
               int j;
               rsbac_cap_vector_t tmp_cv;
 
-              for(j=0; j<CAP_NONE; j++)
+              for(j=0; j<bitlen; j++)
                 if(   (argv[1][j] != '0')
                    && (argv[1][j] != '1')
                   )
@@ -376,9 +385,17 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: Invalid cap vector %s\n"), progname, argv[1]);
                     exit(1);
                   }
-              strcaptokcap(argv[1], &tmp_cv);
-	      cap_vector.cap[0] |= tmp_cv.cap[0];
-	      cap_vector.cap[1] |= tmp_cv.cap[1];
+              if (bitlen == CAP_NONE_OLD) {
+                strtou32cap(argv[1], &tmp_cv.cap[0]);
+                if (mincalled == TRUE)
+                  tmp_cv.cap[1] = (__u32) 0;
+                else
+                  tmp_cv.cap[1] = (__u32) -1;
+              } else {
+                strcaptokcap(argv[1], &tmp_cv);
+              }
+              cap_vector.cap[0] |= tmp_cv.cap[0];
+              cap_vector.cap[1] |= tmp_cv.cap[1];
               argv++;
               argc--;
               continue;
@@ -411,21 +428,30 @@ int main(int argc, char ** argv)
                     }
                   else
                     { /* end of requests */
-                      break;
+                      fprintf(stderr, "%s: Wrong CAP %s\n", progname, argv[1]);
+                      exit(1);
                     }
+                }
+              else
+                {
+                  fprintf(stderr, "%s: Wrong CAP %s\n", progname, argv[1]);
+                  exit(1);
                 }
             }
           else
             {
-		    cap_vector.cap[CAP_TO_INDEX(cap)] |= ((__u32) 1 << cap);
+		    cap_vector.cap[CAP_TO_INDEX(cap)] |= ((__u32) 1 << (cap % 32));
             }
           argv++;
           argc--;
         }
-      if(remove)
-	      value.min_caps.cap[CAP_TO_INDEX(cap)] &= ~cap_vector.cap[CAP_TO_INDEX(cap)];
-      else
-	      value.min_caps.cap[CAP_TO_INDEX(cap)] |= cap_vector.cap[CAP_TO_INDEX(cap)];
+      if(remove) {
+        value.min_caps.cap[0] &= ~cap_vector.cap[0];
+        value.min_caps.cap[1] &= ~cap_vector.cap[1];
+      } else {
+        value.min_caps.cap[0] |= cap_vector.cap[0];
+        value.min_caps.cap[1] |= cap_vector.cap[1];
+      }
 
       if(printall)
         {
