@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2008:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 26/Feb/2008          */
+/* Last modified: 04/Sep/2008          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -849,9 +849,9 @@ __u32 strtou32cap(char * str, __u32 * i_p)
     if(!str)
       return(0);
 
-    if (strlen(str) < CAP_NONE)
-      return(-1);
-    for(j=CAP_NONE-1;j>=0;j--)
+    if (strlen(str) < CAP_NONE_OLD)
+      return -1;
+    for(j=CAP_NONE_OLD-1;j>=0;j--)
       {
         if(str[j] != '0')
           {
@@ -859,13 +859,13 @@ __u32 strtou32cap(char * str, __u32 * i_p)
           }
         k <<= 1;
       }
-    for(j=CAP_NONE;j<32;j++)
+    for(j=CAP_NONE_OLD;j<32;j++)
       {
         res |= k;
         k <<= 1;
       }
     *i_p = res;
-    return(res);
+    return res;
   }
 
 char * kcaptostrcap(char * str, rsbac_cap_vector_t i)

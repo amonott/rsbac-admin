@@ -1,10 +1,10 @@
 /*********************************** */
 /* Rule Set Based Access Control     */
-/* Author and (c)1999-2007:          */
+/* Author and (c)1999-2008:          */
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 21/Sep/2007        */
+/* Last modified: 04/Sep/2008        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
