@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 08/Sep/2008                        */
 /*************************************************** */
 
 #include <string.h>
@@ -45,7 +45,7 @@ void use(void)
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
-void pass_print(char * pass, u_int len)
+void pass_print(__u8 * pass, u_int len)
   {
     u_int i;
 
