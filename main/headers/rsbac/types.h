@@ -443,6 +443,10 @@ typedef rsbac_enum_t rsbac_cap_ld_env_int_t;
 #define CAP_NONE_OLD 29
 #define RSBAC_CAP_MAX CAP_NONE
 
+#ifndef CAP_FS_MASK
+#define CAP_FS_MASK 0x1f
+#endif
+
 /**** JAIL ****/
 
 #define RSBAC_JAIL_VERSION 1
