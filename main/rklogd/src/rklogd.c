@@ -167,7 +167,7 @@ int open_in( void )
 int open_out( char *name )
 {
 	int fd = -1;
-	if( (fd = open( name, O_WRONLY|O_APPEND|O_CREAT|O_NOFOLLOW ) ) < 0 ) {
+	if( (fd = open( name, O_WRONLY|O_APPEND|O_CREAT|O_NOFOLLOW, 00600 ) ) < 0 ) {
 		perror("open output log:");
 		exit( EXIT_FAILURE );
 	}
