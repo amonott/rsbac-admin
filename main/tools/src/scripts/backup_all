@@ -67,8 +67,8 @@ acl_mask -ab $PRINTALL
 acl_mask -b $PRINTALL SCD `acl_tlist -n`
 
 # User management
-rsbac_groupshow -S -2 -b -p -a
-rsbac_usershow -S -2 -b -p -a
+rsbac_groupshow -S all -b -p -a
+rsbac_usershow -S all -b -p -a
 
 # RES default user settings
 attr_get_user RES 4294967292 res_min |
