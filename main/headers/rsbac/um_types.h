@@ -41,11 +41,15 @@
 #define RSBAC_UM_GROUP_LIST_KEY 9847298
 #define RSBAC_UM_USER_PWHISTORY_LIST_KEY 8854687
 
-#define RSBAC_UM_NAME_LEN 16
+#define RSBAC_UM_NAME_LEN 65
+#define RSBAC_UM_OLD_NAME_LEN 16
 #define RSBAC_UM_PASS_LEN 24
-#define RSBAC_UM_FULLNAME_LEN 30
-#define RSBAC_UM_HOMEDIR_LEN 50
-#define RSBAC_UM_SHELL_LEN 24
+#define RSBAC_UM_FULLNAME_LEN 65
+#define RSBAC_UM_OLD_FULLNAME_LEN 30
+#define RSBAC_UM_HOMEDIR_LEN 101
+#define RSBAC_UM_OLD_HOMEDIR_LEN 50
+#define RSBAC_UM_SHELL_LEN 45
+#define RSBAC_UM_OLD_SHELL_LEN 24
 
 typedef __s32 rsbac_um_days_t;
 
@@ -63,11 +67,6 @@ union rsbac_um_mod_data_t {
 };
 
 struct rsbac_um_user_entry_t {
-	char name[RSBAC_UM_NAME_LEN];
-	char pass[RSBAC_UM_PASS_LEN];
-	char fullname[RSBAC_UM_FULLNAME_LEN];
-	char homedir[RSBAC_UM_HOMEDIR_LEN];
-	char shell[RSBAC_UM_SHELL_LEN];
 	rsbac_gid_num_t group;
 	rsbac_um_days_t lastchange;
 	rsbac_um_days_t minchange;
@@ -75,22 +74,27 @@ struct rsbac_um_user_entry_t {
 	rsbac_um_days_t warnchange;
 	rsbac_um_days_t inactive;
 	rsbac_um_days_t expire;
+	char name[RSBAC_UM_NAME_LEN];
+	char pass[RSBAC_UM_PASS_LEN];
+	char fullname[RSBAC_UM_FULLNAME_LEN];
+	char homedir[RSBAC_UM_HOMEDIR_LEN];
+	char shell[RSBAC_UM_SHELL_LEN];
 };
 
 #define DEFAULT_UM_U_ENTRY \
     { \
-      "", /* name */ \
-      "", /* pass */ \
-      "", /* fullname */ \
-      "/home", /* homedir */ \
-      "/bin/sh", /* shell */ \
       65534,  /* group */ \
       100000,  /* lastchange */ \
       0,  /* minchange */ \
       365,  /* maxchange */ \
       10,  /* warnchange */ \
       3,  /* inactive */ \
-      100000   /* expire */ \
+      100000,   /* expire */ \
+      "", /* name */ \
+      "", /* pass */ \
+      "", /* fullname */ \
+      "/home", /* homedir */ \
+      "/bin/sh" /* shell */ \
     }
 
 struct rsbac_um_group_entry_t {
