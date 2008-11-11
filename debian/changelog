@@ -1,3 +1,9 @@
+rsbac-admin (1.4.0) unstable; urgency=low
+
+  * Change version for release
+
+ -- ao <ao@rsbac.org>  Tue, 11 Nov 2008 12:29:44 +0200
+
 rsbac-admin (1.4.0rc1) unstable; urgency=low
 
   * 

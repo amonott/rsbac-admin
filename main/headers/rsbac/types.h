@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 04/Sep/2008        */
+/* Last modified: 11/Nov/2008        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -14,7 +14,7 @@
 #ifdef CONFIG_MODULES
 #endif
 
-#define RSBAC_VERSION "1.4.0-rc3"
+#define RSBAC_VERSION "1.4.0"
 #define RSBAC_VERSION_MAJOR 1
 #define RSBAC_VERSION_MID 4
 #define RSBAC_VERSION_MINOR 0
