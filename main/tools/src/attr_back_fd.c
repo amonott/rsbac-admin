@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/Sep/2008                        */
+/* Last modified: 23/Nov/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -36,6 +36,7 @@ char * filelistname = NULL;
 rsbac_pax_flags_t pax_flags = RSBAC_PAX_DEF_FLAGS;
 rsbac_list_ta_number_t ta_number = 0;
 char * progname;
+rsbac_boolean_t module_enabled[SW_NONE];
 
 __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       SL_inherit, /* sec_level */
@@ -97,6 +98,7 @@ int process(char * name, FILE * tfile)
     int j,k;
     struct stat buf;
     union rsbac_attribute_value_t value;
+    enum  rsbac_switch_target_t module;
 
     if(verbose)
       printf(gettext("# Processing FD '%s'\n"), name);
@@ -106,21 +108,27 @@ int process(char * name, FILE * tfile)
       return 0;
     for (j=0;j < RSBAC_FD_NR_ATTRIBUTES;j++)
       {
+        module = get_attr_module(attr_list[j]);
+        if (!module_enabled[module])
+          continue;
         value.dummy = -1;
-        res = rsbac_get_attr_n(ta_number, get_attr_module(attr_list[j]), T_FD, name, attr_list[j], &value, 0);
+        res = rsbac_get_attr_n(ta_number, module, T_FD, name, attr_list[j], &value, 0);
         if(res)
           {
-            if(   (errno != RSBAC_EINVALIDMODULE)
-               && (   verbose
+            if(errno == RSBAC_EINVALIDMODULE)
+              module_enabled[module] = FALSE;
+            else
+              {
+                if(   verbose
                    || (errno != RSBAC_EINVALIDTARGET)
                   )
-              )
-              {
-                get_error_name(tmp1,res);
-                fprintf(stderr, "%s (%s): %s\n",
-                        name,
-                        get_attribute_name(tmp2,attr_list[j]),
-                        tmp1);
+                  {
+                    get_error_name(tmp1,res);
+                    fprintf(stderr, "%s (%s): %s\n",
+                            name,
+                            get_attribute_name(tmp2,attr_list[j]),
+                            tmp1);
+                  }
               }
           }
         else
@@ -464,6 +472,8 @@ int main(int argc, char ** argv)
 
   if (argc > 1 || filelistname)
     {
+      for (i=0; i<SW_NONE; i++)
+        module_enabled[i] = TRUE;
       if(!filename)
         tfile = stdout;
       else
