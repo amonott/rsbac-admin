@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 23/Nov/2008                        */
+/* Last modified: 24/Nov/2008                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -37,6 +37,7 @@ rsbac_pax_flags_t pax_flags = RSBAC_PAX_DEF_FLAGS;
 rsbac_list_ta_number_t ta_number = 0;
 char * progname;
 rsbac_boolean_t module_enabled[SW_NONE];
+enum rsbac_switch_target_t backup_module = SW_NONE;
 
 __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       SL_inherit, /* sec_level */
@@ -87,6 +88,7 @@ void use(void)
       printf(gettext(" -P flags = use these PaX flags as default, preset is PeMRxS,\n"));
       printf(gettext(" -o target-file = write to file, not stdout,\n"));
       printf(gettext(" -a = list attributes and values,\n"));
+      printf(gettext(" -M module = only backup attributes for this module,\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
@@ -432,6 +434,24 @@ int main(int argc, char ** argv)
                     printf("[%-4s] %s\n\t%s\n",tmp1,tmp2,tmp3);
                   }
                 exit(0);
+              case 'M':
+                if(argc > 2)
+                  {
+                    backup_module = get_switch_target_nr(argv[2]);
+                    if (backup_module >= SW_NONE)
+                      {
+                        fprintf(stderr, gettext("%s: invalid module name %s for parameter %c\n"), progname, argv[2], *pos);
+                        exit(1);
+                      }
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing module name for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
               case 'P':
                 if(argc > 2)
                   {
@@ -472,8 +492,15 @@ int main(int argc, char ** argv)
 
   if (argc > 1 || filelistname)
     {
-      for (i=0; i<SW_NONE; i++)
-        module_enabled[i] = TRUE;
+      if (backup_module == SW_NONE)
+        for (i=0; i<SW_NONE; i++)
+          module_enabled[i] = TRUE;
+      else
+        {
+          for (i=0; i<SW_NONE; i++)
+            module_enabled[i] = FALSE;
+          module_enabled[backup_module] = TRUE;
+        }
       if(!filename)
         tfile = stdout;
       else
