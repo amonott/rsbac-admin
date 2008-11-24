@@ -36,8 +36,7 @@ char * filelistname = NULL;
 rsbac_pax_flags_t pax_flags = RSBAC_PAX_DEF_FLAGS;
 rsbac_list_ta_number_t ta_number = 0;
 char * progname;
-rsbac_boolean_t module_enabled[SW_NONE];
-enum rsbac_switch_target_t backup_module = SW_NONE;
+rsbac_boolean_t module_enabled[SW_NONE+1];
 
 __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       SL_inherit, /* sec_level */
@@ -374,6 +373,8 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
+  for (i=0; i<=SW_NONE; i++)
+    module_enabled[i] = TRUE;
   while((argc > 1) && (argv[1][0] == '-'))
     {
       char * pos = argv[1];
@@ -437,6 +438,8 @@ int main(int argc, char ** argv)
               case 'M':
                 if(argc > 2)
                   {
+                    enum rsbac_switch_target_t backup_module;
+
                     backup_module = get_switch_target_nr(argv[2]);
                     if (backup_module >= SW_NONE)
                       {
@@ -445,6 +448,12 @@ int main(int argc, char ** argv)
                       }
                     argc--;
                     argv++;
+                    if (module_enabled[SW_NONE] == TRUE)
+                      {
+                        for (i=0; i<=SW_NONE; i++)
+                          module_enabled[i] = FALSE;
+                      }
+                    module_enabled[backup_module] = TRUE;
                   }
                 else
                   {
@@ -492,15 +501,6 @@ int main(int argc, char ** argv)
 
   if (argc > 1 || filelistname)
     {
-      if (backup_module == SW_NONE)
-        for (i=0; i<SW_NONE; i++)
-          module_enabled[i] = TRUE;
-      else
-        {
-          for (i=0; i<SW_NONE; i++)
-            module_enabled[i] = FALSE;
-          module_enabled[backup_module] = TRUE;
-        }
       if(!filename)
         tfile = stdout;
       else
