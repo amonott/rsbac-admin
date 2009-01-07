@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 07/Jan/2009                        */
 /*************************************************** */
 
 #include <string.h>
@@ -30,6 +30,7 @@
   rsbac_time_t ttl = 0;
   int verbose = 0;
   int useold = 0;
+  int sysgroup = 0;
   int addallold = 0;
   rsbac_list_ta_number_t ta_number = 0;
   rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
@@ -40,6 +41,7 @@ void use(void)
       printf(gettext("Use: %s [flags] groupname\n"), progname);
       printf(gettext(" -p password = password in plaintext,\n"));
       printf(gettext(" -g gid = gid to use,\n"));
+      printf(gettext(" -G = create system group (gid >= 100),\n"));
       printf(gettext(" -t = set relative time-to-live in secs (role/type comp, admin, assign only)\n"));
       printf(gettext(" -T = set absolute time-to-live in secs (role/type comp, admin, assign only)\n"));
       printf(gettext(" -D = set relative time-to-live in days (role/type comp, admin, assign only)\n"));
@@ -95,6 +97,12 @@ int process(char * name, rsbac_gid_t group,
           }
         }
       else
+        if(sysgroup) {
+          if(RSBAC_GID_NUM(group) == RSBAC_NO_GROUP)
+            group = RSBAC_GEN_GID(RSBAC_GID_SET(group), 100);
+          while (rsbac_um_group_exists(ta_number, group))
+            group++;
+        }
         if(verbose) {
           if(RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
             printf("Adding group %u/%u:%s\n", RSBAC_GID_SET(group), RSBAC_GID_NUM(group), name);
@@ -202,6 +210,9 @@ int main(int argc, char ** argv)
                 break;
               case 'o':
                 useold = 1;
+                break;
+              case 'G':
+                sysgroup = 1;
                 break;
               case 'O':
                 addallold = 1;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 18/Aug/2008                        */
+/* Last modified: 07/Jan/2009                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -42,6 +42,7 @@
   int verbose = 0;
   int err;
   int useold = 0;
+  int sysuser = 0;
   int addallold = 0;
   int homedirgiven = 0;
   int createhome = 0;
@@ -65,6 +66,7 @@ void use(void)
       printf(gettext(" -Q password = encrypted password (from backup),\n"));
       printf(gettext(" -s shell = user's shell,\n"));
       printf(gettext(" -u uid = uid to use,\n"));
+      printf(gettext(" -U = create system user (uid >= 100),\n"));
       printf(gettext(" -m = create user home dir from skeleton,\n"));
       printf(gettext(" -k dir = use this skeleton dir instead of /etc/skel/,\n"));
       printf(gettext(" -n minchange-days = minimum days between password changes,\n"));
@@ -341,6 +343,12 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
         }
       else
         {
+          if(sysuser) {
+            if(RSBAC_UID_NUM(user) == RSBAC_NO_USER)
+              user = RSBAC_GEN_UID(RSBAC_UID_SET(user), 100);
+            while (rsbac_um_user_exists(ta_number, user))
+              user++;
+          }
           if(verbose) {
             if (RSBAC_UID_SET(user) == RSBAC_UM_VIRTUAL_KEEP)
               printf("Adding user %u:%s\n", RSBAC_UID_NUM(user), name);
@@ -610,6 +618,9 @@ int main(int argc, char ** argv)
               case 'O':
                 addallold = 1;
                 useold = 1;
+                break;
+              case 'U':
+                sysuser = 1;
                 break;
               case 'K':
                 copy_pass = 1;
