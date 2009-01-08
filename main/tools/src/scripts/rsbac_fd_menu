@@ -2574,7 +2574,7 @@ while true
                     then
                       if test -n "$RSBACLOGFILE"
                       then
-                        $RSBACPATH""auth_set_cap $CAPFLAGS FD add \"$FILE\" $NEWMTUSER >>"$RSBACLOGFILE"
+                        echo $RSBACPATH""auth_set_cap $CAPFLAGS FD add \"$FILE\" $NEWMTUSER >>"$RSBACLOGFILE"
                       fi
                     else
                       $DIALOG --title "$ERRTITLE" \
