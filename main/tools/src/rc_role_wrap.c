@@ -29,7 +29,7 @@ void use(void)
       printf(gettext("This program will set the process rc_role to new_role and then\n"));
       printf(gettext("execute prog via execvp()\n"));
       printf(gettext("-v = verbose\n"));
-      printf(gettext("-p pass = use this role password\n"));
+      printf(gettext("-p pass = use this user password for role access\n"));
     }
 
 int main(int argc, char ** argv)

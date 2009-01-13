@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 13/Jan/2009                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -219,7 +219,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
               else
                 printf(" %s",
                        u64tostracl(tmp1, rights));
-              printf(" %s %s\n",
+              printf(" %s \"%s\"\n",
                      type_n, name);
 
               /* root gets full access to everyone's dirs - like it or not */
@@ -254,7 +254,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
                   else
                     printf(" %s",
                            u64tostracl(tmp1, rights));
-                  printf(" %s %s\n",
+                  printf(" %s \"%s\"\n",
                          type_n, name);
                 }
 
@@ -341,7 +341,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
               else
                 printf(" %s",
                        u64tostracl(tmp1, rights));
-              printf(" %s %s\n",
+              printf(" %s \"%s\"\n",
                      type_n, name);
 
 
@@ -423,7 +423,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
               else
                 printf(" %s",
                        u64tostracl(tmp1, rights));
-              printf(" %s %s\n",
+              printf(" %s \"%s\"\n",
                      type_n, name);
 
               break;
@@ -516,7 +516,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
               else
                 printf(" %s",
                        u64tostracl(tmp1, rights));
-              printf(" %s %s\n",
+              printf(" %s \"%s\"\n",
                      type_n, name);
 
               /* root gets full access to everyone's files - like it or not */
@@ -559,7 +559,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
                   else
                     printf(" %s",
                            u64tostracl(tmp1, rights));
-                  printf(" %s %s\n",
+                  printf(" %s \"%s\"\n",
                          type_n, name);
                 }
 
@@ -642,7 +642,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
               else
                 printf(" %s",
                        u64tostracl(tmp1, rights));
-              printf(" %s %s\n",
+              printf(" %s \"%s\"\n",
                      type_n, name);
 
 
@@ -720,7 +720,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
               else
                 printf(" %s",
                        u64tostracl(tmp1, rights));
-              printf(" %s %s\n",
+              printf(" %s \"%s\"\n",
                      type_n, name);
 
               break;
@@ -747,7 +747,7 @@ int process(char * name, u_int p_owner, u_int p_group, u_int p_mode)
           {
             printf(" %s", u64tostracl(tmp1, RSBAC_ACL_SPECIAL_RIGHTS_VECTOR));
           }
-        printf(" %s %s\n", type_n, name);
+        printf(" %s \"%s\"\n", type_n, name);
       }
 
     if (   (type == T_DIR)
