@@ -481,6 +481,7 @@ static char scd_type_list[ST_none + 1][17] = {
 	"mlock",
 	"capability",
 	"kexec",
+	"videomem",
 	"none"
 };
 

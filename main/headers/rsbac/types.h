@@ -237,7 +237,8 @@ enum    rsbac_scd_type_t {ST_time_strucs, ST_clock, ST_host_id,
                           ST_other, ST_kmem, ST_network, ST_firewall,
                           ST_priority, ST_sysfs, ST_rsbac_remote_log,
                           ST_quota, ST_sysctl, ST_nfsd, ST_ksyms,
-                          ST_mlock, ST_capability, ST_kexec, ST_none};
+                          ST_mlock, ST_capability, ST_kexec, ST_videomem,
+                          ST_none};
 
 typedef __u32 rsbac_scd_vector_t;
 #define RSBAC_SCD_VECTOR(x) ((rsbac_scd_vector_t) 1 << (x))
