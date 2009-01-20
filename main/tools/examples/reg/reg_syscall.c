@@ -43,5 +43,5 @@ int main(int argc, char ** argv)
       printf("This program calls sys_rsbac_reg() with handle handle and parameter string\n");
       printf(" -v = verbose\n");
     }
-  return (res);
+  return res;
 }

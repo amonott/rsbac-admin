@@ -16,8 +16,12 @@ PREFIX		:= $(DESTDIR)/usr/local
 # comment out, if RSBAC kernel has no PROC support
 CONFIG_RSBAC_PROC := 1
 
+ifeq ($(KERN), "")
 KERN		:= /lib/modules/`uname -r`/
+endif
+ifeq ($(KERN), "")
 KERNSOURCE	:= $(KERN)/source
+endif
 MODDIR		:= $(KERN)/misc
 KERNVER		:= $(shell uname -r|cut -d "." -f1,2)
 PWD		:= $(shell pwd)
@@ -53,21 +57,21 @@ ifdef CONFIG_RSBAC_PROC
 MFLAGS		+=-DCONFIG_RSBAC_PROC
 endif
 
-obj-m 		:= reg_sample1.o reg_sample3.o
-MODULES		:= reg_sample1.o reg_sample3.o
-PROG		:= reg_syscall
+obj-m 		:= reg_sample1.o reg_sample3.o rbac.o
+MODULES		:= reg_sample1.o reg_sample3.o rbac.o
+PROG		:= reg_syscall rbac_admin
 
 LIBS 		:= 
 
 all :
 ifeq ($(KERNVER), 2.4)
 	set -e
-	for i in $(PROGS) ; do $(MAKE) CFLAGS="$(CFLAGS) $(SFLAGS)" $$i ; done
 	for i in $(MODULES) ; do $(MAKE) CFLAGS="$(CFLAGS) $(MFLAGS)" $$i ; done
 else
 	@make -C $(KERNSOURCE) SUBDIRS=$(PWD) modules
 endif
-	gcc $(CFLAGS) $(SFLAGS) reg_syscall.c -o $(PROG)
+	for i in $(PROG) ; do gcc $(CFLAGS) $(SFLAGS) $$i.c -o $$i ; done
+
 install : $(MODULES) $(PROG)
 	-bash -c "if test ! -d $(MODDIR) ; then mkdir $(MODDIR) ; fi"
 	install -m 644 $(MODULES) $(MODDIR)
