@@ -1,7 +1,7 @@
 #
 # Makefile for rsbac decision module example. 
 #
-# Author and (c) 1999-2005 Amon Ott <ao@compuniverse.com>
+# Author and (c) 1999-2009 Amon Ott <ao@rsbac.org>
 #
 
 # Set this to your kernel directory
@@ -29,10 +29,16 @@ BINDIR		:= $(PREFIX)/bin
 
 CC		:= gcc 
 
-CFLAGS		:= -O2 -DCONFIG_RSBAC 
+ifeq ($(KERNVER), 2.4)
+CFLAGS	:= -O2 -DCONFIG_RSBAC 
+CFLAGS 	+= -I$(PREFIX)/include -I/usr/include -I $(KERNSOURCE)/include
+else
+EXTRA_CFLAGS	:= -O2 -DCONFIG_RSBAC 
+EXTRA_CFLAGS 	+= -I$(PREFIX)/include -I/usr/include -I $(KERNSOURCE)/include
+endif
+
 SFLAGS 		:= -lrsbac
 MFLAGS 		:= -D__KERNEL__ -DMODULE -DCONFIG_RSBAC_REG
-CFLAGS 		+= -I$(PREFIX)/include -I/usr/include -I $(KERNSOURCE)/include
 
 ifdef SMP
 MFLAGS		+=-D__SMP__

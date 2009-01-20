@@ -65,13 +65,8 @@ static long syscall_dispatcher_handle = 2;
 #define PROC_NAME "reg_sample2"
 static struct proc_dir_entry * proc_reg_sample_p;
 
-#if LINUX_VERSION_CODE < KERNEL_VERSION(2,3,0)
-static int
-adf_sample_proc_info(char *buffer, char **start, off_t offset, int length, int dummy)
-#else
 static int
 adf_sample_proc_info(char *buffer, char **start, off_t offset, int length)
-#endif
 {
   int len = 0;
   off_t pos   = 0;
@@ -86,7 +81,7 @@ adf_sample_proc_info(char *buffer, char **start, off_t offset, int length)
   rsbac_target_id.scd = ST_rsbac;
   rsbac_attribute_value.dummy = 0;
   if (!rsbac_adf_request(R_GET_STATUS_DATA,
-                         current->pid,
+                         task_pid(current),
                          T_SCD,
                          rsbac_target_id,
                          A_none,

@@ -1,7 +1,7 @@
 /*
  * RSBAC REG decision module sample
  *
- * Author and (c) 1999-2005 Amon Ott <ao@rsbac.org>
+ * Author and (c) 1999-2009 Amon Ott <ao@rsbac.org>
  */
 
 /* general stuff */
@@ -15,6 +15,7 @@
 #include <linux/smp_lock.h>
 /* for file access */
 #include <linux/fs.h>
+#include <linux/seq_file.h>
 #include <asm/uaccess.h>
 /* rsbac */
 #include <rsbac/types.h>
@@ -42,7 +43,6 @@ MODULE_AUTHOR("Amon Ott");
 MODULE_DESCRIPTION("RSBAC REG sample decision module 3");
 MODULE_LICENSE("GPL");
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)
 static char * name = NULL;
 static char * syscall_name = NULL;
 static u_int listkey = 133457;
@@ -62,22 +62,6 @@ module_param(syscall_registration_handle, long, S_IRUSR);
 MODULE_PARM_DESC(syscall_registration_handle, "Syscall registration handle");
 module_param(syscall_dispatcher_handle, long, S_IRUSR);
 MODULE_PARM_DESC(syscall_dispatcher_handle, "Syscall dispatcher handle");
-#else
-MODULE_PARM(name, "s");
-static char * name = NULL;
-static char dummy_buf[70]="To protect against wrong insmod params";
-MODULE_PARM(syscall_name, "s");
-static char * syscall_name = NULL;
-static char dummy_buf2[70]="To protect against wrong insmod params";
-MODULE_PARM(listkey, "l");
-static u_int listkey = 133457;
-MODULE_PARM(handle, "l");
-static long handle = 133457;
-MODULE_PARM(syscall_registration_handle, "l");
-static long syscall_registration_handle = 754331;
-MODULE_PARM(syscall_dispatcher_handle, "l");
-static long syscall_dispatcher_handle = 3;
-#endif
 
 /* Filename for persistent data in /rsbac dir of ROOT_DEV (max 7 chars) */
 #define FILENAME "regsmp3"
@@ -91,25 +75,21 @@ static rsbac_list_handle_t list_handle;
 
 #if defined(CONFIG_RSBAC_PROC)
 #define PROC_NAME "reg_sample3"
-static struct proc_dir_entry * proc_reg_sample_p;
+static struct proc_dir_entry * reg_sample_proc_p;
 
 static int
-adf_sample_proc_info(char *buffer, char **start, off_t offset, int length)
+reg_sample_proc_show(struct seq_file *m, void *v)
 {
-  int len = 0;
-  off_t pos   = 0;
-  off_t begin = 0;
-
   union rsbac_target_id_t       rsbac_target_id;
   union rsbac_attribute_value_t rsbac_attribute_value;
 
   if (!rsbac_is_initialized())
-    return (-ENOSYS);
+    return -ENOSYS;
 
   rsbac_target_id.scd = ST_rsbac;
   rsbac_attribute_value.dummy = 0;
   if (!rsbac_adf_request(R_GET_STATUS_DATA,
-                         current->pid,
+                         task_pid(current),
                          T_SCD,
                          rsbac_target_id,
                          A_none,
@@ -117,92 +97,37 @@ adf_sample_proc_info(char *buffer, char **start, off_t offset, int length)
     {
       return -EPERM;
     }
-  len += sprintf(buffer, "RSBAC REG decision module sample 3\n----------------------------------\n");
-  pos = begin + len;
-  if (pos < offset)
-    {
-      len = 0;
-      begin = pos;
-    }
-  if (pos > offset+length)
-    goto out;
-
-  len += sprintf(buffer + len, "%lu calls to request function.\n",
+  seq_puts(m, "RSBAC REG decision module sample 3\n----------------------------------\n");
+  seq_printf(m, "%lu calls to request function.\n",
                  nr_request_calls);
-  pos = begin + len;
-  if (pos < offset)
-    {
-      len = 0;
-      begin = pos;
-    }
-  if (pos > offset+length)
-    goto out;
-
-  len += sprintf(buffer + len, "%lu calls to set_attr function.\n",
+  seq_printf(m, "%lu calls to set_attr function.\n",
                  nr_set_attr_calls);
-  pos = begin + len;
-  if (pos < offset)
-    {
-      len = 0;
-      begin = pos;
-    }
-  if (pos > offset+length)
-    goto out;
-
-  len += sprintf(buffer + len, "%lu calls to need_overwrite function.\n",
+  seq_printf(m, "%lu calls to need_overwrite function.\n",
                  nr_need_overwrite_calls);
-  pos = begin + len;
-  if (pos < offset)
-    {
-      len = 0;
-      begin = pos;
-    }
-  if (pos > offset+length)
-    goto out;
-
-  len += sprintf(buffer + len, "%lu calls to write function.\n",
+  seq_printf(m, "%lu calls to write function.\n",
                  nr_write_calls);
-  pos = begin + len;
-  if (pos < offset)
-    {
-      len = 0;
-      begin = pos;
-    }
-  if (pos > offset+length)
-    goto out;
-
-  len += sprintf(buffer + len, "%lu calls to system_call function %lu, last arg was %p.\n",
+  seq_printf(m, "%lu calls to system_call function %lu, last arg was %p.\n",
                  nr_system_calls,
                  syscall_dispatcher_handle,
                  system_call_arg);
-  pos = begin + len;
-  if (pos < offset)
-    {
-      len = 0;
-      begin = pos;
-    }
-  if (pos > offset+length)
-    goto out;
-
-  len += sprintf(buffer + len, "%li list items.\n",
+  seq_printf(m, "%li list items.\n",
                  rsbac_list_count(list_handle));
-  pos = begin + len;
-  if (pos < offset)
-    {
-      len = 0;
-      begin = pos;
-    }
-  if (pos > offset+length)
-    goto out;
-
-out:
-  *start = buffer + (offset - begin);
-  len -= (offset - begin);
-  
-  if (len > length)
-    len = length;
-  return len;
+  return 0;
 }
+
+static ssize_t reg_sample_proc_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, reg_sample_proc_show, NULL);
+}
+
+static const struct file_operations reg_sample_proc_fops = {
+       .owner          = THIS_MODULE,
+       .open           = reg_sample_proc_open,
+       .read           = seq_read,
+       .llseek         = seq_lseek,
+       .release        = single_release,
+};
+
 #endif /* CONFIG_RSBAC_PROC */
 
 /**** List helper functions ****/
@@ -312,13 +237,6 @@ int init_module(void)
   /* clearing registration entries */
   memset(&entry, 0, sizeof(entry));
   memset(&syscall_entry, 0, sizeof(syscall_entry));
-#if LINUX_VERSION_CODE <= KERNEL_VERSION(2,6,0)
-  if((dummy_buf[0] != 'T') || (dummy_buf2[0] != 'T'))
-    {
-      rsbac_printk(KERN_WARNING "RSBAC REG decision module sample 3: Not loaded due to invalid param string.\n");
-      return -ENOEXEC;
-    }
-#endif
   /* Register a generic list */
   list_info.version = LIST_VERSION;
   list_info.key = listkey;
@@ -412,10 +330,8 @@ int init_module(void)
     }
 
   #if defined(CONFIG_RSBAC_PROC)
-  proc_reg_sample_p = create_proc_entry(PROC_NAME,
-                                        S_IFREG | S_IRUGO,
-                                        proc_rsbac_root_p);
-  if(!proc_reg_sample_p)
+  reg_sample_proc_p = proc_create(PROC_NAME, S_IFREG | S_IRUGO, proc_rsbac_root_p, &reg_sample_proc_fops);
+  if(!reg_sample_proc_p)
     {
       rsbac_printk(KERN_WARNING "%s: Not loaded due to failed proc entry registering.\n", name);
       if(rsbac_reg_unregister_syscall(syscall_registration_handle))
@@ -430,7 +346,6 @@ int init_module(void)
         rsbac_printk(KERN_WARNING "RSBAC REG decision module sample 3: Unregistering list failed - beware!\n");
       return -ENOEXEC;
     }
-  proc_reg_sample_p->get_info = adf_sample_proc_info;
   #endif 
 
   rsbac_printk(KERN_INFO "RSBAC REG decision module sample 3: Loaded.\n");
