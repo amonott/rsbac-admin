@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 01/Nov/2007                        */
+/* Last modified: 23/Jan/2009                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -405,6 +405,8 @@ int main(int argc, char ** argv)
            || !strcmp(argv[1],"list_process_type_nr")
            || !strcmp(argv[1],"list_ipc_types")
            || !strcmp(argv[1],"list_ipc_type_nr")
+           || !strcmp(argv[1],"list_scd_types")
+           || !strcmp(argv[1],"list_scd_type_nr")
            || !strcmp(argv[1],"list_group_types")
            || !strcmp(argv[1],"list_group_type_nr")
            || !strcmp(argv[1],"list_netdev_types")
@@ -443,6 +445,11 @@ int main(int argc, char ** argv)
               )
               item = RI_type_ipc_name;
             else
+            if(   !strcmp(argv[1],"list_scd_types")
+               || !strcmp(argv[1],"list_scd_type_nr")
+              )
+              item = RI_type_scd_name;
+            else
             if(   !strcmp(argv[1],"list_group_types")
                || !strcmp(argv[1],"list_group_type_nr")
               )
@@ -468,6 +475,7 @@ int main(int argc, char ** argv)
                || !strcmp(argv[1],"list_user_types")
                || !strcmp(argv[1],"list_process_types")
                || !strcmp(argv[1],"list_ipc_types")
+               || !strcmp(argv[1],"list_scd_types")
                || !strcmp(argv[1],"list_group_types")
                || !strcmp(argv[1],"list_netdev_types")
                || !strcmp(argv[1],"list_nettemp_types")
@@ -511,48 +519,6 @@ int main(int argc, char ** argv)
                 }
             }
             free(type_array);
-            exit(0);
-          }
-        if(   !strcmp(argv[1],"list_scd_types")
-           || !strcmp(argv[1],"list_scd_type_nr")
-          )
-          {
-            target = RT_TYPE;
-            item = RI_type_scd_name;
-            if(   !strcmp(argv[1],"list_scd_types")
-               || !strcmp(argv[1],"list_scd_type_nr"))
-              show_unused = TRUE;
-            if(   !strcmp(argv[1],"list_scd_types")
-              )
-              show_names = TRUE;
-            for(j=0; j<ST_none; j++)
-              {
-                tid.type = j;
-                value.dummy = -1;
-                res = rsbac_rc_get_item(ta_number, target, &tid, &tid, item, &value, NULL);
-                error_exit(res);
-                for(i=0; i<strlen(value.name); i++)
-                  if(value.name[i] == ' ')
-                    value.name[i] = '_';
-                if(show_names)
-                  printf("%i %s\n", j, value.name);
-                else
-                  printf("%i\n", j);
-              }
-            for(j=RST_min; j<RST_none; j++)
-              {
-                tid.type = j;
-                value.dummy = -1;
-                res = rsbac_rc_get_item(ta_number, target, &tid, &tid, item, &value, NULL);
-                error_exit(res);
-                for(i=0; i<strlen(value.name); i++)
-                  if(value.name[i] == ' ')
-                    value.name[i] = '_';
-                if(show_names)
-                  printf("%i %s\n", j, value.name);
-                else
-                  printf("%i\n", j);
-              }
             exit(0);
           }
         if(   !strcmp(argv[1],"list_fd_rights")
@@ -1320,9 +1286,7 @@ int main(int argc, char ** argv)
                               }
                             ttl_array = malloc(sub_nr * sizeof(*ttl_array));
                             if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
+                              error_exit(-ENOMEM);
                             /* get values */
                             sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_role_comp, sub_nr, sub_array, ttl_array);
                             if(sub_nr > 0)
@@ -1392,9 +1356,7 @@ int main(int argc, char ** argv)
                               }
                             ttl_array = malloc(sub_nr * sizeof(*ttl_array));
                             if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
+                              error_exit(-ENOMEM);
                             /* get values */
                             sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_admin_roles, sub_nr, sub_array, ttl_array);
                             if(sub_nr > 0)
@@ -1403,7 +1365,7 @@ int main(int argc, char ** argv)
                                   printf("Administrated roles:");
                                 else
                                 if(htmlprint)
-                                  printf("<tr><td>Admninistrated roles</td><td>");
+                                  printf("<tr><td>Administrated roles</td><td>");
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -1464,9 +1426,7 @@ int main(int argc, char ** argv)
                               }
                             ttl_array = malloc(sub_nr * sizeof(*ttl_array));
                             if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
+                              error_exit(-ENOMEM);
                             /* get values */
                             sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_assign_roles, sub_nr, sub_array, ttl_array);
                             if(sub_nr > 0)
@@ -1589,9 +1549,7 @@ int main(int argc, char ** argv)
                               }
                             ttl_array = malloc(sub_nr * sizeof(*ttl_array));
                             if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
+                              error_exit(-ENOMEM);
                             /* get values */
                             sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_def_fd_ind_create_type, sub_nr, sub_array, ttl_array);
                             if(sub_nr > 0)
@@ -2026,7 +1984,10 @@ int main(int argc, char ** argv)
                           printf("</table>\n");
 
                         /* get type_comp_fd number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_fd, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_fd_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_fd, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -2036,13 +1997,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_fd, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_fd_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_fd, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -2056,7 +2015,7 @@ int main(int argc, char ** argv)
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
-                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_fd, &value, NULL);
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_fd, &value, &ttl);
                                     if(!res)
                                       {
                                         if(   norights                                        
@@ -2072,7 +2031,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
@@ -2080,11 +2039,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -2095,17 +2054,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typefd%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_fd %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -2151,11 +2110,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -2166,19 +2125,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typefd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_fd %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2222,7 +2181,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_dev number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_dev, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_dev_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_dev, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -2232,13 +2194,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_dev, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_dev_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_dev, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -2250,7 +2210,7 @@ int main(int argc, char ** argv)
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
-                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_dev, &value, NULL);
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_dev, &value, &ttl);
                                     if(!res)
                                       {
                                         if(   norights                                        
@@ -2266,7 +2226,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
@@ -2274,11 +2234,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -2289,17 +2249,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typedev%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_dev %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -2345,11 +2305,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -2360,19 +2320,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typedev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_dev %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2416,7 +2376,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_ipc number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_ipc, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_ipc_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_ipc, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -2426,13 +2389,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_ipc, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_ipc_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_ipc, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -2444,7 +2405,7 @@ int main(int argc, char ** argv)
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
-                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_ipc, &value, NULL);
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_ipc, &value, &ttl);
                                     if(!res)
                                       {
                                         if(   norights                                        
@@ -2460,7 +2421,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
@@ -2468,11 +2429,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -2483,17 +2444,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeipc%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_ipc %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -2539,11 +2500,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -2554,19 +2515,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typeipc%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_ipc %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2610,7 +2571,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_scd number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_scd, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_scd_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_scd, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -2620,13 +2584,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_scd, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_scd_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_scd, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -2638,7 +2600,7 @@ int main(int argc, char ** argv)
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
-                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_scd, &value, NULL);
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_scd, &value, &ttl);
                                     if(!res)
                                       {
                                         if(   norights                                        
@@ -2654,7 +2616,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
@@ -2662,11 +2624,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -2677,17 +2639,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typescd%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_scd %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -2733,11 +2695,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -2748,19 +2710,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typescd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_scd %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2804,7 +2766,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_user number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_user, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_user_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_user, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -2814,13 +2779,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_user, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_user_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_user, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -2848,7 +2811,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
@@ -2856,11 +2819,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -2871,17 +2834,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeuser%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_user %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -2927,11 +2890,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -2942,19 +2905,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typeuser%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_user %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2998,7 +2961,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_process number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_process, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_process_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_process, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -3008,13 +2974,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_process, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_process_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_process, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -3026,7 +2990,7 @@ int main(int argc, char ** argv)
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
-                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_process, &value, NULL);
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_process, &value, &ttl);
                                     if(!res)
                                       {
                                         if(   norights                                        
@@ -3042,7 +3006,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
@@ -3050,11 +3014,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -3065,17 +3029,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typeprocess%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_process %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -3121,11 +3085,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -3136,19 +3100,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typeprocess%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_process %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -3192,7 +3156,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_group number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_group, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_group_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_group, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -3202,13 +3169,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_group, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_group_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_group, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -3236,7 +3201,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
@@ -3244,11 +3209,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -3259,17 +3224,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typegroup%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_group %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -3315,11 +3280,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -3330,19 +3295,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typegroup%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_group %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -3386,7 +3351,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_netdev number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netdev, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netdev_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netdev, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -3396,13 +3364,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netdev, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netdev_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netdev, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -3414,7 +3380,7 @@ int main(int argc, char ** argv)
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
-                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netdev, &value, NULL);
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netdev, &value, &ttl);
                                     if(!res)
                                       {
                                         if(   norights                                        
@@ -3430,7 +3396,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
@@ -3438,11 +3404,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -3453,17 +3419,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenetdev%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_netdev %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -3509,11 +3475,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -3524,19 +3490,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typenetdev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_netdev %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -3580,7 +3546,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_nettemp number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_nettemp, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_nettemp_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_nettemp, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -3590,13 +3559,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_nettemp, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_nettemp_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_nettemp, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -3608,7 +3575,7 @@ int main(int argc, char ** argv)
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
-                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_nettemp, &value, NULL);
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_nettemp, &value, &ttl);
                                     if(!res)
                                       {
                                         if(   norights                                        
@@ -3624,7 +3591,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
@@ -3632,11 +3599,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -3647,17 +3614,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenettemp%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_nettemp %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -3703,11 +3670,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -3718,19 +3685,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typenettemp%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_nettemp %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -3774,7 +3741,10 @@ int main(int argc, char ** argv)
                             show_error(sub_nr);
 
                         /* get type_comp_netobj number */
-                        sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netobj, 0, NULL, NULL);
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netobj_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netobj, 0, NULL, NULL);
                         if(sub_nr >= 0)
                           {
                             /* alloc with some extra room */
@@ -3784,13 +3754,11 @@ int main(int argc, char ** argv)
                               {
                                 error_exit(-ENOMEM);
                               }
-                            ttl_array = malloc(sub_nr * sizeof(*ttl_array));
-                            if(!ttl_array)
-                              {
-                                error_exit(-ENOMEM);
-                              }
                             /* get values */
-                            sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netobj, sub_nr, sub_array, ttl_array);
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netobj_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netobj, sub_nr, sub_array, NULL);
                             if(sub_nr > 0)
                               {
                                 if(doprint)
@@ -3802,7 +3770,7 @@ int main(int argc, char ** argv)
                                 for (i=0; i<sub_nr; i++)
                                   {
                                     subtid.type = sub_array[i];
-                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netobj, &value, NULL);
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netobj, &value, &ttl);
                                     if(!res)
                                       {
                                         if(   norights                                        
@@ -3818,7 +3786,7 @@ int main(int argc, char ** argv)
                                           ) {
                                           if(printall)
                                             {
-                                              if(ttl_array[i])
+                                              if(ttl)
                                                 if(doprint)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
@@ -3826,11 +3794,11 @@ int main(int argc, char ** argv)
                                                       printf("  %u (%s) (ttl %us):",
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  %u (ttl %us):",
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                 if(htmlprint)
@@ -3841,17 +3809,17 @@ int main(int argc, char ** argv)
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
-                                                             ttl_array[i]);
+                                                             ttl);
                                                     else
                                                       printf("  <tr><td><a href=\"#typenetobj%u\">%u</a> (ttl %us)</td><td>",
                                                              sub_array[i],
                                                              sub_array[i],
-                                                             ttl_array[i]);
+                                                             ttl);
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_netobj %u",
                                                          SETPROG, RSBAC_VERSION_NR,
-                                                         now + ttl_array[i],
+                                                         now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
                                               else
@@ -3897,11 +3865,11 @@ int main(int argc, char ** argv)
                                                 printf("\n");
                                             }
                                           else
-                                            if(ttl_array[i])
+                                            if(ttl)
                                               if(doprint)
                                                 printf("%8u(ttl %us): %s\n",
                                                        sub_array[i],
-                                                       ttl_array[i],
+                                                       ttl,
                                                        u64tostrrcr(tmp1,value.rights));
                                               else
                                               if(htmlprint)
@@ -3912,19 +3880,19 @@ int main(int argc, char ** argv)
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
                                                     printf("<tr><td><a href=\"#typenetobj%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
                                                            sub_array[i],
                                                            sub_array[i],
-                                                           ttl_array[i],
+                                                           ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_netobj %u %s\n",
                                                        SETPROG, RSBAC_VERSION_NR,
-                                                       now + ttl_array[i],
+                                                       now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));

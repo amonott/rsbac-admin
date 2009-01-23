@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2008:           */
+/* Author and (c) 1999-2009:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 03/Mar/2008          */
+/* Last modified: 23/Jan/2009          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -475,6 +475,32 @@ int rsbac_rc_get_list(
   {
     union rsbac_syscall_arg_t arg;
 
+    if (item == RI_type_scd_name)
+      {
+        int i,pos;
+
+        if (!maxnum)
+          return ST_none + RST_none - RST_min;
+        for (i=0; i<rsbac_min(maxnum,ST_none); i++)
+          {
+            if (array_p)
+              array_p[i] = i;
+            if (ttl_array_p)
+              ttl_array_p[i] = 0;
+          }
+        pos = i;
+        i = RST_min;
+        while((pos < maxnum) && (i < RST_none))
+          {
+            if (array_p)
+              array_p[pos] = i;
+            if (ttl_array_p)
+              ttl_array_p[pos] = 0;
+            pos++;
+            i++;
+          }
+        return pos;
+      }
     arg.rc_get_list.ta_number = ta_number;
     arg.rc_get_list.target = target;
     arg.rc_get_list.tid_p = tid_p;
