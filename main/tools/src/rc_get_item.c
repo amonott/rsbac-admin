@@ -948,11 +948,6 @@ int main(int argc, char ** argv)
                                  type_array[j],
                                  type_array[j],
                                  value.name);
-                        else
-                          printf("%s -V %u TYPE %u type_scd_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
-                                 type_array[j],
-                                 value.name);
                       }
                   }
               }
