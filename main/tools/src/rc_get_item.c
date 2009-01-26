@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 23/Jan/2009                        */
+/* Last modified: 26/Jan/2009                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -40,6 +40,7 @@ void use(void)
     printf(gettext("     %s list_def_fd_ind_create_type{s|_nr|_values role-id\n"), progname);  
     printf(gettext("     %s backup\n"), progname);  
     printf(gettext("     %s print\n"), progname);  
+    printf(gettext("     %s htmlprint\n"), progname);  
     printf(gettext(" -v = verbose, -p = print right names,\n"));
     printf(gettext(" -i = list items and values,\n"));
     printf(gettext(" -r = remove role before restore (backup only)\n"));
@@ -686,6 +687,7 @@ int main(int argc, char ** argv)
             int nr_fd_types;
             int nr_dev_types;
             int nr_ipc_types;
+            int nr_scd_types;
             int nr_user_types;
             int nr_process_types;
             int nr_group_types;
@@ -732,7 +734,7 @@ int main(int argc, char ** argv)
                   printf("<h1><font color=\"0000FF\"><a href=\"http://www.rsbac.org\">RSBAC</a> %s RC Configuration - %s</font></h1>\n", RSBAC_VERSION, htmltitle);
                 else
                   printf("<h1><font color=\"0000FF\"><a href=\"http://www.rsbac.org\">RSBAC</a> %s RC Configuration</font></h1>\n", RSBAC_VERSION);
-                printf("<hr>\n<a name=\"types\"></a><h1>Types</h1>\n<h2>%u FD types defined</h2>\n", nr_fd_types);
+                printf("<hr/>\n<a name=\"types\"></a><h1><a href=\"#typerights\">Types</a></h1>\n<a name=\"typefd\"></a><h2>%u <a href=\"#typerightsfd\">FD</a> types defined</h2>\n", nr_fd_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th><th>Secdel</th></tr>\n");
               }
             for(j=0; j<nr_fd_types; j++)
@@ -750,7 +752,9 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typefd%u\"></a><tr><td>%u</td><td>%s</td>",
+                          printf("<a name=\"typefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a></td><td><a href=\"#typerightsfd%u\">%s</a></td>",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
@@ -808,7 +812,7 @@ int main(int argc, char ** argv)
             else
             if(htmlprint)
               {
-                printf("<h2>%u DEV types defined</h2>\n", nr_dev_types);
+                printf("<a name=\"typedev\"></a><h2>%u <a href=\"#typerightsdev\">DEV</a> types defined</h2>\n", nr_dev_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
               }
             for(j=0; j<nr_dev_types; j++)
@@ -826,7 +830,9 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typedev%u\"></a><tr><td>%u</td><td>%s</td></tr>\n",
+                          printf("<a name=\"typedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a></td><td><a href=\"#typerightsdev%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
@@ -862,7 +868,7 @@ int main(int argc, char ** argv)
             else
             if(htmlprint)
               {
-                printf("<h2>%u IPC types defined</h2>\n", nr_ipc_types);
+                printf("<a name=\"typeipc\"></a><h2>%u <a href=\"#typerightsipc\">IPC</a> types defined</h2>\n", nr_ipc_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
               }
             for(j=0; j<nr_ipc_types; j++)
@@ -880,12 +886,70 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typeipc%u\"></a><tr><td>%u</td><td>%s</td></tr>\n",
+                          printf("<a name=\"typeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a></td><td><a href=\"#typerightsipc%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_ipc_name \"%s\"\n",
+                                 SETPROG, RSBAC_VERSION_NR,
+                                 type_array[j],
+                                 value.name);
+                      }
+                  }
+              }
+            free(type_array);
+            if(htmlprint)
+              printf("</table>\n");
+
+            item = RI_type_scd_name;
+            tid.role = 0;
+            nr_scd_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_scd_types);
+            nr_scd_types += LISTROOM;
+            type_array = malloc(nr_scd_types * sizeof(__u32));
+            if(!type_array)
+              {
+                error_exit(-ENOMEM);
+              }
+            nr_scd_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_scd_types, type_array, NULL);
+            if(nr_dev_types > 0)
+              qsort(type_array, nr_scd_types, sizeof(*type_array), rsbac_u32_void_compare);
+            if(doprint)
+              {
+                printf("\n%u SCD types defined:\n", nr_scd_types);
+              }
+            else
+            if(htmlprint)
+              {
+                printf("<a name=\"typescd\"></a><h2>%u <a href=\"#typerightsscd\">SCD</a> types defined</h2>\n", nr_scd_types);
+                printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
+              }
+            for(j=0; j<nr_scd_types; j++)
+              {
+                tid.type = type_array[j];
+                value.dummy = -1;
+                res = rsbac_rc_get_item(ta_number, target, &tid, &tid, item, &value, NULL);
+                if(!res)
+                  {
+                    if(value.name[0])
+                      {
+                        if(doprint)
+                          printf("%u\t%s\n",
+                                 type_array[j],
+                                 value.name);
+                        else
+                        if(htmlprint)
+                          printf("<a name=\"typescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a></td><td><a href=\"#typerightsscd%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
+                                 type_array[j],
+                                 type_array[j],
+                                 value.name);
+                        else
+                          printf("%s -V %u TYPE %u type_scd_name \"%s\"\n",
                                  SETPROG, RSBAC_VERSION_NR,
                                  type_array[j],
                                  value.name);
@@ -916,7 +980,7 @@ int main(int argc, char ** argv)
             else
             if(htmlprint)
               {
-                printf("<h2>%u USER types defined</h2>\n", nr_user_types);
+                printf("<a name=\"typeuser\"></a><h2>%u <a href=\"#typerightsuser\">USER</a> types defined</h2>\n", nr_user_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
               }
             for(j=0; j<nr_user_types; j++)
@@ -934,7 +998,9 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typeuser%u\"></a><tr><td>%u</td><td>%s</td></tr>\n",
+                          printf("<a name=\"typeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a></td><td><a href=\"#typerightsuser%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
@@ -970,7 +1036,7 @@ int main(int argc, char ** argv)
             else
             if(htmlprint)
               {
-                printf("<h2>%u PROCESS types defined</h2>\n", nr_process_types);
+                printf("<a name=\"typeprocess\"></a><h2>%u <a href=\"#typerightsprocess\">PROCESS</a> types defined</h2>\n", nr_process_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
               }
             for(j=0; j<nr_process_types; j++)
@@ -988,7 +1054,9 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typeprocess%u\"></a><tr><td>%u</td><td>%s</td></tr>\n",
+                          printf("<a name=\"typeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a></td><td><a href=\"#typerightsprocess%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
@@ -1024,7 +1092,7 @@ int main(int argc, char ** argv)
             else
             if(htmlprint)
               {
-                printf("<h2>%u GROUP types defined</h2>\n", nr_group_types);
+                printf("<a name=\"typegroup\"></a><h2>%u <a href=\"#typerightsgroup\">GROUP</a> types defined</h2>\n", nr_group_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
               }
             for(j=0; j<nr_group_types; j++)
@@ -1042,7 +1110,9 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typegroup%u\"></a><tr><td>%u</td><td>%s</td></tr>\n",
+                          printf("<a name=\"typegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a></td><td><a href=\"#typerightsgroup%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
@@ -1078,7 +1148,7 @@ int main(int argc, char ** argv)
             else
             if(htmlprint)
               {
-                printf("<h2>%u NETDEV types defined</h2>\n", nr_netdev_types);
+                printf("<a name=\"typenetdev\"></a><h2>%u <a href=\"#typerightsnetdev\">NETDEV</a> types defined</h2>\n", nr_netdev_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
               }
             for(j=0; j<nr_netdev_types; j++)
@@ -1096,7 +1166,9 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typenetdev%u\"></a><tr><td>%u</td><td>%s</td></tr>\n",
+                          printf("<a name=\"typenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a></td><td><a href=\"#typerightsnetdev%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
@@ -1132,7 +1204,7 @@ int main(int argc, char ** argv)
             else
             if(htmlprint)
               {
-                printf("<h2>%u NETTEMP types defined</h2>\n", nr_nettemp_types);
+                printf("<a name=\"typenettemp\"></a><h2>%u <a href=\"#typerightsnettemp\">NETTEMP</a> types defined</h2>\n", nr_nettemp_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
               }
             for(j=0; j<nr_nettemp_types; j++)
@@ -1150,7 +1222,9 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typenettemp%u\"></a><tr><td>%u</td><td>%s</td></tr>\n",
+                          printf("<a name=\"typenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a></td><td><a href=\"#typerightsnettemp%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
@@ -1186,7 +1260,7 @@ int main(int argc, char ** argv)
             else
             if(htmlprint)
               {
-                printf("<h2>%u NETOBJ types defined</h2>\n", nr_netobj_types);
+                printf("<a name=\"typenetobj\"></a><a name=\"typenetobj\"></a><h2>%u <a href=\"#typerightsnetobj\">NETOBJ</a> types defined</h2>\n", nr_netobj_types);
                 printf("<table border=1>\n<tr><th>Number</th><th>Name</th></tr>\n");
               }
             for(j=0; j<nr_netobj_types; j++)
@@ -1204,7 +1278,9 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                         if(htmlprint)
-                          printf("<a name=\"typenetobj%u\"></a><tr><td>%u</td><td>%s</td></tr>\n",
+                          printf("<a name=\"typenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a></td><td><a href=\"#typerightsnetobj%u\">%s</a></td></tr>\n",
+                                 type_array[j],
+                                 type_array[j],
                                  type_array[j],
                                  type_array[j],
                                  value.name);
@@ -1218,7 +1294,7 @@ int main(int argc, char ** argv)
               }
             free(type_array);
             if(htmlprint)
-              printf("</table>\n<hr>\n");
+              printf("</table>\n<hr/>\n");
 
 
             target = RT_ROLE;
@@ -1522,7 +1598,7 @@ int main(int argc, char ** argv)
                             else
                             if(htmlprint)
                               {
-                                printf("<tr><td>Default FD Create Type</td><td><a href=\"#typefd%u\">%u</a> (%s)</td></tr>",
+                                printf("<tr><td>Default FD Create Type</td><td><a href=\"#typerightsfd%u\">%u</a> (%s)</td></tr>",
                                        value.type_id,
                                        value.type_id,
                                        print_type_name(tmp1, value.type_id, RI_type_fd_name));
@@ -1617,7 +1693,7 @@ int main(int argc, char ** argv)
                                                         subtid.type = value.type_id;
                                                         res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value3, NULL);
                                                         if(!res)
-                                                          printf("<tr><td></td><td><a href=\"#typefd%u\">%u (%s) (ttl %us)</a></td><td><a href=\"#typefd%u\">%u (%s)</a></td></tr>\n",
+                                                          printf("<tr><td></td><td><a href=\"#typerightsfd%u\">%u (%s) (ttl %us)</a></td><td><a href=\"#typerightsfd%u\">%u (%s)</a></td></tr>\n",
                                                                  sub_array[i],
                                                                  sub_array[i],
                                                                  value2.name,
@@ -1626,7 +1702,7 @@ int main(int argc, char ** argv)
                                                                  value.type_id,
                                                                  value3.name);
                                                         else
-                                                          printf("<tr><td></td><td><a href=\"#typefd%u\">%u (%s) (ttl %us)</a></td><td>%u</td></tr>\n",
+                                                          printf("<tr><td></td><td><a href=\"#typerightsfd%u\">%u (%s) (ttl %us)</a></td><td>%u</td></tr>\n",
                                                                  sub_array[i],
                                                                  sub_array[i],
                                                                  value2.name,
@@ -1680,7 +1756,7 @@ int main(int argc, char ** argv)
                                                         subtid.type = value.type_id;
                                                         res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value3, NULL);
                                                         if(!res)
-                                                          printf("<tr><td></td><td><a href=\"#typefd%u\">%u (%s)</a></td><td><a href=\"#typefd%u\">%u (%s)</a></td></tr>\n",
+                                                          printf("<tr><td></td><td><a href=\"#typerightsfd%u\">%u (%s)</a></td><td><a href=\"#typerightsfd%u\">%u (%s)</a></td></tr>\n",
                                                                  sub_array[i],
                                                                  sub_array[i],
                                                                  value2.name,
@@ -1688,7 +1764,7 @@ int main(int argc, char ** argv)
                                                                  value.type_id,
                                                                  value3.name);
                                                         else
-                                                          printf("<tr><td></td><td><a href=\"#typefd%u\">%u (%s)</a></td><td>%u</td></tr>\n",
+                                                          printf("<tr><td></td><td><a href=\"#typerightsfd%u\">%u (%s)</a></td><td>%u</td></tr>\n",
                                                                  sub_array[i],
                                                                  sub_array[i],
                                                                  value2.name,
@@ -1718,7 +1794,7 @@ int main(int argc, char ** argv)
                                                 {
                                                   subtid.type = sub_array[i];
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value3, NULL);
-                                                  printf(" <a href=\"#typefd%u\">%u(ttl %us)</a>:<a href=\"#typefd%u\">%u</a>",
+                                                  printf(" <a href=\"#typerightsfd%u\">%u(ttl %us)</a>:<a href=\"#typerightsfd%u\">%u</a>",
                                                          sub_array[i],
                                                          sub_array[i],
                                                          ttl_array[i],
@@ -1739,7 +1815,7 @@ int main(int argc, char ** argv)
                                                        value.type_id);
                                               else
                                               if(htmlprint)
-                                                printf(" <a href=\"#typefd%u\">%u</a>:<a href=\"#typefd%u\">%u</a>",
+                                                printf(" <a href=\"#typerightsfd%u\">%u</a>:<a href=\"#typerightsfd%u\">%u</a>",
                                                        sub_array[i],
                                                        sub_array[i],
                                                        value.type_id,
@@ -1776,7 +1852,7 @@ int main(int argc, char ** argv)
                             else
                             if(htmlprint)
                               {
-                                printf("<tr><td>Default User Create Type</td><td><a href=\"#typeuser%u\">%u</a> (%s)</td></tr>",
+                                printf("<tr><td>Default User Create Type</td><td><a href=\"#typerightsuser%u\">%u</a> (%s)</td></tr>",
                                        value.type_id,
                                        value.type_id,
                                        print_type_name(tmp1, value.type_id, RI_type_user_name));
@@ -1799,7 +1875,7 @@ int main(int argc, char ** argv)
                             else
                             if(htmlprint)
                               {
-                                printf("<tr><td>Default Process Create Type</td><td><a href=\"#typeprocess%u\">%u</a> (%s)</td></tr>",
+                                printf("<tr><td>Default Process Create Type</td><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td></tr>",
                                        value.type_id,
                                        value.type_id,
                                        print_type_name(tmp1, value.type_id, RI_type_process_name));
@@ -1822,7 +1898,7 @@ int main(int argc, char ** argv)
                             else
                             if(htmlprint)
                               {
-                                printf("<tr><td>Default Process Chown Type</td><td><a href=\"#typeprocess%u\">%u</a> (%s)</td></tr>",
+                                printf("<tr><td>Default Process Chown Type</td><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td></tr>",
                                        value.type_id,
                                        value.type_id,
                                        print_type_name(tmp1, value.type_id, RI_type_process_name));
@@ -1845,7 +1921,7 @@ int main(int argc, char ** argv)
                             else
                             if(htmlprint)
                               {
-                                printf("<tr><td>Default Process Execute Type</td><td><a href=\"#typeprocess%u\">%u</a> (%s)</td></tr>",
+                                printf("<tr><td>Default Process Execute Type</td><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td></tr>",
                                        value.type_id,
                                        value.type_id,
                                        print_type_name(tmp1, value.type_id, RI_type_process_name));
@@ -1868,7 +1944,7 @@ int main(int argc, char ** argv)
                             else
                             if(htmlprint)
                               {
-                                printf("<tr><td>Default IPC Create Type</td><td><a href=\"#typeipc%u\">%u</a> (%s)</td></tr>",
+                                printf("<tr><td>Default IPC Create Type</td><td><a href=\"#typerightsipc%u\">%u</a> (%s)</td></tr>",
                                        value.type_id,
                                        value.type_id,
                                        print_type_name(tmp1, value.type_id, RI_type_ipc_name));
@@ -1891,7 +1967,7 @@ int main(int argc, char ** argv)
                             else
                             if(htmlprint)
                               {
-                                printf("<tr><td>Default Group Create Type</td><td><a href=\"#typegroup%u\">%u</a> (%s)</td></tr>",
+                                printf("<tr><td>Default Group Create Type</td><td><a href=\"#typerightsgroup%u\">%u</a> (%s)</td></tr>",
                                        value.type_id,
                                        value.type_id,
                                        print_type_name(tmp1, value.type_id, RI_type_group_name));
@@ -1914,7 +1990,7 @@ int main(int argc, char ** argv)
                             else
                             if(htmlprint)
                               {
-                                printf("<tr><td>Default Unixsock Create Type</td><td><a href=\"#typegroup%u\">%u</a> (%s)</td></tr>",
+                                printf("<tr><td>Default Unixsock Create Type</td><td><a href=\"#typerightsgroup%u\">%u</a> (%s)</td></tr>",
                                        value.type_id,
                                        value.type_id,
                                        print_type_name(tmp1, value.type_id, RI_type_netobj_name));
@@ -2010,7 +2086,7 @@ int main(int argc, char ** argv)
                                   }
                                 else
                                 if(htmlprint)
-                                  printf("<h3>FD Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>FD Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -2050,13 +2126,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typefd%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typefd%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -2084,12 +2164,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typefd%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typefd%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -2121,14 +2205,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typefd%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typefd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -2151,13 +2239,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typefd%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typefd%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -2205,7 +2297,7 @@ int main(int argc, char ** argv)
                                   printf("\nDEV Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>DEV Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>DEV Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -2245,13 +2337,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typedev%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typedev%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -2279,12 +2375,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typedev%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typedev%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -2316,14 +2416,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typedev%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typedev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -2346,13 +2450,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typedev%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typedev%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -2400,7 +2508,7 @@ int main(int argc, char ** argv)
                                   printf("\nIPC Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>IPC Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>IPC Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -2440,13 +2548,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typeipc%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typeipc%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -2474,12 +2586,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typeipc%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typeipc%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -2511,14 +2627,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typeipc%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typeipc%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -2541,13 +2661,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typeipc%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typeipc%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -2595,7 +2719,7 @@ int main(int argc, char ** argv)
                                   printf("\nSCD Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>SCD Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>SCD Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -2635,13 +2759,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typescd%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typescd%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -2669,12 +2797,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typescd%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typescd%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -2706,14 +2838,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typescd%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typescd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -2736,13 +2872,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typescd%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typescd%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -2790,7 +2930,7 @@ int main(int argc, char ** argv)
                                   printf("\nUSER Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>USER Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>USER Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -2830,13 +2970,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typeuser%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typeuser%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -2864,12 +3008,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typeuser%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typeuser%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -2901,14 +3049,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typeuser%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typeuser%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -2931,13 +3083,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typeuser%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typeuser%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -2985,7 +3141,7 @@ int main(int argc, char ** argv)
                                   printf("\nPROCESS Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>PROCESS Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>PROCESS Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -3025,13 +3181,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typeprocess%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typeprocess%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -3059,12 +3219,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typeprocess%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typeprocess%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -3096,14 +3260,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typeprocess%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typeprocess%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -3126,13 +3294,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typeprocess%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typeprocess%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -3180,7 +3352,7 @@ int main(int argc, char ** argv)
                                   printf("\nGROUP Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>GROUP Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>GROUP Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -3220,13 +3392,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typegroup%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typegroup%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -3254,12 +3430,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typegroup%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typegroup%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -3291,14 +3471,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typegroup%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typegroup%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -3321,13 +3505,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typegroup%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typegroup%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -3375,7 +3563,7 @@ int main(int argc, char ** argv)
                                   printf("\nNETDEV Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>NETDEV Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>NETDEV Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -3415,13 +3603,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typenetdev%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typenetdev%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -3449,12 +3641,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typenetdev%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typenetdev%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -3486,14 +3682,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typenetdev%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typenetdev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -3516,13 +3716,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typenetdev%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typenetdev%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -3570,7 +3774,7 @@ int main(int argc, char ** argv)
                                   printf("\nNETTEMP Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>NETTEMP Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>NETTEMP Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -3610,13 +3814,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typenettemp%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typenettemp%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -3644,12 +3852,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typenettemp%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typenettemp%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -3681,14 +3893,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typenettemp%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typenettemp%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -3711,13 +3927,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typenettemp%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typenettemp%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -3765,7 +3985,7 @@ int main(int argc, char ** argv)
                                   printf("\nNETOBJ Type Compatibilities:\n");
                                 else
                                 if(htmlprint)
-                                  printf("<h3>NETOBJ Type Compatibilities:</h3>\n<table border=\"1\">\n");
+                                  printf("<h3>NETOBJ Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
                                 qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
                                 for (i=0; i<sub_nr; i++)
                                   {
@@ -3805,13 +4025,17 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typenetobj%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name,
                                                              ttl);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typenetobj%u\">%u</a> (ttl %us)</td><td>",
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              ttl);
@@ -3839,12 +4063,16 @@ int main(int argc, char ** argv)
                                                   {
                                                     res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
                                                     if(!res)
-                                                      printf("  <tr><td><a href=\"#typenetobj%u\">%u</a> (%s)</td><td>",
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i],
                                                              value2.name);
                                                     else
-                                                      printf("  <tr><td><a href=\"#typenetobj%u\">%u</a></td><td>",
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                              sub_array[i],
                                                              sub_array[i]);
                                                   }
@@ -3876,14 +4104,18 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typenetobj%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            ttl,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typenetobj%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            ttl,
@@ -3906,13 +4138,17 @@ int main(int argc, char ** argv)
                                                 {
                                                   res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
                                                   if(!res)
-                                                    printf("<tr><td><a href=\"#typenetobj%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typenetobj%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            value2.name,
                                                            print_html_bitstring(tmp1,value.rights));
                                                   else
-                                                    printf("<tr><td><a href=\"#typenetobj%u\">%u</a></td><td>%s</td></tr>\n",
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typenetobj%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
                                                            sub_array[i],
                                                            sub_array[i],
                                                            print_html_bitstring(tmp1,value.rights));
@@ -3939,12 +4175,746 @@ int main(int argc, char ** argv)
                 else
                   break;
                 if(htmlprint)
-                  printf("<hr>\n");
+                  printf("<hr/>\n");
               }
+            if(!doprint && !htmlprint)
+              exit(0);
+
+            /* Rights per type */
+            if(doprint)
+              printf("\n\nRights to Types\n");
+            else
+              printf("<hr/>\n<a name=\"typerights\"></a><h1>Rights to <a href=\"#types\">Types</a></h1>\n");
+            nr_roles = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_name, 0, NULL, NULL);
+            error_exit(nr_roles);
+            nr_roles += LISTROOM;
+            role_array = malloc(nr_roles * sizeof(__u32));
+            if(!role_array)
+              {
+                error_exit(-ENOMEM);
+              }
+            nr_roles = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_name, nr_roles, role_array, NULL);
+            if (nr_roles <= 0)
+              exit (0);
+
+            qsort(role_array, nr_roles, sizeof(*role_array), rsbac_u32_void_compare);
+
+            item = RI_type_fd_name;
+            tid.role = 0;
+            nr_fd_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_fd_types);
+            nr_fd_types += LISTROOM;
+            type_array = malloc(nr_fd_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_fd_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_fd_types, type_array, NULL);
+            if(nr_fd_types > 0)
+              {
+                qsort(type_array, nr_fd_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u FD types:\n", nr_fd_types);
+                else
+                  printf("<a name=\"typerightsfd\"></a><h2>Rights to %u <a href=\"#typefd\">FD</a> types</h2>\n", nr_fd_types);
+                for(i=0; i<nr_fd_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsfd%u\"></a><h3>FD Type <a href=\"#typefd%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_fd, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypefd%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypefd%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypefd%u\">%u</a></td><td><a href=\"#role%utypefd%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_FD);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_dev_name;
+            tid.role = 0;
+            nr_dev_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_dev_types);
+            nr_dev_types += LISTROOM;
+            type_array = malloc(nr_dev_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_dev_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_dev_types, type_array, NULL);
+            if(nr_dev_types > 0)
+              {
+                qsort(type_array, nr_dev_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u DEV types:\n", nr_dev_types);
+                else
+                  printf("<a name=\"typerightsdev\"></a><h2>Rights to %u <a href=\"#typedev\">DEV</a> types</h2>\n", nr_dev_types);
+                for(i=0; i<nr_dev_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsdev%u\"></a><h3>DEV Type <a href=\"#typedev%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_dev, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypedev%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypedev%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypedev%u\">%u</a></td><td><a href=\"#role%utypedev%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_DEV);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_ipc_name;
+            tid.role = 0;
+            nr_ipc_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_ipc_types);
+            nr_ipc_types += LISTROOM;
+            type_array = malloc(nr_ipc_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_ipc_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_ipc_types, type_array, NULL);
+            if(nr_ipc_types > 0)
+              {
+                qsort(type_array, nr_ipc_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u IPC types:\n", nr_ipc_types);
+                else
+                  printf("<a name=\"typerightsipc\"></a><h2>Rights to %u <a href=\"#typeipc\">IPC</a> types</h2>\n", nr_ipc_types);
+                for(i=0; i<nr_ipc_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsipc%u\"></a><h3>IPC Type <a href=\"#typeipc%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_ipc, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypeipc%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypeipc%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypeipc%u\">%u</a></td><td><a href=\"#role%utypeipc%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_IPC);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_scd_name;
+            tid.role = 0;
+            nr_scd_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_scd_types);
+            nr_scd_types += LISTROOM;
+            type_array = malloc(nr_scd_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_scd_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_scd_types, type_array, NULL);
+            if(nr_scd_types > 0)
+              {
+                qsort(type_array, nr_scd_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u SCD types:\n", nr_scd_types);
+                else
+                  printf("<a name=\"typerightsscd\"></a><h2>Rights to %u <a href=\"#typescd\">SCD</a> types</h2>\n", nr_scd_types);
+                for(i=0; i<nr_scd_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsscd%u\"></a><h3>SCD Type <a href=\"#typescd%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_scd, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypescd%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypescd%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypescd%u\">%u</a></td><td><a href=\"#role%utypescd%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_SCD);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_user_name;
+            tid.role = 0;
+            nr_user_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_user_types);
+            nr_user_types += LISTROOM;
+            type_array = malloc(nr_user_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_user_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_user_types, type_array, NULL);
+            if(nr_user_types > 0)
+              {
+                qsort(type_array, nr_user_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u USER types:\n", nr_user_types);
+                else
+                  printf("<a name=\"typerightsuser\"></a><h2>Rights to %u <a href=\"#typeuser\">USER</a> types</h2>\n", nr_user_types);
+                for(i=0; i<nr_user_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsuser%u\"></a><h3>USER Type <a href=\"#typeuser%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_user, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypeuser%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypeuser%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypeuser%u\">%u</a></td><td><a href=\"#role%utypeuser%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_USER);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_process_name;
+            tid.role = 0;
+            nr_process_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_process_types);
+            nr_process_types += LISTROOM;
+            type_array = malloc(nr_process_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_process_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_process_types, type_array, NULL);
+            if(nr_process_types > 0)
+              {
+                qsort(type_array, nr_process_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u PROCESS types:\n", nr_process_types);
+                else
+                  printf("<a name=\"typerightsprocess\"></a><h2>Rights to %u <a href=\"#typeprocess\">PROCESS</a> types</h2>\n", nr_process_types);
+                for(i=0; i<nr_process_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsprocess%u\"></a><h3>PROCESS Type <a href=\"#typeprocess%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_process, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypeprocess%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypeprocess%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypeprocess%u\">%u</a></td><td><a href=\"#role%utypeprocess%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_PROCESS);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_group_name;
+            tid.role = 0;
+            nr_group_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_group_types);
+            nr_group_types += LISTROOM;
+            type_array = malloc(nr_group_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_group_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_group_types, type_array, NULL);
+            if(nr_group_types > 0)
+              {
+                qsort(type_array, nr_group_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u GROUP types:\n", nr_group_types);
+                else
+                  printf("<a name=\"typerightsgroup\"></a><h2>Rights to %u <a href=\"#typegroup\">GROUP</a> types</h2>\n", nr_group_types);
+                for(i=0; i<nr_group_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsgroup%u\"></a><h3>GROUP Type <a href=\"#typegroup%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_group, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypegroup%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypegroup%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypegroup%u\">%u</a></td><td><a href=\"#role%utypegroup%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_GROUP);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_netdev_name;
+            tid.role = 0;
+            nr_netdev_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_netdev_types);
+            nr_netdev_types += LISTROOM;
+            type_array = malloc(nr_netdev_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_netdev_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_netdev_types, type_array, NULL);
+            if(nr_netdev_types > 0)
+              {
+                qsort(type_array, nr_netdev_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u NETDEV types:\n", nr_netdev_types);
+                else
+                  printf("<a name=\"typerightsnetdev\"></a><h2>Rights to %u <a href=\"#typenetdev\">NETDEV</a> types</h2>\n", nr_netdev_types);
+                for(i=0; i<nr_netdev_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsnetdev%u\"></a><h3>NETDEV Type <a href=\"#typenetdev%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_netdev, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypenetdev%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypenetdev%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypenetdev%u\">%u</a></td><td><a href=\"#role%utypenetdev%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_NETDEV);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_nettemp_name;
+            tid.role = 0;
+            nr_nettemp_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_nettemp_types);
+            nr_nettemp_types += LISTROOM;
+            type_array = malloc(nr_nettemp_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_nettemp_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_nettemp_types, type_array, NULL);
+            if(nr_nettemp_types > 0)
+              {
+                qsort(type_array, nr_nettemp_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u NETTEMP types:\n", nr_nettemp_types);
+                else
+                  printf("<a name=\"typerightsnettemp\"></a><h2>Rights to %u <a href=\"#typenettemp\">NETTEMP</a> types</h2>\n", nr_nettemp_types);
+                for(i=0; i<nr_nettemp_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsnettemp%u\"></a><h3>NETTEMP Type <a href=\"#typenettemp%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_nettemp, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypenettemp%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypenettemp%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypenettemp%u\">%u</a></td><td><a href=\"#role%utypenettemp%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_NETTEMP);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            item = RI_type_netobj_name;
+            tid.role = 0;
+            nr_netobj_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, 0, NULL, NULL);
+            error_exit(nr_netobj_types);
+            nr_netobj_types += LISTROOM;
+            type_array = malloc(nr_netobj_types * sizeof(__u32));
+            if(!type_array)
+              error_exit(-ENOMEM);
+            nr_netobj_types = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, item, nr_netobj_types, type_array, NULL);
+            if(nr_netobj_types > 0)
+              {
+                qsort(type_array, nr_netobj_types, sizeof(*type_array), rsbac_u32_void_compare);
+                if(doprint)
+                  printf("\nRights to %u NETOBJ types:\n", nr_netobj_types);
+                else
+                  printf("<a name=\"typerightsnetobj\"></a><h2>Rights to %u <a href=\"#typenetobj\">NETOBJ</a> types</h2>\n", nr_netobj_types);
+                for(i=0; i<nr_netobj_types; i++)
+                  {
+                    subtid.type = type_array[i];
+                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value, NULL);
+                    if(res)
+                      value.name[0] = 0;
+                    if(doprint)
+                      printf("\nType %u %s:\n", i, value.name);
+                    else
+                      {
+                        printf("<a name=\"typerightsnetobj%u\"></a><h3>NETOBJ Type <a href=\"#typenetobj%u\">%u %s</a></a></h3>\n", subtid.type, subtid.type, subtid.type, value.name);
+                        printf("<table border=1>\n<tr><th>Role</th><th>Name</th><th>Rights</th></tr>\n");
+                      }
+                    for(j=0; j<nr_roles; j++)
+                      {
+                        tid.role = role_array[j];
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
+                        if(res)
+                          sprintf(value.name, "");
+
+                        res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_netobj, &value2, &ttl);
+                        if(!res && (norights || value2.rights))
+                          {
+                            if(doprint)
+                              {
+                                if(ttl)
+                                  printf("%u (%s)(ttl %us):", tid.role, value.name, ttl);
+                                else
+                                  printf("%u(%s):", tid.role, value.name);
+                                if(printall)
+                                  print_rights(value2.rights);
+                                else
+                                  printf(" %s", u64tostrrcr(tmp1,value2.rights));
+                                printf("\n");
+                              }
+                            else
+                              {
+                                if(ttl)
+                                  printf("<tr><td><a href=\"#role%utypenetobj%u\">%u (ttl %us)</a></td><td><a href=\"#role%utypenetobj%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, ttl, subtid.type, tid.role, value.name);
+                                else
+                                  printf("<tr><td><a href=\"#role%utypenetobj%u\">%u</a></td><td><a href=\"#role%utypenetobj%u\">%s</a></td><td>", tid.role, subtid.type, tid.role, tid.role, subtid.type, value.name);
+                                if(printall)
+                                  print_html_rights(value2.rights, T_NETOBJ);
+                                else
+                                  printf("%s", print_html_bitstring(tmp1,value2.rights));
+                                printf("</td></tr>\n");
+                              }
+                          }
+                      }
+                    if(htmlprint)
+                      printf("</table>\n");
+                  }
+                free(type_array);
+              }
+
+            /* Finally, free role_array */
+            free(role_array);
 
             if(htmlprint)
               {
-                printf("<a name=\"bottom\"></a><a href=\"http://www.rsbac.org\">RSBAC</a> %s RC Configuration - <a href=\"#top\">Jump to top</a>\n", RSBAC_VERSION);
+                printf("<hr/>\n<a name=\"bottom\"></a><a href=\"http://www.rsbac.org\">RSBAC</a> %s RC Configuration - <a href=\"#top\">Jump to top</a>\n", RSBAC_VERSION);
                 printf("</body>\n</html>\n");
               }
             exit(0);
