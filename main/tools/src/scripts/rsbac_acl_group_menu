@@ -15,17 +15,32 @@ set -h +o posix
 # The dir for tmp files
 if test -z "$TMPDIR" ; then TMPDIR=/tmp ; fi
 
+# Set conf filename
+RSBACCONF=/etc/rsbac.conf
+# Read settings
+if test -f "$RSBACCONF"
+then . $RSBACCONF
+fi
+if test -f ~/.rsbacrc
+then . ~/.rsbacrc
+fi
+if test -z "$RSBACMOD"
+then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+fi
+for i in $RSBACMOD
+do
+  export SHOW_${i}=yes
+done
+
 # This must be a unique temporary filename
-TMPFILE=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
-if test -z $TMPFILE
+if ! TMPFILE=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
 then
-  TMPFILE=$TMPDIR/rsbac_dialog.$$
+  TMPFILE=$TMPDIR/rsbac_dialog_tmp.$$
   if test -e $TMPFILE
   then rm $TMPFILE
   fi
 fi
-TMPFILETWO=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
-if test -z $TMPFILETWO
+if ! TMPFILETWO=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
 then
   TMPFILETWO=$TMPDIR/rsbac_dialog.$$.2
   if test -e $TMPFILETWO

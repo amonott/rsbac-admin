@@ -12,6 +12,42 @@
 #
 set -h +o posix
 
+# The dir for tmp files
+if test -z "$TMPDIR" ; then TMPDIR=/tmp ; fi
+
+# Set conf filename
+RSBACCONF=/etc/rsbac.conf
+# Read settings
+if test -f "$RSBACCONF"
+then . $RSBACCONF
+fi
+if test -f ~/.rsbacrc
+then . ~/.rsbacrc
+fi
+if test -z "$RSBACMOD"
+then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+fi
+for i in $RSBACMOD
+do
+  export SHOW_${i}=yes
+done
+
+# This must be a unique temporary filename
+if ! TMPFILE=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
+then
+  TMPFILE=$TMPDIR/rsbac_dialog_tmp.$$
+  if test -e $TMPFILE
+  then rm $TMPFILE
+  fi
+fi
+if ! TMPFILETWO=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
+then
+  TMPFILETWO=$TMPDIR/rsbac_dialog.$$.2
+  if test -e $TMPFILETWO
+  then rm $TMPFILETWO
+  fi
+fi
+
 # set this to rsbac bin dir, if not in path (trailing / is mandatory!)
 #
 #if test -z "$RSBACPATH" ; then RSBACPATH=./ ; fi
@@ -34,25 +70,6 @@ then
   echo "required, please use dialog from admin tools contrib dir or set" >&2
   echo "\$DIALOG to another dialog program, e.g. with rsbac_settings_menu!" >&2
   exit
-fi
-
-# The dir for tmp files
-if test -z "$TMPDIR" ; then TMPDIR=/tmp ; fi
-
-# This must be a unique temporary filename
-if ! TMPFILE=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
-then
-  TMPFILE=$TMPDIR/rsbac_dialog.$$
-  if test -e $TMPFILE
-  then rm $TMPFILE
-  fi
-fi
-if ! TMPFILETWO=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
-then
-  TMPFILETWO=$TMPDIR/rsbac_dialog.$$.2
-  if test -e $TMPFILETWO
-  then rm $TMPFILETWO
-  fi
 fi
 
 set_geometry ()

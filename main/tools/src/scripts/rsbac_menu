@@ -17,9 +17,6 @@ set -h +o posix
 # The dir for tmp files
 if test -z "$TMPDIR" ; then TMPDIR=/tmp ; fi
 
-# The dir for tmp files
-if test -z "$TMPDIR" ; then TMPDIR=/tmp ; fi
-
 # This must be a unique temporary filename
 if ! TMPFILE=`mktemp -q $TMPDIR/rsbac_dialog.XXXXXX`
 then
