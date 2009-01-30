@@ -1726,7 +1726,7 @@ while true
       ;;
 
     'ACL Menu:')
-        $RSBACPATH""rsbac_acl_menu USER
+        $RSBACPATH""rsbac_acl_menu USER $USERID
       ;;
 
     'Reset Attributes:')

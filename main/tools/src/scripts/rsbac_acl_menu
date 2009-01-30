@@ -1545,19 +1545,13 @@ case $1 in
       DEVSPEC=":DEFAULT:"
     fi
     ;;
-  SCD)
-    TARGET=$1
-    TYPE=$1
-    OBJECT=":DEFAULT:"
-    ;;
-  IPC|USER|PROCESS|GROUP)
+  SCD|IPC|USER|PROCESS|GROUP)
     TARGET=$1
     TYPE=$1
     if test -n "$2"
     then OBJECT="$2"
     else OBJECT=":DEFAULT:"
     fi
-    OBJECT=":DEFAULT:"
     ;;
   NETDEV|NETTEMP_NT|NETOBJ)
     TARGET=$1
