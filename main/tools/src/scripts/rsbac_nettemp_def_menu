@@ -301,7 +301,7 @@ template_menu () {
                       "NETBEUI"		"13 Reserved for 802.2LLC project" \
                       "SECURITY"	"14 Security callback pseudo AF" \
                       "KEY"		"15 PF_KEY key management API" \
-                      "NETLINK"		"16" \
+                      "NETLINK"		"16 Network connection to kernel" \
                       "PACKET"		"17 Packet family" \
                       "ASH"		"18 Ash" \
                       "ECONET"		"19 Acorn Econet" \
@@ -444,6 +444,7 @@ template_menu () {
                    --backtitle "$BACKTITLE" \
                    --default-item "$PROTO" \
                    --menu "Choose NETLINK Protocol for Template $TEMPLATE / $NAME" $BL $BC `gl 20` \
+		"ANY" "255 Any protocol" \
 		"ROUTE" "0 Routing/device hook" \
 		"UNUSED" "1 Unused number" \
 		"USERSOCK" "2 Reserved for user mode socket protocols" \

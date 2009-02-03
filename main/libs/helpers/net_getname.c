@@ -110,7 +110,7 @@ static struct proto_desc_t net_protocol_list[NR_PROTO] = {
 	{"MAX", RSBAC_NET_PROTO_MAX},
 };
 
-#define NR_NL_PROTO 20
+#define NR_NL_PROTO 21
 
 static struct proto_desc_t net_netlink_protocol_list[NR_NL_PROTO] = {
 	{"ROUTE",0},		/* 0 Routing/device hook				*/
@@ -132,7 +132,8 @@ static struct proto_desc_t net_netlink_protocol_list[NR_NL_PROTO] = {
 	{"GENERIC",16},		
 	{"DM",17},			/* 17 (DM Events) */
 	{"SCSITRANSPORT",18},	/* 18 SCSI Transports */
-	{"ECRYPTFS",19}
+	{"ECRYPTFS",19},
+	{"ANY",RSBAC_NET_NETLINK_PROTO_ANY}
 };
 
 static char rsbac_net_type_list[RSBAC_NET_TYPE_MAX + 1][19] = {
@@ -242,6 +243,9 @@ char *rsbac_get_net_protocol_name(char *name, u_int value)
 	return (name);
 };
 
+#if defined(CONFIG_RSBAC_REG) || defined(CONFIG_RSBAC_REG_MAINT)
+EXPORT_SYMBOL(rsbac_get_netlink_protocol_name);
+#endif
 char *rsbac_get_netlink_protocol_name(char *name, u_int value)
 {
 	int i;
@@ -274,7 +278,7 @@ int rsbac_get_net_protocol_nr(const char *name)
 			return (net_protocol_list[i].nr);
 		}
 	}
-	return (RSBAC_NET_PROTO_MAX);
+	return RSBAC_NET_PROTO_MAX;
 };
 
 int rsbac_get_netlink_protocol_nr(const char *name)
@@ -282,13 +286,13 @@ int rsbac_get_netlink_protocol_nr(const char *name)
 	int i;
 
 	if (!name)
-		return (RSBAC_NET_PROTO_MAX);
+		return RSBAC_NET_PROTO_MAX;
 	for (i = 0; i < NR_NL_PROTO; i++) {
 		if (!strcmp(name, net_netlink_protocol_list[i].name)) {
 			return (net_netlink_protocol_list[i].nr);
 		}
 	}
-	return (RSBAC_NET_PROTO_MAX);
+	return RSBAC_NET_PROTO_MAX;
 };
 #endif
 

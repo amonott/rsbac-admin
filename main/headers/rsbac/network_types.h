@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2005:           */
+/* Author and (c) 1999-2009:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Network access control data structs */
-/* Last modified: 21/Dec/2005          */
+/* Last modified: 03/Feb/2009          */
 /************************************* */
 
 #ifndef __RSBAC_NETWORK_TYPES_H
@@ -11,6 +11,7 @@
 
 #define RSBAC_NET_ANY 0
 #define RSBAC_NET_UNKNOWN 0
+#define RSBAC_NET_NETLINK_PROTO_ANY 255
 
 #define RSBAC_NET_TEMP_VERSION 2
 #define RSBAC_NET_TEMP_OLD_VERSION 1
