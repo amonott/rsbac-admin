@@ -176,4 +176,16 @@ tools-clean:
 	$(call E, "Cleaning RSBAC tools...")
 	@$(MAKE) distclean -C main/tools
 
+#
+# Maintenance
+#
+
+OLDVERSION	:=	1.4.0
+NEWVERSION	:=	1.4.1
+bump-version:
+	@echo "Upgrading version strings ${OLDVERSION} to ${NEWVERSION}"
+	@sed -i s/RSBAC\ Administration\ Tools\ ${OLDVERSION}/RSBAC\ Administration\ Tools\ ${NEWVERSION}/ main/tools/src/scripts/*
+	@sed -i s/:=\ ${OLDVERSION}/:=\ ${NEWVERSION}/ main/libs/Makefile
+	@sed -i s/:=\ ${OLDVERSION}/:=\ ${NEWVERSION}/ main/tools/Makefile
+	@sed -i s/define\ RSBAC_VERSION\ \"${OLDVERSION}\"/define\ RSBAC_VERSION\ \"${NEWVERSION}\"/ main/headers/rsbac/types.h
 .PHONY: all build clean distclean
