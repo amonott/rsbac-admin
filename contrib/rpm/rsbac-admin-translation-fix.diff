@@ -1,0 +1,26 @@
+--- main/tools/Makefile.orig	2009-01-29 22:53:44.000000000 +0100
++++ main/tools/Makefile	2009-01-29 22:55:17.000000000 +0100
+@@ -101,9 +101,7 @@
+ 	$(E) "INSTALL\t$(DIR_PO)"
+ 	$(foreach f, $(DIR_PO), \
+ 	$(INSTALL) -m644 po/$(f).mo \
+-	$(DESTDIR)/$(LOCALEDIR)/$(f)/LC_MESSAGES/$(PACKAGE).mo; \
+-	$(INSTALL) -m644 po/$(f).mo \
+-	$(DESTDIR)/$(LOCALEDIR)/$(f)/LC_MESSAGES/$(PACKAGE)-$(VERSION).mo;)
++	$(DESTDIR)/$(LOCALEDIR)/$(f)/LC_MESSAGES/$(PACKAGE).mo;)
+ endif
+ 	# /bin
+ 	$(foreach f, $(PROGS_BIN), $(ECHO) -e "  INSTALL\t$(f)"; \
+--- main/pam/Makefile.orig	2009-01-29 22:59:38.000000000 +0100
++++ main/pam/Makefile	2009-01-29 23:00:06.000000000 +0100
+@@ -97,9 +97,7 @@
+ 	$(E) "INSTALL\t$(DIR_PO)"
+ 	$(foreach f, $(DIR_PO), \
+ 	$(INSTALL) -m644 po/$(f).mo \
+-	$(DESTDIR)/$(LOCALEDIR)/$(f)/LC_MESSAGES/$(PACKAGE).mo; \
+-	$(INSTALL) -m644 po/$(f).mo \
+-	$(DESTDIR)/$(LOCALEDIR)/$(f)/LC_MESSAGES/$(PACKAGE)-$(VERSION).mo;)
++	$(DESTDIR)/$(LOCALEDIR)/$(f)/LC_MESSAGES/$(PACKAGE).mo;)
+ endif
+ 
+ uninstall:

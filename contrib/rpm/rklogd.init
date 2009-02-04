@@ -1,0 +1,67 @@
+#!/bin/sh
+#
+# rklogd	RSBAC kernel log daemon.
+#
+# chkconfig: - 35 65
+# description:	rklogd  is a system daemon which only intercepts and logs  RSBAC kernel\
+#		messages to a separate log file. It is started by root and sets UID  to
+#		400.
+#
+# processname: rklogd
+
+# Source function library.
+. /etc/init.d/functions
+
+[ -x /usr/sbin/oidentd ] || exit 0
+
+# Get options
+. /etc/sysconfig/rklogd
+
+RETVAL=0
+prog="rklogd"
+
+start() {
+	echo -n $"Starting $prog: "
+	daemon $prog $RKLOGD_OPTIONS
+	RETVAL=$?
+	echo
+	[ $RETVAL -eq 0 ] && touch /var/lock/subsys/$prog
+	return $RETVAL
+}
+
+stop() {
+	echo -n $"Stopping $prog: "
+	killproc $prog
+	RETVAL=$?
+	echo
+	[ $RETVAL -eq 0 ] && rm -f /var/lock/subsys/$prog
+	return $RETVAL
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  status)
+	status $prog
+	;;
+  restart|reload)
+	stop
+	start
+	;;
+  condrestart)
+	if [ -f /var/lock/subsys/$prog ]; then
+	    stop
+	    start
+	fi
+	;;
+  *)
+	echo "Usage: $prog {start|stop|status|restart|condrestart}"
+	exit 1
+esac
+
+exit $RETVAL
