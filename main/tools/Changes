@@ -1,5 +1,13 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.1:
+	- Support NETLINK protocol ANY to match any proto.
+	- Various fixes in menus (thanks zbyniu)
+	- Do not backup SCD names.
+	- Append cross-referenced per-type list of role rights to rc_get_item htmlprint.
+	- Fix rc_get_item -0 backup: Really print lines without rights.
+	- Start RBAC REG sample - going to be an RBAC standard model implementation.
+	- Add SCD target videomem.
 1.4.0:
 	- Added support for VUM.
 	- PAM module does not send a message "User not authenticated" anymore if authentication failed. (To match other PAM modules behavior).
