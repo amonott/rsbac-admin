@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: rsbac-tools 1.2.5rc2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-08-26 09:09+0000\n"
+"POT-Creation-Date: 2009-02-05 12:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: g d <kang@rsbacorg>\n"
 "Language-Team: FR <kang@rsbac.org>\n"
@@ -16,369 +16,402 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/acl_grant.c:49 src/acl_group.c:33 src/acl_mask.c:49 src/acl_rights.c:46
-#: src/acl_rm_user.c:26 src/acl_tlist.c:49 src/attr_back_dev.c:51
-#: src/attr_back_fd.c:73 src/attr_back_group.c:48 src/attr_back_net.c:59
-#: src/attr_back_user.c:73 src/attr_get_fd.c:39 src/attr_get_file_dir.c:29
-#: src/attr_get_group.c:29 src/attr_get_ipc.c:31 src/attr_get_net.c:42
-#: src/attr_get_process.c:31 src/attr_get_up.c:26 src/attr_get_user.c:29
+#: src/acl_grant.c:50 src/acl_group.c:34 src/acl_mask.c:49 src/acl_rights.c:46
+#: src/acl_rm_user.c:26 src/acl_tlist.c:50 src/attr_back_dev.c:51
+#: src/attr_back_fd.c:80 src/attr_back_group.c:48 src/attr_back_net.c:59
+#: src/attr_back_user.c:78 src/attr_get_fd.c:40 src/attr_get_file_dir.c:32
+#: src/attr_get_group.c:30 src/attr_get_ipc.c:34 src/attr_get_net.c:42
+#: src/attr_get_process.c:32 src/attr_get_up.c:26 src/attr_get_user.c:31
 #: src/attr_rm_fd.c:37 src/attr_rm_file_dir.c:27 src/attr_rm_group.c:26
-#: src/attr_rm_user.c:26 src/attr_set_fd.c:39 src/attr_set_file_dir.c:27
-#: src/attr_set_group.c:27 src/attr_set_ipc.c:31 src/attr_set_net.c:41
-#: src/attr_set_process.c:30 src/attr_set_up.c:26 src/attr_set_user.c:27
-#: src/auth_back_cap.c:41 src/auth_set_cap.c:30 src/get_attribute_name.c:35
-#: src/get_attribute_nr.c:31 src/linux2acl.c:60 src/mac_back_trusted.c:40
-#: src/mac_back_trusted.c:234 src/mac_get_levels.c:27 src/mac_set_trusted.c:30
-#: src/mac_wrap.c:26 src/net_temp.c:40 src/pm_create.c:24 src/pm_ct_exec.c:40
-#: src/rc_get_eff_rights_fd.c:38 src/rc_get_item.c:33 src/rc_role_wrap.c:27
-#: src/rc_set_item.c:30 src/rsbac_check.c:41 src/rsbac_gpasswd.c:27
-#: src/rsbac_groupadd.c:36 src/rsbac_groupdel.c:29 src/rsbac_groupmod.c:29
-#: src/rsbac_groupshow.c:36 src/rsbac_init.c:37 src/rsbac_jail.c:28
-#: src/rsbac_list_ta.c:25 src/rsbac_login.c:68 src/rsbac_passwd.c:58
-#: src/rsbac_pm.c:31 src/rsbac_pm.c:59 src/rsbac_useradd.c:49
-#: src/rsbac_userdel.c:30 src/rsbac_usermod.c:29 src/rsbac_usershow.c:38
-#: src/switch_adf_log.c:27 src/switch_module.c:28
+#: src/attr_rm_user.c:26 src/attr_set_fd.c:40 src/attr_set_file_dir.c:31
+#: src/attr_set_group.c:27 src/attr_set_ipc.c:32 src/attr_set_net.c:41
+#: src/attr_set_process.c:31 src/attr_set_up.c:27 src/attr_set_user.c:31
+#: src/auth_back_cap.c:42 src/auth_set_cap.c:31 src/get_attribute_name.c:36
+#: src/get_attribute_nr.c:32 src/linux2acl.c:60 src/mac_back_trusted.c:41
+#: src/mac_back_trusted.c:253 src/mac_get_levels.c:27 src/mac_set_trusted.c:31
+#: src/mac_wrap.c:27 src/net_temp.c:41 src/pm_create.c:24 src/pm_ct_exec.c:40
+#: src/rc_create_file.c:27 src/rc_get_eff_rights_fd.c:38 src/rc_get_item.c:36
+#: src/rc_role_wrap.c:27 src/rc_set_item.c:32 src/rsbac_check.c:41
+#: src/rsbac_gpasswd.c:28 src/rsbac_groupadd.c:40 src/rsbac_groupdel.c:31
+#: src/rsbac_groupmod.c:31 src/rsbac_groupshow.c:39 src/rsbac_init.c:37
+#: src/rsbac_jail.c:41 src/rsbac_list_ta.c:35 src/rsbac_login.c:71
+#: src/rsbac_passwd.c:76 src/rsbac_pm.c:32 src/rsbac_pm.c:60
+#: src/rsbac_useradd.c:58 src/rsbac_userdel.c:32 src/rsbac_usermod.c:32
+#: src/rsbac_usershow.c:41 src/switch_adf_log.c:28 src/switch_module.c:28
 #, c-format
 msgid ""
 "%s (RSBAC %s)\n"
 "***\n"
 msgstr ""
 
-#: src/acl_grant.c:50
+#: src/acl_grant.c:51
 #, c-format
 msgid ""
 "Use: %s [switches] subj_type subj_id [rights] target-type file/dirname(s)\n"
 msgstr ""
-"Usage: %s [options] subj_type subj_id [droits] type-cible fichier/répertoire(s)\n"
-
-#: src/acl_grant.c:51
-#, c-format
-msgid  "  -v = verbose, -r = recurse into subdirs,\n"
-msgstr "  -v = verbeux, -r = recursif dans les répertoiers,\n"
+"Usage: %s [options] subj_type subj_id [droits] type-cible fichier/répertoire"
+"(s)\n"
 
 #: src/acl_grant.c:52
 #, c-format
-msgid  "  -p = print right names, -s = set rights, not add\n"
-msgstr "  -p = afficher les noms de droits, -s = appliquer les droits, sans ajout\n"
+msgid "  -v = verbose, -r = recurse into subdirs,\n"
+msgstr "  -v = verbeux, -r = recursif dans les répertoiers,\n"
 
 #: src/acl_grant.c:53
 #, c-format
-msgid  "  -k = revoke rights, not add, -m remove entry (set back to inherit)\n"
-msgstr "  -k = revoquer les droits, sans ajout, -m effacer une entrée (ré-applique l'inheritance\n"
+msgid "  -p = print right names, -s = set rights, not add\n"
+msgstr ""
+"  -p = afficher les noms de droits, -s = appliquer les droits, sans ajout\n"
 
 #: src/acl_grant.c:54
+#, c-format
+msgid "  -k = revoke rights, not add, -m remove entry (set back to inherit)\n"
+msgstr ""
+"  -k = revoquer les droits, sans ajout, -m effacer une entrée (ré-applique "
+"l'inheritance\n"
+
+#: src/acl_grant.c:55
 #, c-format
 msgid "  -b = expect rights as bitstring, -n = list valid SCD names\n"
 msgstr ""
 
-#: src/acl_grant.c:55
+#: src/acl_grant.c:56
 #, c-format
 msgid "  -d = numeric device specification ({b|c}major[:minor])\n"
 msgstr ""
 
-#: src/acl_grant.c:56
+#: src/acl_grant.c:57
 #, c-format
 msgid "  -u, -g, -l = shortcuts for USER, GROUP and ROLE\n"
 msgstr ""
 
-#: src/acl_grant.c:57
+#: src/acl_grant.c:58
 #, c-format
 msgid ""
 "  -t = set relative time-to-live for this trustee in seconds (add and set "
 "only)\n"
 msgstr ""
 
-#: src/acl_grant.c:58
+#: src/acl_grant.c:59
 #, c-format
 msgid ""
 "  -T = set absolute time-to-live for this trustee in seconds (add and set "
 "only)\n"
 msgstr ""
 
-#: src/acl_grant.c:59
+#: src/acl_grant.c:60
 #, c-format
 msgid ""
 "  -D = set relative time-to-live for this trustee in days (add and set "
 "only)\n"
 msgstr ""
 
-#: src/acl_grant.c:60 src/acl_group.c:41 src/switch_adf_log.c:34
+#: src/acl_grant.c:61 src/acl_group.c:42 src/switch_adf_log.c:35
 #, c-format
 msgid "  -V version = supply RSBAC integer version number for upgrading\n"
 msgstr ""
 
-#: src/acl_grant.c:61 src/acl_group.c:42
+#: src/acl_grant.c:62 src/acl_group.c:43
 #, c-format
 msgid ""
 "  -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"
 msgstr ""
 
-#: src/acl_grant.c:62
+#: src/acl_grant.c:63
 #, c-format
 msgid "  subj_type = USER, GROUP or ROLE,\n"
 msgstr ""
 
-#: src/acl_grant.c:63
+#: src/acl_grant.c:64
 #, c-format
 msgid "  subj_id = user name or id number,\n"
 msgstr ""
 
-#: src/acl_grant.c:64 src/acl_mask.c:58
+#: src/acl_grant.c:65 src/acl_mask.c:58
 #, c-format
 msgid ""
 "  rights = list of space-separated right names (requests and ACL specials),\n"
 msgstr ""
 
-#: src/acl_grant.c:65
+#: src/acl_grant.c:66
 #, c-format
 msgid ""
 "        also request groups R (read requests), RW (read-write), W (write)\n"
 msgstr ""
 
-#: src/acl_grant.c:66 src/acl_mask.c:60
+#: src/acl_grant.c:67 src/acl_mask.c:60
 #, c-format
 msgid "        SY (system), SE (security), A (all)\n"
 msgstr ""
 
-#: src/acl_grant.c:67 src/acl_mask.c:61
+#: src/acl_grant.c:68 src/acl_mask.c:61
 #, c-format
 msgid "        S (ACL special rights)\n"
 msgstr ""
 
-#: src/acl_grant.c:68 src/acl_mask.c:62
+#: src/acl_grant.c:69 src/acl_mask.c:62
 #, c-format
 msgid ""
 "        and NWx with x = S R W C E A F M (similar to well-known network "
 "system)\n"
 msgstr ""
 
-#: src/acl_grant.c:69 src/acl_tlist.c:59
+#: src/acl_grant.c:70 src/acl_tlist.c:60
 #, c-format
 msgid ""
 "  target-type = FILE, DIR, FIFO, SYMLINK, DEV, IPC, SCD, USER, PROCESS, "
 "NETDEV,\n"
 msgstr ""
 
-#: src/acl_grant.c:70 src/acl_mask.c:64 src/acl_tlist.c:60
+#: src/acl_grant.c:71 src/acl_mask.c:64 src/acl_tlist.c:61
 #, c-format
 msgid "                NETTEMP_NT, NETTEMP, NETOBJ or FD\n"
 msgstr ""
 
-#: src/acl_grant.c:71 src/acl_mask.c:65 src/acl_rights.c:59 src/acl_tlist.c:61
+#: src/acl_grant.c:72 src/acl_mask.c:65 src/acl_rights.c:59 src/acl_tlist.c:62
 #, c-format
 msgid "  (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV),\n"
 msgstr ""
 
-#: src/acl_grant.c:72 src/acl_tlist.c:62
+#: src/acl_grant.c:73 src/acl_tlist.c:63
 #, c-format
 msgid "  (IPC, USER, PROCESS: only :DEFAULT:\n"
 msgstr ""
 
-#: src/acl_grant.c:73 src/acl_rights.c:61 src/acl_tlist.c:63
+#: src/acl_grant.c:74 src/acl_rights.c:61 src/acl_tlist.c:64
 #, c-format
 msgid "  (NETTEMP: no :DEFAULT:\n"
 msgstr ""
 
-#: src/acl_grant.c:74 src/acl_rights.c:62 src/acl_tlist.c:64
+#: src/acl_grant.c:75 src/acl_rights.c:62 src/acl_tlist.c:65
 #, c-format
 msgid "- Use name :DEFAULT: for default ACL\n"
 msgstr ""
 
-#: src/acl_grant.c:133 src/acl_mask.c:127 src/acl_mask.c:210
-#: src/acl_rights.c:121 src/acl_rights.c:190 src/acl_tlist.c:126
-#: src/acl_tlist.c:203
+#: src/acl_grant.c:134 src/acl_mask.c:128 src/acl_mask.c:213
+#: src/acl_rights.c:121 src/acl_rights.c:190 src/acl_tlist.c:127
+#: src/acl_tlist.c:204
 #, c-format
 msgid "Invalid target %u for %s, skipped!\n"
 msgstr ""
 
-#: src/acl_grant.c:138
+#: src/acl_grant.c:139
 #, c-format
 msgid "Processing default %s '%s'\n"
 msgstr ""
 
-#: src/acl_grant.c:158 src/acl_mask.c:152 src/acl_rights.c:142
-#: src/acl_tlist.c:151
+#: src/acl_grant.c:159 src/acl_mask.c:153 src/acl_rights.c:142
+#: src/acl_tlist.c:152
 #, c-format
 msgid "%s is no valid device specification, skipped\n"
 msgstr ""
 
-#: src/acl_grant.c:167 src/acl_mask.c:165 src/acl_rights.c:154
-#: src/acl_tlist.c:164
+#: src/acl_grant.c:168 src/acl_mask.c:166 src/acl_rights.c:154
+#: src/acl_tlist.c:165
 #, c-format
 msgid "%s is no valid SCD name, skipped\n"
 msgstr ""
 
-#: src/acl_grant.c:175 src/acl_grant.c:455 src/acl_group.c:247
-#: src/acl_group.c:398 src/acl_group.c:429 src/acl_group.c:456
-#: src/acl_mask.c:174 src/acl_rights.c:162 src/acl_rm_user.c:94
-#: src/acl_tlist.c:173 src/attr_back_user.c:444 src/attr_back_user.c:468
-#: src/attr_get_user.c:147 src/attr_get_user.c:258 src/attr_get_user.c:374
-#: src/attr_set_user.c:175 src/attr_set_user.c:346 src/attr_set_user.c:453
-#: src/attr_set_user.c:581 src/auth_set_cap.c:214 src/auth_set_cap.c:222
-#: src/mac_set_trusted.c:192 src/rsbac_list_ta.c:90
+#: src/acl_grant.c:176 src/acl_grant.c:452 src/acl_group.c:248
+#: src/acl_group.c:430 src/acl_group.c:469 src/acl_group.c:504
+#: src/acl_mask.c:175 src/acl_rights.c:162 src/acl_rm_user.c:93
+#: src/acl_tlist.c:174 src/attr_back_user.c:506 src/attr_back_user.c:530
+#: src/attr_get_user.c:149 src/attr_get_user.c:266 src/attr_get_user.c:389
+#: src/attr_set_user.c:179 src/attr_set_user.c:357 src/attr_set_user.c:493
+#: src/attr_set_user.c:625 src/auth_set_cap.c:214 src/auth_set_cap.c:222
+#: src/mac_set_trusted.c:192 src/rsbac_list_ta.c:124
 #, c-format
 msgid "%s: Invalid User %s!\n"
 msgstr ""
 
-#: src/acl_grant.c:183 src/acl_mask.c:184 src/acl_rights.c:170
-#: src/acl_tlist.c:183 src/attr_back_group.c:274 src/attr_back_group.c:298
-#: src/attr_get_group.c:143 src/attr_get_group.c:214 src/attr_get_user.c:240
-#: src/attr_set_group.c:182
+#: src/acl_grant.c:184 src/acl_mask.c:186 src/acl_rights.c:170
+#: src/acl_tlist.c:184 src/attr_back_group.c:282 src/attr_back_group.c:306
+#: src/attr_get_group.c:142 src/attr_get_group.c:216 src/attr_get_user.c:245
+#: src/attr_set_group.c:179
 #, c-format
 msgid "%s: Invalid Group %s!\n"
 msgstr ""
 
-#: src/acl_grant.c:203
+#: src/acl_grant.c:204
 #, c-format
 msgid "Invalid target type %u for %s, skipped!\n"
 msgstr ""
 
-#: src/acl_grant.c:208 src/acl_rights.c:196 src/rc_get_eff_rights_fd.c:56
+#: src/acl_grant.c:209 src/acl_rights.c:196 src/rc_get_eff_rights_fd.c:56
 #, c-format
 msgid "Processing %s '%s'\n"
 msgstr ""
 
-#: src/acl_grant.c:252 src/acl_mask.c:289 src/acl_mask.c:291
-#: src/acl_rights.c:235 src/acl_tlist.c:246 src/attr_rm_fd.c:61
-#: src/attr_rm_file_dir.c:103 src/attr_set_fd.c:71
+#: src/acl_grant.c:253 src/acl_mask.c:293 src/acl_mask.c:295
+#: src/acl_rights.c:235 src/acl_tlist.c:247 src/attr_rm_fd.c:61
+#: src/attr_rm_file_dir.c:103 src/attr_set_fd.c:72
 #: src/rc_get_eff_rights_fd.c:63
 #, c-format
 msgid "%s: error: %s\n"
 msgstr ""
 
-#: src/acl_grant.c:268 src/acl_mask.c:373 src/acl_rights.c:290
-#: src/acl_tlist.c:401 src/attr_back_dev.c:206 src/attr_back_fd.c:279
-#: src/attr_get_fd.c:141 src/attr_rm_fd.c:77 src/attr_set_fd.c:87
-#: src/auth_back_cap.c:373 src/linux2acl.c:765 src/mac_back_trusted.c:108
+#: src/acl_grant.c:269 src/acl_mask.c:389 src/acl_rights.c:289
+#: src/acl_tlist.c:475 src/attr_back_dev.c:209 src/attr_back_fd.c:338
+#: src/attr_get_fd.c:150 src/attr_rm_fd.c:76 src/attr_set_fd.c:88
+#: src/auth_back_cap.c:400 src/linux2acl.c:764 src/mac_back_trusted.c:127
 #: src/rc_get_eff_rights_fd.c:95
 #, c-format
 msgid "opendir for dir %s returned error: %s\n"
 msgstr ""
 
-#: src/acl_grant.c:371 src/acl_grant.c:381 src/acl_grant.c:402
-#: src/acl_group.c:133 src/acl_group.c:143 src/acl_group.c:164
+#: src/acl_grant.c:368 src/acl_grant.c:378 src/acl_grant.c:399
+#: src/acl_group.c:134 src/acl_group.c:144 src/acl_group.c:165
 #: src/auth_set_cap.c:123 src/auth_set_cap.c:133 src/auth_set_cap.c:154
 #: src/mac_set_trusted.c:101 src/mac_set_trusted.c:111
-#: src/mac_set_trusted.c:132 src/rc_set_item.c:128 src/rc_set_item.c:138
-#: src/rc_set_item.c:159 src/rsbac_groupadd.c:213 src/rsbac_groupadd.c:223
-#: src/rsbac_groupadd.c:244 src/rsbac_groupmod.c:166 src/rsbac_groupmod.c:177
-#: src/rsbac_groupmod.c:199 src/rsbac_list_ta.c:73 src/rsbac_useradd.c:646
-#: src/rsbac_useradd.c:656 src/rsbac_useradd.c:677 src/rsbac_usermod.c:324
-#: src/rsbac_usermod.c:335 src/rsbac_usermod.c:357
+#: src/mac_set_trusted.c:132 src/rc_set_item.c:129 src/rc_set_item.c:139
+#: src/rc_set_item.c:160 src/rsbac_groupadd.c:304 src/rsbac_groupadd.c:314
+#: src/rsbac_groupadd.c:335 src/rsbac_groupmod.c:169 src/rsbac_groupmod.c:180
+#: src/rsbac_groupmod.c:202 src/rsbac_list_ta.c:104 src/rsbac_passwd.c:97
+#: src/rsbac_passwd.c:107 src/rsbac_passwd.c:128 src/rsbac_useradd.c:876
+#: src/rsbac_useradd.c:886 src/rsbac_useradd.c:907 src/rsbac_usermod.c:339
+#: src/rsbac_usermod.c:350 src/rsbac_usermod.c:372
 #, c-format
 msgid "%s: missing ttl value for parameter %c\n"
 msgstr ""
 
-#: src/acl_grant.c:397 src/acl_group.c:159 src/auth_set_cap.c:149
-#: src/mac_set_trusted.c:127 src/rc_set_item.c:154 src/rsbac_groupadd.c:239
-#: src/rsbac_groupmod.c:194 src/rsbac_useradd.c:672 src/rsbac_usermod.c:352
+#: src/acl_grant.c:394 src/acl_group.c:160 src/auth_set_cap.c:149
+#: src/mac_set_trusted.c:127 src/rc_set_item.c:155 src/rsbac_groupadd.c:330
+#: src/rsbac_groupmod.c:197 src/rsbac_passwd.c:123 src/rsbac_useradd.c:902
+#: src/rsbac_usermod.c:367
 #, c-format
 msgid "%s: ttl value for parameter %c is in the past, exiting\n"
 msgstr ""
 
-#: src/acl_grant.c:407 src/acl_group.c:169 src/acl_mask.c:461
-#: src/attr_set_fd.c:184 src/attr_set_file_dir.c:143 src/attr_set_group.c:123
-#: src/attr_set_net.c:288 src/attr_set_up.c:110 src/attr_set_user.c:123
-#: src/auth_set_cap.c:159 src/mac_set_trusted.c:137 src/net_temp.c:268
-#: src/rc_set_item.c:201 src/switch_adf_log.c:119
+#: src/acl_grant.c:404 src/acl_group.c:170 src/acl_mask.c:477
+#: src/attr_set_fd.c:185 src/attr_set_file_dir.c:147 src/attr_set_group.c:120
+#: src/attr_set_net.c:307 src/attr_set_up.c:110 src/attr_set_user.c:127
+#: src/auth_set_cap.c:159 src/mac_set_trusted.c:137 src/net_temp.c:292
+#: src/rc_set_item.c:202 src/switch_adf_log.c:120
 #, c-format
 msgid "%s: no version number for switch V\n"
 msgstr ""
 
-#: src/acl_grant.c:423 src/acl_group.c:185 src/acl_mask.c:477
-#: src/acl_rights.c:489 src/acl_rm_user.c:72 src/acl_tlist.c:491
-#: src/attr_back_dev.c:303 src/attr_back_fd.c:398 src/attr_back_group.c:192
-#: src/attr_back_net.c:311 src/attr_back_user.c:325 src/attr_get_fd.c:249
-#: src/attr_get_file_dir.c:198 src/attr_get_group.c:185 src/attr_get_ipc.c:90
-#: src/attr_get_net.c:317 src/attr_get_process.c:115 src/attr_get_up.c:117
-#: src/attr_get_user.c:208 src/attr_rm_fd.c:138 src/attr_rm_file_dir.c:74
-#: src/attr_rm_group.c:67 src/attr_rm_user.c:67 src/attr_set_fd.c:200
-#: src/attr_set_file_dir.c:159 src/attr_set_group.c:139 src/attr_set_ipc.c:89
-#: src/attr_set_net.c:304 src/attr_set_process.c:126 src/attr_set_up.c:126
-#: src/attr_set_user.c:139 src/auth_back_cap.c:466 src/auth_set_cap.c:175
-#: src/mac_back_trusted.c:190 src/mac_set_trusted.c:153 src/net_temp.c:284
-#: src/rc_copy_role.c:66 src/rc_copy_type.c:68 src/rc_get_eff_rights_fd.c:159
-#: src/rc_get_item.c:256 src/rc_set_item.c:217 src/rsbac_gpasswd.c:122
-#: src/rsbac_groupadd.c:255 src/rsbac_groupdel.c:99 src/rsbac_groupmod.c:210
-#: src/rsbac_groupshow.c:239 src/rsbac_list_ta.c:108 src/rsbac_pm.c:117
-#: src/rsbac_useradd.c:688 src/rsbac_userdel.c:136 src/rsbac_usermod.c:368
-#: src/rsbac_usershow.c:371
+#: src/acl_grant.c:420 src/acl_group.c:186 src/acl_mask.c:493
+#: src/acl_rights.c:498 src/acl_rm_user.c:72 src/acl_tlist.c:565
+#: src/attr_back_dev.c:306 src/attr_back_fd.c:488 src/attr_back_group.c:200
+#: src/attr_back_net.c:311 src/attr_back_user.c:382 src/attr_get_fd.c:258
+#: src/attr_get_file_dir.c:200 src/attr_get_group.c:187 src/attr_get_ipc.c:118
+#: src/attr_get_net.c:316 src/attr_get_process.c:116 src/attr_get_up.c:116
+#: src/attr_get_user.c:213 src/attr_rm_fd.c:137 src/attr_rm_file_dir.c:74
+#: src/attr_rm_group.c:67 src/attr_rm_user.c:67 src/attr_set_fd.c:201
+#: src/attr_set_file_dir.c:163 src/attr_set_group.c:136 src/attr_set_ipc.c:88
+#: src/attr_set_net.c:323 src/attr_set_process.c:127 src/attr_set_up.c:126
+#: src/attr_set_user.c:143 src/auth_back_cap.c:493 src/auth_set_cap.c:175
+#: src/mac_back_trusted.c:209 src/mac_set_trusted.c:153 src/net_temp.c:280
+#: src/net_temp.c:308 src/rc_copy_role.c:66 src/rc_copy_type.c:68
+#: src/rc_get_eff_rights_fd.c:159 src/rc_get_item.c:306 src/rc_set_item.c:218
+#: src/rsbac_gpasswd.c:122 src/rsbac_groupadd.c:346 src/rsbac_groupdel.c:122
+#: src/rsbac_groupmod.c:213 src/rsbac_groupshow.c:257 src/rsbac_list_ta.c:142
+#: src/rsbac_pm.c:118 src/rsbac_useradd.c:918 src/rsbac_userdel.c:170
+#: src/rsbac_usermod.c:383 src/rsbac_usershow.c:401
 #, c-format
 msgid "%s: missing transaction number value for parameter %c\n"
 msgstr ""
 
-#: src/acl_grant.c:428 src/acl_group.c:190 src/acl_mask.c:482
-#: src/acl_rights.c:560 src/acl_rm_user.c:78 src/acl_tlist.c:496
-#: src/attr_back_dev.c:308 src/attr_back_fd.c:403 src/attr_back_group.c:197
-#: src/attr_back_net.c:316 src/attr_back_user.c:330 src/attr_get_fd.c:254
-#: src/attr_get_file_dir.c:232 src/attr_get_group.c:191 src/attr_get_ipc.c:95
-#: src/attr_get_net.c:323 src/attr_get_process.c:121 src/attr_get_up.c:122
-#: src/attr_get_user.c:214 src/attr_rm_fd.c:143 src/attr_rm_file_dir.c:79
-#: src/attr_rm_group.c:72 src/attr_rm_user.c:72 src/attr_set_fd.c:206
-#: src/attr_set_file_dir.c:165 src/attr_set_group.c:145 src/attr_set_ipc.c:94
-#: src/attr_set_net.c:310 src/attr_set_process.c:131 src/attr_set_up.c:131
-#: src/attr_set_user.c:145 src/auth_back_cap.c:471 src/auth_set_cap.c:180
-#: src/linux2acl.c:831 src/mac_back_trusted.c:195 src/mac_set_trusted.c:158
-#: src/mac_wrap.c:110 src/net_temp.c:289 src/rc_copy_role.c:71
-#: src/rc_copy_type.c:73 src/rc_get_eff_rights_fd.c:164 src/rc_get_item.c:262
-#: src/rc_role_wrap.c:58 src/rc_set_item.c:223 src/rsbac_gpasswd.c:127
-#: src/rsbac_groupadd.c:261 src/rsbac_groupdel.c:105 src/rsbac_groupmod.c:216
-#: src/rsbac_groupshow.c:245 src/rsbac_jail.c:327 src/rsbac_list_ta.c:117
-#: src/rsbac_login.c:74 src/rsbac_passwd.c:65 src/rsbac_pm.c:122
-#: src/rsbac_useradd.c:694 src/rsbac_userdel.c:142 src/rsbac_usermod.c:374
-#: src/rsbac_usershow.c:377 src/switch_adf_log.c:128 src/switch_module.c:69
+#: src/acl_grant.c:425 src/acl_group.c:191 src/acl_mask.c:498
+#: src/acl_rights.c:578 src/acl_rm_user.c:78 src/acl_tlist.c:570
+#: src/attr_back_dev.c:311 src/attr_back_fd.c:493 src/attr_back_group.c:205
+#: src/attr_back_net.c:316 src/attr_back_user.c:387 src/attr_get_fd.c:263
+#: src/attr_get_file_dir.c:234 src/attr_get_group.c:193 src/attr_get_ipc.c:123
+#: src/attr_get_net.c:322 src/attr_get_process.c:122 src/attr_get_up.c:121
+#: src/attr_get_user.c:219 src/attr_rm_fd.c:142 src/attr_rm_file_dir.c:79
+#: src/attr_rm_group.c:72 src/attr_rm_user.c:72 src/attr_set_fd.c:207
+#: src/attr_set_file_dir.c:169 src/attr_set_group.c:142 src/attr_set_ipc.c:93
+#: src/attr_set_net.c:329 src/attr_set_process.c:132 src/attr_set_up.c:131
+#: src/attr_set_user.c:149 src/auth_back_cap.c:498 src/auth_set_cap.c:180
+#: src/linux2acl.c:830 src/mac_back_trusted.c:214 src/mac_set_trusted.c:158
+#: src/mac_wrap.c:111 src/net_temp.c:313 src/rc_copy_role.c:71
+#: src/rc_copy_type.c:73 src/rc_get_eff_rights_fd.c:164 src/rc_get_item.c:325
+#: src/rc_role_wrap.c:70 src/rc_set_item.c:224 src/rsbac_gpasswd.c:127
+#: src/rsbac_groupadd.c:370 src/rsbac_groupdel.c:145 src/rsbac_groupmod.c:237
+#: src/rsbac_groupshow.c:280 src/rsbac_jail.c:421 src/rsbac_list_ta.c:151
+#: src/rsbac_login.c:77 src/rsbac_passwd.c:151 src/rsbac_pm.c:123
+#: src/rsbac_useradd.c:942 src/rsbac_userdel.c:193 src/rsbac_usermod.c:407
+#: src/rsbac_usershow.c:424 src/rsbac_version.c:38 src/switch_adf_log.c:129
+#: src/switch_module.c:69
 #, c-format
 msgid "%s: unknown parameter %c\n"
 msgstr ""
 
-#: src/acl_grant.c:443
+#: src/acl_grant.c:440
 #, c-format
 msgid "%s: unknown subject_type %s\n"
 msgstr ""
 
-#: src/acl_grant.c:472 src/rc_set_item.c:644
+#: src/acl_grant.c:469 src/rc_set_item.c:645
 #, c-format
 msgid "Invalid bitstring length %u, must be %u!\n"
 msgstr ""
 
-#: src/acl_grant.c:656 src/acl_mask.c:695 src/attr_rm_fd.c:165
-#: src/attr_set_fd.c:238
+#: src/acl_grant.c:653 src/acl_mask.c:711 src/attr_rm_fd.c:164
+#: src/attr_set_fd.c:239
 #, c-format
 msgid "%s: Invalid target type %s\n"
 msgstr ""
 
-#: src/acl_grant.c:666
+#: src/acl_grant.c:664
+#, c-format
+msgid ""
+"Set rights: %s\n"
+"for %s %u/%u\n"
+msgstr ""
+
+#: src/acl_grant.c:670
 #, c-format
 msgid ""
 "Set rights: %s\n"
 "for %s %u\n"
 msgstr ""
 
-#: src/acl_grant.c:672
+#: src/acl_grant.c:677
+#, c-format
+msgid ""
+"Add rights: %s\n"
+"for %s %u/%u\n"
+msgstr ""
+
+#: src/acl_grant.c:683
 #, c-format
 msgid ""
 "Add rights: %s\n"
 "for %s %u\n"
 msgstr ""
 
-#: src/acl_grant.c:678
+#: src/acl_grant.c:690
+#, c-format
+msgid ""
+"Revoke rights: %s\n"
+"for %s %u/%u\n"
+msgstr ""
+
+#: src/acl_grant.c:696
 #, c-format
 msgid ""
 "Revoke rights: %s\n"
 "for %s %u\n"
 msgstr ""
 
-#: src/acl_grant.c:684
+#: src/acl_grant.c:703
+#, c-format
+msgid "Remove entry for %s %u/%u.\n"
+msgstr ""
+
+#: src/acl_grant.c:708
 #, c-format
 msgid "Remove entry for %s %u.\n"
 msgstr ""
 
-#: src/acl_grant.c:689
+#: src/acl_grant.c:713
 #, c-format
 msgid "%s: Internal error in call switch!\n"
 msgstr ""
 
-#: src/acl_grant.c:705
+#: src/acl_grant.c:729
 #, c-format
 msgid ""
 "\n"
@@ -386,194 +419,224 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/acl_group.c:34
+#: src/acl_group.c:35
 #, c-format
 msgid "Use: %s [switches] function params\n"
 msgstr ""
 
-#: src/acl_group.c:35
+#: src/acl_group.c:36
 #, c-format
 msgid "  -v = verbose, -g = also list global groups of other users,\n"
 msgstr ""
 
-#: src/acl_group.c:36
+#: src/acl_group.c:37
 #, c-format
 msgid "  -b = backup mode, -n = use numerical values,\n"
 msgstr ""
 
-#: src/acl_group.c:37
+#: src/acl_group.c:38
 #, c-format
 msgid "  -s = scripting mode\n"
 msgstr ""
 
-#: src/acl_group.c:38
+#: src/acl_group.c:39
 #, c-format
 msgid ""
 "  -t = set relative time-to-live for this membership in seconds (add_member "
 "only)\n"
 msgstr ""
 
-#: src/acl_group.c:39
+#: src/acl_group.c:40
 #, c-format
 msgid ""
 "  -T = set absolute time-to-live for this trustee in seconds (add_member "
 "only)\n"
 msgstr ""
 
-#: src/acl_group.c:40
+#: src/acl_group.c:41
 #, c-format
 msgid ""
 "  -D = set relative time-to-live for this membership in days (add_member "
 "only)\n"
 msgstr ""
 
-#: src/acl_group.c:43
+#: src/acl_group.c:44
 #, c-format
 msgid "- function and params = one of\n"
 msgstr ""
 
-#: src/acl_group.c:44
+#: src/acl_group.c:45
 #, c-format
 msgid "  add_group P[RIVATE]|G[LOBAL] name [id]\n"
 msgstr ""
 
-#: src/acl_group.c:45
+#: src/acl_group.c:46
 #, c-format
 msgid "  change_group group-id new-owner P[RIVATE]|G[LOBAL] name\n"
 msgstr ""
 
-#: src/acl_group.c:46
+#: src/acl_group.c:47
 #, c-format
 msgid "  remove_group group-id\n"
 msgstr ""
 
-#: src/acl_group.c:47
+#: src/acl_group.c:48
 #, c-format
 msgid "  get_group_entry group-id\n"
 msgstr ""
 
-#: src/acl_group.c:48
+#: src/acl_group.c:49
 #, c-format
 msgid "  get_group_name group-id\n"
 msgstr ""
 
-#: src/acl_group.c:49
+#: src/acl_group.c:50
 #, c-format
 msgid "  get_group_type group-id\n"
 msgstr ""
 
-#: src/acl_group.c:50
+#: src/acl_group.c:51
 #, c-format
 msgid "  get_group_owner group-id\n"
 msgstr ""
 
-#: src/acl_group.c:51
+#: src/acl_group.c:52
 #, c-format
 msgid "  list_groups\n"
 msgstr ""
 
-#: src/acl_group.c:52
+#: src/acl_group.c:53
 #, c-format
 msgid "  add_member group-id user1 ...\n"
 msgstr ""
 
-#: src/acl_group.c:53
+#: src/acl_group.c:54
 #, c-format
 msgid "  remove_member group-id user1 ...\n"
 msgstr ""
 
-#: src/acl_group.c:54
+#: src/acl_group.c:55
 #, c-format
 msgid "  get_user_groups [user]\n"
 msgstr ""
 
-#: src/acl_group.c:55
+#: src/acl_group.c:56
 #, c-format
 msgid "  get_group_members group-id\n"
 msgstr ""
 
-#: src/acl_group.c:71 src/net_temp.c:63
+#: src/acl_group.c:72 src/net_temp.c:65
 msgid "*unknown*"
 msgstr ""
 
-#: src/acl_group.c:210 src/acl_group.c:241 src/acl_group.c:277
-#: src/acl_group.c:299 src/acl_group.c:388 src/acl_group.c:421
-#: src/acl_group.c:500
+#: src/acl_group.c:211 src/acl_group.c:242 src/acl_group.c:287
+#: src/acl_group.c:309 src/acl_group.c:420 src/acl_group.c:461
+#: src/acl_group.c:563
 #, c-format
 msgid "%s: too few arguments for function %s\n"
 msgstr ""
 
-#: src/acl_group.c:220 src/acl_group.c:258
+#: src/acl_group.c:221 src/acl_group.c:259
 #, c-format
 msgid "%s: %s: invalid group type %s\n"
 msgstr ""
 
-#: src/acl_group.c:232
+#: src/acl_group.c:233
 #, c-format
 msgid "%s group %u '%s' added\n"
 msgstr ""
 
-#: src/acl_group.c:265
+#: src/acl_group.c:267
+#, c-format
+msgid "Group %u changed to owner %u/%u, type %s, name '%s'\n"
+msgstr ""
+
+#: src/acl_group.c:273
 #, c-format
 msgid "Group %u changed to owner %u, type %s, name '%s'\n"
 msgstr ""
 
-#: src/acl_group.c:286
+#: src/acl_group.c:296
 #, c-format
 msgid "Group %u '%s' removed\n"
 msgstr ""
 
-#: src/acl_group.c:320 src/acl_group.c:371
+#: src/acl_group.c:337 src/acl_group.c:395
+#, c-format
+msgid "Group %u: owner %u/%u (%s), type %c, name '%s'\n"
+msgstr ""
+
+#: src/acl_group.c:342 src/acl_group.c:402
 #, c-format
 msgid "Group %u: owner %u (%s), type %c, name '%s'\n"
 msgstr ""
 
-#: src/acl_group.c:339
+#: src/acl_group.c:362
 #, c-format
 msgid "%i groups listed:\n"
 msgstr ""
 
-#: src/acl_group.c:342
+#: src/acl_group.c:365
 #, c-format
 msgid "%i groups listed (list truncated):\n"
 msgstr ""
 
-#: src/acl_group.c:377 src/acl_group.c:487 src/acl_group.c:596
+#: src/acl_group.c:409 src/acl_group.c:550 src/acl_group.c:694
 #, c-format
 msgid "(truncated)\n"
 msgstr ""
 
-#: src/acl_group.c:406
+#: src/acl_group.c:439
+#, c-format
+msgid "Member %u/%u (%s) added to group %u '%s'\n"
+msgstr ""
+
+#: src/acl_group.c:445
 #, c-format
 msgid "Member %u (%s) added to group %u '%s'\n"
 msgstr ""
 
-#: src/acl_group.c:437
+#: src/acl_group.c:478
+#, c-format
+msgid "Member %u/%u (%s) removed from group %u '%s'\n"
+msgstr ""
+
+#: src/acl_group.c:484
 #, c-format
 msgid "Member %u (%s) removed from group %u '%s'\n"
 msgstr ""
 
-#: src/acl_group.c:468
+#: src/acl_group.c:517
+#, c-format
+msgid "%i group memberships for user %u/%u (%s): "
+msgstr ""
+
+#: src/acl_group.c:523
 #, c-format
 msgid "%i group memberships for user %u (%s): "
 msgstr ""
 
-#: src/acl_group.c:473
+#: src/acl_group.c:529
+#, c-format
+msgid "%i group memberships for user %u/%u (%s) (list truncated): "
+msgstr ""
+
+#: src/acl_group.c:535
 #, c-format
 msgid "%i group memberships for user %u (%s) (list truncated): "
 msgstr ""
 
-#: src/acl_group.c:512
+#: src/acl_group.c:575
 #, c-format
 msgid "%i members of group %u '%s':\n"
 msgstr ""
 
-#: src/acl_group.c:517
+#: src/acl_group.c:580
 #, c-format
 msgid "%i members of group %u '%s' (list truncated):\n"
 msgstr ""
 
-#: src/acl_group.c:601
+#: src/acl_group.c:699
 #, c-format
 msgid "%s: internal error: invalid function number %u\n"
 msgstr ""
@@ -583,8 +646,8 @@ msgstr ""
 msgid "Use: %s [switches] [rights] target-type file/dirname(s)\n"
 msgstr ""
 
-#: src/acl_mask.c:51 src/acl_rights.c:48 src/acl_tlist.c:51
-#: src/attr_rm_fd.c:39 src/attr_set_fd.c:41 src/rc_get_eff_rights_fd.c:40
+#: src/acl_mask.c:51 src/acl_rights.c:48 src/acl_tlist.c:52
+#: src/attr_rm_fd.c:39 src/attr_set_fd.c:42 src/rc_get_eff_rights_fd.c:40
 #, c-format
 msgid " -v = verbose, -r = recurse into subdirs,\n"
 msgstr ""
@@ -599,8 +662,8 @@ msgstr ""
 msgid " -b = backup mode, -n = list valid SCD names\n"
 msgstr ""
 
-#: src/acl_mask.c:54 src/acl_tlist.c:53 src/attr_get_file_dir.c:34
-#: src/attr_rm_file_dir.c:29 src/attr_set_file_dir.c:32
+#: src/acl_mask.c:54 src/acl_tlist.c:54 src/attr_get_file_dir.c:37
+#: src/attr_rm_file_dir.c:29 src/attr_set_file_dir.c:36
 #, c-format
 msgid " -d = numeric device specification ({b|c}major[:minor])\n"
 msgstr ""
@@ -610,31 +673,31 @@ msgstr ""
 msgid " -D = process all existing device masks,\n"
 msgstr ""
 
-#: src/acl_mask.c:56 src/attr_set_fd.c:44 src/attr_set_file_dir.c:34
-#: src/attr_set_group.c:32 src/attr_set_net.c:46 src/attr_set_up.c:30
-#: src/attr_set_user.c:32 src/auth_set_cap.c:45 src/mac_set_trusted.c:39
-#: src/net_temp.c:49 src/rc_set_item.c:42
+#: src/acl_mask.c:56 src/attr_set_fd.c:45 src/attr_set_file_dir.c:38
+#: src/attr_set_group.c:32 src/attr_set_net.c:46 src/attr_set_up.c:31
+#: src/attr_set_user.c:36 src/auth_set_cap.c:46 src/mac_set_trusted.c:40
+#: src/net_temp.c:51 src/rc_set_item.c:44
 #, c-format
 msgid " -V version = supply RSBAC integer version number for upgrading\n"
 msgstr ""
 
 #: src/acl_mask.c:57 src/acl_rights.c:53 src/acl_rm_user.c:30
-#: src/acl_tlist.c:58 src/attr_back_dev.c:59 src/attr_back_fd.c:83
-#: src/attr_back_group.c:55 src/attr_back_net.c:64 src/attr_back_user.c:79
-#: src/attr_get_fd.c:44 src/attr_get_file_dir.c:39 src/attr_get_group.c:34
-#: src/attr_get_ipc.c:34 src/attr_get_net.c:48 src/attr_get_process.c:35
-#: src/attr_get_up.c:29 src/attr_get_user.c:36 src/attr_rm_fd.c:40
+#: src/acl_tlist.c:59 src/attr_back_dev.c:59 src/attr_back_fd.c:91
+#: src/attr_back_group.c:55 src/attr_back_net.c:64 src/attr_back_user.c:85
+#: src/attr_get_fd.c:45 src/attr_get_file_dir.c:42 src/attr_get_group.c:35
+#: src/attr_get_ipc.c:37 src/attr_get_net.c:48 src/attr_get_process.c:36
+#: src/attr_get_up.c:29 src/attr_get_user.c:39 src/attr_rm_fd.c:40
 #: src/attr_rm_file_dir.c:30 src/attr_rm_group.c:28 src/attr_rm_user.c:28
-#: src/attr_set_fd.c:45 src/attr_set_file_dir.c:35 src/attr_set_group.c:33
-#: src/attr_set_net.c:47 src/attr_set_process.c:34 src/attr_set_up.c:31
-#: src/attr_set_user.c:33 src/auth_back_cap.c:48 src/auth_set_cap.c:46
-#: src/mac_back_trusted.c:45 src/mac_back_trusted.c:239
-#: src/mac_set_trusted.c:40 src/net_temp.c:50 src/rc_copy_role.c:28
-#: src/rc_copy_type.c:29 src/rc_get_eff_rights_fd.c:42 src/rc_get_item.c:43
-#: src/rc_set_item.c:43 src/rsbac_groupadd.c:45 src/rsbac_groupdel.c:32
-#: src/rsbac_groupmod.c:38 src/rsbac_groupshow.c:41 src/rsbac_pm.c:33
-#: src/rsbac_useradd.c:72 src/rsbac_userdel.c:34 src/rsbac_usermod.c:49
-#: src/rsbac_usershow.c:45
+#: src/attr_set_fd.c:46 src/attr_set_file_dir.c:39 src/attr_set_group.c:33
+#: src/attr_set_net.c:47 src/attr_set_process.c:35 src/attr_set_up.c:32
+#: src/attr_set_user.c:37 src/auth_back_cap.c:49 src/auth_set_cap.c:47
+#: src/mac_back_trusted.c:46 src/mac_back_trusted.c:258
+#: src/mac_set_trusted.c:41 src/net_temp.c:52 src/rc_copy_role.c:28
+#: src/rc_copy_type.c:29 src/rc_get_eff_rights_fd.c:42 src/rc_get_item.c:48
+#: src/rc_set_item.c:45 src/rsbac_groupadd.c:52 src/rsbac_groupdel.c:35
+#: src/rsbac_groupmod.c:41 src/rsbac_groupshow.c:45 src/rsbac_pm.c:34
+#: src/rsbac_useradd.c:85 src/rsbac_userdel.c:37 src/rsbac_usermod.c:53
+#: src/rsbac_usershow.c:49
 #, c-format
 msgid ""
 " -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"
@@ -650,28 +713,28 @@ msgstr ""
 msgid "  target-type = FILE, DIR, FIFO, SYMLINK, DEV, SCD, NETDEV,\n"
 msgstr ""
 
-#: src/acl_mask.c:218 src/acl_mask.c:223 src/acl_tlist.c:211
-#: src/acl_tlist.c:216
+#: src/acl_mask.c:222 src/acl_mask.c:227 src/acl_tlist.c:212
+#: src/acl_tlist.c:217
 #, c-format
 msgid "# Processing %s '%s'\n"
 msgstr ""
 
-#: src/acl_mask.c:504 src/attr_set_process.c:182 src/attr_set_user.c:200
+#: src/acl_mask.c:520 src/attr_set_process.c:183 src/attr_set_user.c:204
 #, c-format
 msgid "%s: Invalid mask vector %s\n"
 msgstr ""
 
-#: src/acl_mask.c:704
+#: src/acl_mask.c:720
 #, c-format
 msgid "Set mask: %s\n"
 msgstr ""
 
-#: src/acl_mask.c:720
+#: src/acl_mask.c:736
 #, c-format
 msgid "# Get mask.\n"
 msgstr ""
 
-#: src/acl_mask.c:724
+#: src/acl_mask.c:740
 #, c-format
 msgid ""
 "\n"
@@ -679,20 +742,20 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/acl_mask.c:731 src/acl_tlist.c:514 src/attr_back_user.c:398
+#: src/acl_mask.c:747 src/acl_tlist.c:588 src/attr_back_user.c:455
 #, c-format
 msgid "# %s: processing all users\n"
 msgstr ""
 
-#: src/acl_mask.c:743 src/acl_mask.c:774 src/acl_tlist.c:520
-#: src/acl_tlist.c:549 src/attr_back_dev.c:340 src/attr_back_dev.c:369
-#: src/attr_back_group.c:237 src/attr_back_group.c:266 src/attr_back_net.c:383
-#: src/attr_back_net.c:444 src/attr_back_user.c:407 src/attr_back_user.c:436
+#: src/acl_mask.c:759 src/acl_mask.c:790 src/acl_tlist.c:594
+#: src/acl_tlist.c:623 src/attr_back_dev.c:343 src/attr_back_dev.c:372
+#: src/attr_back_group.c:245 src/attr_back_group.c:274 src/attr_back_net.c:383
+#: src/attr_back_net.c:444 src/attr_back_user.c:464 src/attr_back_user.c:498
 #, c-format
 msgid "# %s: %i targets\n"
 msgstr ""
 
-#: src/acl_mask.c:768 src/acl_tlist.c:543
+#: src/acl_mask.c:784 src/acl_tlist.c:617
 #, c-format
 msgid "# %s: processing all devices\n"
 msgstr ""
@@ -754,69 +817,74 @@ msgstr ""
 msgid "  (IPC, PROCESS: only :DEFAULT:\n"
 msgstr ""
 
-#: src/acl_rights.c:420
+#: src/acl_rights.c:418
 #, c-format
 msgid "%s: invalid target type %s for switch N\n"
 msgstr ""
 
-#: src/acl_rights.c:435
+#: src/acl_rights.c:433
 #, c-format
 msgid "%s: no user for switch u\n"
 msgstr ""
 
-#: src/acl_rights.c:443 src/acl_rights.c:506
+#: src/acl_rights.c:441 src/acl_rights.c:515
 #, c-format
 msgid "Invalid user %s!\n"
 msgstr ""
 
-#: src/acl_rights.c:450
+#: src/acl_rights.c:449
+#, c-format
+msgid "%s: User %u/%u\n"
+msgstr ""
+
+#: src/acl_rights.c:454
 #, c-format
 msgid "%s: User %u\n"
 msgstr ""
 
-#: src/acl_rights.c:457
+#: src/acl_rights.c:464
 #, c-format
 msgid "%s: no group for switch g\n"
 msgstr ""
 
-#: src/acl_rights.c:463 src/acl_rights.c:530
+#: src/acl_rights.c:470 src/acl_rights.c:548
 #, c-format
 msgid "%s: Group %u\n"
 msgstr ""
 
-#: src/acl_rights.c:470
+#: src/acl_rights.c:479
 #, c-format
 msgid "%s: no role for switch l\n"
 msgstr ""
 
-#: src/acl_rights.c:476 src/acl_rights.c:547
+#: src/acl_rights.c:485 src/acl_rights.c:565
 #, c-format
 msgid "%s: Role %u\n"
 msgstr ""
 
-#: src/acl_rights.c:498
+#: src/acl_rights.c:507
 #, c-format
 msgid "%s: no user for switch -USER\n"
 msgstr ""
 
-#: src/acl_rights.c:524
+#: src/acl_rights.c:542
 #, c-format
 msgid "%s: no group for switch -GROUP\n"
 msgstr ""
 
-#: src/acl_rights.c:541
+#: src/acl_rights.c:559
 #, c-format
 msgid "%s: no role for switch -ROLE\n"
 msgstr ""
 
-#: src/acl_rights.c:555
+#: src/acl_rights.c:573
 #, c-format
 msgid "%s: unknown parameter %s\n"
 msgstr ""
 
-#: src/acl_rights.c:575 src/acl_rights.c:592 src/attr_get_fd.c:275
-#: src/attr_get_net.c:344 src/attr_get_up.c:142 src/attr_rm_fd.c:155
-#: src/attr_set_net.c:396 src/attr_set_net.c:406 src/attr_set_up.c:151
+#: src/acl_rights.c:593 src/acl_rights.c:610 src/attr_get_fd.c:284
+#: src/attr_get_net.c:343 src/attr_get_up.c:141 src/attr_rm_fd.c:154
+#: src/attr_set_net.c:415 src/attr_set_net.c:425 src/attr_set_up.c:151
 #: src/rc_get_eff_rights_fd.c:186 src/rc_get_eff_rights_fd.c:201
 #, c-format
 msgid ""
@@ -824,7 +892,7 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/acl_rights.c:576 src/acl_tlist.c:570 src/rc_get_eff_rights_fd.c:187
+#: src/acl_rights.c:594 src/acl_tlist.c:644 src/rc_get_eff_rights_fd.c:187
 #, c-format
 msgid "%s: No target type given, assuming FD\n"
 msgstr ""
@@ -848,45 +916,50 @@ msgstr ""
 
 #: src/acl_rm_user.c:103
 #, c-format
+msgid "Remove all groups and memberships of user %u/%u '%s' [y/n]\n"
+msgstr ""
+
+#: src/acl_rm_user.c:108
+#, c-format
 msgid "Remove all groups and memberships of user %u '%s' [y/n]\n"
 msgstr ""
 
-#: src/acl_tlist.c:50
+#: src/acl_tlist.c:51
 #, c-format
 msgid "Use: %s [switches] target-type file/dir/scdname(s)\n"
 msgstr ""
 
-#: src/acl_tlist.c:52
+#: src/acl_tlist.c:53
 #, c-format
 msgid " -p = print right names, -b = backup mode\n"
 msgstr ""
 
-#: src/acl_tlist.c:54
+#: src/acl_tlist.c:55
 #, c-format
 msgid " -D = process all existing device acls,\n"
 msgstr ""
 
-#: src/acl_tlist.c:55
+#: src/acl_tlist.c:56
 #, c-format
 msgid " -a = process all users,\n"
 msgstr ""
 
-#: src/acl_tlist.c:56
+#: src/acl_tlist.c:57
 #, c-format
 msgid " -n = list valid SCD names,\n"
 msgstr ""
 
-#: src/acl_tlist.c:57
+#: src/acl_tlist.c:58
 #, c-format
 msgid " -s = scripting mode,\n"
 msgstr ""
 
-#: src/acl_tlist.c:352 src/acl_tlist.c:356
+#: src/acl_tlist.c:411 src/acl_tlist.c:415
 #, c-format
 msgid "%s: %i entries\n"
 msgstr ""
 
-#: src/acl_tlist.c:569 src/acl_tlist.c:586
+#: src/acl_tlist.c:643 src/acl_tlist.c:660
 #, c-format
 msgid ""
 "# %s: %i targets\n"
@@ -903,19 +976,19 @@ msgstr ""
 msgid "- should be called by root with all rsbac modules switched off,\n"
 msgstr ""
 
-#: src/attr_back_dev.c:54 src/attr_back_fd.c:76 src/auth_back_cap.c:44
-#: src/mac_back_trusted.c:42 src/mac_back_trusted.c:236
+#: src/attr_back_dev.c:54 src/attr_back_fd.c:83 src/auth_back_cap.c:45
+#: src/mac_back_trusted.c:43 src/mac_back_trusted.c:255
 #, c-format
 msgid " -r = recurse in subdirs, -v = verbose, no symlinks followed,\n"
 msgstr ""
 
-#: src/attr_back_dev.c:55 src/attr_back_group.c:51 src/auth_back_cap.c:45
+#: src/attr_back_dev.c:55 src/attr_back_group.c:51 src/auth_back_cap.c:46
 #, c-format
 msgid " -T file = read file/dirname list from file (- for stdin),\n"
 msgstr ""
 
-#: src/attr_back_dev.c:56 src/attr_back_fd.c:81 src/attr_back_group.c:53
-#: src/attr_back_user.c:77
+#: src/attr_back_dev.c:56 src/attr_back_fd.c:88 src/attr_back_group.c:53
+#: src/attr_back_user.c:82
 #, c-format
 msgid " -o target-file = write to file, not stdout,\n"
 msgstr ""
@@ -926,7 +999,7 @@ msgid " -b = backup all device entries known to RSBAC,\n"
 msgstr ""
 
 #: src/attr_back_dev.c:58 src/attr_back_group.c:54 src/attr_back_net.c:63
-#: src/attr_back_user.c:78
+#: src/attr_back_user.c:83
 #, c-format
 msgid " -A = list attributes and values,\n"
 msgstr ""
@@ -936,112 +1009,128 @@ msgstr ""
 msgid "# Processing DEV '%s'\n"
 msgstr ""
 
-#: src/attr_back_dev.c:271 src/attr_back_fd.c:352 src/attr_back_net.c:268
-#: src/attr_back_user.c:294 src/mac_back_trusted.c:179
+#: src/attr_back_dev.c:274 src/attr_back_fd.c:416 src/attr_back_net.c:268
+#: src/attr_back_user.c:334 src/mac_back_trusted.c:198
 #, c-format
 msgid "%s: missing filename for parameter o\n"
 msgstr ""
 
-#: src/attr_back_dev.c:281 src/attr_back_group.c:161 src/attr_back_group.c:171
-#: src/attr_back_net.c:278 src/attr_back_user.c:304 src/auth_back_cap.c:445
-#: src/auth_back_cap.c:455
+#: src/attr_back_dev.c:284 src/attr_back_group.c:169 src/attr_back_group.c:179
+#: src/attr_back_net.c:278 src/attr_back_user.c:344 src/auth_back_cap.c:472
+#: src/auth_back_cap.c:482
 #, c-format
 msgid "%s: missing filename for parameter %c\n"
 msgstr ""
 
-#: src/attr_back_dev.c:285
+#: src/attr_back_dev.c:288
 #, c-format
 msgid "Attributes and values in backup = see following list:\n"
 msgstr ""
 
-#: src/attr_back_dev.c:328 src/attr_back_fd.c:420 src/attr_back_group.c:217
-#: src/attr_back_net.c:335 src/attr_back_user.c:350 src/auth_back_cap.c:487
-#: src/mac_back_trusted.c:211
+#: src/attr_back_dev.c:331 src/attr_back_fd.c:510 src/attr_back_group.c:225
+#: src/attr_back_net.c:335 src/attr_back_user.c:407 src/auth_back_cap.c:514
+#: src/mac_back_trusted.c:230
 #, c-format
 msgid "opening target file returned error: %s\n"
 msgstr ""
 
-#: src/attr_back_dev.c:362 src/attr_back_fd.c:432 src/attr_back_group.c:259
-#: src/attr_back_net.c:376 src/attr_back_net.c:437 src/attr_back_user.c:429
-#: src/auth_back_cap.c:497
+#: src/attr_back_dev.c:365 src/attr_back_fd.c:522 src/attr_back_group.c:267
+#: src/attr_back_net.c:376 src/attr_back_net.c:437 src/attr_back_user.c:491
+#: src/auth_back_cap.c:524
 #, c-format
 msgid "opening target list file returned error: %s\n"
 msgstr ""
 
-#: src/attr_back_dev.c:371 src/attr_back_group.c:268 src/attr_back_net.c:385
-#: src/attr_back_net.c:446 src/attr_back_user.c:438
+#: src/attr_back_dev.c:374 src/attr_back_group.c:276 src/attr_back_net.c:385
+#: src/attr_back_net.c:446 src/attr_back_user.c:500
 #, c-format
 msgid "# - plus targets from file %s\n"
 msgstr ""
 
-#: src/attr_back_fd.c:74
+#: src/attr_back_fd.c:81
 #, c-format
 msgid "Use: %s [options] file/dirname(s)\n"
 msgstr ""
 
-#: src/attr_back_fd.c:75
+#: src/attr_back_fd.c:82
 #, c-format
 msgid ""
 "- should be called by user with full attribute read access,\n"
 "  e.g. root with all modules off\n"
 msgstr ""
 
-#: src/attr_back_fd.c:77
-#, c-format
-msgid " -s = ignore daz_scanned,\n"
+#: src/attr_back_fd.c:84
+#, fuzzy, c-format
+msgid " -p = print requests, -s = ignore daz_scanned,\n"
 msgstr ""
+"  -p = afficher les noms de droits, -s = appliquer les droits, sans ajout\n"
 
-#: src/attr_back_fd.c:78
+#: src/attr_back_fd.c:85
 #, c-format
 msgid " -T file = read target list from file (- for stdin),\n"
 msgstr ""
 
-#: src/attr_back_fd.c:79
+#: src/attr_back_fd.c:86
 #, c-format
 msgid " -i = use MAC non-inherit values as default values,\n"
 msgstr ""
 
-#: src/attr_back_fd.c:80
+#: src/attr_back_fd.c:87
 #, c-format
 msgid " -P flags = use these PaX flags as default, preset is PeMRxS,\n"
 msgstr ""
 
-#: src/attr_back_fd.c:82
+#: src/attr_back_fd.c:89
 #, c-format
 msgid " -a = list attributes and values,\n"
 msgstr ""
 
-#: src/attr_back_fd.c:96
+#: src/attr_back_fd.c:90
+#, c-format
+msgid " -M module = only backup attributes for this module,\n"
+msgstr ""
+
+#: src/attr_back_fd.c:105
 #, c-format
 msgid "# Processing FD '%s'\n"
 msgstr ""
 
-#: src/attr_back_fd.c:362
+#: src/attr_back_fd.c:426
 #, c-format
 msgid "%s: missing filename for parameter T\n"
 msgstr ""
 
-#: src/attr_back_fd.c:365 src/attr_back_net.c:284
+#: src/attr_back_fd.c:429 src/attr_back_net.c:284
 #, c-format
 msgid "attributes and values in backup = see following list:\n"
 msgstr ""
 
-#: src/attr_back_fd.c:385
+#: src/attr_back_fd.c:446
+#, c-format
+msgid "%s: invalid module name %s for parameter %c\n"
+msgstr ""
+
+#: src/attr_back_fd.c:460
+#, c-format
+msgid "%s: missing module name for parameter %c\n"
+msgstr ""
+
+#: src/attr_back_fd.c:475
 #, c-format
 msgid "%s: missing PaX flags for parameter %c\n"
 msgstr ""
 
-#: src/attr_back_fd.c:439
+#: src/attr_back_fd.c:529
 #, c-format
 msgid "# %s: %i targets"
 msgstr ""
 
-#: src/attr_back_fd.c:441 src/auth_back_cap.c:506 src/mac_back_trusted.c:218
+#: src/attr_back_fd.c:531 src/auth_back_cap.c:533 src/mac_back_trusted.c:237
 #, c-format
 msgid " - recursing"
 msgstr ""
 
-#: src/attr_back_fd.c:443 src/auth_back_cap.c:508
+#: src/attr_back_fd.c:533 src/auth_back_cap.c:535
 #, c-format
 msgid " - plus targets from file %s"
 msgstr ""
@@ -1066,17 +1155,22 @@ msgstr ""
 msgid "# Processing group %s\n"
 msgstr ""
 
-#: src/attr_back_group.c:71
+#: src/attr_back_group.c:72
+#, c-format
+msgid "# Processing group %u/%u\n"
+msgstr ""
+
+#: src/attr_back_group.c:75
 #, c-format
 msgid "# Processing group %u\n"
 msgstr ""
 
-#: src/attr_back_group.c:174 src/attr_back_user.c:307
+#: src/attr_back_group.c:182 src/attr_back_user.c:347
 #, c-format
 msgid "- attributes and values in backup = see following list:\n"
 msgstr ""
 
-#: src/attr_back_group.c:228
+#: src/attr_back_group.c:236
 #, c-format
 msgid "# %s: processing all groups\n"
 msgstr ""
@@ -1118,260 +1212,293 @@ msgstr ""
 msgid "invalid target %s\n"
 msgstr ""
 
-#: src/attr_back_user.c:74
+#: src/attr_back_user.c:79
 #, c-format
 msgid "Use: %s [flags] [username(s)]\n"
 msgstr ""
 
-#: src/attr_back_user.c:75
+#: src/attr_back_user.c:80
 #, c-format
 msgid " -a = process all users, -v = verbose,\n"
 msgstr ""
 
-#: src/attr_back_user.c:76
+#: src/attr_back_user.c:81
 #, c-format
-msgid " -n = show numeric uid not username,\n"
+msgid " -p = print requests, -n = show numeric uid not username,\n"
 msgstr ""
 
-#: src/attr_back_user.c:93
+#: src/attr_back_user.c:84 src/rsbac_groupadd.c:51 src/rsbac_groupdel.c:34
+#: src/rsbac_groupmod.c:40 src/rsbac_groupshow.c:44 src/rsbac_passwd.c:80
+#: src/rsbac_useradd.c:84 src/rsbac_userdel.c:36 src/rsbac_usermod.c:52
+#: src/rsbac_usershow.c:48
+#, c-format
+msgid " -S n = virtual user set n\n"
+msgstr ""
+
+#: src/attr_back_user.c:99
 #, c-format
 msgid "# Processing user %s\n"
 msgstr ""
 
-#: src/attr_back_user.c:95
+#: src/attr_back_user.c:102
+#, c-format
+msgid "# Processing user %u/%u\n"
+msgstr ""
+
+#: src/attr_back_user.c:105
 #, c-format
 msgid "# Processing user %u\n"
 msgstr ""
 
-#: src/attr_get_fd.c:40
+#: src/attr_back_user.c:361 src/rsbac_groupadd.c:355 src/rsbac_groupdel.c:131
+#: src/rsbac_groupmod.c:222 src/rsbac_groupshow.c:266 src/rsbac_passwd.c:136
+#: src/rsbac_useradd.c:927 src/rsbac_userdel.c:179 src/rsbac_usermod.c:392
+#: src/rsbac_usershow.c:410
+#, c-format
+msgid "%s: invalid virtual set number for parameter %c\n"
+msgstr ""
+
+#: src/attr_back_user.c:369 src/rsbac_groupadd.c:364 src/rsbac_groupdel.c:139
+#: src/rsbac_groupmod.c:231 src/rsbac_groupshow.c:274 src/rsbac_jail.c:326
+#: src/rsbac_passwd.c:145 src/rsbac_useradd.c:936 src/rsbac_userdel.c:187
+#: src/rsbac_usermod.c:401 src/rsbac_usershow.c:418
+#, c-format
+msgid "%s: missing virtual set number for parameter %c\n"
+msgstr ""
+
+#: src/attr_get_fd.c:41
 #, c-format
 msgid "Use: %s [switches] module target-type attribute file/dirname(s)\n"
 msgstr ""
 
-#: src/attr_get_fd.c:41 src/attr_get_net.c:44
+#: src/attr_get_fd.c:42 src/attr_get_net.c:44
 #, c-format
 msgid " -v = verbose, -e = show effective (maybe inherited) value, not real\n"
 msgstr ""
 
-#: src/attr_get_fd.c:42 src/attr_set_net.c:44
+#: src/attr_get_fd.c:43 src/attr_set_net.c:44
 #, c-format
 msgid " -r = recurse into subdirs, -n = list all requests\n"
 msgstr ""
 
-#: src/attr_get_fd.c:43 src/attr_get_file_dir.c:38 src/attr_get_group.c:33
-#: src/attr_get_net.c:46 src/attr_get_process.c:34 src/attr_get_up.c:28
-#: src/attr_get_user.c:35 src/attr_set_net.c:45
+#: src/attr_get_fd.c:44 src/attr_get_file_dir.c:41 src/attr_get_group.c:34
+#: src/attr_get_net.c:46 src/attr_get_process.c:35 src/attr_get_up.c:28
+#: src/attr_get_user.c:38 src/attr_set_net.c:45
 #, c-format
 msgid " -a = list attributes and values\n"
 msgstr ""
 
-#: src/attr_get_fd.c:45 src/attr_get_group.c:35 src/attr_get_up.c:30
-#: src/attr_get_user.c:37 src/attr_set_fd.c:46 src/attr_set_process.c:35
-#: src/attr_set_up.c:28
+#: src/attr_get_fd.c:46 src/attr_get_group.c:36 src/attr_get_up.c:30
+#: src/attr_set_fd.c:47 src/attr_set_process.c:36 src/attr_set_up.c:29
 #, c-format
 msgid " module = GEN, MAC, FC, SIM, PM, MS, FF, RC or AUTH\n"
 msgstr ""
 
-#: src/attr_get_fd.c:46 src/attr_rm_fd.c:41 src/attr_set_fd.c:47
+#: src/attr_get_fd.c:47 src/attr_rm_fd.c:41 src/attr_set_fd.c:48
 #: src/rc_get_eff_rights_fd.c:43
 #, c-format
 msgid " target-type = FILE, DIR, FIFO, SYMLINK, DEV or FD\n"
 msgstr ""
 
-#: src/attr_get_fd.c:47
+#: src/attr_get_fd.c:48
 #, c-format
 msgid " (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV)\n"
 msgstr ""
 
-#: src/attr_get_fd.c:57 src/attr_get_net.c:89 src/attr_set_net.c:191
+#: src/attr_get_fd.c:58 src/attr_get_net.c:85 src/attr_set_net.c:207
 #, c-format
 msgid "Processing %s '%s', attribute %s\n"
 msgstr ""
 
-#: src/attr_get_fd.c:69
+#: src/attr_get_fd.c:70
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/attr_get_fd.c:77 src/attr_get_fd.c:81 src/attr_get_fd.c:107
-#: src/attr_get_fd.c:121 src/attr_get_net.c:113 src/attr_get_net.c:124
+#: src/attr_get_fd.c:79 src/attr_get_fd.c:83 src/attr_get_fd.c:111
+#: src/attr_get_fd.c:125 src/attr_get_net.c:112 src/attr_get_net.c:123
 #, c-format
 msgid "%s: Returned value: %s\n"
 msgstr ""
 
-#: src/attr_get_fd.c:85 src/attr_get_fd.c:101 src/attr_get_fd.c:116
-#: src/attr_get_net.c:106 src/attr_get_net.c:149 src/attr_get_net.c:162
+#: src/attr_get_fd.c:87 src/attr_get_fd.c:105 src/attr_get_fd.c:120
+#: src/attr_get_net.c:105 src/attr_get_net.c:148 src/attr_get_net.c:161
 #, c-format
 msgid "%s: Returned value: %u\n"
 msgstr ""
 
-#: src/attr_get_fd.c:125 src/attr_get_net.c:170
+#: src/attr_get_fd.c:134 src/attr_get_net.c:169
 #, c-format
 msgid "%s: Returned value: %i\n"
 msgstr ""
 
-#: src/attr_get_fd.c:222 src/attr_get_net.c:282 src/attr_set_net.c:259
+#: src/attr_get_fd.c:231 src/attr_get_net.c:281 src/attr_set_net.c:278
 #, c-format
 msgid "- attribute (string) and returned value = see following lists:\n"
 msgstr ""
 
-#: src/attr_get_fd.c:223 src/attr_get_file_dir.c:167 src/attr_set_fd.c:164
-#: src/attr_set_file_dir.c:122
+#: src/attr_get_fd.c:232 src/attr_get_file_dir.c:169 src/attr_set_fd.c:165
+#: src/attr_set_file_dir.c:126
 #, c-format
 msgid "- FILE, DIR, FIFO and SYMLINK:\n"
 msgstr ""
 
-#: src/attr_get_fd.c:280
+#: src/attr_get_fd.c:289
 #, c-format
 msgid "%s: invalid target type %s\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:30
+#: src/attr_get_file_dir.c:33
 #, c-format
 msgid "Use: %s module target-type file/dirname attribute [request]\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:31
+#: src/attr_get_file_dir.c:34
 #, c-format
 msgid "Use: %s module target-type file/dirname attribute [position]\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:32
+#: src/attr_get_file_dir.c:35
 #, c-format
 msgid "Use: %s list_category_nr\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:33 src/attr_get_user.c:31
+#: src/attr_get_file_dir.c:36 src/attr_get_user.c:33
 #, c-format
 msgid " -e = show effective (maybe inherited) value, not real\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:35
+#: src/attr_get_file_dir.c:38
 #, c-format
 msgid " -p = print requests, -n [target] = list all requests [for target]\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:36 src/attr_get_user.c:34
+#: src/attr_get_file_dir.c:39 src/attr_get_user.c:37
 #, c-format
 msgid " -c list all Linux capabilities, -R = list all RES resource names\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:37
+#: src/attr_get_file_dir.c:40
 #, c-format
 msgid ""
 " -C path = convert path to device special file to device specification\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:40
+#: src/attr_get_file_dir.c:43
 #, c-format
 msgid " module = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH, RES or PAX\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:41 src/attr_rm_file_dir.c:31
+#: src/attr_get_file_dir.c:44 src/attr_rm_file_dir.c:31
 #, c-format
 msgid " target-type = FILE, DIR, FIFO, SYMLINK or DEV\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:166 src/attr_get_group.c:167
-#: src/attr_get_process.c:97 src/attr_get_up.c:89 src/attr_get_user.c:189
-#: src/attr_set_group.c:109 src/attr_set_user.c:109
+#: src/attr_get_file_dir.c:168 src/attr_get_group.c:169
+#: src/attr_get_process.c:98 src/attr_get_up.c:88 src/attr_get_user.c:194
+#: src/attr_set_group.c:106 src/attr_set_user.c:113
 #, c-format
 msgid "- attribute (string) and returned value = see following list:\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:168 src/attr_get_file_dir.c:179
+#: src/attr_get_file_dir.c:170 src/attr_get_file_dir.c:181
 #, c-format
 msgid ""
 "log_level\t\t(additional parameter request-type)\n"
 "\t\t\t0=none, 1=denied, 2=full, 3=request based\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:169 src/attr_get_file_dir.c:180
+#: src/attr_get_file_dir.c:171 src/attr_get_file_dir.c:182
 #, c-format
 msgid ""
 "mac_categories\t\t(with additional parameter position)\n"
 "\t\t\t0=no, 1=yes\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:177 src/attr_get_user.c:197
-#: src/attr_set_file_dir.c:130
+#: src/attr_get_file_dir.c:179 src/attr_get_user.c:202
+#: src/attr_set_file_dir.c:134
 #, c-format
 msgid ""
 "[RES ] res_min|res_max (with additional parameter position)\n"
 "\tnon-negative integer (0 for unset)\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:220
+#: src/attr_get_file_dir.c:222
 #, c-format
 msgid "%s: %s is no device special file\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:227
+#: src/attr_get_file_dir.c:229
 #, c-format
 msgid "%s: missing path for parameter %c\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:370 src/attr_get_file_dir.c:430
-#: src/attr_set_file_dir.c:739
+#: src/attr_get_file_dir.c:378 src/attr_get_file_dir.c:438
+#: src/attr_set_file_dir.c:790
 #, c-format
 msgid "Invalid request type %s\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:406 src/attr_get_file_dir.c:466
-#: src/attr_get_ipc.c:128 src/attr_get_process.c:262 src/attr_get_user.c:386
-#: src/attr_get_user.c:418 src/attr_set_file_dir.c:813
-#: src/attr_set_file_dir.c:861 src/attr_set_ipc.c:122
-#: src/attr_set_process.c:399 src/attr_set_user.c:600 src/attr_set_user.c:633
+#: src/attr_get_file_dir.c:414 src/attr_get_file_dir.c:474
+#: src/attr_get_ipc.c:156 src/attr_get_process.c:272 src/attr_get_user.c:401
+#: src/attr_get_user.c:433 src/attr_set_file_dir.c:864
+#: src/attr_set_file_dir.c:912 src/attr_set_ipc.c:121
+#: src/attr_set_process.c:400 src/attr_set_user.c:644 src/attr_set_user.c:677
 #, c-format
 msgid "Invalid position counter %s\n"
 msgstr ""
 
-#: src/attr_get_file_dir.c:431 src/attr_set_file_dir.c:740
+#: src/attr_get_file_dir.c:439 src/attr_set_file_dir.c:791
 #, c-format
 msgid "Valid request types:\n"
 msgstr ""
 
-#: src/attr_get_group.c:30
+#: src/attr_get_group.c:31
 #, c-format
 msgid ""
 "Use: %s [switches] module group attribute [position|request-name]\n"
 "\n"
 msgstr ""
 
-#: src/attr_get_group.c:31 src/attr_get_user.c:32
+#: src/attr_get_group.c:32 src/attr_get_user.c:34
 #, c-format
 msgid " -n = numeric value, -b = both names and numbers,\n"
 msgstr ""
 
-#: src/attr_get_group.c:32 src/attr_get_user.c:33
+#: src/attr_get_group.c:33 src/attr_get_user.c:35
 #, c-format
 msgid " -l list all users, -L list all Linux groups\n"
 msgstr ""
 
-#: src/attr_get_group.c:232 src/attr_get_ipc.c:151 src/attr_get_process.c:145
-#: src/attr_get_process.c:255 src/attr_get_up.c:153 src/attr_get_user.c:282
-#: src/attr_set_group.c:177 src/attr_set_ipc.c:158 src/attr_set_process.c:323
-#: src/attr_set_process.c:392 src/attr_set_user.c:448
+#: src/attr_get_group.c:237 src/attr_get_ipc.c:179 src/attr_get_process.c:146
+#: src/attr_get_process.c:265 src/attr_get_up.c:152 src/attr_get_user.c:293
+#: src/attr_set_group.c:174 src/attr_set_ipc.c:157 src/attr_set_process.c:324
+#: src/attr_set_process.c:393 src/attr_set_user.c:488
 #, c-format
 msgid "%s: Invalid Attribute %s!\n"
 msgstr ""
 
-#: src/attr_get_ipc.c:32
-#, c-format
-msgid "Use: %s [flags] ipc-type id attribute\n"
-msgstr ""
-
 #: src/attr_get_ipc.c:35
 #, c-format
-msgid " ipc-types: sem, msg, shm, anonpipe,\n"
+msgid "Use: %s [flags] module ipc-type id attribute\n"
 msgstr ""
 
-#: src/attr_get_ipc.c:36
+#: src/attr_get_ipc.c:38
+#, c-format
+msgid " -i = list all IPC ids with non-default attributes\n"
+msgstr ""
+
+#: src/attr_get_ipc.c:39
+#, c-format
+msgid " ipc-types: sem, msg, shm, anonpipe, anonunix\n"
+msgstr ""
+
+#: src/attr_get_ipc.c:40
 #, c-format
 msgid " attribute (string) and returned value = see following list:\n"
 msgstr ""
 
-#: src/attr_get_ipc.c:118 src/attr_get_ipc.c:142 src/attr_set_ipc.c:149
+#: src/attr_get_ipc.c:146 src/attr_get_ipc.c:170 src/attr_set_ipc.c:148
 #, c-format
 msgid "%s: Invalid IPC type %s!\n"
 msgstr ""
@@ -1414,32 +1541,32 @@ msgstr ""
 msgid " request = request number for log_array_low|high\n"
 msgstr ""
 
-#: src/attr_get_net.c:84 src/attr_set_net.c:76
+#: src/attr_get_net.c:80 src/attr_set_net.c:72
 #, c-format
 msgid "Internal error on %s %s!\n"
 msgstr ""
 
-#: src/attr_get_net.c:353 src/attr_set_net.c:342
+#: src/attr_get_net.c:352 src/attr_set_net.c:361
 #, c-format
 msgid "%s: invalid target %s\n"
 msgstr ""
 
-#: src/attr_get_process.c:32
+#: src/attr_get_process.c:33
 #, c-format
 msgid "Use: %s [switches] module pid attribute [bit-no]\n"
 msgstr ""
 
-#: src/attr_get_process.c:33
+#: src/attr_get_process.c:34
 #, c-format
 msgid " -p = print all request names, -n = list all request names\n"
 msgstr ""
 
-#: src/attr_get_process.c:36
+#: src/attr_get_process.c:37
 #, c-format
 msgid " module = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH or PAX\n"
 msgstr ""
 
-#: src/attr_get_process.c:37
+#: src/attr_get_process.c:38
 #, c-format
 msgid ""
 " categories and log_program_based\t(with additional parameter bit-no)\n"
@@ -1458,18 +1585,18 @@ msgstr ""
 msgid " target-type = USER or PROCESS,\n"
 msgstr ""
 
-#: src/attr_get_up.c:147 src/attr_set_up.c:156 src/auth_set_cap.c:199
+#: src/attr_get_up.c:146 src/attr_set_up.c:156 src/auth_set_cap.c:199
 #: src/auth_set_cap.c:269 src/mac_set_trusted.c:175 src/mac_set_trusted.c:224
 #, c-format
 msgid "%s: Invalid Target %s!\n"
 msgstr ""
 
-#: src/attr_get_up.c:162
+#: src/attr_get_up.c:161
 #, c-format
 msgid "Processing process %i, attribute %s (No. %i)\n"
 msgstr ""
 
-#: src/attr_get_up.c:171
+#: src/attr_get_up.c:170
 #, c-format
 msgid ""
 "Invalid user %s!\n"
@@ -1478,41 +1605,56 @@ msgstr ""
 
 #: src/attr_get_up.c:174
 #, c-format
-msgid "Processing user %s (uid %i), attribute %s (No. %i)\n"
+msgid "Processing user %s (uid %u/%u), attribute %s (No. %i)\n"
 msgstr ""
 
-#: src/attr_get_up.c:206
+#: src/attr_get_up.c:177
+#, c-format
+msgid "Processing user %s (uid %u), attribute %s (No. %i)\n"
+msgstr ""
+
+#: src/attr_get_up.c:210
 #, c-format
 msgid "Returned value: %u\n"
 msgstr ""
 
-#: src/attr_get_up.c:209
+#: src/attr_get_up.c:213
 #, c-format
 msgid "Returned value: %i\n"
 msgstr ""
 
-#: src/attr_get_user.c:30
+#: src/attr_get_user.c:32
 #, c-format
 msgid ""
 "Use: %s [switches] module user attribute [position|request-name]\n"
 "\n"
 msgstr ""
 
-#: src/attr_get_user.c:38
+#: src/attr_get_user.c:36
+#, c-format
+msgid " -p = print request names instead of values\n"
+msgstr ""
+
+#: src/attr_get_user.c:40
+#, c-format
+msgid " module = CAP, GEN, MAC, FC, SIM, PM, MS, FF, RC or AUTH\n"
+msgstr ""
+
+#: src/attr_get_user.c:41
 #, c-format
 msgid ""
 " mac_[min_]categories\t\t(with additional parameter position)\n"
 "\t\t\t0=no, 1=yes\n"
 msgstr ""
 
-#: src/attr_get_user.c:39
+#: src/attr_get_user.c:42
 #, c-format
 msgid ""
 " log_user_based\t(with additional parameter request-name)\n"
 "\t\t\t0=no, 1=yes\n"
 msgstr ""
 
-#: src/attr_get_user.c:399
+#: src/attr_get_user.c:414
 #, c-format
 msgid "Invalid request %s\n"
 msgstr ""
@@ -1522,7 +1664,7 @@ msgstr ""
 msgid "Use: %s [-v] [-r] target-type file/dirname(s)\n"
 msgstr ""
 
-#: src/attr_rm_fd.c:42 src/attr_set_fd.c:48 src/rc_get_eff_rights_fd.c:44
+#: src/attr_rm_fd.c:42 src/attr_set_fd.c:49 src/rc_get_eff_rights_fd.c:44
 #, c-format
 msgid " (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV),\n"
 msgstr ""
@@ -1558,9 +1700,14 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/attr_rm_group.c:91
+#: src/attr_rm_group.c:92
 #, c-format
-msgid "Processing group %s (gid %i)\n"
+msgid "Processing group %s (gid %u/%u)\n"
+msgstr ""
+
+#: src/attr_rm_group.c:95
+#, c-format
+msgid "Processing group %s (gid %u)\n"
 msgstr ""
 
 #: src/attr_rm_user.c:27
@@ -1584,189 +1731,194 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/attr_rm_user.c:91
+#: src/attr_rm_user.c:92
 #, c-format
-msgid "Processing user %s (uid %i)\n"
+msgid "Processing user %s (uid %u/%u)\n"
 msgstr ""
 
-#: src/attr_set_fd.c:40
+#: src/attr_rm_user.c:95
+#, c-format
+msgid "Processing user %s (uid %u)\n"
+msgstr ""
+
+#: src/attr_set_fd.c:41
 #, c-format
 msgid "Use: %s [-v] [-r] module target-type attribute value file/dirname(s)\n"
 msgstr ""
 
-#: src/attr_set_fd.c:42
+#: src/attr_set_fd.c:43
 #, c-format
 msgid " -n = list all requests\n"
 msgstr ""
 
-#: src/attr_set_fd.c:43 src/attr_set_file_dir.c:33 src/attr_set_group.c:31
-#: src/attr_set_process.c:33 src/attr_set_user.c:31
+#: src/attr_set_fd.c:44 src/attr_set_file_dir.c:37 src/attr_set_group.c:31
+#: src/attr_set_process.c:34 src/attr_set_user.c:35
 #, c-format
 msgid " -A = list attributes and values\n"
 msgstr ""
 
-#: src/attr_set_fd.c:59
+#: src/attr_set_fd.c:60
 #, c-format
 msgid "Processing %s '%s', attribute %s, value %i\n"
 msgstr ""
 
-#: src/attr_set_fd.c:163 src/attr_set_file_dir.c:119
-#: src/attr_set_process.c:108 src/attr_set_up.c:88
+#: src/attr_set_fd.c:164 src/attr_set_file_dir.c:123
+#: src/attr_set_process.c:109 src/attr_set_up.c:88
 #, c-format
 msgid "- attribute (string) and value (integer) = see following list:\n"
 msgstr ""
 
-#: src/attr_set_fd.c:245 src/attr_set_file_dir.c:475 src/attr_set_group.c:190
-#: src/attr_set_up.c:163 src/attr_set_user.c:461
+#: src/attr_set_fd.c:246 src/attr_set_file_dir.c:526 src/attr_set_group.c:187
+#: src/attr_set_up.c:163 src/attr_set_user.c:501
 #, c-format
 msgid "%s: Invalid attribute %s\n"
 msgstr ""
 
-#: src/attr_set_fd.c:249
+#: src/attr_set_fd.c:250
 #, c-format
 msgid "%s: Attribute %s not supported\n"
 msgstr ""
 
-#: src/attr_set_fd.c:256 src/attr_set_file_dir.c:486
-#: src/attr_set_process.c:333 src/attr_set_up.c:185 src/attr_set_user.c:472
+#: src/attr_set_fd.c:257 src/attr_set_file_dir.c:537
+#: src/attr_set_process.c:334 src/attr_set_up.c:185 src/attr_set_user.c:512
 #, c-format
 msgid "%s: Invalid attribute value, length must be %i\n"
 msgstr ""
 
-#: src/attr_set_fd.c:265 src/attr_set_fd.c:284 src/attr_set_file_dir.c:495
-#: src/attr_set_file_dir.c:534 src/attr_set_process.c:342 src/mac_wrap.c:95
+#: src/attr_set_fd.c:266 src/attr_set_fd.c:285 src/attr_set_file_dir.c:546
+#: src/attr_set_file_dir.c:585 src/attr_set_process.c:343 src/mac_wrap.c:96
 #, c-format
 msgid "%s: Invalid attribute value char, must be 0 or 1\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:28
+#: src/attr_set_file_dir.c:32
 #, c-format
 msgid "Use: %s module target-type file/dirname attribute [request] value\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:29
+#: src/attr_set_file_dir.c:33
 #, c-format
 msgid "Use: %s module target-type file/dirname attribute [position] value\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:30
+#: src/attr_set_file_dir.c:34
 #, c-format
 msgid ""
 "Use: %s [switches] module target-type filename log_program_based [list-of-"
 "requests]\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:31
+#: src/attr_set_file_dir.c:35
 #, c-format
 msgid ""
 " -a = add, not set, -m = remove not set, -p = print resulting requests,\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:36
+#: src/attr_set_file_dir.c:40
 #, c-format
 msgid " module = GEN, MAC, FC, SIM, PM, MS, FF, RC, AUTH or RES\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:37
+#: src/attr_set_file_dir.c:41
 #, c-format
 msgid " target-type = FILE, DIR, FIFO, SYMLINK or DEV,\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:120
+#: src/attr_set_file_dir.c:124
 #, c-format
 msgid ""
 "[GEN ] log_level (additional parameter request-type)\n"
 "\t0=none, 1=denied, 2=full, 3=request-based\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:121
+#: src/attr_set_file_dir.c:125
 #, c-format
 msgid ""
 "[GEN ] mac_categories (with additional parameter position)\n"
 "\t0=no, 1=yes\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:223
+#: src/attr_set_file_dir.c:227
 #, c-format
 msgid "%s: Invalid request vector %s\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:397 src/attr_set_user.c:371
+#: src/attr_set_file_dir.c:414 src/attr_set_user.c:385
 #, c-format
 msgid "%s: Invalid cap vector %s\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:479 src/attr_set_up.c:167 src/attr_set_user.c:465
+#: src/attr_set_file_dir.c:530 src/attr_set_up.c:167 src/attr_set_user.c:505
 #, c-format
 msgid "%s: Invalid number of arguments for attribute %s\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:712
+#: src/attr_set_file_dir.c:763
 #, c-format
 msgid "Setting attribute %s for %s to value %lu\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:755
+#: src/attr_set_file_dir.c:806
 #, c-format
 msgid "Invalid log_level value %s\n"
 msgstr ""
 
-#: src/attr_set_file_dir.c:819 src/attr_set_ipc.c:128 src/attr_set_net.c:148
-#: src/attr_set_process.c:405 src/attr_set_user.c:606
+#: src/attr_set_file_dir.c:870 src/attr_set_ipc.c:127 src/attr_set_net.c:150
+#: src/attr_set_process.c:406 src/attr_set_user.c:650
 #, c-format
 msgid "Invalid value %s\n"
 msgstr ""
 
-#: src/attr_set_group.c:28 src/attr_set_user.c:28
+#: src/attr_set_group.c:28 src/attr_set_user.c:32
 #, c-format
 msgid ""
 "Use: %s module user attribute [position] value\n"
 "\n"
 msgstr ""
 
-#: src/attr_set_group.c:29 src/attr_set_user.c:29
+#: src/attr_set_group.c:29 src/attr_set_user.c:33
 #, c-format
 msgid ""
 "Use: %s [switches] module user log_user_based [request-list]\n"
 "\n"
 msgstr ""
 
-#: src/attr_set_group.c:30 src/attr_set_process.c:32 src/attr_set_user.c:30
+#: src/attr_set_group.c:30 src/attr_set_process.c:33
 #, c-format
 msgid ""
 " -p = print resulting requests, -a = add, not set, -m = remove, not set\n"
 msgstr ""
 
-#: src/attr_set_group.c:34 src/attr_set_user.c:34
+#: src/attr_set_group.c:34
 #, c-format
 msgid " module = GEN, MAC, FC, SIM, PM, DAZ, FF, RC or AUTH\n"
 msgstr ""
 
-#: src/attr_set_group.c:110 src/attr_set_user.c:110
+#: src/attr_set_group.c:107 src/attr_set_user.c:114
 #, c-format
 msgid ""
 "[MAC ] mac_[min_|initial_]categories (with additional parameter position)\n"
 "\t0=no, 1=yes\n"
 msgstr ""
 
-#: src/attr_set_group.c:111 src/attr_set_user.c:111
+#: src/attr_set_group.c:108 src/attr_set_user.c:115
 #, c-format
 msgid ""
 "[GEN ] log_user_based (with space separated list of requests)\n"
 "\t0=no, 1=yes\n"
 msgstr ""
 
-#: src/attr_set_ipc.c:32
+#: src/attr_set_ipc.c:33
 #, c-format
-msgid "Use: %s ipc-type id attribute value\n"
-msgstr ""
-
-#: src/attr_set_ipc.c:34
-#, c-format
-msgid "- ipc-types: sem, msg, shm, anonpipe,\n"
+msgid "Use: %s module ipc-type id attribute value\n"
 msgstr ""
 
 #: src/attr_set_ipc.c:35
+#, c-format
+msgid "- ipc-types: sem, msg, shm, anonpipe or anonunix\n"
+msgstr ""
+
+#: src/attr_set_ipc.c:36
 #, c-format
 msgid "- attribute (string) and value = see following list:\n"
 msgstr ""
@@ -1781,160 +1933,183 @@ msgstr ""
 msgid " -v = verbose, -m = remove all attributes\n"
 msgstr ""
 
-#: src/attr_set_net.c:116
+#: src/attr_set_net.c:118
 #, c-format
 msgid "Wrong argument length for attr mac_categories\n"
 msgstr ""
 
-#: src/attr_set_net.c:142
+#: src/attr_set_net.c:144
 #, c-format
 msgid "Invalid request number %u\n"
 msgstr ""
 
-#: src/attr_set_net.c:172
+#: src/attr_set_net.c:188
 #, c-format
 msgid "Wrong number of arguments for attr %u\n"
 msgstr ""
 
-#: src/attr_set_net.c:199
+#: src/attr_set_net.c:218
 #, c-format
 msgid "error: %s\n"
 msgstr ""
 
-#: src/attr_set_process.c:31
+#: src/attr_set_process.c:32
 #, c-format
 msgid "Use: %s module process-id attribute value\n"
 msgstr ""
 
-#: src/attr_set_up.c:27
+#: src/attr_set_up.c:28
 #, c-format
 msgid ""
 "Use: %s [switches] module target-type attribute value user/proc-nr.\n"
 "\n"
 msgstr ""
 
-#: src/attr_set_up.c:29
+#: src/attr_set_up.c:30
 #, c-format
 msgid " target-type = USER or PROCESS\n"
 msgstr ""
 
 #: src/attr_set_up.c:293
 #, c-format
-msgid "Processing process %i, attribute %s (No. %i), value %i\n"
+msgid "Processing process %i, attribute %s (No. %u), value %i\n"
 msgstr ""
 
-#: src/attr_set_up.c:303
+#: src/attr_set_up.c:304
 #, c-format
-msgid "Processing user %s (uid %i), attribute %s (No. %i), value %i\n"
+msgid "Processing user %s (uid %u/%u), attribute %s (No. %u), value %i\n"
 msgstr ""
 
-#: src/attr_set_user.c:548
+#: src/attr_set_up.c:307
+#, c-format
+msgid "Processing user %s (uid %u), attribute %s (No. %u), value %i\n"
+msgstr ""
+
+#: src/attr_set_user.c:34
+#, fuzzy, c-format
+msgid " -p = print requests names, -a = add, not set, -m = remove, not set\n"
+msgstr ""
+"  -p = afficher les noms de droits, -s = appliquer les droits, sans ajout\n"
+
+#: src/attr_set_user.c:38
+#, c-format
+msgid " module = CAP, GEN, MAC, FC, SIM, PM, DAZ, FF, RC or AUTH\n"
+msgstr ""
+
+#: src/attr_set_user.c:589
+#, c-format
+msgid ""
+"User %u/%u: system_role without module, setting for MAC, FC, SIM, DAZ, FF, "
+"AUTH\n"
+msgstr ""
+
+#: src/attr_set_user.c:592
 #, c-format
 msgid ""
 "User %u: system_role without module, setting for MAC, FC, SIM, DAZ, FF, "
 "AUTH\n"
 msgstr ""
 
-#: src/auth_back_cap.c:42
+#: src/auth_back_cap.c:43
 #, c-format
 msgid "Use: %s [-r] [-v] [-o output-file] file/dirname(s)\n"
 msgstr ""
 
-#: src/auth_back_cap.c:43
+#: src/auth_back_cap.c:44
 #, c-format
 msgid " should be called by root with all rsbac modules switched off,\n"
 msgstr ""
 
-#: src/auth_back_cap.c:46 src/auth_set_cap.c:36 src/mac_back_trusted.c:43
-#: src/mac_back_trusted.c:237
+#: src/auth_back_cap.c:47 src/auth_set_cap.c:37 src/mac_back_trusted.c:44
+#: src/mac_back_trusted.c:256
 #, c-format
 msgid " -m = set maximum length of cap entry list per file, default is %u\n"
 msgstr ""
 
-#: src/auth_back_cap.c:47 src/mac_back_trusted.c:44 src/mac_back_trusted.c:238
+#: src/auth_back_cap.c:48 src/mac_back_trusted.c:45 src/mac_back_trusted.c:257
 #, c-format
 msgid " -o target-file = write to file, not stdout\n"
 msgstr ""
 
-#: src/auth_back_cap.c:60 src/mac_back_trusted.c:56
+#: src/auth_back_cap.c:60 src/mac_back_trusted.c:57
 #, c-format
 msgid "Processing FILE/DIR '%s'\n"
 msgstr ""
 
-#: src/auth_back_cap.c:432 src/auth_set_cap.c:113 src/mac_back_trusted.c:166
+#: src/auth_back_cap.c:459 src/auth_set_cap.c:113 src/mac_back_trusted.c:185
 #: src/mac_set_trusted.c:91
 #, c-format
 msgid "%s: missing maxnum value for parameter %c\n"
 msgstr ""
 
-#: src/auth_back_cap.c:504 src/mac_back_trusted.c:216
+#: src/auth_back_cap.c:531 src/mac_back_trusted.c:235
 #, c-format
 msgid "%s: %i targets"
 msgstr ""
 
-#: src/auth_set_cap.c:31
+#: src/auth_set_cap.c:32
 #, c-format
 msgid "Use: %s [switches] TYPE add/remove target first_user [last_user]\n"
 msgstr ""
 
-#: src/auth_set_cap.c:32 src/mac_set_trusted.c:32
+#: src/auth_set_cap.c:33 src/mac_set_trusted.c:33
 #, c-format
 msgid "Use: %s [switches] TYPE get target\n"
 msgstr ""
 
-#: src/auth_set_cap.c:33 src/mac_set_trusted.c:33
+#: src/auth_set_cap.c:34 src/mac_set_trusted.c:34
 #, c-format
 msgid "     TYPE = PROCESS (add/remove only), DIR, FILE or FD (auto-select),\n"
 msgstr ""
 
-#: src/auth_set_cap.c:34 src/mac_set_trusted.c:34
+#: src/auth_set_cap.c:35 src/mac_set_trusted.c:35
 #, c-format
 msgid "     target = pid or filename\n"
 msgstr ""
 
-#: src/auth_set_cap.c:35
+#: src/auth_set_cap.c:36
 #, c-format
 msgid "     last_user: range from first_user to last_user\n"
 msgstr ""
 
-#: src/auth_set_cap.c:37
+#: src/auth_set_cap.c:38
 #, c-format
 msgid " -e = get or set caps for effective uids, not real\n"
 msgstr ""
 
-#: src/auth_set_cap.c:38
+#: src/auth_set_cap.c:39
 #, c-format
 msgid " -f = get or set caps for filesystem uids, not real\n"
 msgstr ""
 
-#: src/auth_set_cap.c:39
+#: src/auth_set_cap.c:40
 #, c-format
 msgid " -g = get or set caps for gids, not uids\n"
 msgstr ""
 
-#: src/auth_set_cap.c:40
+#: src/auth_set_cap.c:41
 #, c-format
 msgid " -E = get or set for eff gids, not real uids\n"
 msgstr ""
 
-#: src/auth_set_cap.c:41
+#: src/auth_set_cap.c:42
 #, c-format
 msgid " -F = get or set for fs gids, not real uids\n"
-msgstr ""
-
-#: src/auth_set_cap.c:42 src/mac_set_trusted.c:36
-#, c-format
-msgid ""
-" -t = set relative time-to-live for this cap entry in seconds (add only)\n"
 msgstr ""
 
 #: src/auth_set_cap.c:43 src/mac_set_trusted.c:37
 #, c-format
 msgid ""
-" -T = set absolute time-to-live for this cap entry in seconds (add only)\n"
+" -t = set relative time-to-live for this cap entry in seconds (add only)\n"
 msgstr ""
 
 #: src/auth_set_cap.c:44 src/mac_set_trusted.c:38
+#, c-format
+msgid ""
+" -T = set absolute time-to-live for this cap entry in seconds (add only)\n"
+msgstr ""
+
+#: src/auth_set_cap.c:45 src/mac_set_trusted.c:39
 #, c-format
 msgid " -D = set relative time-to-live for this cap entry in days (add only)\n"
 msgstr ""
@@ -1950,30 +2125,30 @@ msgstr ""
 #: src/auth_set_cap.c:228
 #, c-format
 msgid ""
-"%s: Warning: first user %u after last user %u, exiting!\n"
+"%s: Warning: first user %u/%u after last user %u/%u, exiting!\n"
 "\n"
 msgstr ""
 
 #: src/auth_set_cap.c:234
 #, c-format
 msgid ""
-"%s: Warning: last user %u is special user ID, exiting!\n"
+"%s: Warning: last user %u/%u uses special user ID, exiting!\n"
 "\n"
 msgstr ""
 
-#: src/get_attribute_name.c:36
+#: src/get_attribute_name.c:37
 #, c-format
 msgid "Use: %s value\n"
 msgstr ""
 
-#: src/get_attribute_name.c:37
+#: src/get_attribute_name.c:38
 #, c-format
 msgid ""
 "value = attribute number\n"
 "\n"
 msgstr ""
 
-#: src/get_attribute_nr.c:32
+#: src/get_attribute_nr.c:33
 #, c-format
 msgid "Use: %s attribute_name\n"
 msgstr ""
@@ -2018,7 +2193,7 @@ msgstr ""
 msgid "internal error in switch\n"
 msgstr ""
 
-#: src/mac_back_trusted.c:41 src/mac_back_trusted.c:235
+#: src/mac_back_trusted.c:42 src/mac_back_trusted.c:254
 #, c-format
 msgid "Use: %s [-r] [-v] [-o target-file] file/dirname(s)\n"
 msgstr ""
@@ -2048,111 +2223,136 @@ msgstr ""
 msgid "-x = show max, -n = show min level and categories\n"
 msgstr ""
 
-#: src/mac_get_levels.c:94
+#: src/mac_get_levels.c:93
 #, c-format
 msgid ""
 "Current level: %u\n"
 "categories: %s\n"
 msgstr ""
 
-#: src/mac_get_levels.c:102
+#: src/mac_get_levels.c:101
 #, c-format
 msgid ""
 "Max level:     %u\n"
 "categories: %s\n"
 msgstr ""
 
-#: src/mac_get_levels.c:110
+#: src/mac_get_levels.c:109
 #, c-format
 msgid ""
 "Min level:     %u\n"
 "categories: %s\n"
 msgstr ""
 
-#: src/mac_set_trusted.c:31
+#: src/mac_set_trusted.c:32
 #, c-format
 msgid "Use: %s [switches] TYPE add/remove target user1 user2...\n"
 msgstr ""
 
-#: src/mac_set_trusted.c:35
+#: src/mac_set_trusted.c:36
 #, c-format
 msgid " -m = set maximum number of returned members per file, default is %u\n"
 msgstr ""
 
-#: src/mac_wrap.c:27
+#: src/mac_wrap.c:28
 #, c-format
 msgid "Use: %s [-v] [-l level] [-c categories] prog args\n"
 msgstr ""
 
-#: src/mac_wrap.c:28
+#: src/mac_wrap.c:29
 #, c-format
 msgid ""
 "This program will set the current seclevel and categories, if supplied,\n"
 msgstr ""
 
-#: src/mac_wrap.c:29
+#: src/mac_wrap.c:30
 #, c-format
 msgid "and then execute prog via execvp().\n"
 msgstr ""
 
-#: src/mac_wrap.c:30
+#: src/mac_wrap.c:31
 #, c-format
 msgid "Please note that you need mac_auto to set the current values.\n"
 msgstr ""
 
-#: src/mac_wrap.c:31
+#: src/mac_wrap.c:32
 #, c-format
 msgid "-v = verbose, -l = use this seclevel, -c = use this category set\n"
 msgstr ""
 
-#: src/mac_wrap.c:67 src/mac_wrap.c:106
+#: src/mac_wrap.c:68 src/mac_wrap.c:107
 #, c-format
 msgid "%s: missing value for parameter %c\n"
 msgstr ""
 
-#: src/mac_wrap.c:74
+#: src/mac_wrap.c:75
 #, c-format
 msgid "%s: Invalid category string length %i, must be %i\n"
 msgstr ""
 
-#: src/mac_wrap.c:81
+#: src/mac_wrap.c:82
 #, c-format
 msgid "%s: Using numeric value %lu instead\n"
 msgstr ""
 
-#: src/mac_wrap.c:125
+#: src/mac_wrap.c:126
 #, c-format
 msgid "%s: executing %s with current_sec_level %u and mac_curr_categories %s\n"
 msgstr ""
 
-#: src/net_temp.c:41
+#: src/net_temp.c:42
 #, c-format
 msgid "Use: %s [switches] function id [set-param]\n"
 msgstr ""
 
+#: src/net_temp.c:43
+#, c-format
+msgid "     %s [switches] list_temp_{names|nr}\n"
+msgstr ""
+
 #: src/net_temp.c:44
 #, c-format
-msgid " -v = verbose, -l = list functions\n"
+msgid "     %s [switches] list_template id\n"
 msgstr ""
 
 #: src/net_temp.c:45
 #, c-format
-msgid " -b = backup mode, -s = scripting mode,\n"
+msgid " -v = verbose, -l = list functions\n"
 msgstr ""
 
 #: src/net_temp.c:46
 #, c-format
-msgid " -n = take number as address, -u = take string as address,\n"
+msgid " -b = backup mode, -s = scripting mode,\n"
 msgstr ""
 
 #: src/net_temp.c:47
 #, c-format
-msgid " -d = take DNS name as address and convert to IP address,\n"
+msgid " -n = take number as address, -u = take string as address,\n"
 msgstr ""
 
 #: src/net_temp.c:48
 #, c-format
+msgid " -d = take DNS name as address and convert to IP address,\n"
+msgstr ""
+
+#: src/net_temp.c:49
+#, c-format
+msgid " -A = add new addresses or ports, do not replace old list\n"
+msgstr ""
+
+#: src/net_temp.c:50
+#, c-format
 msgid " -a = list all templates in detail\n"
+msgstr ""
+
+#: src/net_temp.c:426 src/net_temp.c:436
+#, c-format
+msgid "Invalid Address %s\n"
+msgstr ""
+
+#: src/net_temp.c:451
+#, c-format
+msgid "DNS lookup of address %s failed!\n"
 msgstr ""
 
 #: src/pm_create.c:25
@@ -2209,6 +2409,13 @@ msgstr ""
 msgid " target = FD, DEV, IPC, USER, PROCESS, GROUP, NETDEV, NETTEMP, NETOBJ\n"
 msgstr ""
 
+#: src/rc_create_file.c:28
+#, c-format
+msgid ""
+"Use: %s rc_fd_type mode filename\n"
+"\n"
+msgstr ""
+
 #: src/rc_get_current_role.c:31
 #, c-format
 msgid "%s: current role is %u\n"
@@ -2224,184 +2431,199 @@ msgstr ""
 msgid " -p = print right names,\n"
 msgstr ""
 
-#: src/rc_get_item.c:34
+#: src/rc_get_item.c:37
 #, c-format
 msgid "Use: %s [switches] rc-target-type id-nr item [sub-id-nr [right]]\n"
 msgstr ""
 
-#: src/rc_get_item.c:35
+#: src/rc_get_item.c:38
 #, c-format
 msgid "     %s list_xxx\n"
 msgstr ""
 
-#: src/rc_get_item.c:36
+#: src/rc_get_item.c:39
 #, c-format
 msgid "     %s list_unused_xxx  (_nr only)\n"
 msgstr ""
 
-#: src/rc_get_item.c:37
+#: src/rc_get_item.c:40
 #, c-format
 msgid "     %s list_def_fd_ind_create_type{s|_nr|_values role-id\n"
 msgstr ""
 
-#: src/rc_get_item.c:38
+#: src/rc_get_item.c:41
 #, c-format
 msgid "     %s backup\n"
 msgstr ""
 
-#: src/rc_get_item.c:39
+#: src/rc_get_item.c:42
 #, c-format
 msgid "     %s print\n"
 msgstr ""
 
-#: src/rc_get_item.c:40 src/rc_set_item.c:33
+#: src/rc_get_item.c:43
+#, c-format
+msgid "     %s htmlprint\n"
+msgstr ""
+
+#: src/rc_get_item.c:44 src/rc_set_item.c:35
 #, c-format
 msgid " -v = verbose, -p = print right names,\n"
 msgstr ""
 
-#: src/rc_get_item.c:41
+#: src/rc_get_item.c:45
 #, c-format
 msgid " -i = list items and values,\n"
 msgstr ""
 
-#: src/rc_get_item.c:42
+#: src/rc_get_item.c:46
 #, c-format
 msgid " -r = remove role before restore (backup only)\n"
 msgstr ""
 
-#: src/rc_get_item.c:44 src/rc_set_item.c:44
+#: src/rc_get_item.c:47
+#, c-format
+msgid " -0 = explicitely set no rights (backup only)\n"
+msgstr ""
+
+#: src/rc_get_item.c:49 src/rc_set_item.c:46
 #, c-format
 msgid " rc-target-type = ROLE or TYPE,\n"
 msgstr ""
 
-#: src/rc_get_item.c:45 src/rc_set_item.c:45
+#: src/rc_get_item.c:50 src/rc_set_item.c:47
 #, c-format
 msgid " id-nr = ROLE or TYPE number,\n"
 msgstr ""
 
-#: src/rc_get_item.c:46 src/rc_set_item.c:46
+#: src/rc_get_item.c:51 src/rc_set_item.c:48
 #, c-format
 msgid " item = entry line,\n"
 msgstr ""
 
-#: src/rc_get_item.c:47
+#: src/rc_get_item.c:52
 #, c-format
 msgid " sub-id-nr = use this sub-id (_comp items only),\n"
 msgstr ""
 
-#: src/rc_get_item.c:48
+#: src/rc_get_item.c:53
 #, c-format
 msgid " right = right name or number (type_comp items only),\n"
 msgstr ""
 
-#: src/rc_get_item.c:49
+#: src/rc_get_item.c:54
 #, c-format
 msgid ""
 " xxx = roles, fd_types, dev_types, ipc_types, user_types, process_types,\n"
 msgstr ""
 
-#: src/rc_get_item.c:50
+#: src/rc_get_item.c:55
 #, c-format
 msgid ""
 "       scd_types, group_types, role_nr, fd_type_nr, dev_type_nr, "
 "ipc_type_nr,\n"
 msgstr ""
 
-#: src/rc_get_item.c:51
+#: src/rc_get_item.c:56
 #, c-format
 msgid ""
 "       user_type_nr, process_type_nr, scd_type_nr, rights: print a list\n"
 msgstr ""
 
-#: src/rc_get_item.c:52
+#: src/rc_get_item.c:57
 #, c-format
 msgid " list_def_fd_ind_create_types etc.: print a list\n"
 msgstr ""
 
-#: src/rc_get_item.c:231 src/rc_set_item.c:175
+#: src/rc_get_item.c:281 src/rc_set_item.c:176
 #, c-format
 msgid "- items and returned values = see following list:\n"
 msgstr ""
 
-#: src/rc_get_item.c:309 src/rc_get_item.c:3924
+#: src/rc_get_item.c:319
+#, c-format
+msgid "%s: missing string for parameter %c\n"
+msgstr ""
+
+#: src/rc_get_item.c:372 src/rc_get_item.c:5057
 #, c-format
 msgid "%u roles:\n"
 msgstr ""
 
-#: src/rc_get_item.c:424 src/rc_get_item.c:3824
+#: src/rc_get_item.c:498 src/rc_get_item.c:4957
 #, c-format
 msgid "%u types:\n"
 msgstr ""
 
-#: src/rc_get_item.c:550
+#: src/rc_get_item.c:585
 #, c-format
 msgid "%s: Internal right list error, param %s!\n"
 msgstr ""
 
-#: src/rc_get_item.c:3784
+#: src/rc_get_item.c:4917
 #, c-format
 msgid "Invalid parameter %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:3872 src/rc_get_item.c:4026 src/rc_get_item.c:4148
-#: src/rc_set_item.c:248
+#: src/rc_get_item.c:5005 src/rc_get_item.c:5163 src/rc_get_item.c:5285
+#: src/rc_set_item.c:249
 #, c-format
 msgid "Invalid target %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:3982
+#: src/rc_get_item.c:5117
 #, c-format
 msgid "Invalid item %s or too few arguments\n"
 msgstr ""
 
-#: src/rc_get_item.c:4048
+#: src/rc_get_item.c:5185
 #, c-format
 msgid "Invalid item %s or invalid number of arguments\n"
 msgstr ""
 
-#: src/rc_get_item.c:4057
+#: src/rc_get_item.c:5194
 #, c-format
 msgid "Invalid subrole %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:4067
+#: src/rc_get_item.c:5204
 #, c-format
 msgid "Invalid subtype %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:4081
+#: src/rc_get_item.c:5218
 #, c-format
 msgid "Getting %s for ROLE %u to ROLE %u\n"
 msgstr ""
 
-#: src/rc_get_item.c:4092
+#: src/rc_get_item.c:5229
 #, c-format
 msgid "Getting def_fd_ind_create_type for ROLE %u to TYPE %u\n"
 msgstr ""
 
-#: src/rc_get_item.c:4113
+#: src/rc_get_item.c:5250
 #, c-format
 msgid "Getting %s rights for ROLE %u to TYPE %u\n"
 msgstr ""
 
-#: src/rc_get_item.c:4166
+#: src/rc_get_item.c:5303
 #, c-format
 msgid "Invalid item-position combination %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:4174
+#: src/rc_get_item.c:5311
 #, c-format
 msgid "Invalid comp_type %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:4189
+#: src/rc_get_item.c:5326
 #, c-format
 msgid "Invalid right %s\n"
 msgstr ""
 
 #: src/rc_role_wrap.c:28
 #, c-format
-msgid "Use: %s [-v] new_role_id prog args\n"
+msgid "Use: %s [-v] [-p pass] new_role_id prog args\n"
 msgstr ""
 
 #: src/rc_role_wrap.c:29
@@ -2414,226 +2636,254 @@ msgstr ""
 msgid "-v = verbose\n"
 msgstr ""
 
-#: src/rc_role_wrap.c:70
+#: src/rc_role_wrap.c:32
+#, c-format
+msgid "-p pass = use this user password for role access\n"
+msgstr ""
+
+#: src/rc_role_wrap.c:67 src/rsbac_gpasswd.c:93 src/rsbac_gpasswd.c:103
+#: src/rsbac_gpasswd.c:111 src/rsbac_groupadd.c:259 src/rsbac_groupadd.c:270
+#: src/rsbac_groupadd.c:284 src/rsbac_groupadd.c:294 src/rsbac_groupmod.c:131
+#: src/rsbac_groupmod.c:148 src/rsbac_groupmod.c:158 src/rsbac_useradd.c:666
+#: src/rsbac_useradd.c:677 src/rsbac_useradd.c:689 src/rsbac_useradd.c:706
+#: src/rsbac_useradd.c:726 src/rsbac_useradd.c:737 src/rsbac_useradd.c:754
+#: src/rsbac_useradd.c:764 src/rsbac_useradd.c:774 src/rsbac_useradd.c:784
+#: src/rsbac_useradd.c:794 src/rsbac_useradd.c:804 src/rsbac_useradd.c:814
+#: src/rsbac_useradd.c:825 src/rsbac_useradd.c:835 src/rsbac_useradd.c:866
+#: src/rsbac_usermod.c:161 src/rsbac_usermod.c:171 src/rsbac_usermod.c:182
+#: src/rsbac_usermod.c:203 src/rsbac_usermod.c:213 src/rsbac_usermod.c:223
+#: src/rsbac_usermod.c:241 src/rsbac_usermod.c:251 src/rsbac_usermod.c:261
+#: src/rsbac_usermod.c:272 src/rsbac_usermod.c:283 src/rsbac_usermod.c:294
+#: src/rsbac_usermod.c:305 src/rsbac_usermod.c:317 src/rsbac_usermod.c:328
+#, c-format
+msgid "%s: missing argument for parameter %c\n"
+msgstr ""
+
+#: src/rc_role_wrap.c:82
 #, c-format
 msgid "%s: executing %s with role %i\n"
 msgstr ""
 
-#: src/rc_set_item.c:31
+#: src/rc_set_item.c:33
 #, c-format
 msgid ""
 "Use: %s [switches] rc-target-type id item [role/type [list-of-rights]] "
 "[value]\n"
 msgstr ""
 
-#: src/rc_set_item.c:32
+#: src/rc_set_item.c:34
 #, c-format
 msgid "     %s -c TYPE target-id item source-id [first_role [last_role]],\n"
 msgstr ""
 
-#: src/rc_set_item.c:34
+#: src/rc_set_item.c:36
 #, c-format
 msgid " -a = add, not set, -k = revoke, not set,\n"
 msgstr ""
 
-#: src/rc_set_item.c:35
+#: src/rc_set_item.c:37
 #, c-format
 msgid " -b = accept rights as bitstring,\n"
 msgstr ""
 
-#: src/rc_set_item.c:36
+#: src/rc_set_item.c:38
 #, c-format
 msgid " -c = copy all/given roles' rights to type from other type,\n"
 msgstr ""
 
-#: src/rc_set_item.c:37
+#: src/rc_set_item.c:39
 #, c-format
 msgid " -d = delete all roles' rights to this type,\n"
 msgstr ""
 
-#: src/rc_set_item.c:38
+#: src/rc_set_item.c:40
 #, c-format
 msgid " -i = list items and values\n"
 msgstr ""
 
-#: src/rc_set_item.c:39 src/rsbac_groupadd.c:40 src/rsbac_groupmod.c:35
-#: src/rsbac_useradd.c:67 src/rsbac_usermod.c:46
+#: src/rc_set_item.c:41 src/rsbac_groupadd.c:45 src/rsbac_groupmod.c:37
+#: src/rsbac_useradd.c:77 src/rsbac_usermod.c:49
 #, c-format
 msgid ""
 " -t = set relative time-to-live in secs (role/type comp, admin, assign "
 "only)\n"
 msgstr ""
 
-#: src/rc_set_item.c:40 src/rsbac_groupadd.c:41 src/rsbac_groupmod.c:36
-#: src/rsbac_useradd.c:68 src/rsbac_usermod.c:47
+#: src/rc_set_item.c:42 src/rsbac_groupadd.c:46 src/rsbac_groupmod.c:38
+#: src/rsbac_useradd.c:78 src/rsbac_usermod.c:50
 #, c-format
 msgid ""
 " -T = set absolute time-to-live in secs (role/type comp, admin, assign "
 "only)\n"
 msgstr ""
 
-#: src/rc_set_item.c:41 src/rsbac_groupadd.c:42 src/rsbac_groupmod.c:37
-#: src/rsbac_useradd.c:69 src/rsbac_usermod.c:48
+#: src/rc_set_item.c:43 src/rsbac_groupadd.c:47 src/rsbac_groupmod.c:39
+#: src/rsbac_useradd.c:79 src/rsbac_usermod.c:51
 #, c-format
 msgid ""
 " -D = set relative time-to-live in days (role/type comp, admin, assign "
 "only)\n"
 msgstr ""
 
-#: src/rc_set_item.c:47
+#: src/rc_set_item.c:49
 #, c-format
 msgid " role/type = for this type only (role/type comp, admin, assign only),\n"
 msgstr ""
 
-#: src/rc_set_item.c:48
+#: src/rc_set_item.c:50
 #, c-format
 msgid " right = request name or number (type_comp items only),\n"
 msgstr ""
 
-#: src/rc_set_item.c:49
+#: src/rc_set_item.c:51
 #, c-format
 msgid "        also special rights and groups R (read requests),\n"
 msgstr ""
 
-#: src/rc_set_item.c:50
+#: src/rc_set_item.c:52
 #, c-format
 msgid "        RW (read-write), SY (system), SE (security), A (all)\n"
 msgstr ""
 
-#: src/rc_set_item.c:254 src/rc_set_item.c:353 src/rc_set_item.c:464
-#: src/rc_set_item.c:781
+#: src/rc_set_item.c:255 src/rc_set_item.c:354 src/rc_set_item.c:465
+#: src/rc_set_item.c:782
 #, c-format
 msgid "Invalid item %s\n"
 msgstr ""
 
-#: src/rc_set_item.c:271
+#: src/rc_set_item.c:272
 #, c-format
 msgid "Too few arguments with option -c\n"
 msgstr ""
 
-#: src/rc_set_item.c:277
+#: src/rc_set_item.c:278
 #, c-format
 msgid "Invalid source type %u\n"
 msgstr ""
 
-#: src/rc_set_item.c:285
+#: src/rc_set_item.c:286
 #, c-format
 msgid "Invalid first role %u\n"
 msgstr ""
 
-#: src/rc_set_item.c:295
+#: src/rc_set_item.c:296
 #, c-format
 msgid "Invalid last role %u\n"
 msgstr ""
 
-#: src/rc_set_item.c:302 src/rc_set_item.c:418
+#: src/rc_set_item.c:303 src/rc_set_item.c:419
 #, c-format
 msgid "Invalid target type %u\n"
 msgstr ""
 
-#: src/rc_set_item.c:307
+#: src/rc_set_item.c:308
 #, c-format
 msgid "Source and target must differ\n"
 msgstr ""
 
-#: src/rc_set_item.c:358
+#: src/rc_set_item.c:359
 #, c-format
 msgid "Copying rights vector %s for type %u to type %u in role(s) %u to %u\n"
 msgstr ""
 
-#: src/rc_set_item.c:387 src/rc_set_item.c:496
+#: src/rc_set_item.c:388 src/rc_set_item.c:497
 #, c-format
 msgid "Changing role %u failed: %s\n"
 msgstr ""
 
-#: src/rc_set_item.c:397
+#: src/rc_set_item.c:398
 #, c-format
 msgid "Reading from role %u failed: %s\n"
 msgstr ""
 
-#: src/rc_set_item.c:469
+#: src/rc_set_item.c:470
 #, c-format
 msgid "Setting rights vector %s for type %u in all roles to 0\n"
 msgstr ""
 
-#: src/rc_set_item.c:486
+#: src/rc_set_item.c:487
 #, c-format
 msgid "%u roles\n"
 msgstr ""
 
-#: src/rc_set_item.c:520
+#: src/rc_set_item.c:521
 #, c-format
 msgid "Setting %s of ROLE %i (old bitvector mode)\n"
 msgstr ""
 
-#: src/rc_set_item.c:544
+#: src/rc_set_item.c:545
 #, c-format
 msgid "Setting for role %u failed: %s\n"
 msgstr ""
 
-#: src/rc_set_item.c:559
+#: src/rc_set_item.c:560
 #, c-format
 msgid "Invalid role %u!\n"
 msgstr ""
 
-#: src/rc_set_item.c:569 src/rc_set_item.c:589 src/rc_set_item.c:608
+#: src/rc_set_item.c:570 src/rc_set_item.c:590 src/rc_set_item.c:609
 #, c-format
 msgid "Invalid number of arguments for item %s!\n"
 msgstr ""
 
-#: src/rc_set_item.c:581 src/rc_set_item.c:601
+#: src/rc_set_item.c:582 src/rc_set_item.c:602
 #, c-format
 msgid "Invalid type %u!\n"
 msgstr ""
 
-#: src/rc_set_item.c:626
+#: src/rc_set_item.c:627
 #, c-format
 msgid "parameter comp_type missing\n"
 msgstr ""
 
-#: src/rc_set_item.c:632
+#: src/rc_set_item.c:633
 #, c-format
 msgid "invalid subtid.type %s\n"
 msgstr ""
 
-#: src/rc_set_item.c:652
+#: src/rc_set_item.c:653
 #, c-format
 msgid "No bitstring given!\n"
 msgstr ""
 
-#: src/rc_set_item.c:820
+#: src/rc_set_item.c:821
 #, c-format
 msgid "Adding %s rights for ROLE %u to TYPE %u\n"
 msgstr ""
 
-#: src/rc_set_item.c:830
+#: src/rc_set_item.c:831
 #, c-format
 msgid "Revoking %s rights for ROLE %u from TYPE %u\n"
 msgstr ""
 
-#: src/rc_set_item.c:839
+#: src/rc_set_item.c:840
 #, c-format
 msgid "Setting %s rights for ROLE %u to TYPE %u\n"
 msgstr ""
 
-#: src/rc_set_item.c:867
+#: src/rc_set_item.c:868
 #, c-format
 msgid "parameter name missing\n"
 msgstr ""
 
-#: src/rc_set_item.c:872
+#: src/rc_set_item.c:873
 #, c-format
 msgid "Name string too long\n"
 msgstr ""
 
-#: src/rc_set_item.c:881
+#: src/rc_set_item.c:882
 #, c-format
 msgid "parameter admin_type missing\n"
 msgstr ""
 
-#: src/rc_set_item.c:892
+#: src/rc_set_item.c:893
 #, c-format
 msgid "parameter boot_role missing\n"
+msgstr ""
+
+#: src/rc_set_item.c:902
+#, c-format
+msgid "parameter req_reauth missing\n"
 msgstr ""
 
 #: src/rsbac_check.c:42
@@ -2667,165 +2917,177 @@ msgid ""
 "     check_inode = 1: also check inode numbers (only ext2/3 on 2.4 kernels)\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:28
+#: src/rsbac_gpasswd.c:29
 #, c-format
 msgid "Use: %s [flags] group\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:29 src/rsbac_groupdel.c:31 src/rsbac_userdel.c:32
+#: src/rsbac_gpasswd.c:30 src/rsbac_groupdel.c:33 src/rsbac_passwd.c:78
+#: src/rsbac_userdel.c:34
 #, c-format
 msgid " -v = verbose,\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:30
+#: src/rsbac_gpasswd.c:31
 #, c-format
 msgid " -a user = add user to group,\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:31
+#: src/rsbac_gpasswd.c:32
 #, c-format
 msgid " -d user = remove user from group,\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:32
+#: src/rsbac_gpasswd.c:33
 #, c-format
 msgid " -M user,... = add user(s) to group,\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:33
+#: src/rsbac_gpasswd.c:34
 #, c-format
 msgid " -A user,... = ignored, for compatibility\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:34
+#: src/rsbac_gpasswd.c:35
 #, c-format
 msgid " -r = remove group password,\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:35
+#: src/rsbac_gpasswd.c:36
 #, c-format
 msgid " -R = ignored, for compatibility\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:36
+#: src/rsbac_gpasswd.c:37
 #, c-format
 msgid " -N ta = transaction number (group memberships only)\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:37
+#: src/rsbac_gpasswd.c:38
 #, c-format
 msgid "         (default = value of RSBAC_TA, if set, or 0)\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:93 src/rsbac_gpasswd.c:103 src/rsbac_gpasswd.c:111
-#: src/rsbac_groupadd.c:179 src/rsbac_groupadd.c:193 src/rsbac_groupadd.c:203
-#: src/rsbac_groupmod.c:128 src/rsbac_groupmod.c:145 src/rsbac_groupmod.c:155
-#: src/rsbac_useradd.c:454 src/rsbac_useradd.c:466 src/rsbac_useradd.c:479
-#: src/rsbac_useradd.c:495 src/rsbac_useradd.c:506 src/rsbac_useradd.c:524
-#: src/rsbac_useradd.c:534 src/rsbac_useradd.c:544 src/rsbac_useradd.c:554
-#: src/rsbac_useradd.c:564 src/rsbac_useradd.c:574 src/rsbac_useradd.c:584
-#: src/rsbac_useradd.c:595 src/rsbac_useradd.c:605 src/rsbac_useradd.c:636
-#: src/rsbac_usermod.c:157 src/rsbac_usermod.c:167 src/rsbac_usermod.c:178
-#: src/rsbac_usermod.c:195 src/rsbac_usermod.c:205 src/rsbac_usermod.c:215
-#: src/rsbac_usermod.c:226 src/rsbac_usermod.c:236 src/rsbac_usermod.c:246
-#: src/rsbac_usermod.c:257 src/rsbac_usermod.c:268 src/rsbac_usermod.c:279
-#: src/rsbac_usermod.c:290 src/rsbac_usermod.c:302 src/rsbac_usermod.c:313
-#, c-format
-msgid "%s: missing argument for parameter %c\n"
-msgstr ""
-
-#: src/rsbac_gpasswd.c:143 src/rsbac_groupdel.c:45 src/rsbac_groupmod.c:232
-#: src/rsbac_groupmod.c:239 src/rsbac_groupshow.c:263 src/rsbac_useradd.c:361
-#: src/rsbac_useradd.c:378 src/rsbac_useradd.c:516
+#: src/rsbac_gpasswd.c:143 src/rsbac_groupadd.c:244 src/rsbac_groupdel.c:60
+#: src/rsbac_groupmod.c:273 src/rsbac_groupmod.c:282 src/rsbac_groupshow.c:316
+#: src/rsbac_useradd.c:458 src/rsbac_useradd.c:475 src/rsbac_useradd.c:746
+#: src/rsbac_usermod.c:232
 #, c-format
 msgid "%s: Unknown group %s\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:173 src/rsbac_gpasswd.c:190 src/rsbac_gpasswd.c:229
-#: src/rsbac_gpasswd.c:246 src/rsbac_login.c:102 src/rsbac_passwd.c:81
-#: src/rsbac_userdel.c:49 src/rsbac_usermod.c:390 src/rsbac_usermod.c:397
-#: src/rsbac_usershow.c:395
+#: src/rsbac_gpasswd.c:173 src/rsbac_gpasswd.c:190 src/rsbac_gpasswd.c:249
+#: src/rsbac_gpasswd.c:266 src/rsbac_passwd.c:185 src/rsbac_useradd.c:651
+#: src/rsbac_userdel.c:68 src/rsbac_usermod.c:443 src/rsbac_usermod.c:455
+#: src/rsbac_usershow.c:460
 #, c-format
 msgid "%s: Unknown user %s\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:269 src/rsbac_passwd.c:141
+#: src/rsbac_gpasswd.c:308 src/rsbac_passwd.c:292
 #, c-format
 msgid "%s: invalid new password!\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:276 src/rsbac_passwd.c:154
+#: src/rsbac_gpasswd.c:315 src/rsbac_passwd.c:309
 #, c-format
 msgid "%s: invalid repeated new password!\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:281 src/rsbac_passwd.c:159
+#: src/rsbac_gpasswd.c:320 src/rsbac_passwd.c:314
 #, c-format
 msgid "%s: new passwords do not match!\n"
 msgstr ""
 
-#: src/rsbac_groupadd.c:37 src/rsbac_groupmod.c:30 src/rsbac_groupshow.c:37
+#: src/rsbac_groupadd.c:41 src/rsbac_groupmod.c:32 src/rsbac_groupshow.c:40
 #, c-format
 msgid "Use: %s [flags] groupname\n"
 msgstr ""
 
-#: src/rsbac_groupadd.c:38 src/rsbac_groupmod.c:31 src/rsbac_useradd.c:55
-#: src/rsbac_usermod.c:36
+#: src/rsbac_groupadd.c:42 src/rsbac_groupmod.c:33 src/rsbac_useradd.c:64
+#: src/rsbac_usermod.c:39
 #, c-format
 msgid " -p password = password in plaintext,\n"
 msgstr ""
 
-#: src/rsbac_groupadd.c:39
+#: src/rsbac_groupadd.c:43
 #, c-format
 msgid " -g gid = gid to use,\n"
 msgstr ""
 
-#: src/rsbac_groupadd.c:43
+#: src/rsbac_groupadd.c:44
+#, c-format
+msgid " -G = create system group (gid >= 100),\n"
+msgstr ""
+
+#: src/rsbac_groupadd.c:48
 #, c-format
 msgid " -o = use values from old group entry,\n"
 msgstr ""
 
-#: src/rsbac_groupadd.c:44
+#: src/rsbac_groupadd.c:49
 #, c-format
 msgid " -O = add all existing groups (implies -o)\n"
 msgstr ""
 
-#: src/rsbac_groupdel.c:30
+#: src/rsbac_groupadd.c:50
+#, c-format
+msgid " -C group = copy existing group\n"
+msgstr ""
+
+#: src/rsbac_groupadd.c:250
+#, c-format
+msgid "%s: Reading group %s (%u/%u) failed, exiting!\n"
+msgstr ""
+
+#: src/rsbac_groupadd.c:419 src/rsbac_groupmod.c:263 src/rsbac_groupshow.c:306
+#: src/rsbac_useradd.c:989 src/rsbac_userdel.c:58 src/rsbac_usermod.c:433
+#: src/rsbac_usershow.c:450
+#, c-format
+msgid "%s: invalid virtual set number %s, skipping\n"
+msgstr ""
+
+#: src/rsbac_groupdel.c:32
 #, c-format
 msgid "Use: %s [flags] group [group2 ...]\n"
 msgstr ""
 
-#: src/rsbac_groupmod.c:32 src/rsbac_usermod.c:37
+#: src/rsbac_groupmod.c:34 src/rsbac_usermod.c:40
 #, c-format
 msgid " -P = disable password,\n"
 msgstr ""
 
-#: src/rsbac_groupmod.c:33 src/rsbac_useradd.c:57 src/rsbac_usermod.c:38
+#: src/rsbac_groupmod.c:35 src/rsbac_useradd.c:66 src/rsbac_usermod.c:41
 #, c-format
 msgid " -Q password = encrypted password (from backup),\n"
 msgstr ""
 
-#: src/rsbac_groupmod.c:34
+#: src/rsbac_groupmod.c:36
 #, c-format
 msgid " -g name = change groupname,\n"
 msgstr ""
 
-#: src/rsbac_groupshow.c:38
+#: src/rsbac_groupshow.c:41
 #, c-format
 msgid " -v = verbose, -a = list all groups\n"
 msgstr ""
 
-#: src/rsbac_groupshow.c:39 src/rsbac_usershow.c:41
+#: src/rsbac_groupshow.c:42
 #, c-format
 msgid " -l = short list all groups, -b = backup mode\n"
 msgstr ""
 
-#: src/rsbac_groupshow.c:40 src/rsbac_usershow.c:42
+#: src/rsbac_groupshow.c:43 src/rsbac_usershow.c:45
 #, c-format
 msgid " -p = also show encrypted password\n"
 msgstr ""
 
-#: src/rsbac_groupshow.c:77
+#: src/rsbac_groupshow.c:88
+#, c-format
+msgid "%s: Unknown group %u/%u\n"
+msgstr ""
+
+#: src/rsbac_groupshow.c:91
 #, c-format
 msgid "%s: Unknown group %u\n"
 msgstr ""
@@ -2842,268 +3104,374 @@ msgstr ""
 msgid "root_dev: root device to initialize from, e.g. /dev/sda1\n"
 msgstr ""
 
-#: src/rsbac_jail.c:29
+#: src/rsbac_jail.c:42
 #, c-format
 msgid "Use: %s [flags] [-I addr] [-R dir] [-C cap-list] prog args\n"
 msgstr ""
 
-#: src/rsbac_jail.c:30
+#: src/rsbac_jail.c:43
 #, c-format
 msgid "This program will put the process into a jail with chroot to path,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:31
+#: src/rsbac_jail.c:44
 #, c-format
 msgid "ip address IP and then execute prog with args\n"
 msgstr ""
 
-#: src/rsbac_jail.c:32
+#: src/rsbac_jail.c:45
 #, c-format
 msgid "-I addr = limit to IP address,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:33
+#: src/rsbac_jail.c:46
 #, c-format
 msgid "-R dir  = chroot to dir,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:34
+#: src/rsbac_jail.c:47
+#, c-format
+msgid "-V set  = use virtual user set,\n"
+msgstr ""
+
+#: src/rsbac_jail.c:48
+#, c-format
+msgid "-N = enclose process in its private namespace,\n"
+msgstr ""
+
+#: src/rsbac_jail.c:49
 #, c-format
 msgid "-C cap-list  = limit Linux capabilities for jailed processes,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:35
+#: src/rsbac_jail.c:50
 #, c-format
 msgid ""
 "               use bit-vector, numeric value or list names of desired caps,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:36
+#: src/rsbac_jail.c:51
 #, c-format
 msgid "               A = all, FS_MASK = all filesystem related,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:37
+#: src/rsbac_jail.c:52
 #, c-format
 msgid "-L = list all Linux capabilities,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:38
+#: src/rsbac_jail.c:53
 #, c-format
 msgid "-S = list all SCD targets,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:39
+#: src/rsbac_jail.c:54
 #, c-format
 msgid "-v = verbose, -i = allow access to IPC outside this jail,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:40
+#: src/rsbac_jail.c:55
+#, c-format
+msgid "-P = allow access to IPC in the parent jail,\n"
+msgstr ""
+
+#: src/rsbac_jail.c:56
+#, c-format
+msgid "-y = allow access to IPC in the syslog jail,\n"
+msgstr ""
+
+#: src/rsbac_jail.c:57
+#, c-format
+msgid "-Y = this is the syslog jail,\n"
+msgstr ""
+
+#: src/rsbac_jail.c:58
 #, c-format
 msgid "-n = allow all network families, not only UNIX and INET (IPv4),\n"
 msgstr ""
 
-#: src/rsbac_jail.c:41
+#: src/rsbac_jail.c:59
 #, c-format
 msgid "-r = allow INET (IPv4) raw sockets (e.g. for ping),\n"
 msgstr ""
 
-#: src/rsbac_jail.c:42
+#: src/rsbac_jail.c:60
 #, c-format
 msgid "-a = auto-adjust INET any address 0.0.0.0 to jail address, if set,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:43
+#: src/rsbac_jail.c:61
 #, c-format
 msgid "-o = additionally allow to/from remote INET (IPv4) address 127.0.0.1,\n"
 msgstr ""
 
-#: src/rsbac_jail.c:44
+#: src/rsbac_jail.c:62
 #, c-format
 msgid "-d = allow read access on devices, -D allow write access\n"
 msgstr ""
 
-#: src/rsbac_jail.c:45
+#: src/rsbac_jail.c:63
 #, c-format
 msgid "-e = allow GET_STATUS_DATA on devices, -E allow MODIFY_SYSTEM_DATA\n"
 msgstr ""
 
-#: src/rsbac_jail.c:46
+#: src/rsbac_jail.c:64
+#, c-format
+msgid "-t = allow *_OPEN on tty devices\n"
+msgstr ""
+
+#: src/rsbac_jail.c:65
+#, c-format
+msgid "-s = allow to create with / set mode to suid\n"
+msgstr ""
+
+#: src/rsbac_jail.c:66
+#, c-format
+msgid "-u = allow to mount/umount\n"
+msgstr ""
+
+#: src/rsbac_jail.c:67
 #, c-format
 msgid "-G scd ... = allow GET_STATUS_DATA on these scd targets\n"
 msgstr ""
 
-#: src/rsbac_jail.c:47
+#: src/rsbac_jail.c:68
 #, c-format
 msgid "-M scd ... = allow MODIFY_SYSTEM_DATA on these scd targets\n"
 msgstr ""
 
-#: src/rsbac_jail.c:48
+#: src/rsbac_jail.c:69
 #, c-format
 msgid "Deprecated old options, please use -G and -M:\n"
 msgstr ""
 
-#: src/rsbac_jail.c:49
+#: src/rsbac_jail.c:70
 #, c-format
 msgid "-l = allow to modify rlimits (-M rlimit),\n"
 msgstr ""
 
-#: src/rsbac_jail.c:50
+#: src/rsbac_jail.c:71
 #, c-format
-msgid "-c = allow to modify system clock (-M SCD clock time_strucs),\n"
+msgid "-c = allow to modify system clock (-M clock time_strucs),\n"
 msgstr ""
 
-#: src/rsbac_jail.c:51
+#: src/rsbac_jail.c:72
 #, c-format
 msgid "-m = allow to lock memory (-M mlock),\n"
 msgstr ""
 
-#: src/rsbac_jail.c:52
+#: src/rsbac_jail.c:73
 #, c-format
 msgid "-p = allow to modify priority (-M priority),\n"
 msgstr ""
 
-#: src/rsbac_jail.c:53
+#: src/rsbac_jail.c:74
 #, c-format
 msgid "-k = allow to get kernel symbols (-G ksyms)\n"
 msgstr ""
 
-#: src/rsbac_jail.c:173 src/rsbac_jail.c:216
+#: src/rsbac_jail.c:251 src/rsbac_jail.c:294
 #, c-format
 msgid "%s: missing SCDs for parameter %c\n"
 msgstr ""
 
-#: src/rsbac_jail.c:228
+#: src/rsbac_jail.c:306
 #, c-format
 msgid "%s: missing address for parameter %c\n"
 msgstr ""
 
-#: src/rsbac_jail.c:238
+#: src/rsbac_jail.c:316
 #, c-format
 msgid "%s: missing dirname for parameter %c\n"
 msgstr ""
 
-#: src/rsbac_jail.c:305
+#: src/rsbac_jail.c:399
 #, c-format
 msgid "%s: missing caps for parameter %c\n"
 msgstr ""
 
-#: src/rsbac_jail.c:340
+#: src/rsbac_jail.c:434
 #, c-format
 msgid ""
 "%s: executing %s in jail at %s with IP %s, flags %u, caps %u, scd_get %u, "
-"scd_modify %u\n"
+"scd_modify %u, namespace %u, vset %u\n"
 msgstr ""
 
-#: src/rsbac_jail.c:350
+#: src/rsbac_jail.c:446
 #, c-format
 msgid ""
 "%s: executing %s in jail (no chroot) with IP %s, flags %u, caps %u, scd_get %"
-"u, scd_modify %u\n"
+"u, scd_modify %u, namespace %u, vset %u\n"
 msgstr ""
 
-#: src/rsbac_list_ta.c:26
+#: src/rsbac_list_ta.c:36
 #, c-format
 msgid "Use: %s [flags] {begin|refresh|commit|forget}\n"
 msgstr ""
 
-#: src/rsbac_list_ta.c:27
+#: src/rsbac_list_ta.c:37
 #, c-format
 msgid "  -v = verbose, -b = print bash export of RSBAC_TA\n"
 msgstr ""
 
-#: src/rsbac_list_ta.c:28
+#: src/rsbac_list_ta.c:38
 #, c-format
 msgid ""
-"  -t ttl = change transaction timeout from kernel config default to ttl\n"
+"  -t ttl = reduce transaction timeout from kernel config default to ttl\n"
 msgstr ""
 
-#: src/rsbac_list_ta.c:29
+#: src/rsbac_list_ta.c:39
 #, c-format
 msgid "  -p password = use this password\n"
 msgstr ""
 
-#: src/rsbac_list_ta.c:30
+#: src/rsbac_list_ta.c:40
+#, c-format
+msgid "  -P = ask for password\n"
+msgstr ""
+
+#: src/rsbac_list_ta.c:41
 #, c-format
 msgid "  -N ta = transaction number (for refresh, commit, forget)\n"
 msgstr ""
 
-#: src/rsbac_list_ta.c:31
+#: src/rsbac_list_ta.c:42
 #, c-format
 msgid "          (default = value of RSBAC_TA, if set, or 0 otherwise)\n"
 msgstr ""
 
-#: src/rsbac_list_ta.c:83
+#: src/rsbac_list_ta.c:73
+#, c-format
+msgid "Warning: password was not locked into physical memory.\n"
+msgstr ""
+
+#: src/rsbac_list_ta.c:114
 #, c-format
 msgid "%s: missing password for parameter %c\n"
 msgstr ""
 
-#: src/rsbac_list_ta.c:98
+#: src/rsbac_list_ta.c:132
 #, c-format
 msgid "%s: missing user for parameter %c\n"
 msgstr ""
 
-#: src/rsbac_login.c:69 src/rsbac_passwd.c:59
-#, c-format
-msgid "Use: %s [flags] [username]\n"
-msgstr ""
-
-#: src/rsbac_login.c:70
-#, c-format
-msgid "  -v = verbose, -p = preserve environment\n"
-msgstr ""
-
-#: src/rsbac_login.c:96
-#, c-format
-msgid "%s: invalid login name!\n"
-msgstr ""
-
-#: src/rsbac_login.c:125 src/rsbac_useradd.c:146 src/rsbac_useradd.c:181
+#: src/rsbac_list_ta.c:173 src/rsbac_useradd.c:186 src/rsbac_useradd.c:239
 #, c-format
 msgid "%s: invalid password!\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:60
+#: src/rsbac_login.c:72 src/rsbac_passwd.c:77
 #, c-format
-msgid "  -v = verbose,\n"
+msgid "Use: %s [flags] [username]\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:61
+#: src/rsbac_login.c:73
 #, c-format
-msgid "  -n = do not ask for old password\n"
+msgid "  -v = verbose, -p = preserve environment\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:116
+#: src/rsbac_login.c:99
+#, c-format
+msgid "%s: invalid login name!\n"
+msgstr ""
+
+#: src/rsbac_login.c:109 src/rsbac_usermod.c:476 src/rsbac_usershow.c:131
+#, c-format
+msgid "Unable to lock password into physical memory, continue anyway!\n"
+msgstr ""
+
+#: src/rsbac_login.c:128
+#, c-format
+msgid "Login incorrect\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:79
+#, c-format
+msgid " -n = do not ask for old password\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:81
+#, c-format
+msgid " -o = add a onetime password, do not change main password\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:82
+#, c-format
+msgid " -O = remove all onetime passwords, do not change main password\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:83
+#, c-format
+msgid " -C = count onetime passwords\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:84
+#, c-format
+msgid " -t = set relative time-to-live of one-time password in secs\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:85
+#, c-format
+msgid " -T = set absolute time-to-live of one-time password in secs\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:86
+#, c-format
+msgid " -D = set relative time-to-live of one-time password in days\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:174
+#, c-format
+msgid "%s: invalid virtual set number %s\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:208
+#, c-format
+msgid "Unable to lock old password into physical memory, continue anyway!\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:235
 #, c-format
 msgid "%s: invalid old password!\n"
 msgstr ""
 
-#: src/rsbac_pm.c:32
+#: src/rsbac_passwd.c:258
+#, c-format
+msgid "Unable to lock new password into physical memory, continue anyway!\n"
+msgstr ""
+
+#: src/rsbac_passwd.c:298
+#, c-format
+msgid ""
+"Unable to lock retyped new password into physical memory, continue anyway!\n"
+msgstr ""
+
+#: src/rsbac_pm.c:33
 #, c-format
 msgid "Use: %s [flags] call args\n"
 msgstr ""
 
-#: src/rsbac_pm.c:34 src/rsbac_pm.c:62
+#: src/rsbac_pm.c:35 src/rsbac_pm.c:63
 #, c-format
 msgid "call = one of the following calls, args = call dependent\n"
 msgstr ""
 
-#: src/rsbac_pm.c:41 src/rsbac_pm.c:69
+#: src/rsbac_pm.c:42 src/rsbac_pm.c:70
 #, c-format
 msgid "-- press return --"
 msgstr ""
 
-#: src/rsbac_pm.c:60
+#: src/rsbac_pm.c:61
 #, c-format
 msgid "Use: %s [flags] create_ticket ticket-nr valid-secs call args\n"
 msgstr ""
 
-#: src/rsbac_pm.c:61
+#: src/rsbac_pm.c:62
 #, c-format
 msgid "  -N ta = transaction number\n"
 msgstr ""
 
-#: src/rsbac_pm.c:137
+#: src/rsbac_pm.c:138
 #, c-format
 msgid ""
 "\n"
@@ -3111,198 +3479,240 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/rsbac_pm.c:140
+#: src/rsbac_pm.c:141
 #, c-format
 msgid "%s: requesting pm-call %s (No. %i)\n"
 msgstr ""
 
-#: src/rsbac_pm.c:147 src/rsbac_pm.c:170 src/rsbac_pm.c:193 src/rsbac_pm.c:205
-#: src/rsbac_pm.c:216 src/rsbac_pm.c:266 src/rsbac_pm.c:277 src/rsbac_pm.c:289
-#: src/rsbac_pm.c:301 src/rsbac_pm.c:313 src/rsbac_pm.c:325 src/rsbac_pm.c:337
-#: src/rsbac_pm.c:348 src/rsbac_pm.c:360 src/rsbac_pm.c:372 src/rsbac_pm.c:383
-#: src/rsbac_pm.c:396 src/rsbac_pm.c:408 src/rsbac_pm.c:419 src/rsbac_pm.c:430
-#: src/rsbac_pm.c:457 src/rsbac_pm.c:469 src/rsbac_pm.c:483 src/rsbac_pm.c:495
-#: src/rsbac_pm.c:509 src/rsbac_pm.c:520 src/rsbac_pm.c:531 src/rsbac_pm.c:556
-#: src/rsbac_pm.c:584 src/rsbac_pm.c:612 src/rsbac_pm.c:624 src/rsbac_pm.c:634
-#: src/rsbac_pm.c:684 src/rsbac_pm.c:694 src/rsbac_pm.c:706 src/rsbac_pm.c:718
-#: src/rsbac_pm.c:730 src/rsbac_pm.c:742 src/rsbac_pm.c:754 src/rsbac_pm.c:764
-#: src/rsbac_pm.c:776 src/rsbac_pm.c:788 src/rsbac_pm.c:798 src/rsbac_pm.c:812
-#: src/rsbac_pm.c:824 src/rsbac_pm.c:834 src/rsbac_pm.c:844 src/rsbac_pm.c:875
-#: src/rsbac_pm.c:887 src/rsbac_pm.c:901 src/rsbac_pm.c:913
+#: src/rsbac_pm.c:148 src/rsbac_pm.c:171 src/rsbac_pm.c:194 src/rsbac_pm.c:206
+#: src/rsbac_pm.c:217 src/rsbac_pm.c:267 src/rsbac_pm.c:278 src/rsbac_pm.c:290
+#: src/rsbac_pm.c:302 src/rsbac_pm.c:314 src/rsbac_pm.c:326 src/rsbac_pm.c:338
+#: src/rsbac_pm.c:349 src/rsbac_pm.c:361 src/rsbac_pm.c:373 src/rsbac_pm.c:384
+#: src/rsbac_pm.c:397 src/rsbac_pm.c:409 src/rsbac_pm.c:420 src/rsbac_pm.c:431
+#: src/rsbac_pm.c:458 src/rsbac_pm.c:470 src/rsbac_pm.c:484 src/rsbac_pm.c:496
+#: src/rsbac_pm.c:510 src/rsbac_pm.c:521 src/rsbac_pm.c:532 src/rsbac_pm.c:557
+#: src/rsbac_pm.c:585 src/rsbac_pm.c:613 src/rsbac_pm.c:625 src/rsbac_pm.c:635
+#: src/rsbac_pm.c:685 src/rsbac_pm.c:695 src/rsbac_pm.c:707 src/rsbac_pm.c:719
+#: src/rsbac_pm.c:731 src/rsbac_pm.c:743 src/rsbac_pm.c:755 src/rsbac_pm.c:765
+#: src/rsbac_pm.c:777 src/rsbac_pm.c:789 src/rsbac_pm.c:799 src/rsbac_pm.c:813
+#: src/rsbac_pm.c:825 src/rsbac_pm.c:835 src/rsbac_pm.c:845 src/rsbac_pm.c:876
+#: src/rsbac_pm.c:888 src/rsbac_pm.c:902 src/rsbac_pm.c:914
 #, c-format
 msgid "Too few arguments: argc is %i\n"
 msgstr ""
 
-#: src/rsbac_pm.c:227 src/rsbac_pm.c:238 src/rsbac_pm.c:645 src/rsbac_pm.c:656
+#: src/rsbac_pm.c:228 src/rsbac_pm.c:239 src/rsbac_pm.c:646 src/rsbac_pm.c:657
 #, c-format
 msgid "%s: Could not allocate list memory!"
 msgstr ""
 
-#: src/rsbac_pm.c:545
+#: src/rsbac_pm.c:546
 #, c-format
 msgid ""
 "\n"
 "Too few arguments: argc is %i\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:50 src/rsbac_usermod.c:30 src/rsbac_usershow.c:39
+#: src/rsbac_useradd.c:59 src/rsbac_usermod.c:33 src/rsbac_usershow.c:42
 #, c-format
 msgid "Use: %s [flags] username\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:51 src/rsbac_usermod.c:31
+#: src/rsbac_useradd.c:60 src/rsbac_usermod.c:34
 #, c-format
 msgid " -c comment = fullname or comment,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:52 src/rsbac_usermod.c:32
+#: src/rsbac_useradd.c:61 src/rsbac_usermod.c:35
 #, c-format
 msgid " -d dir = homedir of user,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:53 src/rsbac_usermod.c:33
+#: src/rsbac_useradd.c:62 src/rsbac_usermod.c:36
 #, c-format
 msgid " -g group = main / initial Linux group,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:54 src/rsbac_usermod.c:34
+#: src/rsbac_useradd.c:63 src/rsbac_usermod.c:37
 #, c-format
 msgid " -G group1[,group2,...] = add more Linux groups,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:56
+#: src/rsbac_useradd.c:65
 #, c-format
 msgid " -P = ask for password,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:58
+#: src/rsbac_useradd.c:67
 #, c-format
 msgid " -s shell = user's shell,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:59
+#: src/rsbac_useradd.c:68
 #, c-format
 msgid " -u uid = uid to use,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:60
+#: src/rsbac_useradd.c:69
+#, c-format
+msgid " -U = create system user (uid >= 100),\n"
+msgstr ""
+
+#: src/rsbac_useradd.c:70
 #, c-format
 msgid " -m = create user home dir from skeleton,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:61
+#: src/rsbac_useradd.c:71
 #, c-format
 msgid " -k dir = use this skeleton dir instead of /etc/skel/,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:62 src/rsbac_usermod.c:41
+#: src/rsbac_useradd.c:72 src/rsbac_usermod.c:44
 #, c-format
 msgid " -n minchange-days = minimum days between password changes,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:63 src/rsbac_usermod.c:42
+#: src/rsbac_useradd.c:73 src/rsbac_usermod.c:45
 #, c-format
 msgid " -x maxchange-days = maximum days between password changes,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:64 src/rsbac_usermod.c:43
+#: src/rsbac_useradd.c:74 src/rsbac_usermod.c:46
 #, c-format
 msgid " -w warnchange-days = warning days before password must be changed,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:65 src/rsbac_usermod.c:44
+#: src/rsbac_useradd.c:75 src/rsbac_usermod.c:47
 #, c-format
 msgid ""
 " -f inactive-days = period between password expiry and account disabling,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:66 src/rsbac_usermod.c:45
+#: src/rsbac_useradd.c:76 src/rsbac_usermod.c:48
 #, c-format
 msgid " -e expire-days = days since 1/Jan/1970 when account gets disabled,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:70
+#: src/rsbac_useradd.c:80
 #, c-format
 msgid " -o = use values from old passwd/shadow entry,\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:71
+#: src/rsbac_useradd.c:81
 #, c-format
 msgid " -O = add all existing users (implies -o)\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:191
+#: src/rsbac_useradd.c:82
+#, c-format
+msgid " -C user = copy existing user without password\n"
+msgstr ""
+
+#: src/rsbac_useradd.c:83
+#, c-format
+msgid " -K user = copy existing user with password\n"
+msgstr ""
+
+#: src/rsbac_useradd.c:98
+#, c-format
+msgid "Wrong encrypted password length!\n"
+msgstr ""
+
+#: src/rsbac_useradd.c:103 src/rsbac_useradd.c:144 src/rsbac_useradd.c:148
+#: src/rsbac_useradd.c:501 src/rsbac_useradd.c:696 src/rsbac_useradd.c:716
+#: src/rsbac_usermod.c:193
+#, c-format
+msgid "Unable to lock password into physical memory!\n"
+msgstr ""
+
+#: src/rsbac_useradd.c:251
 #, c-format
 msgid "%s: password mismatch!\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:193
+#: src/rsbac_useradd.c:253
 #, c-format
 msgid "%s: Too many tries, using default password!\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:617
+#: src/rsbac_useradd.c:657
+#, c-format
+msgid "%s: Reading user %s (%u/%u) failed, exiting!\n"
+msgstr ""
+
+#: src/rsbac_useradd.c:847
 #, c-format
 msgid "%s: cannot lookup skel dir %s\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:623
+#: src/rsbac_useradd.c:853
 #, c-format
 msgid "%s: skel dir %s is no dir\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:629
+#: src/rsbac_useradd.c:859
 #, c-format
 msgid "%s: skel dir name %s is too long\n"
 msgstr ""
 
-#: src/rsbac_userdel.c:31
+#: src/rsbac_userdel.c:33
 #, c-format
 msgid "Use: %s [flags] user [user2 ...]\n"
 msgstr ""
 
-#: src/rsbac_userdel.c:33
+#: src/rsbac_userdel.c:35
 #, c-format
 msgid " -r = remove user's home dir\n"
 msgstr ""
 
-#: src/rsbac_usermod.c:35
+#: src/rsbac_usermod.c:38
 #, c-format
 msgid " -H group1[,group2,...] = remove Linux groups,\n"
 msgstr ""
 
-#: src/rsbac_usermod.c:39
+#: src/rsbac_usermod.c:42
 #, c-format
 msgid " -s shell = user shell,\n"
 msgstr ""
 
-#: src/rsbac_usermod.c:40
+#: src/rsbac_usermod.c:43
 #, c-format
 msgid " -u name = change username,\n"
 msgstr ""
 
-#: src/rsbac_usermod.c:475 src/rsbac_usermod.c:491 src/rsbac_usermod.c:522
-#: src/rsbac_usermod.c:538
+#: src/rsbac_usermod.c:535 src/rsbac_usermod.c:547 src/rsbac_usermod.c:574
+#: src/rsbac_usermod.c:586
 #, c-format
 msgid "%s: Invalid group %s\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:40
+#: src/rsbac_usershow.c:43
 #, c-format
 msgid " -v = verbose, -a = list all users\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:43
+#: src/rsbac_usershow.c:44
+#, c-format
+msgid " -l = short list all users, -b = backup mode\n"
+msgstr ""
+
+#: src/rsbac_usershow.c:46
 #, c-format
 msgid " -D = print dates as yyyymmdd, not day number\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:44
+#: src/rsbac_usershow.c:47
 #, c-format
 msgid " -u = list calling user\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:81
+#: src/rsbac_usershow.c:92
+#, c-format
+msgid "%s: Unknown user %u/%u\n"
+msgstr ""
+
+#: src/rsbac_usershow.c:95
 #, c-format
 msgid "%s: Unknown user %u\n"
 msgstr ""
@@ -3312,62 +3722,62 @@ msgstr ""
 msgid "%s: %i lists written\n"
 msgstr ""
 
-#: src/switch_adf_log.c:28
+#: src/switch_adf_log.c:29
 #, c-format
 msgid "Use: %s request [target] [value]\n"
 msgstr ""
 
-#: src/switch_adf_log.c:29
+#: src/switch_adf_log.c:30
 #, c-format
 msgid "request = request name or ALL, value = [012]\n"
 msgstr ""
 
-#: src/switch_adf_log.c:30
+#: src/switch_adf_log.c:31
 #, c-format
 msgid "target = target type name, leave out for ALL\n"
 msgstr ""
 
-#: src/switch_adf_log.c:31
+#: src/switch_adf_log.c:32
 #, c-format
 msgid "- -n = list all requests, -t = list all target types\n"
 msgstr ""
 
-#: src/switch_adf_log.c:32
+#: src/switch_adf_log.c:33
 #, c-format
 msgid "- -b = backup log level settings\n"
 msgstr ""
 
-#: src/switch_adf_log.c:33
+#: src/switch_adf_log.c:34
 #, c-format
 msgid "- -g = get not set, -s = scripting mode\n"
 msgstr ""
 
-#: src/switch_adf_log.c:148
+#: src/switch_adf_log.c:149
 #, c-format
 msgid "%s: getting log settings for request %s\n"
 msgstr ""
 
-#: src/switch_adf_log.c:225
+#: src/switch_adf_log.c:226
 #, c-format
 msgid "%s: switching logging for ALL requests and targets to %i\n"
 msgstr ""
 
-#: src/switch_adf_log.c:250
+#: src/switch_adf_log.c:251
 #, c-format
 msgid "%s: switching logging for request %s and all target types to %i\n"
 msgstr ""
 
-#: src/switch_adf_log.c:256 src/switch_adf_log.c:287
+#: src/switch_adf_log.c:257 src/switch_adf_log.c:288
 #, c-format
 msgid "%s: target %s\n"
 msgstr ""
 
-#: src/switch_adf_log.c:282
+#: src/switch_adf_log.c:283
 #, c-format
 msgid "%s: switching logging for ALL requests and target type %s to %i\n"
 msgstr ""
 
-#: src/switch_adf_log.c:311
+#: src/switch_adf_log.c:312
 #, c-format
 msgid "%s: switching logging for request %s and target type %s to %i\n"
 msgstr ""
