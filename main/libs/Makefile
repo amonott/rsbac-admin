@@ -39,7 +39,7 @@ CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
 CFLAGS		+= -I../headers -I/usr/include -I/usr/local/include  \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
-DEFINES		:= -DPACKAGE=\"rsbac-admin\" \
+DEFINES		:= -DPACKAGE=\"rsbac-tools\" \
                    -DVERSION=\"$(VERSION)\" \
 		   -DLOCALEDIR=\"$(LOCALEDIR)\" \
 		   -DENABLE_NLS=$(NLS)

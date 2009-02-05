@@ -3,7 +3,6 @@
 # This file is distributed under the same license as the PACKAGE package.
 # Guillaume Destuynder <kang@rsbac.org>, 2007.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
@@ -80,6 +79,3 @@ msgstr "Neues Passwort des Benutzers %s: "
 #: pam_rsbac.c:655
 msgid "New password is too weak"
 msgstr "Neues Passwort des Benutzers %s ist zu schwach"
-
-#~ msgid "User not authenticated"
-#~ msgstr "Benutzer nicht authentisiert"
