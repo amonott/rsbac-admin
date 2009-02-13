@@ -287,6 +287,8 @@ int rsbac_get_netlink_protocol_nr(const char *name)
 
 	if (!name)
 		return RSBAC_NET_PROTO_MAX;
+	if (!strcmp(name, "ANY"))
+		return RSBAC_NET_NETLINK_PROTO_ANY;
 	for (i = 0; i < NR_NL_PROTO; i++) {
 		if (!strcmp(name, net_netlink_protocol_list[i].name)) {
 			return (net_netlink_protocol_list[i].nr);
