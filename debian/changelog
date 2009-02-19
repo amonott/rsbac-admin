@@ -1,3 +1,9 @@
+rsbac-admin (1.4.1) unstable; urgency=low
+
+  * Version bump. 
+
+ -- kang <kang@ham>  Thu, 19 Feb 2009 11:57:09 +0100
+
 rsbac-admin (1.4.0) unstable; urgency=low
 
   * Change version for release
