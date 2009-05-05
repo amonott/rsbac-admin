@@ -112,7 +112,7 @@ void debugstr( const char *str )
 {
 	/* Only print if debugging is enabled */
 	if( debugstate == DEBUG_ON ) {
-		syslog( LOG_INFO, str );
+		syslog( LOG_INFO, "%s", str );
 	}
 }
 
