@@ -55,7 +55,7 @@ int process(char * name)
                     *p = 0;
                     if (rsbac_get_vset_num(name, &tmp_vset))
                       {
-                        fprintf(stderr, gettext("%s: invalid virtual set number %s, skipping\n"), name);
+                        fprintf(stderr, gettext("%s: invalid virtual set number %s, skipping\n"), progname, name);
                         return 1;
                       }
                     *p = '/';

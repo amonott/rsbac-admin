@@ -986,7 +986,7 @@ int main(int argc, char ** argv)
             *p = 0;
             if (rsbac_get_vset_num(tmp_name, &tmp_vset))
               {
-                fprintf(stderr, gettext("%s: invalid virtual set number %s, skipping\n"), tmp_name);
+                fprintf(stderr, gettext("%s: invalid virtual set number %s, skipping\n"), progname, tmp_name);
                 continue;
               }
             *p = '/';

@@ -171,7 +171,7 @@ int main(int argc, char ** argv)
                     *p = 0;
                     if (rsbac_get_vset_num(tmp_name, &tmp_vset))
                       {
-                        fprintf(stderr, gettext("%s: invalid virtual set number %s\n"), tmp_name);
+                        fprintf(stderr, gettext("%s: invalid virtual set number %s\n"), progname, tmp_name);
                         exit(1);
                       }
                     tmp_vset = strtoul(tmp_name, NULL, 0);
