@@ -180,8 +180,8 @@ tools-clean:
 # Maintenance
 #
 
-OLDVERSION	:=	1.4.0
-NEWVERSION	:=	1.4.1
+OLDVERSION	:=	1.4.1
+NEWVERSION	:=	1.4.2
 bump-version:
 	@echo "Upgrading version strings ${OLDVERSION} to ${NEWVERSION}"
 	@sed -i s/RSBAC\ Administration\ Tools\ ${OLDVERSION}/RSBAC\ Administration\ Tools\ ${NEWVERSION}/ main/tools/src/scripts/*
