@@ -1,5 +1,8 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.2:
+	- Fix warnings with GCC 4.3
+	- Add some missing progname arguments in USAGE
 1.4.1:
 	- Support NETLINK protocol ANY to match any proto.
 	- Various fixes in menus (thanks zbyniu)
