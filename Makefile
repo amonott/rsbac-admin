@@ -179,13 +179,24 @@ tools-clean:
 #
 # Maintenance
 #
+OLD_MAJOR_VERSION := 1
+OLD_MID_VERSION   := 4
+OLD_MINOR_VERSION := 1
 
-OLDVERSION	:=	1.4.1
-NEWVERSION	:=	1.4.2
+NEW_MAJOR_VERSION := 1
+NEW_MID_VERSION   := 4
+NEW_MINOR_VERSION := 2
+
+OLDVERSION	:= ${OLD_MAJOR_VERSION}.${OLD_MID_VERSION}.${OLD_MINOR_VERSION}
+NEWVERSION	:= ${NEW_MAJOR_VERSION}.${NEW_MID_VERSION}.${NEW_MINOR_VERSION}
+
 bump-version:
 	@echo "Upgrading version strings ${OLDVERSION} to ${NEWVERSION}"
 	@sed -i s/RSBAC\ Administration\ Tools\ ${OLDVERSION}/RSBAC\ Administration\ Tools\ ${NEWVERSION}/ main/tools/src/scripts/*
 	@sed -i s/:=\ ${OLDVERSION}/:=\ ${NEWVERSION}/ main/libs/Makefile
 	@sed -i s/:=\ ${OLDVERSION}/:=\ ${NEWVERSION}/ main/tools/Makefile
 	@sed -i s/define\ RSBAC_VERSION\ \"${OLDVERSION}\"/define\ RSBAC_VERSION\ \"${NEWVERSION}\"/ main/headers/rsbac/types.h
+	@sed -i s/define\ RSBAC_VERSION_MINOR\ ${OLD_MINOR_VERSION}/define\ RSBAC_VERSION_MINOR\ ${NEW_MINOR_VERSION}/ main/headers/rsbac/types.h
+	@sed -i s/define\ RSBAC_VERSION_MID\ ${OLD_MID_VERSION}/define\ RSBAC_VERSION_MID\ ${NEW_MID_VERSION}/ main/headers/rsbac/types.h
+	@sed -i s/define\ RSBAC_VERSION_MAJOR\ ${OLD_MAJOR_VERSION}/define\ RSBAC_VERSION_MAJOR\ ${NEW_MAJOR_VERSION}/ main/headers/rsbac/types.h
 .PHONY: all build clean distclean
