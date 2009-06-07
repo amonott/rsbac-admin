@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 13/Feb/2008                        */
+/* Last modified: 07/Jun/2009                        */
 /*************************************************** */
 
 #include <string.h>
@@ -28,6 +28,7 @@ int verbose = 0;
 int backup = 0;
 int showpass = 0;
 int printdates = 0;
+char adduidreplace[4] = "";
 rsbac_list_ta_number_t ta_number = 0;
 const char   add_prog[] = "rsbac_useradd";
 const char   mod_prog[] = "rsbac_usermod";
@@ -40,8 +41,11 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] username\n"), progname);
-      printf(gettext(" -v = verbose, -a = list all users\n"));
-      printf(gettext(" -l = short list all users, -b = backup mode\n"));
+      printf(gettext(" -v = verbose,\n"));
+      printf(gettext(" -a = list all users\n"));
+      printf(gettext(" -l = short list all users,\n"));
+      printf(gettext(" -b = backup mode\n"));
+      printf(gettext(" -r = add -r flag to rsbac_useradd (requires -b)\n"));
       printf(gettext(" -p = also show encrypted password\n"));
       printf(gettext(" -D = print dates as yyyymmdd, not day number\n"));
       printf(gettext(" -u = list calling user\n"));
@@ -72,10 +76,12 @@ int process(rsbac_uid_t user)
           if(backup)
             {
               if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
-                printf("%s -S %u -u %u %s\n",
-                       add_prog, RSBAC_UID_SET(user), RSBAC_UID_NUM(user), username);
+                printf("%s%s -S %u -u %u %s\n",
+                       add_prog, adduidreplace,
+                       RSBAC_UID_SET(user), RSBAC_UID_NUM(user), username);
               else
-                printf("%s -u %u %s\n", add_prog, RSBAC_UID_NUM(user), username);
+                printf("%s%s -u %u %s\n", add_prog, adduidreplace,
+                       RSBAC_UID_NUM(user), username);
             }
           else
             {
@@ -327,6 +333,9 @@ int main(int argc, char ** argv)
 
               case 'b':
                 backup = 1;
+                break;
+              case 'r':
+                sprintf(adduidreplace, " -r");
                 break;
 
               case 'p':
