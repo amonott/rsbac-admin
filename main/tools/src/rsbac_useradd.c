@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 07/Jan/2009                        */
+/* Last modified: 07/Jun/2009                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -48,6 +48,9 @@
   int createhome = 0;
   int askpass = 0;
   int copy_pass = 0;
+  int mayuidreplace = 0;
+  int uidreplace = 0;
+  int alwaysreplace = 0;
   rsbac_list_ta_number_t ta_number = 0;
   rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
   rsbac_gid_num_t * egroup_array = NULL;
@@ -67,6 +70,8 @@ void use(void)
       printf(gettext(" -s shell = user's shell,\n"));
       printf(gettext(" -u uid = uid to use,\n"));
       printf(gettext(" -U = create system user (uid >= 100),\n"));
+      printf(gettext(" -r = replace same username with different uid (requires -u),\n"));
+      printf(gettext(" -R = replace same username in any case,\n"));
       printf(gettext(" -m = create user home dir from skeleton,\n"));
       printf(gettext(" -k dir = use this skeleton dir instead of /etc/skel/,\n"));
       printf(gettext(" -n minchange-days = minimum days between password changes,\n"));
@@ -351,10 +356,16 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
           }
           if(verbose) {
             if (RSBAC_UID_SET(user) == RSBAC_UM_VIRTUAL_KEEP)
-              printf("Adding user %u:%s\n", RSBAC_UID_NUM(user), name);
+              printf("Adding user %u:%s", RSBAC_UID_NUM(user), name);
             else
-              printf("Adding user %u/%u:%s\n",
+              printf("Adding user %u/%u:%s",
                      RSBAC_UID_SET(user), RSBAC_UID_NUM(user), name);
+            if(alwaysreplace)
+              printf(" (replace existing)");
+            else
+              if(uidreplace && mayuidreplace)
+                printf(" (replace different uid)");
+            printf("\n");
           }
           if(askpass)
             get_pass(name, &my_int_pass);
@@ -365,6 +376,43 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
         {
           snprintf(entry.homedir, RSBAC_UM_HOMEDIR_LEN, "/home/%s", name);
           entry.homedir[RSBAC_UM_HOMEDIR_LEN - 1] = 0;
+        }
+      if((uidreplace && mayuidreplace) || alwaysreplace)
+        {
+          rsbac_uid_t tmp_user = RSBAC_GEN_UID(vset, RSBAC_NO_USER);
+          if(   !rsbac_um_get_uid(ta_number, name, &tmp_user)
+             && (   alwaysreplace
+                 || (   (RSBAC_UID_SET(user) == RSBAC_UM_VIRTUAL_KEEP)
+                     && (RSBAC_UID_NUM(tmp_user) != RSBAC_UID_NUM(user))
+                    )
+                 || (   (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
+                     && (tmp_user != user)
+                    )
+                )
+            )
+            {
+              if(verbose)
+                {
+                  if (RSBAC_UID_SET(user) == RSBAC_UM_VIRTUAL_KEEP)
+                    printf("First removing user %u:%s, then adding %u:%s\n",
+                           RSBAC_UID_NUM(tmp_user), entry.name,
+                           RSBAC_UID_NUM(tmp_user), entry.name);
+                  else
+                    printf("First removing user %u/%u:%s, then adding %u/%u:%s\n",
+                           RSBAC_UID_SET(tmp_user), RSBAC_UID_NUM(tmp_user), entry.name,
+                           RSBAC_UID_SET(tmp_user), RSBAC_UID_NUM(user), entry.name);
+                }
+              res = rsbac_um_remove_user(ta_number, tmp_user);
+              if(res)
+                {
+                  if (vset != RSBAC_UM_VIRTUAL_KEEP)
+                    fprintf(stderr, "%u/%s: ", RSBAC_UID_SET(user), name);
+                  else
+                    fprintf(stderr, "%s: ", name);
+                  show_error(res);
+                  return res;
+                }
+            }
         }
       res = rsbac_um_add_user(ta_number, user, &entry, my_int_pass, ttl);
       if(my_int_pass && (my_int_pass != int_pass))
@@ -767,6 +815,7 @@ int main(int argc, char ** argv)
                 if(argc > 2)
                   {
                     user = RSBAC_GEN_UID(vset, strtoul(argv[2],0,0));
+                    mayuidreplace = 1;
                     argc--;
                     argv++;
                   }
@@ -833,6 +882,12 @@ int main(int argc, char ** argv)
                   }
                 else
                   fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
+                break;
+              case 'r':
+                uidreplace = 1;
+                break;
+              case 'R':
+                alwaysreplace = 1;
                 break;
               case 'm':
                 createhome = 1;
