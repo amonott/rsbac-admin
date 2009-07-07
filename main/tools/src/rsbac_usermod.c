@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 18/Aug/2008                        */
+/* Last modified: 07/Jul/2009                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -27,6 +27,8 @@ char * progname;
 char password[RSBAC_MAXNAMELEN] = "";
 rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
+#define ROOM 20
+
 void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
@@ -36,6 +38,7 @@ void use(void)
       printf(gettext(" -g group = main / initial Linux group,\n"));
       printf(gettext(" -G group1[,group2,...] = add more Linux groups,\n"));
       printf(gettext(" -H group1[,group2,...] = remove Linux groups,\n"));
+      printf(gettext(" -I group1[,group2,...] = set Linux groups,\n"));
       printf(gettext(" -p password = password in plaintext,\n"));
       printf(gettext(" -P = disable password,\n"));
       printf(gettext(" -Q password = encrypted password (from backup),\n"));
@@ -108,6 +111,7 @@ int main(int argc, char ** argv)
   char * name = NULL;
   char * moregroups = NULL;
   char * lessgroups = NULL;
+  char * setgroups = NULL;
   int do_group = 0;
   rsbac_gid_t group = 0;
   int do_last = 0;
@@ -254,6 +258,16 @@ int main(int argc, char ** argv)
                 if(argc > 2)
                   {
                     lessgroups = argv[2];
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
+                break;
+              case 'I':
+                if(argc > 2)
+                  {
+                    setgroups = argv[2];
                     argc--;
                     argv++;
                   }
@@ -521,7 +535,7 @@ int main(int argc, char ** argv)
             {
               char * p;
               rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
-    
+
               p = moregroups;
               while(*moregroups)
                 {
@@ -560,7 +574,7 @@ int main(int argc, char ** argv)
             {
               char * p;
               rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
-    
+
               p = lessgroups;
               while(*lessgroups)
                 {
@@ -592,6 +606,65 @@ int main(int argc, char ** argv)
                     }
                   if(RSBAC_GID_NUM(group) != RSBAC_NO_USER)
                     rsbac_um_remove_gm(ta_number, user, RSBAC_GID_NUM(group));
+                }
+              
+            }
+          if(setgroups)
+            {
+              char * p;
+              rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
+              rsbac_gid_num_t * group_array = NULL;
+              int group_num = 0;
+
+              /* Cleanup existing groups */
+              group_num = rsbac_um_get_gm_list(ta_number, user, NULL, 0);
+              if(group_num > 0)
+                {
+                  group_num += ROOM;
+                  group_array = malloc(group_num * sizeof(*group_array));
+	          if(!group_array)
+                    {
+                      error_exit(-RSBAC_ENOMEM);
+                    }
+                  group_num = rsbac_um_get_gm_list(ta_number, user, group_array, group_num);
+                  if(group_num > 0)
+                    {
+                      for(i=0; i<group_num; i++)
+                        rsbac_um_remove_gm(ta_number, user, group_array[i]);                    }
+                  free(group_array);
+                }
+
+              p = setgroups;
+              while(*setgroups)
+                {
+                  while(*p && (*p != ','))
+                    p++;
+                  if(*p)
+                    {
+                      *p = 0;
+                      if(rsbac_get_gid_name(ta_number, &group, NULL, setgroups))
+                        {
+                          fprintf(stderr, gettext("%s: Invalid group %s\n"),
+                                  progname,
+                                  setgroups);
+                          group = RSBAC_GEN_GID(vset, RSBAC_NO_USER);
+                        }
+                      p++;
+                      setgroups = p;
+                    }
+                  else
+                    {
+                      if(rsbac_get_gid_name(ta_number, &group, NULL, setgroups))
+                        {
+                          fprintf(stderr, gettext("%s: Invalid group %s\n"),
+                                  progname,
+                                  setgroups);
+                          group = RSBAC_GEN_GID(vset, RSBAC_NO_USER);
+                        }
+                      setgroups = p;
+                    }
+                  if(RSBAC_GID_NUM(group) != RSBAC_NO_USER)
+                    rsbac_um_add_gm(ta_number, user, RSBAC_GID_NUM(group), 0);
                 }
               
             }
