@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 07/Jun/2009                        */
+/* Last modified: 07/Jul/2009                        */
 /*************************************************** */
 
 #include <string.h>
@@ -181,7 +181,7 @@ int process(rsbac_uid_t user)
               {
                 if(backup)
                   {
-                    printf(" -G");
+                    printf(" -I");
                     for(i=0; i<group_num; i++)
                       if(!i)
                         printf(" %u", group_array[i]);
