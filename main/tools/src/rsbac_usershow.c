@@ -199,7 +199,17 @@ int process(rsbac_uid_t user)
                     printf("\n");
                   }
               }
+            else
+              {
+                if(backup)
+                    printf(" -I \"\"");
+              }
             free(group_array);
+          }
+        else
+          {
+            if(backup)
+                printf(" -I \"\"");
           }
       }
 
