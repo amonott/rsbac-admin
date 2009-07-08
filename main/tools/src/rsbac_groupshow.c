@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 08/Sep/2008                        */
+/* Last modified: 08/Jul/2009                        */
 /*************************************************** */
 
 #include <string.h>
@@ -26,6 +26,7 @@ char * progname;
 int verbose = 0;
 int backup = 0;
 int showpass = 0;
+char addgidreplace[4] = "";
 rsbac_list_ta_number_t ta_number = 0;
 rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
@@ -38,8 +39,11 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] groupname\n"), progname);
-      printf(gettext(" -v = verbose, -a = list all groups\n"));
-      printf(gettext(" -l = short list all groups, -b = backup mode\n"));
+      printf(gettext(" -v = verbose\n"));
+      printf(gettext(" -a = list all groups\n"));
+      printf(gettext(" -l = short list all groups\n"));
+      printf(gettext(" -b = backup mode\n"));
+      printf(gettext(" -r = add -r flag to rsbac_groupadd (requires -b)\n"));
       printf(gettext(" -p = also show encrypted password\n"));
       printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
@@ -68,10 +72,11 @@ int process(rsbac_gid_t group)
            {
              strcpy(groupname, data.string);
              if (RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
-               printf("%s -S %u -g %u %s\n",
-                      add_prog, RSBAC_GID_SET(group), RSBAC_GID_NUM(group), groupname);
+               printf("%s%s -S %u -g %u %s\n",
+                      add_prog, addgidreplace, RSBAC_GID_SET(group), RSBAC_GID_NUM(group), groupname);
              else
-               printf("%s -g %u %s\n", add_prog, RSBAC_GID_NUM(group), groupname);
+               printf("%s$s -g %u %s\n", add_prog, addgidreplace,
+                      RSBAC_GID_NUM(group), groupname);
            }
          else
            {
@@ -197,6 +202,9 @@ int main(int argc, char ** argv)
 
               case 'b':
                 backup = 1;
+                break;
+              case 'r':
+                sprintf(addgidreplace, " -r");
                 break;
 
               case 'p':

@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 07/Jan/2009                        */
+/* Last modified: 08/Jul/2009                        */
 /*************************************************** */
 
 #include <string.h>
@@ -32,6 +32,9 @@
   int useold = 0;
   int sysgroup = 0;
   int addallold = 0;
+  int maygidreplace = 0;
+  int gidreplace = 0;
+  int alwaysreplace = 0;
   rsbac_list_ta_number_t ta_number = 0;
   rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
@@ -42,6 +45,8 @@ void use(void)
       printf(gettext(" -p password = password in plaintext,\n"));
       printf(gettext(" -g gid = gid to use,\n"));
       printf(gettext(" -G = create system group (gid >= 100),\n"));
+      printf(gettext(" -r = replace same groupname with different gid (requires -g),\n"));
+      printf(gettext(" -R = replace same groupname in any case,\n"));
       printf(gettext(" -t = set relative time-to-live in secs (role/type comp, admin, assign only)\n"));
       printf(gettext(" -T = set absolute time-to-live in secs (role/type comp, admin, assign only)\n"));
       printf(gettext(" -D = set relative time-to-live in days (role/type comp, admin, assign only)\n"));
@@ -105,12 +110,55 @@ int process(char * name, rsbac_gid_t group,
         }
         if(verbose) {
           if(RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
-            printf("Adding group %u/%u:%s\n", RSBAC_GID_SET(group), RSBAC_GID_NUM(group), name);
+            printf("Adding group %u/%u:%s", RSBAC_GID_SET(group), RSBAC_GID_NUM(group), name);
           else
-            printf("Adding group %u:%s\n", RSBAC_GID_NUM(group), name);
+            printf("Adding group %u:%s", RSBAC_GID_NUM(group), name);
+          if(alwaysreplace)
+            printf(" (replace existing)");
+          else
+            if(gidreplace && maygidreplace)
+              printf(" (replace different uid)");
+          printf("\n");
         }
       strncpy(entry.name, name, RSBAC_UM_NAME_LEN);
       entry.name[RSBAC_UM_NAME_LEN - 1] = 0;
+      if((gidreplace && maygidreplace) || alwaysreplace)
+        {
+          rsbac_gid_t tmp_group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
+          if(   !rsbac_um_get_gid(ta_number, name, &tmp_group)
+             && (   alwaysreplace
+                 || (   (RSBAC_GID_SET(group) == RSBAC_UM_VIRTUAL_KEEP)
+                     && (RSBAC_GID_NUM(tmp_group) != RSBAC_GID_NUM(group))
+                    )
+                 || (   (RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
+                     && (tmp_group != group)
+                    )
+                )
+            )
+            {
+              if(verbose)
+                {
+                  if (RSBAC_GID_SET(group) == RSBAC_UM_VIRTUAL_KEEP)
+                    printf("First removing group %u:%s, then adding %u:%s\n",
+                           RSBAC_GID_NUM(tmp_group), entry.name,
+                           RSBAC_GID_NUM(group), entry.name);
+                  else
+                    printf("First removing group %u/%u:%s, then adding %u/%u:%s\n",
+                           RSBAC_GID_SET(tmp_group), RSBAC_GID_NUM(tmp_group), entry.name,
+                           RSBAC_GID_SET(tmp_group), RSBAC_GID_NUM(group), entry.name);
+                }
+              res = rsbac_um_remove_group(ta_number, tmp_group);
+              if(res)
+                {
+                  if (vset != RSBAC_UM_VIRTUAL_KEEP)
+                    fprintf(stderr, "%u/%s: ", RSBAC_GID_SET(group), name);
+                  else
+                    fprintf(stderr, "%s: ", name);
+                  show_error(res);
+                  return res;
+                }
+            }
+        }
       res = rsbac_um_add_group(ta_number, group, &entry, password, ttl);
       if(res)
         {
@@ -286,12 +334,19 @@ int main(int argc, char ** argv)
               case 'g':
                 if(argc > 2)
                   {
-                    group = strtoul(argv[2],0,0);
+                    group = RSBAC_GEN_GID(vset, strtoul(argv[2],0,0));
+                    maygidreplace = 1;
                     argc--;
                     argv++;
                   }
                 else
                   fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
+                break;
+              case 'r':
+                gidreplace = 1;
+                break;
+              case 'R':
+                alwaysreplace = 1;
                 break;
               case 't':
                 if(argc > 2)

@@ -396,7 +396,7 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
                   if (RSBAC_UID_SET(user) == RSBAC_UM_VIRTUAL_KEEP)
                     printf("First removing user %u:%s, then adding %u:%s\n",
                            RSBAC_UID_NUM(tmp_user), entry.name,
-                           RSBAC_UID_NUM(tmp_user), entry.name);
+                           RSBAC_UID_NUM(user), entry.name);
                   else
                     printf("First removing user %u/%u:%s, then adding %u/%u:%s\n",
                            RSBAC_UID_SET(tmp_user), RSBAC_UID_NUM(tmp_user), entry.name,
