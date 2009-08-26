@@ -5187,7 +5187,7 @@ int main(int argc, char ** argv)
           }
         if(target == RT_ROLE)
           {
-            subtid.role = strtol(argv[4],0,10);
+            subtid.role = strtoul(argv[4],0,10);
 #if 0
             if(subtid.role > RC_role_max_value)
               {
@@ -5198,7 +5198,7 @@ int main(int argc, char ** argv)
           }
         else
           {
-            subtid.type = strtol(argv[4],0,10);
+            subtid.type = strtoul(argv[4],0,10);
             if(subtid.type > RC_type_max_value)
               {
                 fprintf(stderr, gettext("Invalid subtype %s\n"), argv[4]);
