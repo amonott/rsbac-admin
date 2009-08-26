@@ -399,9 +399,9 @@ get_items () {
   if test "$1" != "" 
     then \
          NAME=`$RSBACPATH""rc_get_item ROLE $1 name`
-         COMPROLE=`$RSBACPATH""rc_get_item ROLE $1 list_role_comp_nr`
-         ADMROLES=`$RSBACPATH""rc_get_item ROLE $1 list_admin_role_nr`
-         ASSROLES=`$RSBACPATH""rc_get_item ROLE $1 list_assign_role_nr`
+         COMPROLE=`$RSBACPATH""rc_get_item ROLE $1 list_role_comp_nr|sort -n`
+         ADMROLES=`$RSBACPATH""rc_get_item ROLE $1 list_admin_role_nr|sort -n`
+         ASSROLES=`$RSBACPATH""rc_get_item ROLE $1 list_assign_role_nr|sort -n`
          ADMTYPE=`$RSBACPATH""rc_get_item ROLE $1 admin_type`
          DEFFDCR=`$RSBACPATH""rc_get_item ROLE $1 def_fd_create_type`
          DEFFDICR=`$RSBACPATH""rc_get_item list_def_fd_ind_create_type_values $1`
