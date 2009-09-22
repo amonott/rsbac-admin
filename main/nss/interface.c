@@ -4,7 +4,7 @@
  * Copyright (c) 2001 by Joerg Wendland, Bret Mogilefsky
  * see included file COPYING for details
  *
- * Copyright (c) 2004-2007 by Amon Ott
+ * Copyright (c) 2004-2009 by Amon Ott
  * see included file COPYING for license details
  *
  */
@@ -149,15 +149,24 @@ static enum nss_status get_copy_user_string(rsbac_uid_t user,
         return NSS_STATUS_UNAVAIL;
       }
     len = strlen(data.string);
-    if((*buflen_p) < len+11)
-      {
-        *errnop = ENOMEM;
-        return NSS_STATUS_TRYAGAIN;
-      }
     if ((mod == UM_name) && (RSBAC_UID_SET(user) > 0) && (RSBAC_UID_SET(user) <= RSBAC_UM_VIRTUAL_MAX))
-      len=sprintf((*buffer_p), "%u/%s", RSBAC_UID_SET(user), data.string);
+      {
+        if((*buflen_p) < len+11)
+          {
+            *errnop = ENOMEM;
+            return NSS_STATUS_TRYAGAIN;
+          }
+        len=sprintf((*buffer_p), "%u/%s", RSBAC_UID_SET(user), data.string);
+      }
     else
-      strncpy((*buffer_p), data.string, len);
+      {
+        if((*buflen_p) <= len)
+          {
+            *errnop = ENOMEM;
+            return NSS_STATUS_TRYAGAIN;
+          }
+        strncpy((*buffer_p), data.string, len);
+      }
     (*buffer_p)[len] = 0;
     (*pw_item_p) = (*buffer_p);
     (*buffer_p) += len+1;
@@ -178,7 +187,7 @@ static enum nss_status
 	int res;
         union rsbac_um_mod_data_t data;
 
-	if(!result || !buffer || !errnop || !buflen)
+	if(!result || !buffer || !errnop || (buflen <= 0))
 	  return NSS_STATUS_UNAVAIL;
 	*errnop = 0;
 	result->pw_uid = RSBAC_UID_NUM(user);
@@ -489,7 +498,7 @@ static enum nss_status
 	rsbac_uid_num_t * g_user_array;
 	int member_count;
 
-	if(!result || !buffer || !errnop)
+	if(!result || !buffer || !errnop || (buflen <= 0))
 	  return retval;
 	result->gr_gid = RSBAC_GID_NUM(group);
 	buffer[0] = 0;
