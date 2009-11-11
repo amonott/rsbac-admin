@@ -1,5 +1,16 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.3:
+	- nss: only require 10 extra bytes, if virtual set, and add missing buflen check.
+	- Sort assign_roles etc. list in rsbac_rc_role_menu.
+	- Add gid replacement code to rsbac_groupadd and rsbac_groupshow.
+	- Also backup empty extra group list.
+	- Use -I to backup extra groups in rsbac_usershow backup mode.
+	- New rsbac_usermod parameter -I to set a list of extra groups.
+	- Add rsbac_usershow -r parameter to add -r to rsbac_useradd in backup mode.
+	- Add rsbac_useradd -r and -R parameters to (un)conditionally replace existing.
+	- Fix subrole / subtype number read in rc_get_item.
+
 1.4.2:
 	- Fix warnings with GCC 4.3
 	- Add some missing progname arguments in USAGE

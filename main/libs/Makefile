@@ -6,7 +6,7 @@
 # Configuration
 #
 
-VERSION		:= 1.4.2
+VERSION		:= 1.4.3
 LIBVERSION 	:= 1
 
 INSTALL		:= install

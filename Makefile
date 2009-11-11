@@ -181,11 +181,11 @@ tools-clean:
 #
 OLD_MAJOR_VERSION := 1
 OLD_MID_VERSION   := 4
-OLD_MINOR_VERSION := 1
+OLD_MINOR_VERSION := 2
 
 NEW_MAJOR_VERSION := 1
 NEW_MID_VERSION   := 4
-NEW_MINOR_VERSION := 2
+NEW_MINOR_VERSION := 3
 
 OLDVERSION	:= ${OLD_MAJOR_VERSION}.${OLD_MID_VERSION}.${OLD_MINOR_VERSION}
 NEWVERSION	:= ${NEW_MAJOR_VERSION}.${NEW_MID_VERSION}.${NEW_MINOR_VERSION}
@@ -199,4 +199,5 @@ bump-version:
 	@sed -i s/define\ RSBAC_VERSION_MINOR\ ${OLD_MINOR_VERSION}/define\ RSBAC_VERSION_MINOR\ ${NEW_MINOR_VERSION}/ main/headers/rsbac/types.h
 	@sed -i s/define\ RSBAC_VERSION_MID\ ${OLD_MID_VERSION}/define\ RSBAC_VERSION_MID\ ${NEW_MID_VERSION}/ main/headers/rsbac/types.h
 	@sed -i s/define\ RSBAC_VERSION_MAJOR\ ${OLD_MAJOR_VERSION}/define\ RSBAC_VERSION_MAJOR\ ${NEW_MAJOR_VERSION}/ main/headers/rsbac/types.h
+	@echo "Don't forget to update main/tools/Changes"
 .PHONY: all build clean distclean
