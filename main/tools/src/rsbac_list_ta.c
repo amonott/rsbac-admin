@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 16/Nov/2009                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -36,6 +36,7 @@ void use(void)
       printf(gettext("Use: %s [flags] {begin|refresh|commit|forget}\n"), progname);
       printf(gettext("  -v = verbose, -b = print bash export of RSBAC_TA\n"));
       printf(gettext("  -t ttl = reduce transaction timeout from kernel config default to ttl\n"));
+      printf(gettext("  -n name = set this transaction name\n"));
       printf(gettext("  -p password = use this password\n"));
       printf(gettext("  -P = ask for password\n"));
       printf(gettext("  -N ta = transaction number (for refresh, commit, forget)\n"));
@@ -60,17 +61,12 @@ int main(int argc, char ** argv)
   int verbose = 0;
   int bashexport = 0;
   int ask_password = 0;
+  char * name = NULL;
   char * password = NULL;
   rsbac_list_ta_number_t ta_number = 0;
   rsbac_uid_t commit_uid = RSBAC_ALL_USERS;
 
   env_init();
-  password = malloc(255);
-  if (!password)
-	 exit(-ENOMEM);
-  res = mlock(password, 255);
-  if(res)
-	  fprintf(stderr, gettext("Warning: password was not locked into physical memory.\n"));
 
   locale_init();
 
@@ -102,6 +98,16 @@ int main(int argc, char ** argv)
                   }
                 else
                   fprintf(stderr, gettext("%s: missing ttl value for parameter %c\n"), progname, *pos);
+                break;
+              case 'n':
+                if(argc > 2)
+                  {
+                    name = argv[2];
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing name for parameter %c\n"), progname, *pos);
                 break;
               case 'p':
                 if(argc > 2)
@@ -158,6 +164,12 @@ int main(int argc, char ** argv)
     }
 
   if (ask_password) {
+                  password = malloc(255);
+                  if (!password)
+                    exit(-ENOMEM);
+                  res = mlock(password, 255);
+                  if(res)
+	            fprintf(stderr, gettext("Warning: password was not locked into physical memory.\n"));
 		  printf("Password: ");
 		  if (isatty(STDIN_FILENO)) {
 				  tcgetattr(STDIN_FILENO, &old_term);
@@ -180,7 +192,10 @@ int main(int argc, char ** argv)
     {
       if(!strcmp(argv[1], "begin"))
         {
-          res = rsbac_list_ta_begin(ttl, &ta_number, commit_uid, password);
+          if (name)
+            res = rsbac_list_ta_begin_name(ttl, &ta_number, commit_uid, name, password);
+          else
+            res = rsbac_list_ta_begin(ttl, &ta_number, commit_uid, password);
           if(!res)
             {
               if(bashexport)

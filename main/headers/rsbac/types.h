@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 16/Jan/2009        */
+/* Last modified: 16/Nov/2009        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -317,6 +317,7 @@ typedef __u64 rsbac_request_vector_t;
 /* The max length of each filename is kept in a macro */
 #define RSBAC_MAXNAMELEN     256
 
+#define RSBAC_LIST_TA_MAX_NAMELEN 32
 #define RSBAC_LIST_TA_MAX_PASSLEN 36
 
 /* MAC */

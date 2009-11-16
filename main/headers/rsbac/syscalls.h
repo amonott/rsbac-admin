@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2008:           */
+/* Author and (c) 1999-2009:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 03/Mar/2008          */
+/* Last modified: 16/Nov/2009          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -122,6 +122,7 @@ enum rsbac_syscall_t
     RSYS_um_remove_all_onetime_name,
     RSYS_um_count_onetime,
     RSYS_um_count_onetime_name,
+    RSYS_list_ta_begin_name,
     RSYS_none
   };
 
@@ -790,6 +791,15 @@ struct rsys_list_ta_begin_t
     char * password;
   };
 
+struct rsys_list_ta_begin_name_t
+  {
+    rsbac_time_t ttl;
+    rsbac_list_ta_number_t * ta_number_p;
+    rsbac_uid_t commit_uid;
+    char * name;
+    char * password;
+  };
+
 struct rsys_list_ta_refresh_t
   {
     rsbac_time_t ttl;
@@ -951,6 +961,7 @@ union rsbac_syscall_arg_t
     struct rsys_um_check_account_t um_check_account;
     struct rsys_um_check_account_name_t um_check_account_name;
     struct rsys_list_ta_begin_t list_ta_begin;
+    struct rsys_list_ta_begin_name_t list_ta_begin_name;
     struct rsys_list_ta_refresh_t list_ta_refresh;
     struct rsys_list_ta_commit_t list_ta_commit;
     struct rsys_list_ta_forget_t list_ta_forget;
@@ -1450,6 +1461,12 @@ int rsbac_um_select_vset(rsbac_um_set_t vset);
 int rsbac_list_ta_begin(rsbac_time_t ttl,
                         rsbac_list_ta_number_t * ta_number_p,
                         rsbac_uid_t commit_uid,
+                        char * password);
+
+int rsbac_list_ta_begin_name(rsbac_time_t ttl,
+                        rsbac_list_ta_number_t * ta_number_p,
+                        rsbac_uid_t commit_uid,
+                        char * name,
                         char * password);
 
 int rsbac_list_ta_refresh(rsbac_time_t ttl,

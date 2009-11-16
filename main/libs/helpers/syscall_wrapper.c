@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 23/Jan/2009          */
+/* Last modified: 16/Nov/2009          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -1266,6 +1266,22 @@ int rsbac_list_ta_begin(rsbac_time_t ttl,
     s_arg.list_ta_begin.commit_uid = commit_uid;
     s_arg.list_ta_begin.password = password;
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_ta_begin, &s_arg);
+  }
+
+int rsbac_list_ta_begin_name(rsbac_time_t ttl,
+                        rsbac_list_ta_number_t * ta_number_p,
+                        rsbac_uid_t commit_uid,
+                        char * name,
+                        char * password)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.list_ta_begin_name.ttl = ttl;
+    s_arg.list_ta_begin_name.ta_number_p = ta_number_p;
+    s_arg.list_ta_begin_name.commit_uid = commit_uid;
+    s_arg.list_ta_begin_name.name = name;
+    s_arg.list_ta_begin_name.password = password;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_ta_begin_name, &s_arg);
   }
 
 int rsbac_list_ta_refresh(rsbac_time_t ttl,

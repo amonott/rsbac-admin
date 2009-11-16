@@ -66,6 +66,12 @@ acl_mask -Db $PRINTALL
 acl_mask -ab $PRINTALL
 acl_mask -b $PRINTALL SCD `acl_tlist -n`
 
+acl_group -gb list_groups
+for GRP in $(acl_group -gs list_groups | cut -f 1 -d ' '); do
+        acl_group -b get_group_members $GRP
+done
+
+
 # User management
 rsbac_groupshow -S all -b -p -a
 rsbac_usershow -S all -b -p -a
