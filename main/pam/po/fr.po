@@ -3,12 +3,11 @@
 # This file is distributed under the same license as the PACKAGE package.
 # Guillaume Destuynder <kang@rsbac.org>, 2007.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-02-21 16:42+0100\n"
+"POT-Creation-Date: 2009-12-07 16:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Guillaume Destuynder <kang@rsbac.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,9 +37,10 @@ msgstr "Gestion d'utilisateurs RSBAC non disponible"
 msgid "Incompatible RSBAC version"
 msgstr "Version de RSBAC incompatible"
 
-#: pam_rsbac.c:331 pam_rsbac.c:420 pam_rsbac.c:679
-msgid "Your account has expired, please contact system administrator"
-msgstr "Votre compte a expiré. Contactez votre administrateur système"
+#: pam_rsbac.c:331
+msgid ""
+"Your account or password has expired, please contact system administrator"
+msgstr "Votre compte ou mot de passe a expiré. Contactez votre administrateur système"
 
 #: pam_rsbac.c:343 pam_rsbac.c:449 pam_rsbac.c:690
 #, c-format
@@ -54,6 +54,10 @@ msgstr "Impossible de récupérer les informations de votre compte"
 #: pam_rsbac.c:412
 msgid "You are required to change your password immediately"
 msgstr "Vous devez changer de mot de passe immédiatement"
+
+#: pam_rsbac.c:420 pam_rsbac.c:679
+msgid "Your account has expired, please contact system administrator"
+msgstr "Votre compte a expiré. Contactez votre administrateur système"
 
 #: pam_rsbac.c:434
 #, c-format
@@ -78,6 +82,3 @@ msgstr "Nouveau mot de passe pour l'utilisateur %s: "
 #: pam_rsbac.c:655
 msgid "New password is too weak"
 msgstr "Le nouveau mot de passe est trop simple"
-
-#~ msgid "User not authenticated"
-#~ msgstr "Utilisateur non authentifié"

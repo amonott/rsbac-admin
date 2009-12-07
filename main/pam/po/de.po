@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-02-21 16:42+0100\n"
+"POT-Creation-Date: 2009-12-07 16:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Guillaume Destuynder <kang@rsbac.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,10 +37,11 @@ msgstr "RSBAC-Benutzerverwaltung nicht verfügbar"
 msgid "Incompatible RSBAC version"
 msgstr "Inkompatible RSBAC-Version"
 
-#: pam_rsbac.c:331 pam_rsbac.c:420 pam_rsbac.c:679
-msgid "Your account has expired, please contact system administrator"
+#: pam_rsbac.c:331
+msgid ""
+"Your account or password has expired, please contact system administrator"
 msgstr ""
-"Ihr Zugang ist abgelaufen, bitte wenden Sie sich an den zuständigen "
+"Ihr Zugang oder Passwort ist abgelaufen, bitte wenden Sie sich an den zuständigen "
 "Administrator"
 
 #: pam_rsbac.c:343 pam_rsbac.c:449 pam_rsbac.c:690
@@ -55,6 +56,12 @@ msgstr "Zugangs-Daten nicht verfügbar"
 #: pam_rsbac.c:412
 msgid "You are required to change your password immediately"
 msgstr "Passwort ist abgelaufen, bitte sofort ändern"
+
+#: pam_rsbac.c:420 pam_rsbac.c:679
+msgid "Your account has expired, please contact system administrator"
+msgstr ""
+"Ihr Zugang ist abgelaufen, bitte wenden Sie sich an den zuständigen "
+"Administrator"
 
 #: pam_rsbac.c:434
 #, c-format
@@ -78,4 +85,4 @@ msgstr "Neues Passwort des Benutzers %s: "
 
 #: pam_rsbac.c:655
 msgid "New password is too weak"
-msgstr "Neues Passwort des Benutzers %s ist zu schwach"
+msgstr "Neues Passwort ist zu schwach"

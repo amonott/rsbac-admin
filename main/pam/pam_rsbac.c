@@ -325,10 +325,10 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
 
       case RSBAC_EEXPIRED:
         _log_err(LOG_NOTICE, pamh,
-                 "account %s has expired (account expired)",
+                 "account %s or its password has expired (account expired)",
                  user);
         _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                    _("Your account has expired, please contact system administrator"));
+                    _("Your account or password has expired, please contact system administrator"));
         pam_set_item (pamh, PAM_AUTHTOK, NULL);
         return PAM_ACCT_EXPIRED;
 

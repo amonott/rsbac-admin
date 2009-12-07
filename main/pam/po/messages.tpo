@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2009-02-05 14:09+0100\n"
+"POT-Creation-Date: 2009-12-07 16:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,8 +38,9 @@ msgstr ""
 msgid "Incompatible RSBAC version"
 msgstr ""
 
-#: pam_rsbac.c:331 pam_rsbac.c:420 pam_rsbac.c:679
-msgid "Your account has expired, please contact system administrator"
+#: pam_rsbac.c:331
+msgid ""
+"Your account or password has expired, please contact system administrator"
 msgstr ""
 
 #: pam_rsbac.c:343 pam_rsbac.c:449 pam_rsbac.c:690
@@ -53,6 +54,10 @@ msgstr ""
 
 #: pam_rsbac.c:412
 msgid "You are required to change your password immediately"
+msgstr ""
+
+#: pam_rsbac.c:420 pam_rsbac.c:679
+msgid "Your account has expired, please contact system administrator"
 msgstr ""
 
 #: pam_rsbac.c:434
