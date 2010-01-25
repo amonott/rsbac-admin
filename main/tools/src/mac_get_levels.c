@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -28,6 +28,7 @@ void use(void)
     printf(gettext("Use: %s [-v] [-c] [-x] [-n] [-a]\n"), progname);
     printf(gettext("This program will show the RSBAC MAC security levels\n"));
     printf(gettext("and category sets of the calling process.\n"));
+    printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext("-a = show all, -c = show current level and categories\n"));
     printf(gettext("-x = show max, -n = show min level and categories\n"));
   }
@@ -44,11 +45,12 @@ int main(int argc, char ** argv)
   int min = 0;
   int current = 0;
   int all = 1;
+  u_int stopflags = FALSE;
 
   locale_init();
   
   progname = argv[0];
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -56,6 +58,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

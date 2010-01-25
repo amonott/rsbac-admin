@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 24/Nov/2008                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -79,7 +79,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [options] file/dirname(s)\n"), progname);  
-      printf(gettext("- should be called by user with full attribute read access,\n  e.g. root with all modules off\n"));
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -r = recurse in subdirs, -v = verbose, no symlinks followed,\n"));
       printf(gettext(" -p = print requests, -s = ignore daz_scanned,\n"));
       printf(gettext(" -T file = read target list from file (- for stdin),\n"));
@@ -363,6 +363,7 @@ int main(int argc, char ** argv)
   int i,j;
   FILE * tfile;
   FILE * listfile = NULL;
+  u_int stopflags = FALSE;
 
   locale_init();
   
@@ -375,7 +376,7 @@ int main(int argc, char ** argv)
   }
   for (i=0; i<=SW_NONE; i++)
     module_enabled[i] = TRUE;
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -383,6 +384,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

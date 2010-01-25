@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -58,7 +58,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [options] target name(s)/number(s)\n"), progname);  
-      printf(gettext(" should be called by user with full attribute read access,\n- e.g. with all modules off\n"));
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -a = backup all objects, -v = verbose, no symlinks followed,\n"));
       printf(gettext(" -A = list attributes and values,\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
@@ -233,6 +233,7 @@ int main(int argc, char ** argv)
   FILE * tfile;
   FILE * listfile = NULL;
   char * filelistname = NULL;
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -243,7 +244,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -251,6 +252,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

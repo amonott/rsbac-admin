@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -31,6 +31,7 @@ char * progname;
 
         printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
         printf(gettext("Use: %s [flags] call args\n"), progname);
+        printf(gettext(" -h = this help, -- = no more flags,\n"));
         printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
         printf(gettext("call = one of the following calls, args = call dependent\n"));
         for (i=0;i<18;i++)
@@ -59,6 +60,7 @@ char * progname;
 
         printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
         printf(gettext("Use: %s [flags] create_ticket ticket-nr valid-secs call args\n"), progname);
+        printf(gettext(" -h = this help, -- = no more flags,\n"));
         printf(gettext("  -N ta = transaction number\n"));
         printf(gettext("call = one of the following calls, args = call dependent\n"));
         for (i=0;i<15;i++)
@@ -89,6 +91,7 @@ int main(int argc, char ** argv)
   struct rsbac_pm_purpose_list_item_t * pp_list_p;
   struct rsbac_pm_purpose_list_item_t * pp_list_tmp_p;
   rsbac_list_ta_number_t ta_number = 0;
+  u_int stopflags = FALSE;
 
   locale_init();
   {
@@ -98,7 +101,7 @@ int main(int argc, char ** argv)
       ta_number = strtoul(env,0,0);
   }
 
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -106,6 +109,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'N':
                 if(argc > 2)
                   {

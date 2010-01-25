@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <asm/unistd.h>
@@ -42,6 +42,7 @@ void use(void)
       printf(gettext("Use: %s [flags] [-I addr] [-R dir] [-C cap-list] prog args\n"), progname);
       printf(gettext("This program will put the process into a jail with chroot to path,\n"));
       printf(gettext("ip address IP and then execute prog with args\n"));
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext("-I addr = limit to IP address,\n"));
       printf(gettext("-R dir  = chroot to dir,\n"));
       printf(gettext("-V set  = use virtual user set,\n"));
@@ -122,6 +123,7 @@ int main(int argc, char ** argv)
   rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
   int err;
   unsigned int namespace = 0;
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -129,7 +131,7 @@ int main(int argc, char ** argv)
   inet_aton("0.0.0.0", &addr);
   ip = addr.s_addr;
 
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -137,6 +139,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

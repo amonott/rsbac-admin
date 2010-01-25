@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 08/Jul/2009                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <string.h>
@@ -42,6 +42,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] groupname\n"), progname);
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -p password = password in plaintext,\n"));
       printf(gettext(" -g gid = gid to use,\n"));
       printf(gettext(" -G = create system group (gid >= 100),\n"));
@@ -232,6 +233,7 @@ int main(int argc, char ** argv)
   int res = 0;
   struct rsbac_um_group_entry_t entry = DEFAULT_UM_G_ENTRY;
   rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -242,7 +244,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -250,6 +252,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 07/Jul/2009                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -33,6 +33,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] username\n"), progname);
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -c comment = fullname or comment,\n"));
       printf(gettext(" -d dir = homedir of user,\n"));
       printf(gettext(" -g group = main / initial Linux group,\n"));
@@ -129,6 +130,7 @@ int main(int argc, char ** argv)
   int do_ttl = 0;
   rsbac_time_t ttl = 0;
   rsbac_list_ta_number_t ta_number = 0;
+  u_int stopflags = FALSE;
   int i;
 
   locale_init();
@@ -140,7 +142,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -148,6 +150,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

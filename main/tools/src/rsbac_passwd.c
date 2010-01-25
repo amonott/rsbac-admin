@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 03/Mar/2008                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -40,11 +40,12 @@ int main(int argc, char ** argv)
   char * new_pass2;
   struct termios old_term;
   struct termios tmp_term;
+  u_int stopflags = FALSE;
 
   locale_init();
   progname = argv[0];
 
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -52,6 +53,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'v':
                 verbose++;
                 break;
@@ -75,6 +79,7 @@ int main(int argc, char ** argv)
               case 'h':
                 printf(gettext("%s (RSBAC %s)\n***\n"), argv[0], VERSION);
                 printf(gettext("Use: %s [flags] [username]\n"), progname);
+                printf(gettext(" -h = this help, -- = no more flags,\n"));
                 printf(gettext(" -v = verbose,\n"));
                 printf(gettext(" -n = do not ask for old password\n"));
                 printf(gettext(" -S n = virtual user set n\n"));

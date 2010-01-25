@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Sep/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -29,10 +29,11 @@ void use(void)
       printf(gettext("Use: %s request [target] [value]\n"), progname);
       printf(gettext("request = request name or ALL, value = [012]\n"));
       printf(gettext("target = target type name, leave out for ALL\n"));
-      printf(gettext("- -n = list all requests, -t = list all target types\n"));
-      printf(gettext("- -b = backup log level settings\n"));
-      printf(gettext("- -g = get not set, -s = scripting mode\n"));
-      printf(gettext("  -V version = supply RSBAC integer version number for upgrading\n"));
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
+      printf(gettext(" -n = list all requests, -t = list all target types\n"));
+      printf(gettext(" -b = backup log level settings\n"));
+      printf(gettext(" -g = get not set, -s = scripting mode\n"));
+      printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
     }
 
 int main(int argc, char ** argv)
@@ -45,12 +46,13 @@ int main(int argc, char ** argv)
   int getmode = 0;
   int scripting = 0;
   rsbac_version_t version=RSBAC_VERSION_NR;
+  u_int stopflags = FALSE;
 
   locale_init();
 
   progname = argv[0];
 
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -58,6 +60,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

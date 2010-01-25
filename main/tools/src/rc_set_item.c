@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -32,6 +32,7 @@ void use(void)
         printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
         printf(gettext("Use: %s [switches] rc-target-type id item [role/type [list-of-rights]] [value]\n"), progname);  
         printf(gettext("     %s -c TYPE target-id item source-id [first_role [last_role]],\n"), progname);
+        printf(gettext(" -h = this help, -- = no more flags,\n"));
         printf(gettext(" -v = verbose, -p = print right names,\n"));
         printf(gettext(" -a = add, not set, -k = revoke, not set,\n"));
         printf(gettext(" -b = accept rights as bitstring,\n"));
@@ -77,6 +78,7 @@ int main(int argc, char ** argv)
   int delrights=0;
   rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_list_ta_number_t ta_number = 0;
+  u_int stopflags = FALSE;
 
   progname = argv[0];
   locale_init();
@@ -86,7 +88,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -94,6 +96,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

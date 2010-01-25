@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 13/Jan/2009                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -59,6 +59,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [switches] file/dir/scdname(s)\n"), progname);  
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = use verbose in scripts, -r = recurse into subdirs,\n"));
       printf(gettext(" -g = also create group entries with members,\n"));
       printf(gettext(" -G = only create group entries with members,\n"));
@@ -790,11 +791,12 @@ int main(int argc, char ** argv)
   struct group  * group_info_p;
   char gtype = 'G';
   char ** gmem;
+  u_int stopflags = FALSE;
 
   locale_init();
   
   progname = argv[0];
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -802,6 +804,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

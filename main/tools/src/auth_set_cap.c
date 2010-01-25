@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -29,11 +29,12 @@ char * progname;
 void use(void)
   {
     printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
-    printf(gettext("Use: %s [switches] TYPE add/remove target first_user [last_user]\n"), progname);
-    printf(gettext("Use: %s [switches] TYPE get target\n"), progname);
+    printf(gettext("Use: %s [flags] TYPE add/remove target first_user [last_user]\n"), progname);
+    printf(gettext("Use: %s [flags] TYPE get target\n"), progname);
     printf(gettext("     TYPE = PROCESS (add/remove only), DIR, FILE or FD (auto-select),\n"));
     printf(gettext("     target = pid or filename\n"));
     printf(gettext("     last_user: range from first_user to last_user\n"));
+    printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext(" -m = set maximum length of cap entry list per file, default is %u\n"), MAXNUM);
     printf(gettext(" -e = get or set caps for effective uids, not real\n"));
     printf(gettext(" -f = get or set caps for filesystem uids, not real\n"));
@@ -63,6 +64,7 @@ int main(int argc, char ** argv)
   rsbac_time_t * ttllist;
   int i;
   rsbac_list_ta_number_t ta_number = 0;
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -73,7 +75,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -81,6 +83,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

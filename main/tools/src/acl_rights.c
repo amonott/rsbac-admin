@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -45,6 +45,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [switches] target-type file/dirname(s)\n"), progname);  
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose, -r = recurse into subdirs,\n"));
       printf(gettext(" -p = print right names, -d = give direct, not effective rights\n"));
       printf(gettext(" -n = list valid SCD names, -s = scripting mode\n"));
@@ -311,6 +312,7 @@ int main(int argc, char ** argv)
 {
   int i;
   char none_name[] = "FD";
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -322,7 +324,7 @@ int main(int argc, char ** argv)
       ta_number = strtoul(env,0,0);
   }
   subj_id=getuid();
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -500,6 +502,11 @@ int main(int argc, char ** argv)
                   }
                 break;
               case '-':
+                if (!pos[1])
+                  {
+                    stopflags = TRUE;
+                    break;
+                  }
                 if(!strcmp(pos,"-USER"))
                   {
                     if(argc < 3)

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Feb/2008                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -25,9 +25,10 @@ char * progname;
 void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
-      printf(gettext("Use: %s [switches] module target-type attribute value user/proc-nr.\n\n"), progname);  
+      printf(gettext("Use: %s [flags] module target-type attribute value user/proc-nr.\n\n"), progname);  
       printf(gettext(" module = GEN, MAC, FC, SIM, PM, MS, FF, RC or AUTH\n"));
       printf(gettext(" target-type = USER or PROCESS\n"));
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
@@ -46,6 +47,7 @@ int main(int argc, char ** argv)
   int verbose = 0;
   rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_list_ta_number_t ta_number = 0;
+  u_int stopflags = FALSE;
 
   progname = argv[0];
   locale_init();
@@ -55,7 +57,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -63,6 +65,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

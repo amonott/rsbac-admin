@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Feb/2008                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -33,6 +33,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [switches] function params\n"), progname);  
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext("  -v = verbose, -g = also list global groups of other users,\n"));
       printf(gettext("  -b = backup mode, -n = use numerical values,\n"));
       printf(gettext("  -s = scripting mode\n"));
@@ -84,6 +85,7 @@ int main(int argc, char ** argv)
   int backup=0;
   int scripting=0;
   int numerical=0;
+  u_int stopflags = FALSE;
   rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_time_t ttl=RSBAC_LIST_TTL_KEEP;
   union rsbac_acl_group_syscall_arg_t arg;
@@ -97,7 +99,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -105,6 +107,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

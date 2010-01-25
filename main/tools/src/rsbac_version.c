@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/May/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -19,6 +19,7 @@ int main(int argc, char ** argv)
   int res = 0;
   int scripting = 0;
   char * progname = argv[0];
+  u_int stopflags = FALSE;
 
   while((argc > 1) && (argv[1][0] == '-'))
     {
@@ -28,11 +29,16 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 's':
                 scripting=1;
                 break;
               case 'h':
-                printf("Use: %s [-s]\n", progname);
+                printf("Use: %s [flags]\n", progname);
+                printf(gettext(" -h = this help, -- = no more flags,\n"));
+                printf(gettext(" -s = scripting\n"));
                 exit(0);
               default:
                 fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);

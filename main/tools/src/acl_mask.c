@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Feb/2008                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -48,6 +48,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [switches] [rights] target-type file/dirname(s)\n"), progname);  
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose, -r = recurse into subdirs,\n"));
       printf(gettext(" -p = print right names, -s = set mask, not get\n"));
       printf(gettext(" -b = backup mode, -n = list valid SCD names\n"));
@@ -415,6 +416,7 @@ int main(int argc, char ** argv)
   rsbac_boolean_t rused = FALSE;
   rsbac_boolean_t wused = FALSE;
   char none_name[] = "FD";
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -425,7 +427,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -433,6 +435,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

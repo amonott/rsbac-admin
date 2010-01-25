@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Jan/2009                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -34,13 +34,14 @@ char * htmltitle = NULL;
 void use(void)
   {
     printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
-    printf(gettext("Use: %s [switches] rc-target-type id-nr item [sub-id-nr [right]]\n"), progname);  
+    printf(gettext("Use: %s [flags] rc-target-type id-nr item [sub-id-nr [right]]\n"), progname);  
     printf(gettext("     %s list_xxx\n"), progname);  
     printf(gettext("     %s list_unused_xxx  (_nr only)\n"), progname);  
     printf(gettext("     %s list_def_fd_ind_create_type{s|_nr|_values role-id\n"), progname);  
     printf(gettext("     %s backup\n"), progname);  
     printf(gettext("     %s print\n"), progname);  
     printf(gettext("     %s htmlprint\n"), progname);  
+    printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext(" -v = verbose, -p = print right names,\n"));
     printf(gettext(" -i = list items and values,\n"));
     printf(gettext(" -r = remove role before restore (backup only)\n"));
@@ -234,6 +235,7 @@ int main(int argc, char ** argv)
   int printall=0;
   int remove=0;
   int norights=0;
+  u_int stopflags = FALSE;
 
   progname = argv[0];
   locale_init();
@@ -245,7 +247,7 @@ int main(int argc, char ** argv)
       ta_number = strtoul(env,0,0);
   }
 
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -253,6 +255,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

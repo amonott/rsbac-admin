@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -34,6 +34,7 @@ void use(void)
     printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
     printf(gettext("Use: %s [flags] module ipc-type id attribute\n"),
            progname);  
+    printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     printf(gettext(" -i = list all IPC ids with non-default attributes\n"));
     printf(gettext(" ipc-types: sem, msg, shm, anonpipe, anonunix\n"));
@@ -58,6 +59,7 @@ int main(int argc, char ** argv)
   enum rsbac_ipc_type_t ipc_target;
   enum rsbac_attribute_t attr;
   rsbac_list_ta_number_t ta_number = 0;
+  u_int stopflags = FALSE;
 
   progname = argv[0];
   locale_init();
@@ -69,7 +71,7 @@ int main(int argc, char ** argv)
       ta_number = strtoul(env,0,0);
   }
 
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -77,6 +79,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

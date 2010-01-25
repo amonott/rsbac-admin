@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -39,7 +39,8 @@ rsbac_list_ta_number_t ta_number = 0;
 void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
-      printf(gettext("Use: %s [-v] [-e] module target-type attribute [request] value id(s)\n"), progname);
+      printf(gettext("Use: %s [flags] module target-type attribute [request] value id(s)\n"), progname);
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose, -m = remove all attributes\n"));
       printf(gettext(" -r = recurse into subdirs, -n = list all requests\n"));
       printf(gettext(" -a = list attributes and values\n"));
@@ -229,6 +230,7 @@ int main(int argc, char ** argv)
   int res = 0;
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN],tmp3[RSBAC_MAXNAMELEN];
   int i,j;
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -239,7 +241,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -247,6 +249,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 27/Dec/2005                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -39,9 +39,10 @@ char * progname;
 void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
-      printf(gettext("Use: %s [switches] function id [set-param]\n"), progname);  
-      printf(gettext("     %s [switches] list_temp_{names|nr}\n"), progname);  
-      printf(gettext("     %s [switches] list_template id\n"), progname);  
+      printf(gettext("Use: %s [flags] function id [set-param]\n"), progname);  
+      printf(gettext("     %s [flags] list_temp_{names|nr}\n"), progname);  
+      printf(gettext("     %s [flags] list_template id\n"), progname);  
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose, -l = list functions\n"));
       printf(gettext(" -b = backup mode, -s = scripting mode,\n"));
       printf(gettext(" -n = take number as address, -u = take string as address,\n"));
@@ -219,6 +220,7 @@ int main(int argc, char ** argv)
   int numerical=0;
   int dnsname=0;
   int listall=0;
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -229,7 +231,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -237,6 +239,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

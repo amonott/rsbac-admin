@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -19,8 +19,9 @@ char * progname;
 void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
-      printf(gettext("Use: %s [-s] [-h]\n"), progname);
+      printf(gettext("Use: %s [flags]\n"), progname);
       printf(gettext("This program shows the current RC role\n"));
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext("-s = script mode\n"));
       printf(gettext("-h = this help\n"));
     }
@@ -30,11 +31,12 @@ int main(int argc, char ** argv)
   int res = 0;
   int script = 0;
   rsbac_rc_role_id_t role;
+  u_int stopflags = FALSE;
 
   locale_init();
 
   progname = argv[0];
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -42,6 +44,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

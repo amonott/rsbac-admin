@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 26/Sep/2007                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -40,8 +40,8 @@ char * progname;
 void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
-      printf(gettext("Use: %s [-r] [-v] [-o output-file] file/dirname(s)\n"), progname);  
-      printf(gettext(" should be called by root with all rsbac modules switched off,\n"));
+      printf(gettext("Use: %s [flags] file/dirname(s)\n"), progname);  
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -r = recurse in subdirs, -v = verbose, no symlinks followed,\n"));
       printf(gettext(" -T file = read file/dirname list from file (- for stdin),\n"));
       printf(gettext(" -m = set maximum length of cap entry list per file, default is %u\n"), MAXNUM);
@@ -424,6 +424,7 @@ int main(int argc, char ** argv)
   int i;
   FILE * tfile;
   FILE * listfile = NULL;
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -434,7 +435,7 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -442,6 +443,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;

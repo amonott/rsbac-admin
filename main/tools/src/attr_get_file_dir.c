@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2008: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/Sep/2008                        */
+/* Last modified: 25/Jan/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -33,6 +33,7 @@ void use(void)
         printf(gettext("Use: %s module target-type file/dirname attribute [request]\n"), progname);  
         printf(gettext("Use: %s module target-type file/dirname attribute [position]\n"), progname);  
         printf(gettext("Use: %s list_category_nr\n"), progname);  
+        printf(gettext(" -h = this help, -- = no more flags,\n"));
         printf(gettext(" -e = show effective (maybe inherited) value, not real\n"));
         printf(gettext(" -d = numeric device specification ({b|c}major[:minor])\n"));
         printf(gettext(" -p = print requests, -n [target] = list all requests [for target]\n"));
@@ -64,6 +65,7 @@ int main(int argc, char ** argv)
   int scripting = 0;
   int numdev = 0;
   rsbac_list_ta_number_t ta_number = 0;
+  u_int stopflags = FALSE;
 
   progname = argv[0];
   locale_init();
@@ -74,7 +76,7 @@ int main(int argc, char ** argv)
       ta_number = strtoul(env,0,0);
   }
   
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -82,6 +84,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;
