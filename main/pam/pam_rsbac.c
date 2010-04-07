@@ -564,6 +564,65 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
                          "failed to set PAM_OLDAUTHTOK");
         }
       }
+    retval = rsbac_um_auth_name((char *) user, p_old);
+    if(retval)
+      switch(errno)
+        {
+          case RSBAC_EMUSTCHANGE:
+            break;
+
+          case EPERM:
+            _log_err(LOG_NOTICE, pamh,
+                     "could not authenticate user %s",
+                     user);
+            pam_set_item (pamh, PAM_OLDAUTHTOK, NULL);
+            return PAM_PERM_DENIED;
+          case RSBAC_ENOTFOUND:
+            _log_err(LOG_NOTICE, pamh,
+                     "could not authenticate user %s",
+                     user);
+            return PAM_USER_UNKNOWN;
+
+          case RSBAC_EINVALIDMODULE:
+          case ENOSYS:
+            _log_err(LOG_NOTICE, pamh,
+                     "RSBAC user management not available");
+            _make_remark(pamh, ctrl, PAM_ERROR_MSG,
+                       _("RSBAC user management not available"));
+            return PAM_USER_UNKNOWN;
+
+          case RSBAC_EINVALIDVERSION:
+            _log_err(LOG_NOTICE, pamh,
+                     "Incompatible RSBAC version, this PAM module was compiled for %s",
+                     RSBAC_VERSION);
+            _make_remark(pamh, ctrl, PAM_ERROR_MSG,
+                         _("Incompatible RSBAC version"));
+            return PAM_USER_UNKNOWN;
+
+          case RSBAC_EEXPIRED:
+            _log_err(LOG_NOTICE, pamh,
+                     "account %s or its password has expired (account expired)",
+                     user);
+            _make_remark(pamh, ctrl, PAM_ERROR_MSG,
+                        _("Your account or password has expired, please contact system administrator"));
+            pam_set_item (pamh, PAM_AUTHTOK, NULL);
+            return PAM_PERM_DENIED;
+
+          default:
+            {
+              char tmp[RSBAC_MAXNAMELEN];
+              char tmp2[RSBAC_MAXNAMELEN];
+
+              _log_err(LOG_NOTICE, pamh,
+                       "error not handled: %s",
+                       get_error_name(tmp, retval));
+              snprintf(tmp2, RSBAC_MAXNAMELEN - 1, _("Unhandled error %s, please contact system administrator!"),
+                       get_error_name(tmp, retval));
+              tmp2[RSBAC_MAXNAMELEN - 1] = 0;
+              _make_remark(pamh, ctrl, PAM_TEXT_INFO, tmp2);
+              return PAM_USER_UNKNOWN;
+            }
+        }
     retval = pam_get_item (pamh, PAM_AUTHTOK, (void *) &p_new);
     if(retval != PAM_SUCCESS || !p_new)
       {
