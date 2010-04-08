@@ -1,5 +1,7 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.5.0:
+
 1.4.3:
 	- nss: only require 10 extra bytes, if virtual set, and add missing buflen check.
 	- Sort assign_roles etc. list in rsbac_rc_role_menu.

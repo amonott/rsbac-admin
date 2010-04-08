@@ -115,7 +115,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.4.3"
+then BACKTITLE="RSBAC Administration Tools 1.5.0"
 fi
 TITLE="`whoami`@`hostname`: RSBAC RC Role Administration"
 HELPTITLE="$TITLE Help"
