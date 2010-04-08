@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2007:           */
+/* Author and (c) 1999-2010:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 17/Sep/2007          */
+/* Last modified: 08/Apr/2010          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -80,6 +80,7 @@ static char request_list[R_NONE + 1][24] = {
 	"IOCTL",
 	"LOCK",
 	"AUTHENTICATE",
+	"MOVETO",
 	"NONE"
 };
 

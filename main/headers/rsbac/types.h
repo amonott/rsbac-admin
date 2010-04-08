@@ -1,10 +1,10 @@
 /*********************************** */
 /* Rule Set Based Access Control     */
-/* Author and (c)1999-2009:          */
+/* Author and (c)1999-2010:          */
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 16/Nov/2009        */
+/* Last modified: 08/Apr/2010        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -592,6 +592,7 @@ enum  rsbac_adf_request_t {
                         R_IOCTL,
                         R_LOCK,
                         R_AUTHENTICATE,
+                        R_MOVETO,
                         R_NONE
                       };
 
