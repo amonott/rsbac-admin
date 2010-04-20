@@ -105,7 +105,7 @@ declare -i MAXWIDTH=$BC-26
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.4.3"
+then BACKTITLE="RSBAC Administration Tools 1.4.4"
 fi
 TITLE="`whoami`@`hostname`: RSBAC ACL Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC ACL Administration Help"
