@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2008:           */
+/* Author and (c) 1999-2010:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 04/Sep/2008          */
+/* Last modified: 04/May/2010          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -12,6 +12,9 @@
 #include <rsbac/types.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
+#ifndef __KERNEL__
+#include <rsbac/syscalls.h>
+#endif
 #include <rsbac/rc_types.h>
 #include <rsbac/getname.h>
 #include <rsbac/cap_getname.h>
@@ -905,14 +908,13 @@ char * kcaptostrcap(char * str, rsbac_cap_vector_t i)
 int strcaptokcap(char * str, rsbac_cap_vector_t * i)
   {
     int    j;
-    int    res;
     int    off;
     __u32  k = 1;
     
     if(!str)
-      return(-1);
+      return -1;
     if (strlen(str) < CAP_NONE)
-      return(-1);
+      return -1;
 
     for(j = CAP_NONE-1; j >= 32; j--)
       {
@@ -930,14 +932,7 @@ int strcaptokcap(char * str, rsbac_cap_vector_t * i)
 		}
 		k <<= 1;
 	}
-/*    for(j=CAP_NONE;j<32;j++)
-      {
-        res |= k;
-        k <<= 1;
-      }*/
-/*    *i_p = res;*/
-
-    return(res);
+    return 0;
   }
 
 #ifdef __KERNEL__

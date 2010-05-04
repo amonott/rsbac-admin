@@ -1,8 +1,8 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2007: Amon Ott  */
+/* Author and (c) 1999-2010: Amon Ott  */
 /* Helper functions for all parts      */
-/* Last modified:  26/Sep/2007         */
+/* Last modified:  04/May/2010         */
 /************************************* */
 
 #ifndef __RSBAC_HELPER_H
@@ -92,6 +92,11 @@ __u64 strtou64acl(char[], __u64 *);
 char * devdesctostr(char * str, struct rsbac_dev_desc_t dev);
 
 int strtodevdesc(char * str, struct rsbac_dev_desc_t * dev_p);
+
+char * kcaptostrcap(char * str, rsbac_cap_vector_t i);
+
+int strcaptokcap(char * str, rsbac_cap_vector_t * i);
+
 #endif
 
 /* convert u_long_long to binary string representation for ACL module */

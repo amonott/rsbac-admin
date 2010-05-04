@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 04/May/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -12,6 +12,7 @@
 #include <unistd.h>
 #include <sys/mman.h>
 #include <string.h>
+#include <time.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>

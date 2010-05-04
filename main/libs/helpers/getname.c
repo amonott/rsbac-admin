@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2010:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 08/Apr/2010          */
+/* Last modified: 04/May/2010          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -1404,7 +1404,7 @@ char *get_target_name(char *target_type_name,
 		strcpy(target_type_name, "NETDEV");
 		if (!target_id_name)
 			break;
-		strncpy(target_id_name, tid.netdev, RSBAC_IFNAMSIZ);
+		strncpy(target_id_name, (char *) tid.netdev, RSBAC_IFNAMSIZ);
 		target_id_name[RSBAC_IFNAMSIZ] = 0;
 		break;
 	case T_NETTEMP:

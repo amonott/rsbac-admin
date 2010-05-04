@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 07/Jul/2009                        */
+/* Last modified: 04/May/2010                        */
 /*************************************************** */
 
 #include <string.h>
@@ -142,12 +142,12 @@ int process(rsbac_uid_t user)
               if(backup)
                 {
                   printf(" -Q ");
-                  pass_print(data.string, RSBAC_UM_PASS_LEN);
+                  pass_print((__u8 *) data.string, RSBAC_UM_PASS_LEN);
                 }
               else
                 {
                   printf("Password: ");
-                  pass_print(data.string, RSBAC_UM_PASS_LEN);
+                  pass_print((__u8 *) data.string, RSBAC_UM_PASS_LEN);
                   printf("\n");
                 }
             }

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2009: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 08/Jul/2009                        */
+/* Last modified: 04/May/2010                        */
 /*************************************************** */
 
 #include <string.h>
@@ -75,7 +75,7 @@ int process(rsbac_gid_t group)
                printf("%s%s -S %u -g %u %s\n",
                       add_prog, addgidreplace, RSBAC_GID_SET(group), RSBAC_GID_NUM(group), groupname);
              else
-               printf("%s$s -g %u %s\n", add_prog, addgidreplace,
+               printf("%s%s -g %u %s\n", add_prog, addgidreplace,
                       RSBAC_GID_NUM(group), groupname);
            }
          else
@@ -112,12 +112,12 @@ int process(rsbac_gid_t group)
               if(backup)
                 {
                   printf(" -Q ");
-                  pass_print(data.string, RSBAC_UM_PASS_LEN);
+                  pass_print((__u8 *) data.string, RSBAC_UM_PASS_LEN);
                 }
               else
                 {
                   printf("Password: ");
-                  pass_print(data.string, RSBAC_UM_PASS_LEN);
+                  pass_print((__u8 *) data.string, RSBAC_UM_PASS_LEN);
                   printf("\n");
                 }
             }
