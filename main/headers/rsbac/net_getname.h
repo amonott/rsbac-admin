@@ -1,9 +1,9 @@
 /********************************** */
 /* Rule Set Based Access Control    */
-/* Author and (c) 1999-2003:        */
+/* Author and (c) 1999-2010:        */
 /*   Amon Ott <ao@rsbac.org>        */
 /* Getname functions for CAP module */
-/* Last modified: 22/Dec/2003       */
+/* Last modified: 04/May/2010       */
 /********************************** */
 
 #ifndef __RSBAC_NET_GETNAME_H
@@ -45,6 +45,8 @@ int rsbac_get_net_family_nr(const char * name);
 int rsbac_get_net_protocol_nr(const char * name);
 
 int rsbac_get_net_type_nr(const char * name);
+
+int rsbac_get_netlink_protocol_nr(const char *name);
 #endif
 
 #endif

@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 04/May/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -224,12 +224,11 @@ int main(int argc, char ** argv)
   enum rsbac_rc_target_t target;
   union rsbac_rc_target_id_t tid;
   union rsbac_rc_target_id_t subtid;
-  enum rsbac_rc_item_t item;
+  enum rsbac_rc_item_t item = RI_none;
   union rsbac_rc_item_value_t value;
   rsbac_time_t ttl;
   int role_entry_item_list[RSBAC_RC_NR_ROLE_ENTRY_ITEMS] = RSBAC_RC_ROLE_ENTRY_ITEM_LIST;
   int type_entry_item_list[RSBAC_RC_NR_TYPE_ENTRY_ITEMS] = RSBAC_RC_TYPE_ENTRY_ITEM_LIST;
-  rsbac_boolean_t show_unused = FALSE;
   rsbac_boolean_t show_names = FALSE;
   int verbose=0;
   int printall=0;
@@ -4233,7 +4232,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_fd, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4304,7 +4303,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_dev, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4375,7 +4374,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_ipc, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4446,7 +4445,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_scd, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4517,7 +4516,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_user, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4588,7 +4587,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_process, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4659,7 +4658,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_group, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4730,7 +4729,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_netdev, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4801,7 +4800,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_nettemp, &value2, &ttl);
                         if(!res && (norights || value2.rights))
@@ -4872,7 +4871,7 @@ int main(int argc, char ** argv)
                         tid.role = role_array[j];
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, RI_name, &value, NULL);
                         if(res)
-                          sprintf(value.name, "");
+                          value.name[0] = 0;
 
                         res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, RI_type_comp_netobj, &value2, &ttl);
                         if(!res && (norights || value2.rights))

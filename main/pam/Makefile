@@ -32,7 +32,7 @@ DIR_PO		:= de fr
 NLS		:= 1
 RSBAC_PROMPT	:= 0
 
-CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
+CFLAGS		:= -fPIC -O2 -fomit-frame-pointer -Wall
 CFLAGS		+= -shared -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=

@@ -35,7 +35,7 @@ RSBACLIB 	:= librsbac.la
 
 NLS		:= 1
 
-CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
+CFLAGS		:= -fPIC -O2 -fomit-frame-pointer -Wall
 CFLAGS		+= -I../headers -I/usr/include -I/usr/local/include  \
 		   -I$(PREFIX)/include
 LDFLAGS		:=

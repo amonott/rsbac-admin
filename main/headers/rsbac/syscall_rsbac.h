@@ -1,12 +1,12 @@
 /************************************ */
 /* Rule Set Based Access Control      */
 /*                                    */
-/* Author and (c) 1999-2004:          */
+/* Author and (c) 1999-2010:          */
 /*   Amon Ott <ao@rsbac.org>          */
 /*                                    */
 /* System Calls                       */
 /*                                    */
-/* Last modified: 13/Apr/2004         */
+/* Last modified: 04/May/2010         */
 /************************************ */
 
 #ifndef __RSBAC_SYSCALL_RSBAC_H
@@ -15,7 +15,7 @@
 /* to keep include/asm-alpha/unistd.h happy */
 //#define __LIBRARY__
 
-#include <linux/unistd.h>
+#include <unistd.h>
 #include <rsbac/types.h>
 #include <rsbac/syscalls.h>
 
