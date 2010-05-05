@@ -153,7 +153,7 @@ static enum nss_status get_copy_user_string(rsbac_uid_t user,
       {
         if((*buflen_p) < len+11)
           {
-            *errnop = ENOMEM;
+            *errnop = ERANGE;
             return NSS_STATUS_TRYAGAIN;
           }
         len=sprintf((*buffer_p), "%u/%s", RSBAC_UID_SET(user), data.string);
@@ -162,7 +162,7 @@ static enum nss_status get_copy_user_string(rsbac_uid_t user,
       {
         if((*buflen_p) <= len)
           {
-            *errnop = ENOMEM;
+            *errnop = ERANGE;
             return NSS_STATUS_TRYAGAIN;
           }
         strncpy((*buffer_p), data.string, len);
@@ -464,7 +464,7 @@ static enum nss_status get_copy_group_string(rsbac_gid_t group,
     len = strlen(data.string);
     if((*buflen_p) < len+1)
       {
-        *errnop = ENOMEM;
+        *errnop = ERANGE;
         return NSS_STATUS_TRYAGAIN;
       }
     strncpy((*buffer_p), data.string, len);
@@ -527,7 +527,7 @@ static enum nss_status
 
                     if(buflen < (member_count + 1) * sizeof(char *))
                       {
-                        *errnop = ENOMEM;
+                        *errnop = ERANGE;
                         return NSS_STATUS_TRYAGAIN;
                       }
                     memset(pointers, 0, (member_count + 1) * sizeof(char *));
@@ -545,7 +545,7 @@ static enum nss_status
                         len = strlen(data.string);
                         if(buflen < len+1)
                           {
-                            *errnop = ENOMEM;
+                            *errnop = ERANGE;
                             return NSS_STATUS_TRYAGAIN;
                           }
                         strncpy(buffer, data.string, len);
