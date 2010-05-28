@@ -64,9 +64,9 @@ all: $(NSS_LIB)
 
 $(NSS_LIB): $(FILES_NSS)
 	$(E) "CC\t\t$(FILES_NSS)"
-	$(LIBTOOL) --mode=compile $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) -c $< $(QUIET)
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) -c $< $(QUIET)
 	$(E) "LD\t\t$(NSS_LIB)"
-	$(LIBTOOL) --mode=link $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) \
+	$(LIBTOOL) --tag=CC --mode=link $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) \
 	-o $@ $(FILES_NSS:.c=.lo) -rpath $(LIBDIR) -version-info $(LIBVERSION) \
 	$(QUIET)
 
@@ -88,14 +88,14 @@ install: $(NSS_LIB)
 	$(E) "DIR\t\t$(LIBDIR)"
 	$(INSTALL) -d $(DESTDIR)/$(LIBDIR) $(QUIET)
 	$(E) "INSTALL\t$(NSS_LIB)"
-	$(LIBTOOL) --mode=install install -c $(NSS_LIB) \
+	$(LIBTOOL) --tag=CC --mode=install install -c $(NSS_LIB) \
 	$(DESTDIR)/$(LIBDIR) $(QUIET)
 	$(E) "INSTALL\t$(NSS_LIB)"
-	$(LIBTOOL) -n --mode=finish $(DESTDIR)/$(LIBDIR) $(QUIET)
+	$(LIBTOOL) --tag=CC -n --mode=finish $(DESTDIR)/$(LIBDIR) $(QUIET)
 
 uninstall:
 	$(E) "UNINSTALL\t $(LIBDIR)/$(NSS_LIB)"
-	$(LIBTOOL) --mode=uninstall rm \
+	$(LIBTOOL) --tag=CC --mode=uninstall rm \
 	$(DESTDIR)/$(LIBDIR)/$(NSS_LIB) $(QUIET)
 
 
