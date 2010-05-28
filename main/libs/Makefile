@@ -81,9 +81,9 @@ all: $(RSBACLIB)
 
 $(RSBACLIB): $(FILES_LIBS)
 	$(foreach f, $(FILES_LIBS), $(ECHO) -e "  CC\t\t$(f)"; \
-	$(LIBTOOL) --mode=compile $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) -c $(f) $(QUIET) -o $(f:.c=.lo);)
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) -c $(f) $(QUIET) -o $(f:.c=.lo);)
 	$(E) "LD\t\t$(RSBACLIB)"
-	$(LIBTOOL) --mode=link $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) \
+	$(LIBTOOL) --tag=CC --mode=link $(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) \
 	-o $@ $(FILES_LIBS:.c=.lo) -rpath $(LIBDIR) -version-info $(LIBVERSION) \
 	$(QUIET)
         
@@ -101,15 +101,15 @@ install: all
 	$(E) "DIR\t\t$(LIBDIR)"
 	$(INSTALL) -d $(DESTDIR)/$(LIBDIR)
 	$(E) "INSTALL\t$(RSBACLIB)"
-	$(LIBTOOL) --mode=install install -c $(RSBACLIB) \
+	$(LIBTOOL) --tag=CC --mode=install install -c $(RSBACLIB) \
 	$(DESTDIR)/$(LIBDIR)/$(RSBACLIB) $(QUIET)
 	$(E) "LIBTOOL\t$(RSBACLIB)"
-	$(LIBTOOL) -n --mode=finish $(DESTDIR)/$(LIBDIR) $(QUIET)
+	$(LIBTOOL) --tag=CC -n --mode=finish $(DESTDIR)/$(LIBDIR) $(QUIET)
 
 uninstall:
 	$(E) "UNINSTALL\t $(LIBDIR)/$(RSBACLIB) \
 	$(LIBDIR)/librsbac.so $(LIBDIR)/librsbac.a"
-	$(LIBTOOL) --mode=uninstall rm \
+	$(LIBTOOL) --tag=CC --mode=uninstall rm \
 	$(DESTDIR)/$(LIBDIR)/$(RSBACLIB) $(QUIET)
 
 
