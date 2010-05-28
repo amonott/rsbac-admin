@@ -12,6 +12,7 @@ PACKAGE		:= rsbac-tools
 INSTALL		:= install
 MSGFMT		:= msgfmt
 STRIP		:= strip
+HELP2MAN	:= help2man
 CC		:= gcc
 GZIP		:= gzip
 CP		:= cp
@@ -140,6 +141,14 @@ endif
 	$(E) "UNINSTALL\t$(FILES_MAN)"
 	rm -f $(DESTDIR)/$(DIR_MAN)/$(FILES_MAN)
 
+#
+# Man pages generation
+#
+
+man-pages:
+	$(E) "HELP2MAN\t\tGenerating man pages"
+	$(foreach f, $(subst src/,,$(PROGRAMS)), $(ECHO) -e "  HELP2MAN\t\t$(f)"; \
+	$(HELP2MAN) src/$(f);)
 
 #
 # gettext translation stuff
