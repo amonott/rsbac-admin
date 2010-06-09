@@ -635,10 +635,10 @@ int main(int argc, char ** argv)
               int group_num = 0;
               char * tmpgroups, * tmpgroupsmarker;
 
-              tmpgroups = malloc(strlen(lessgroups));
+              tmpgroups = malloc(strlen(setgroups));
               if (!tmpgroups)
                 error_exit(-ENOMEM);
-              strcpy(tmpgroups, lessgroups);
+              strcpy(tmpgroups, setgroups);
               tmpgroupsmarker=tmpgroups;
 
               /* Cleanup existing groups */
