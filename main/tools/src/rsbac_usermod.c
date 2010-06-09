@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 09/Jun/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -540,79 +540,92 @@ int main(int argc, char ** argv)
             {
               char * p;
               rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
+              char * tmpgroups, * tmpgroupsmarker;
 
-              p = moregroups;
-              while(*moregroups)
+              tmpgroups = malloc(strlen(moregroups));
+              if (!tmpgroups)
+                error_exit(-ENOMEM);
+              strcpy(tmpgroups, moregroups);
+              tmpgroupsmarker=tmpgroups;
+              p = tmpgroups;
+              while(*tmpgroups)
                 {
                   while(*p && (*p != ','))
                     p++;
                   if(*p)
                     {
                       *p = 0;
-                      if(rsbac_get_gid_name(ta_number, &group, NULL, moregroups))
+                      if(rsbac_get_gid_name(ta_number, &group, NULL, tmpgroups))
                         {
                           fprintf(stderr, gettext("%s: Invalid group %s\n"),
                                   progname,
-                                  moregroups);
+                                  tmpgroups);
                           group = RSBAC_GEN_GID(vset, RSBAC_NO_USER);
                         }
                       p++;
-                      moregroups = p;
+                      tmpgroups = p;
                     }
                   else
                     {
-                      if(rsbac_get_gid_name(ta_number, &group, NULL, moregroups))
+                      if(rsbac_get_gid_name(ta_number, &group, NULL, tmpgroups))
                         {
                           fprintf(stderr, gettext("%s: Invalid group %s\n"),
                                   progname,
-                                  moregroups);
+                                  tmpgroups);
                           group = RSBAC_GEN_GID(vset, RSBAC_NO_USER);
                         }
-                      moregroups = p;
+                      tmpgroups = p;
                     }
                   if(RSBAC_GID_NUM(group) != RSBAC_NO_USER)
                     rsbac_um_add_gm(ta_number, user, RSBAC_GID_NUM(group), 0);
                 }
-              
+              free(tmpgroupsmarker);
             }
           if(lessgroups)
             {
               char * p;
               rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
+              char * tmpgroups, * tmpgroupsmarker;
 
-              p = lessgroups;
-              while(*lessgroups)
+              tmpgroups = malloc(strlen(lessgroups));
+              if (!tmpgroups)
+                error_exit(-ENOMEM);
+              strcpy(tmpgroups, lessgroups);
+              tmpgroupsmarker=tmpgroups;
+
+              p = tmpgroups;
+              while(*tmpgroups)
                 {
                   while(*p && (*p != ','))
                     p++;
                   if(*p)
                     {
                       *p = 0;
-                      if(rsbac_get_gid_name(ta_number, &group, NULL, lessgroups))
+                      if(rsbac_get_gid_name(ta_number, &group, NULL, tmpgroups))
                         {
                           fprintf(stderr, gettext("%s: Invalid group %s\n"),
                                   progname,
-                                  lessgroups);
+                                  tmpgroups);
                           group = RSBAC_GEN_GID(vset, RSBAC_NO_USER);
                         }
                       p++;
-                      lessgroups = p;
+                      tmpgroups = p;
                     }
                   else
                     {
-                      if(rsbac_get_gid_name(ta_number, &group, NULL, lessgroups))
+                      if(rsbac_get_gid_name(ta_number, &group, NULL, tmpgroups))
                         {
                           fprintf(stderr, gettext("%s: Invalid group %s\n"),
                                   progname,
-                                  lessgroups);
+                                  tmpgroups);
                           group = RSBAC_GEN_GID(vset, RSBAC_NO_USER);
                         }
-                      lessgroups = p;
+                      tmpgroups = p;
                     }
                   if(RSBAC_GID_NUM(group) != RSBAC_NO_USER)
                     rsbac_um_remove_gm(ta_number, user, RSBAC_GID_NUM(group));
                 }
-              
+              free(tmpgroupsmarker);
             }
           if(setgroups)
             {
@@ -620,6 +633,13 @@ int main(int argc, char ** argv)
               rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
               rsbac_gid_num_t * group_array = NULL;
               int group_num = 0;
+              char * tmpgroups, * tmpgroupsmarker;
+
+              tmpgroups = malloc(strlen(lessgroups));
+              if (!tmpgroups)
+                error_exit(-ENOMEM);
+              strcpy(tmpgroups, lessgroups);
+              tmpgroupsmarker=tmpgroups;
 
               /* Cleanup existing groups */
               group_num = rsbac_um_get_gm_list(ta_number, user, NULL, 0);
@@ -639,39 +659,39 @@ int main(int argc, char ** argv)
                   free(group_array);
                 }
 
-              p = setgroups;
-              while(*setgroups)
+              p = tmpgroups;
+              while(*tmpgroups)
                 {
                   while(*p && (*p != ','))
                     p++;
                   if(*p)
                     {
                       *p = 0;
-                      if(rsbac_get_gid_name(ta_number, &group, NULL, setgroups))
+                      if(rsbac_get_gid_name(ta_number, &group, NULL, tmpgroups))
                         {
                           fprintf(stderr, gettext("%s: Invalid group %s\n"),
                                   progname,
-                                  setgroups);
+                                  tmpgroups);
                           group = RSBAC_GEN_GID(vset, RSBAC_NO_USER);
                         }
                       p++;
-                      setgroups = p;
+                      tmpgroups = p;
                     }
                   else
                     {
-                      if(rsbac_get_gid_name(ta_number, &group, NULL, setgroups))
+                      if(rsbac_get_gid_name(ta_number, &group, NULL, tmpgroups))
                         {
                           fprintf(stderr, gettext("%s: Invalid group %s\n"),
                                   progname,
-                                  setgroups);
+                                  tmpgroups);
                           group = RSBAC_GEN_GID(vset, RSBAC_NO_USER);
                         }
-                      setgroups = p;
+                      tmpgroups = p;
                     }
                   if(RSBAC_GID_NUM(group) != RSBAC_NO_USER)
                     rsbac_um_add_gm(ta_number, user, RSBAC_GID_NUM(group), 0);
                 }
-              
+              free(tmpgroupsmarker);
             }
           if(do_last)
             {
