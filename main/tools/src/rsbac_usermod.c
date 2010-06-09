@@ -654,8 +654,11 @@ int main(int argc, char ** argv)
                   group_num = rsbac_um_get_gm_list(ta_number, user, group_array, group_num);
                   if(group_num > 0)
                     {
-                      for(i=0; i<group_num; i++)
-                        rsbac_um_remove_gm(ta_number, user, group_array[i]);                    }
+                      u_int j;
+
+                      for(j=0; j<group_num; j++)
+                        rsbac_um_remove_gm(ta_number, user, group_array[j]);
+                    }
                   free(group_array);
                 }
 
