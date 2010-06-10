@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2010-01-25 11:29+0100\n"
+"POT-Creation-Date: 2010-06-10 09:31+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,9 +35,9 @@ msgstr ""
 #: src/rc_set_item.c:32 src/rsbac_check.c:41 src/rsbac_gpasswd.c:28
 #: src/rsbac_groupadd.c:43 src/rsbac_groupdel.c:31 src/rsbac_groupmod.c:31
 #: src/rsbac_groupshow.c:40 src/rsbac_init.c:37 src/rsbac_jail.c:41
-#: src/rsbac_list_ta.c:35 src/rsbac_login.c:71 src/rsbac_passwd.c:80
+#: src/rsbac_list_ta.c:35 src/rsbac_login.c:71 src/rsbac_passwd.c:81
 #: src/rsbac_pm.c:32 src/rsbac_pm.c:61 src/rsbac_useradd.c:61
-#: src/rsbac_userdel.c:32 src/rsbac_usermod.c:34 src/rsbac_usershow.c:42
+#: src/rsbac_userdel.c:32 src/rsbac_usermod.c:34 src/rsbac_usershow.c:43
 #: src/switch_adf_log.c:28 src/switch_module.c:28
 #, c-format
 msgid ""
@@ -68,7 +68,7 @@ msgstr ""
 #: src/rc_get_item.c:44 src/rc_role_wrap.c:31 src/rc_set_item.c:35
 #: src/rsbac_gpasswd.c:30 src/rsbac_groupadd.c:45 src/rsbac_groupdel.c:33
 #: src/rsbac_groupmod.c:33 src/rsbac_jail.c:45 src/rsbac_list_ta.c:37
-#: src/rsbac_passwd.c:82 src/rsbac_pm.c:34 src/rsbac_pm.c:63
+#: src/rsbac_passwd.c:83 src/rsbac_pm.c:34 src/rsbac_pm.c:63
 #: src/rsbac_useradd.c:63 src/rsbac_userdel.c:34 src/rsbac_usermod.c:36
 #: src/rsbac_version.c:40 src/switch_adf_log.c:32 src/switch_module.c:30
 #, c-format
@@ -238,7 +238,7 @@ msgstr ""
 #: src/acl_tlist.c:175 src/attr_back_user.c:511 src/attr_back_user.c:535
 #: src/attr_get_user.c:154 src/attr_get_user.c:271 src/attr_get_user.c:394
 #: src/attr_set_user.c:184 src/attr_set_user.c:362 src/attr_set_user.c:498
-#: src/attr_set_user.c:630 src/auth_set_cap.c:219 src/auth_set_cap.c:227
+#: src/attr_set_user.c:630 src/auth_set_cap.c:223 src/auth_set_cap.c:231
 #: src/mac_set_trusted.c:197 src/rsbac_list_ta.c:135
 #, c-format
 msgid "%s: Invalid User %s!\n"
@@ -281,22 +281,22 @@ msgstr ""
 
 #: src/acl_grant.c:373 src/acl_grant.c:383 src/acl_grant.c:404
 #: src/acl_group.c:139 src/acl_group.c:149 src/acl_group.c:170
-#: src/auth_set_cap.c:128 src/auth_set_cap.c:138 src/auth_set_cap.c:159
+#: src/auth_set_cap.c:132 src/auth_set_cap.c:142 src/auth_set_cap.c:163
 #: src/mac_set_trusted.c:106 src/mac_set_trusted.c:116
 #: src/mac_set_trusted.c:137 src/rc_set_item.c:134 src/rc_set_item.c:144
 #: src/rc_set_item.c:165 src/rsbac_groupadd.c:364 src/rsbac_groupadd.c:374
 #: src/rsbac_groupadd.c:395 src/rsbac_groupmod.c:174 src/rsbac_groupmod.c:185
-#: src/rsbac_groupmod.c:207 src/rsbac_list_ta.c:105 src/rsbac_passwd.c:102
-#: src/rsbac_passwd.c:112 src/rsbac_passwd.c:133 src/rsbac_useradd.c:936
-#: src/rsbac_useradd.c:946 src/rsbac_useradd.c:967 src/rsbac_usermod.c:358
+#: src/rsbac_groupmod.c:207 src/rsbac_list_ta.c:105 src/rsbac_passwd.c:103
+#: src/rsbac_passwd.c:113 src/rsbac_passwd.c:134 src/rsbac_useradd.c:943
+#: src/rsbac_useradd.c:953 src/rsbac_useradd.c:974 src/rsbac_usermod.c:358
 #: src/rsbac_usermod.c:369 src/rsbac_usermod.c:391
 #, c-format
 msgid "%s: missing ttl value for parameter %c\n"
 msgstr ""
 
-#: src/acl_grant.c:399 src/acl_group.c:165 src/auth_set_cap.c:154
+#: src/acl_grant.c:399 src/acl_group.c:165 src/auth_set_cap.c:158
 #: src/mac_set_trusted.c:132 src/rc_set_item.c:160 src/rsbac_groupadd.c:390
-#: src/rsbac_groupmod.c:202 src/rsbac_passwd.c:128 src/rsbac_useradd.c:962
+#: src/rsbac_groupmod.c:202 src/rsbac_passwd.c:129 src/rsbac_useradd.c:969
 #: src/rsbac_usermod.c:386
 #, c-format
 msgid "%s: ttl value for parameter %c is in the past, exiting\n"
@@ -305,7 +305,7 @@ msgstr ""
 #: src/acl_grant.c:409 src/acl_group.c:175 src/acl_mask.c:482
 #: src/attr_set_fd.c:190 src/attr_set_file_dir.c:152 src/attr_set_group.c:125
 #: src/attr_set_net.c:312 src/attr_set_up.c:115 src/attr_set_user.c:132
-#: src/auth_set_cap.c:164 src/mac_set_trusted.c:142 src/net_temp.c:297
+#: src/auth_set_cap.c:168 src/mac_set_trusted.c:142 src/net_temp.c:297
 #: src/rc_set_item.c:207 src/switch_adf_log.c:125
 #, c-format
 msgid "%s: no version number for switch V\n"
@@ -321,14 +321,14 @@ msgstr ""
 #: src/attr_rm_group.c:72 src/attr_rm_user.c:72 src/attr_set_fd.c:206
 #: src/attr_set_file_dir.c:168 src/attr_set_group.c:141 src/attr_set_ipc.c:94
 #: src/attr_set_net.c:328 src/attr_set_process.c:132 src/attr_set_up.c:131
-#: src/attr_set_user.c:148 src/auth_back_cap.c:497 src/auth_set_cap.c:180
+#: src/attr_set_user.c:148 src/auth_back_cap.c:497 src/auth_set_cap.c:184
 #: src/mac_back_trusted.c:214 src/mac_set_trusted.c:158 src/net_temp.c:285
 #: src/net_temp.c:313 src/rc_copy_role.c:71 src/rc_copy_type.c:68
-#: src/rc_get_eff_rights_fd.c:164 src/rc_get_item.c:311 src/rc_set_item.c:223
+#: src/rc_get_eff_rights_fd.c:164 src/rc_get_item.c:310 src/rc_set_item.c:223
 #: src/rsbac_gpasswd.c:127 src/rsbac_groupadd.c:406 src/rsbac_groupdel.c:127
 #: src/rsbac_groupmod.c:218 src/rsbac_groupshow.c:265 src/rsbac_list_ta.c:153
-#: src/rsbac_pm.c:124 src/rsbac_useradd.c:978 src/rsbac_userdel.c:175
-#: src/rsbac_usermod.c:402 src/rsbac_usershow.c:420
+#: src/rsbac_pm.c:124 src/rsbac_useradd.c:985 src/rsbac_userdel.c:175
+#: src/rsbac_usermod.c:402 src/rsbac_usershow.c:492
 #, c-format
 msgid "%s: missing transaction number value for parameter %c\n"
 msgstr ""
@@ -343,16 +343,16 @@ msgstr ""
 #: src/attr_rm_group.c:77 src/attr_rm_user.c:77 src/attr_set_fd.c:212
 #: src/attr_set_file_dir.c:174 src/attr_set_group.c:147 src/attr_set_ipc.c:99
 #: src/attr_set_net.c:334 src/attr_set_process.c:137 src/attr_set_up.c:136
-#: src/attr_set_user.c:154 src/auth_back_cap.c:502 src/auth_set_cap.c:185
+#: src/attr_set_user.c:154 src/auth_back_cap.c:502 src/auth_set_cap.c:189
 #: src/linux2acl.c:835 src/mac_back_trusted.c:219 src/mac_set_trusted.c:163
 #: src/mac_wrap.c:116 src/net_temp.c:318 src/rc_copy_role.c:76
 #: src/rc_copy_type.c:73 src/rc_get_current_role.c:57
-#: src/rc_get_eff_rights_fd.c:169 src/rc_get_item.c:330 src/rc_role_wrap.c:75
+#: src/rc_get_eff_rights_fd.c:169 src/rc_get_item.c:329 src/rc_role_wrap.c:75
 #: src/rc_set_item.c:229 src/rsbac_gpasswd.c:132 src/rsbac_groupadd.c:430
 #: src/rsbac_groupdel.c:150 src/rsbac_groupmod.c:242 src/rsbac_groupshow.c:288
 #: src/rsbac_jail.c:426 src/rsbac_list_ta.c:162 src/rsbac_login.c:77
-#: src/rsbac_passwd.c:156 src/rsbac_pm.c:129 src/rsbac_useradd.c:1002
-#: src/rsbac_userdel.c:198 src/rsbac_usermod.c:426 src/rsbac_usershow.c:443
+#: src/rsbac_passwd.c:157 src/rsbac_pm.c:129 src/rsbac_useradd.c:1009
+#: src/rsbac_userdel.c:198 src/rsbac_usermod.c:426 src/rsbac_usershow.c:515
 #: src/rsbac_version.c:44 src/switch_adf_log.c:134 src/switch_module.c:74
 #, c-format
 msgid "%s: unknown parameter %c\n"
@@ -695,7 +695,7 @@ msgstr ""
 
 #: src/acl_mask.c:57 src/attr_set_fd.c:46 src/attr_set_file_dir.c:39
 #: src/attr_set_group.c:33 src/attr_set_net.c:47 src/attr_set_up.c:32
-#: src/attr_set_user.c:37 src/auth_set_cap.c:47 src/mac_set_trusted.c:41
+#: src/attr_set_user.c:37 src/auth_set_cap.c:48 src/mac_set_trusted.c:41
 #: src/net_temp.c:52 src/rc_set_item.c:45 src/switch_adf_log.c:36
 #, c-format
 msgid " -V version = supply RSBAC integer version number for upgrading\n"
@@ -711,13 +711,13 @@ msgstr ""
 #: src/attr_set_fd.c:47 src/attr_set_file_dir.c:40 src/attr_set_group.c:34
 #: src/attr_set_ipc.c:36 src/attr_set_net.c:48 src/attr_set_process.c:36
 #: src/attr_set_up.c:33 src/attr_set_user.c:38 src/auth_back_cap.c:49
-#: src/auth_set_cap.c:48 src/mac_back_trusted.c:47 src/mac_back_trusted.c:263
+#: src/auth_set_cap.c:49 src/mac_back_trusted.c:47 src/mac_back_trusted.c:263
 #: src/mac_set_trusted.c:42 src/net_temp.c:53 src/rc_copy_role.c:29
 #: src/rc_copy_type.c:29 src/rc_get_eff_rights_fd.c:43 src/rc_get_item.c:49
 #: src/rc_set_item.c:46 src/rsbac_groupadd.c:58 src/rsbac_groupdel.c:36
 #: src/rsbac_groupmod.c:42 src/rsbac_groupshow.c:49 src/rsbac_pm.c:35
 #: src/rsbac_useradd.c:91 src/rsbac_userdel.c:38 src/rsbac_usermod.c:57
-#: src/rsbac_usershow.c:53
+#: src/rsbac_usershow.c:57
 #, c-format
 msgid ""
 " -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"
@@ -1228,9 +1228,9 @@ msgid " -p = print requests, -n = show numeric uid not username,\n"
 msgstr ""
 
 #: src/attr_back_user.c:85 src/rsbac_groupadd.c:57 src/rsbac_groupdel.c:35
-#: src/rsbac_groupmod.c:41 src/rsbac_groupshow.c:48 src/rsbac_passwd.c:85
+#: src/rsbac_groupmod.c:41 src/rsbac_groupshow.c:48 src/rsbac_passwd.c:86
 #: src/rsbac_useradd.c:90 src/rsbac_userdel.c:37 src/rsbac_usermod.c:56
-#: src/rsbac_usershow.c:52
+#: src/rsbac_usershow.c:56
 #, c-format
 msgid " -S n = virtual user set n\n"
 msgstr ""
@@ -1251,17 +1251,17 @@ msgid "# Processing user %u\n"
 msgstr ""
 
 #: src/attr_back_user.c:366 src/rsbac_groupadd.c:415 src/rsbac_groupdel.c:136
-#: src/rsbac_groupmod.c:227 src/rsbac_groupshow.c:274 src/rsbac_passwd.c:141
-#: src/rsbac_useradd.c:987 src/rsbac_userdel.c:184 src/rsbac_usermod.c:411
-#: src/rsbac_usershow.c:429
+#: src/rsbac_groupmod.c:227 src/rsbac_groupshow.c:274 src/rsbac_passwd.c:142
+#: src/rsbac_useradd.c:994 src/rsbac_userdel.c:184 src/rsbac_usermod.c:411
+#: src/rsbac_usershow.c:501
 #, c-format
 msgid "%s: invalid virtual set number for parameter %c\n"
 msgstr ""
 
 #: src/attr_back_user.c:374 src/rsbac_groupadd.c:424 src/rsbac_groupdel.c:144
 #: src/rsbac_groupmod.c:236 src/rsbac_groupshow.c:282 src/rsbac_jail.c:331
-#: src/rsbac_passwd.c:150 src/rsbac_useradd.c:996 src/rsbac_userdel.c:192
-#: src/rsbac_usermod.c:420 src/rsbac_usershow.c:437
+#: src/rsbac_passwd.c:151 src/rsbac_useradd.c:1003 src/rsbac_userdel.c:192
+#: src/rsbac_usermod.c:420 src/rsbac_usershow.c:509
 #, c-format
 msgid "%s: missing virtual set number for parameter %c\n"
 msgstr ""
@@ -1585,8 +1585,8 @@ msgstr ""
 msgid " target-type = USER or PROCESS,\n"
 msgstr ""
 
-#: src/attr_get_up.c:151 src/attr_set_up.c:161 src/auth_set_cap.c:204
-#: src/auth_set_cap.c:274 src/mac_set_trusted.c:180 src/mac_set_trusted.c:229
+#: src/attr_get_up.c:151 src/attr_set_up.c:161 src/auth_set_cap.c:208
+#: src/auth_set_cap.c:278 src/mac_set_trusted.c:180 src/mac_set_trusted.c:229
 #, c-format
 msgid "%s: Invalid Target %s!\n"
 msgstr ""
@@ -2030,7 +2030,7 @@ msgstr ""
 msgid "Processing FILE/DIR '%s'\n"
 msgstr ""
 
-#: src/auth_back_cap.c:463 src/auth_set_cap.c:118 src/mac_back_trusted.c:190
+#: src/auth_back_cap.c:463 src/auth_set_cap.c:122 src/mac_back_trusted.c:190
 #: src/mac_set_trusted.c:96
 #, c-format
 msgid "%s: missing maxnum value for parameter %c\n"
@@ -2068,47 +2068,52 @@ msgstr ""
 
 #: src/auth_set_cap.c:39
 #, c-format
-msgid " -e = get or set caps for effective uids, not real\n"
+msgid " -u = get or set caps for real uids, this is the default\n"
 msgstr ""
 
 #: src/auth_set_cap.c:40
 #, c-format
-msgid " -f = get or set caps for filesystem uids, not real\n"
+msgid " -e = get or set caps for effective uids, not real\n"
 msgstr ""
 
 #: src/auth_set_cap.c:41
 #, c-format
-msgid " -g = get or set caps for gids, not uids\n"
+msgid " -f = get or set caps for filesystem uids, not real\n"
 msgstr ""
 
 #: src/auth_set_cap.c:42
 #, c-format
-msgid " -E = get or set for eff gids, not real uids\n"
+msgid " -G = get or set caps for real gids, not uids\n"
 msgstr ""
 
 #: src/auth_set_cap.c:43
 #, c-format
+msgid " -E = get or set for eff gids, not real uids\n"
+msgstr ""
+
+#: src/auth_set_cap.c:44
+#, c-format
 msgid " -F = get or set for fs gids, not real uids\n"
 msgstr ""
 
-#: src/auth_set_cap.c:44 src/mac_set_trusted.c:38
+#: src/auth_set_cap.c:45 src/mac_set_trusted.c:38
 #, c-format
 msgid ""
 " -t = set relative time-to-live for this cap entry in seconds (add only)\n"
 msgstr ""
 
-#: src/auth_set_cap.c:45 src/mac_set_trusted.c:39
+#: src/auth_set_cap.c:46 src/mac_set_trusted.c:39
 #, c-format
 msgid ""
 " -T = set absolute time-to-live for this cap entry in seconds (add only)\n"
 msgstr ""
 
-#: src/auth_set_cap.c:46 src/mac_set_trusted.c:40
+#: src/auth_set_cap.c:47 src/mac_set_trusted.c:40
 #, c-format
 msgid " -D = set relative time-to-live for this cap entry in days (add only)\n"
 msgstr ""
 
-#: src/auth_set_cap.c:212 src/auth_set_cap.c:279 src/mac_set_trusted.c:188
+#: src/auth_set_cap.c:216 src/auth_set_cap.c:283 src/mac_set_trusted.c:188
 #: src/mac_set_trusted.c:234
 #, c-format
 msgid ""
@@ -2116,14 +2121,14 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src/auth_set_cap.c:233
+#: src/auth_set_cap.c:237
 #, c-format
 msgid ""
 "%s: Warning: first user %u/%u after last user %u/%u, exiting!\n"
 "\n"
 msgstr ""
 
-#: src/auth_set_cap.c:239
+#: src/auth_set_cap.c:243
 #, c-format
 msgid ""
 "%s: Warning: last user %u/%u uses special user ID, exiting!\n"
@@ -2554,88 +2559,88 @@ msgstr ""
 msgid " list_def_fd_ind_create_types etc.: print a list\n"
 msgstr ""
 
-#: src/rc_get_item.c:286 src/rc_set_item.c:181
+#: src/rc_get_item.c:285 src/rc_set_item.c:181
 #, c-format
 msgid "- items and returned values = see following list:\n"
 msgstr ""
 
-#: src/rc_get_item.c:324
+#: src/rc_get_item.c:323
 #, c-format
 msgid "%s: missing string for parameter %c\n"
 msgstr ""
 
-#: src/rc_get_item.c:377 src/rc_get_item.c:5062
+#: src/rc_get_item.c:376 src/rc_get_item.c:5061
 #, c-format
 msgid "%u roles:\n"
 msgstr ""
 
-#: src/rc_get_item.c:503 src/rc_get_item.c:4962
+#: src/rc_get_item.c:502 src/rc_get_item.c:4961
 #, c-format
 msgid "%u types:\n"
 msgstr ""
 
-#: src/rc_get_item.c:590
+#: src/rc_get_item.c:589
 #, c-format
 msgid "%s: Internal right list error, param %s!\n"
 msgstr ""
 
-#: src/rc_get_item.c:4922
+#: src/rc_get_item.c:4921
 #, c-format
 msgid "Invalid parameter %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:5010 src/rc_get_item.c:5168 src/rc_get_item.c:5290
+#: src/rc_get_item.c:5009 src/rc_get_item.c:5167 src/rc_get_item.c:5289
 #: src/rc_set_item.c:254
 #, c-format
 msgid "Invalid target %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:5122
+#: src/rc_get_item.c:5121
 #, c-format
 msgid "Invalid item %s or too few arguments\n"
 msgstr ""
 
-#: src/rc_get_item.c:5190
+#: src/rc_get_item.c:5189
 #, c-format
 msgid "Invalid item %s or invalid number of arguments\n"
 msgstr ""
 
-#: src/rc_get_item.c:5199
+#: src/rc_get_item.c:5198
 #, c-format
 msgid "Invalid subrole %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:5209
+#: src/rc_get_item.c:5208
 #, c-format
 msgid "Invalid subtype %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:5223
+#: src/rc_get_item.c:5222
 #, c-format
 msgid "Getting %s for ROLE %u to ROLE %u\n"
 msgstr ""
 
-#: src/rc_get_item.c:5234
+#: src/rc_get_item.c:5233
 #, c-format
 msgid "Getting def_fd_ind_create_type for ROLE %u to TYPE %u\n"
 msgstr ""
 
-#: src/rc_get_item.c:5255
+#: src/rc_get_item.c:5254
 #, c-format
 msgid "Getting %s rights for ROLE %u to TYPE %u\n"
 msgstr ""
 
-#: src/rc_get_item.c:5308
+#: src/rc_get_item.c:5307
 #, c-format
 msgid "Invalid item-position combination %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:5316
+#: src/rc_get_item.c:5315
 #, c-format
 msgid "Invalid comp_type %s\n"
 msgstr ""
 
-#: src/rc_get_item.c:5331
+#: src/rc_get_item.c:5330
 #, c-format
 msgid "Invalid right %s\n"
 msgstr ""
@@ -2663,12 +2668,12 @@ msgstr ""
 #: src/rc_role_wrap.c:72 src/rsbac_gpasswd.c:98 src/rsbac_gpasswd.c:108
 #: src/rsbac_gpasswd.c:116 src/rsbac_groupadd.c:312 src/rsbac_groupadd.c:323
 #: src/rsbac_groupadd.c:337 src/rsbac_groupadd.c:348 src/rsbac_groupmod.c:136
-#: src/rsbac_groupmod.c:153 src/rsbac_groupmod.c:163 src/rsbac_useradd.c:719
-#: src/rsbac_useradd.c:730 src/rsbac_useradd.c:742 src/rsbac_useradd.c:759
-#: src/rsbac_useradd.c:779 src/rsbac_useradd.c:790 src/rsbac_useradd.c:807
-#: src/rsbac_useradd.c:817 src/rsbac_useradd.c:828 src/rsbac_useradd.c:838
-#: src/rsbac_useradd.c:848 src/rsbac_useradd.c:858 src/rsbac_useradd.c:868
-#: src/rsbac_useradd.c:879 src/rsbac_useradd.c:889 src/rsbac_useradd.c:926
+#: src/rsbac_groupmod.c:153 src/rsbac_groupmod.c:163 src/rsbac_useradd.c:726
+#: src/rsbac_useradd.c:737 src/rsbac_useradd.c:749 src/rsbac_useradd.c:766
+#: src/rsbac_useradd.c:786 src/rsbac_useradd.c:797 src/rsbac_useradd.c:814
+#: src/rsbac_useradd.c:824 src/rsbac_useradd.c:835 src/rsbac_useradd.c:845
+#: src/rsbac_useradd.c:855 src/rsbac_useradd.c:865 src/rsbac_useradd.c:875
+#: src/rsbac_useradd.c:886 src/rsbac_useradd.c:896 src/rsbac_useradd.c:933
 #: src/rsbac_usermod.c:170 src/rsbac_usermod.c:180 src/rsbac_usermod.c:191
 #: src/rsbac_usermod.c:212 src/rsbac_usermod.c:222 src/rsbac_usermod.c:232
 #: src/rsbac_usermod.c:250 src/rsbac_usermod.c:260 src/rsbac_usermod.c:270
@@ -2942,8 +2947,8 @@ msgstr ""
 msgid "Use: %s [flags] group\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:31 src/rsbac_groupdel.c:34 src/rsbac_passwd.c:83
-#: src/rsbac_userdel.c:35 src/rsbac_usershow.c:44
+#: src/rsbac_gpasswd.c:31 src/rsbac_groupdel.c:34 src/rsbac_passwd.c:84
+#: src/rsbac_userdel.c:35 src/rsbac_usershow.c:45
 #, c-format
 msgid " -v = verbose,\n"
 msgstr ""
@@ -2990,31 +2995,31 @@ msgstr ""
 
 #: src/rsbac_gpasswd.c:148 src/rsbac_groupadd.c:297 src/rsbac_groupdel.c:61
 #: src/rsbac_groupmod.c:278 src/rsbac_groupmod.c:287 src/rsbac_groupshow.c:324
-#: src/rsbac_useradd.c:507 src/rsbac_useradd.c:524 src/rsbac_useradd.c:799
+#: src/rsbac_useradd.c:513 src/rsbac_useradd.c:530 src/rsbac_useradd.c:806
 #: src/rsbac_usermod.c:241
 #, c-format
 msgid "%s: Unknown group %s\n"
 msgstr ""
 
 #: src/rsbac_gpasswd.c:178 src/rsbac_gpasswd.c:195 src/rsbac_gpasswd.c:254
-#: src/rsbac_gpasswd.c:271 src/rsbac_passwd.c:190 src/rsbac_useradd.c:704
+#: src/rsbac_gpasswd.c:271 src/rsbac_passwd.c:191 src/rsbac_useradd.c:711
 #: src/rsbac_userdel.c:69 src/rsbac_usermod.c:462 src/rsbac_usermod.c:474
-#: src/rsbac_usershow.c:479
+#: src/rsbac_usershow.c:551
 #, c-format
 msgid "%s: Unknown user %s\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:313 src/rsbac_passwd.c:297
+#: src/rsbac_gpasswd.c:313 src/rsbac_passwd.c:298
 #, c-format
 msgid "%s: invalid new password!\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:320 src/rsbac_passwd.c:314
+#: src/rsbac_gpasswd.c:320 src/rsbac_passwd.c:315
 #, c-format
 msgid "%s: invalid repeated new password!\n"
 msgstr ""
 
-#: src/rsbac_gpasswd.c:325 src/rsbac_passwd.c:319
+#: src/rsbac_gpasswd.c:325 src/rsbac_passwd.c:320
 #, c-format
 msgid "%s: new passwords do not match!\n"
 msgstr ""
@@ -3071,8 +3076,8 @@ msgid "%s: Reading group %s (%u/%u) failed, exiting!\n"
 msgstr ""
 
 #: src/rsbac_groupadd.c:479 src/rsbac_groupmod.c:268 src/rsbac_groupshow.c:314
-#: src/rsbac_useradd.c:1049 src/rsbac_userdel.c:59 src/rsbac_usermod.c:452
-#: src/rsbac_usershow.c:469
+#: src/rsbac_useradd.c:1056 src/rsbac_userdel.c:59 src/rsbac_usermod.c:452
+#: src/rsbac_usershow.c:541
 #, c-format
 msgid "%s: invalid virtual set number %s, skipping\n"
 msgstr ""
@@ -3112,7 +3117,7 @@ msgstr ""
 msgid " -l = short list all groups\n"
 msgstr ""
 
-#: src/rsbac_groupshow.c:45 src/rsbac_usershow.c:47
+#: src/rsbac_groupshow.c:45 src/rsbac_usershow.c:51
 #, c-format
 msgid " -b = backup mode\n"
 msgstr ""
@@ -3122,7 +3127,7 @@ msgstr ""
 msgid " -r = add -r flag to rsbac_groupadd (requires -b)\n"
 msgstr ""
 
-#: src/rsbac_groupshow.c:47 src/rsbac_usershow.c:49
+#: src/rsbac_groupshow.c:47 src/rsbac_usershow.c:53
 #, c-format
 msgid " -p = also show encrypted password\n"
 msgstr ""
@@ -3415,7 +3420,7 @@ msgstr ""
 msgid "%s: invalid password!\n"
 msgstr ""
 
-#: src/rsbac_login.c:72 src/rsbac_passwd.c:81
+#: src/rsbac_login.c:72 src/rsbac_passwd.c:82
 #, c-format
 msgid "Use: %s [flags] [username]\n"
 msgstr ""
@@ -3430,7 +3435,7 @@ msgstr ""
 msgid "%s: invalid login name!\n"
 msgstr ""
 
-#: src/rsbac_login.c:109 src/rsbac_usermod.c:495 src/rsbac_usershow.c:137
+#: src/rsbac_login.c:109 src/rsbac_usermod.c:495 src/rsbac_usershow.c:141
 #, c-format
 msgid "Unable to lock password into physical memory, continue anyway!\n"
 msgstr ""
@@ -3440,62 +3445,62 @@ msgstr ""
 msgid "Login incorrect\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:84
+#: src/rsbac_passwd.c:85
 #, c-format
 msgid " -n = do not ask for old password\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:86
+#: src/rsbac_passwd.c:87
 #, c-format
 msgid " -o = add a onetime password, do not change main password\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:87
+#: src/rsbac_passwd.c:88
 #, c-format
 msgid " -O = remove all onetime passwords, do not change main password\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:88
+#: src/rsbac_passwd.c:89
 #, c-format
 msgid " -C = count onetime passwords\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:89
+#: src/rsbac_passwd.c:90
 #, c-format
 msgid " -t = set relative time-to-live of one-time password in secs\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:90
+#: src/rsbac_passwd.c:91
 #, c-format
 msgid " -T = set absolute time-to-live of one-time password in secs\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:91
+#: src/rsbac_passwd.c:92
 #, c-format
 msgid " -D = set relative time-to-live of one-time password in days\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:179
+#: src/rsbac_passwd.c:180
 #, c-format
 msgid "%s: invalid virtual set number %s\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:213
+#: src/rsbac_passwd.c:214
 #, c-format
 msgid "Unable to lock old password into physical memory, continue anyway!\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:240
+#: src/rsbac_passwd.c:241
 #, c-format
 msgid "%s: invalid old password!\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:263
+#: src/rsbac_passwd.c:264
 #, c-format
 msgid "Unable to lock new password into physical memory, continue anyway!\n"
 msgstr ""
 
-#: src/rsbac_passwd.c:303
+#: src/rsbac_passwd.c:304
 #, c-format
 msgid ""
 "Unable to lock retyped new password into physical memory, continue anyway!\n"
@@ -3568,7 +3573,7 @@ msgid ""
 "Too few arguments: argc is %i\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:62 src/rsbac_usermod.c:35 src/rsbac_usershow.c:43
+#: src/rsbac_useradd.c:62 src/rsbac_usermod.c:35 src/rsbac_usershow.c:44
 #, c-format
 msgid "Use: %s [flags] username\n"
 msgstr ""
@@ -3685,7 +3690,7 @@ msgid "Wrong encrypted password length!\n"
 msgstr ""
 
 #: src/rsbac_useradd.c:109 src/rsbac_useradd.c:150 src/rsbac_useradd.c:154
-#: src/rsbac_useradd.c:550 src/rsbac_useradd.c:749 src/rsbac_useradd.c:769
+#: src/rsbac_useradd.c:557 src/rsbac_useradd.c:756 src/rsbac_useradd.c:776
 #: src/rsbac_usermod.c:202
 #, c-format
 msgid "Unable to lock password into physical memory!\n"
@@ -3701,22 +3706,22 @@ msgstr ""
 msgid "%s: Too many tries, using default password!\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:710
+#: src/rsbac_useradd.c:717
 #, c-format
 msgid "%s: Reading user %s (%u/%u) failed, exiting!\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:907
+#: src/rsbac_useradd.c:914
 #, c-format
 msgid "%s: cannot lookup skel dir %s\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:913
+#: src/rsbac_useradd.c:920
 #, c-format
 msgid "%s: skel dir %s is no dir\n"
 msgstr ""
 
-#: src/rsbac_useradd.c:919
+#: src/rsbac_useradd.c:926
 #, c-format
 msgid "%s: skel dir name %s is too long\n"
 msgstr ""
@@ -3751,45 +3756,66 @@ msgstr ""
 msgid " -u name = change username,\n"
 msgstr ""
 
-#: src/rsbac_usermod.c:554 src/rsbac_usermod.c:566 src/rsbac_usermod.c:593
-#: src/rsbac_usermod.c:605 src/rsbac_usermod.c:652 src/rsbac_usermod.c:664
+#: src/rsbac_usermod.c:560 src/rsbac_usermod.c:572 src/rsbac_usermod.c:606
+#: src/rsbac_usermod.c:618 src/rsbac_usermod.c:675 src/rsbac_usermod.c:687
 #, c-format
 msgid "%s: Invalid group %s\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:45
+#: src/rsbac_usershow.c:46
 #, c-format
 msgid " -a = list all users\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:46
+#: src/rsbac_usershow.c:47
 #, c-format
 msgid " -l = short list all users,\n"
 msgstr ""
 
 #: src/rsbac_usershow.c:48
 #, c-format
-msgid " -r = add -r flag to rsbac_useradd (requires -b)\n"
+msgid " -f = short list all users with full names,\n"
+msgstr ""
+
+#: src/rsbac_usershow.c:49
+#, c-format
+msgid " -L = short list all users with shell,\n"
 msgstr ""
 
 #: src/rsbac_usershow.c:50
 #, c-format
+msgid ""
+" -s sep = separator string between items in short list (default space)\n"
+msgstr ""
+
+#: src/rsbac_usershow.c:52
+#, c-format
+msgid " -r = add -r flag to rsbac_useradd (requires -b)\n"
+msgstr ""
+
+#: src/rsbac_usershow.c:54
+#, c-format
 msgid " -D = print dates as yyyymmdd, not day number\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:51
+#: src/rsbac_usershow.c:55
 #, c-format
 msgid " -u = list calling user\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:98
+#: src/rsbac_usershow.c:102
 #, c-format
 msgid "%s: Unknown user %u/%u\n"
 msgstr ""
 
-#: src/rsbac_usershow.c:101
+#: src/rsbac_usershow.c:105
 #, c-format
 msgid "%s: Unknown user %u\n"
+msgstr ""
+
+#: src/rsbac_usershow.c:378
+#, c-format
+msgid "%s: missing string value for parameter %c\n"
 msgstr ""
 
 #: src/rsbac_version.c:41

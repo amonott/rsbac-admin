@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 10/Jun/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -45,6 +45,7 @@ rsbac_res_array_t res_min_def;
 rsbac_res_array_t res_max_def;
 rsbac_boolean_t res_usable = FALSE;
 char * progname;
+rsbac_boolean_t module_enabled[SW_NONE+1];
 
 int def_attr[RSBAC_USER_NR_ATTRIBUTES] = {
       0, /* pseudo */
@@ -82,6 +83,7 @@ void use()
       printf(gettext(" -p = print requests, -n = show numeric uid not username,\n"));
       printf(gettext(" -o target-file = write to file, not stdout,\n"));
       printf(gettext(" -A = list attributes and values,\n"));
+      printf(gettext(" -M module = only backup attributes for this module,\n"));
       printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
@@ -92,6 +94,7 @@ int process(rsbac_uid_t user, char * name)
     char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN];
     char intname[RSBAC_MAXNAMELEN];
     int j;
+    enum  rsbac_switch_target_t module;
 
     tid.user = user;
     if(verbose)
@@ -115,10 +118,15 @@ int process(rsbac_uid_t user, char * name)
       strcpy(intname,name);
     for (j=0;j < RSBAC_USER_NR_ATTRIBUTES;j++)
       {
+        module = get_attr_module(attr_list[j]);
+        if (!module_enabled[module])
+          continue;
         value.dummy = -1;
-        res = rsbac_get_attr(ta_number, get_attr_module(attr_list[j]), T_USER, &tid, attr_list[j], &value, 0);
+        res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr_list[j], &value, 0);
         if(res)
           {
+            if(errno == RSBAC_EINVALIDMODULE)
+              module_enabled[module] = FALSE;
             if(   (errno != RSBAC_EINVALIDMODULE)
                && (   verbose
                    || (errno != RSBAC_EINVALIDTARGET)
@@ -302,6 +310,8 @@ int main(int argc, char ** argv)
     if(env)
       ta_number = strtoul(env,0,0);
   }
+  for (i=0; i<=SW_NONE; i++)
+    module_enabled[i] = TRUE;
   while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
@@ -347,6 +357,32 @@ int main(int argc, char ** argv)
                   }
                 else
                   fprintf(stderr, gettext("%s: missing filename for parameter %c\n"), progname, *pos);
+                break;
+              case 'M':
+                if(argc > 2)
+                  {
+                    enum rsbac_switch_target_t backup_module;
+
+                    backup_module = get_switch_target_nr(argv[2]);
+                    if (backup_module >= SW_NONE)
+                      {
+                        fprintf(stderr, gettext("%s: invalid module name %s for parameter %c\n"), progname, argv[2], *pos);
+                        exit(1);
+                      }
+                    argc--;
+                    argv++;
+                    if (module_enabled[SW_NONE] == TRUE)
+                      {
+                        for (i=0; i<=SW_NONE; i++)
+                          module_enabled[i] = FALSE;
+                      }
+                    module_enabled[backup_module] = TRUE;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing module name for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
                 break;
               case 'A':
                 printf(gettext("- attributes and values in backup = see following list:\n"));

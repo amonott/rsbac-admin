@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 09/Jun/2010                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -486,11 +486,17 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
           char * p;
           char * m;
           rsbac_gid_t group;
+          char * tmpgroups;
+
+          tmpgroups = malloc(strlen(moregroups));
+          if (!tmpgroups)
+            error_exit(-ENOMEM);
+          strcpy(tmpgroups, moregroups);
 
           res = rsbac_um_get_uid(ta_number, entry.name, &user);
           error_exit(res);
-          m = moregroups;
-          p = moregroups;
+          m = tmpgroups;
+          p = tmpgroups;
           while(*m)
             {
               while(*p && (*p != ','))
@@ -538,6 +544,7 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
                   show_error(res);
                 }
             }
+          free(tmpgroups);
         }
       if(crypt_pass)
         {

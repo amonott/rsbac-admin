@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/May/2010                        */
+/* Last modified: 10/Jun/2010                        */
 /*************************************************** */
 
 #include <string.h>
@@ -155,6 +155,7 @@ int process(rsbac_gid_t group)
               user_num = rsbac_um_get_gm_user_list(ta_number, group, user_array, user_num);
               if(user_num > 0)
                 {
+                  qsort(user_array, user_num, sizeof(*user_array), rsbac_user_compare);
                   printf("Group extra members:");
                   for(i=0; i<user_num; i++)
                     if(!i)

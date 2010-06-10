@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2010:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 04/May/2010          */
+/* Last modified: 10/Jun/2010          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -68,6 +68,15 @@ int rsbac_get_vset_num(char * sourcename, rsbac_um_set_t * vset_p)
 
 #ifndef __KERNEL__
 int rsbac_u32_compare(__u32 * a, __u32 * b)
+  {
+    if(*a < *b)
+     return -1;
+    if(*a > *b)
+      return 1;
+    return 0;
+  }
+
+int rsbac_u16_compare(__u16 * a, __u16 * b)
   {
     if(*a < *b)
      return -1;
