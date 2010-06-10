@@ -2,7 +2,7 @@
 /* Rule Set Based Access Control       */
 /* Author and (c) 1999-2010: Amon Ott  */
 /* Helper functions for all parts      */
-/* Last modified:  04/May/2010         */
+/* Last modified:  10/Jun/2010         */
 /************************************* */
 
 #ifndef __RSBAC_HELPER_H
@@ -30,6 +30,7 @@ void locale_init(void);
 int rsbac_lib_version(void);
 int rsbac_u32_compare(__u32 * a, __u32 * b);
 int rsbac_u32_void_compare(const void *a, const void *b);
+int rsbac_u16_compare(__u16 * a, __u16 * b);
 
 int rsbac_user_compare(const void * a, const void * b);
 int rsbac_group_compare(const void * a, const void * b);

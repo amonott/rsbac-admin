@@ -183,6 +183,7 @@ int process(rsbac_uid_t user)
             group_num = rsbac_um_get_gm_list(ta_number, user, group_array, group_num);
             if(group_num > 0)
               {
+                qsort(group_array, group_num, sizeof(*group_array), rsbac_group_compare);
                 if(backup)
                   {
                     printf(" -I");
