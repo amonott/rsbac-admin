@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/May/2010                        */
+/* Last modified: 10/Jun/2010                        */
 /*************************************************** */
 
 #include <string.h>
@@ -28,6 +28,7 @@ int verbose = 0;
 int backup = 0;
 int showpass = 0;
 int printdates = 0;
+char * separator = " ";
 char adduidreplace[4] = "";
 rsbac_list_ta_number_t ta_number = 0;
 const char   add_prog[] = "rsbac_useradd";
@@ -44,6 +45,9 @@ void use(void)
       printf(gettext(" -v = verbose,\n"));
       printf(gettext(" -a = list all users\n"));
       printf(gettext(" -l = short list all users,\n"));
+      printf(gettext(" -f = short list all users with full names,\n"));
+      printf(gettext(" -L = short list all users with shell,\n"));
+      printf(gettext(" -s sep = separator string between items in short list (default space)\n"));
       printf(gettext(" -b = backup mode\n"));
       printf(gettext(" -r = add -r flag to rsbac_useradd (requires -b)\n"));
       printf(gettext(" -p = also show encrypted password\n"));
@@ -315,6 +319,8 @@ int main(int argc, char ** argv)
   int res = 0;
   int i;
   int list = 0;
+  int listfull = 0;
+  int listshell = 0;
 
   locale_init();
 
@@ -360,6 +366,25 @@ int main(int argc, char ** argv)
                 process(RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP,getuid()));
                 exit(0);
 
+              case 's':
+                if(argc > 2)
+                  {
+                    separator = argv[2];
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing string value for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
+              case 'L':
+                listshell = 1;
+                /* fall through */
+              case 'f':
+                listfull = 1;
+                /* fall through */
               case 'l':
                 list = 1;
                 /* fall through */
@@ -390,14 +415,61 @@ int main(int argc, char ** argv)
                             {
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res) {
-                                if (RSBAC_UID_SET(user_array[i]) > 0)
-                                  printf("%u/%s %u\n",
-                                       RSBAC_UID_SET(user_array[i]),
-                                       data.string,
-                                       RSBAC_UID_NUM(user_array[i]));
-                                else
-                                  printf("%s %u\n",
-                                       data.string, RSBAC_UID_NUM(user_array[i]));
+                                if (listshell) {
+                                  union rsbac_um_mod_data_t data2;
+
+                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_shell, &data2);
+                                  if(!res) {
+                                    if (RSBAC_UID_SET(user_array[i]) > 0)
+                                      printf("%u/%s%s%u%s%s\n",
+                                           RSBAC_UID_SET(user_array[i]),
+                                           data.string,
+                                           separator,
+                                           RSBAC_UID_NUM(user_array[i]),
+                                           separator,
+                                           data2.string);
+                                    else
+                                      printf("%s%s%u%s%s\n",
+                                           data.string,
+                                           separator,
+                                           RSBAC_UID_NUM(user_array[i]),
+                                           separator,
+                                           data2.string);
+                                  }
+                                } else if (listfull) {
+                                  union rsbac_um_mod_data_t data2;
+
+                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data2);
+                                  if(!res) {
+                                    if (RSBAC_UID_SET(user_array[i]) > 0)
+                                      printf("%u/%s%s%u%s%s\n",
+                                           RSBAC_UID_SET(user_array[i]),
+                                           data.string,
+                                           separator,
+                                           RSBAC_UID_NUM(user_array[i]),
+                                           separator,
+                                           data2.string);
+                                    else
+                                      printf("%s%s%u%s%s\n",
+                                           data.string,
+                                           separator,
+                                           RSBAC_UID_NUM(user_array[i]),
+                                           separator,
+                                           data2.string);
+                                  }
+                                } else {
+                                  if (RSBAC_UID_SET(user_array[i]) > 0)
+                                    printf("%u/%s%s%u\n",
+                                         RSBAC_UID_SET(user_array[i]),
+                                         data.string,
+                                         separator,
+                                         RSBAC_UID_NUM(user_array[i]));
+                                  else
+                                    printf("%s%s%u\n",
+                                         data.string,
+                                         separator,
+                                         RSBAC_UID_NUM(user_array[i]));
+                                }
                               }
                             }
                         }
