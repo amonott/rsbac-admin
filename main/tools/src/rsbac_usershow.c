@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/Jun/2010                        */
+/* Last modified: 11/Jun/2010                        */
 /*************************************************** */
 
 #include <string.h>
@@ -42,6 +42,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] username\n"), progname);
+      printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose,\n"));
       printf(gettext(" -a = list all users\n"));
       printf(gettext(" -l = short list all users,\n"));
@@ -322,6 +323,7 @@ int main(int argc, char ** argv)
   int list = 0;
   int listfull = 0;
   int listshell = 0;
+  u_int stopflags = FALSE;
 
   locale_init();
 
@@ -333,7 +335,7 @@ int main(int argc, char ** argv)
       ta_number = strtoul(env,0,0);
   }
 
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;
@@ -341,6 +343,9 @@ int main(int argc, char ** argv)
         {
           switch(*pos)
             {
+              case '-':
+                stopflags = TRUE;
+                break;
               case 'h':
                 use();
                 return 0;
