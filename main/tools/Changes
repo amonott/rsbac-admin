@@ -1,5 +1,16 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.5:
+	- Fix NSS lockup and several compile warnings
+	- Make -G, -H and -I work in rsbac_useradd and rsbac_usermod with
+	  multiple users
+	- New rsbac_usershow option to list users with full name or with
+	  shell
+	- Sort group member list and extra group membership list
+	- Allow to limit attr_back_user to some modules with -M
+	- Add -- parameter to rsbac_usershow and rsbac_groupshow to stop
+	  flag processing
+
 1.4.4:
 	- pam_rsbac: check old password before asking for new one
 
