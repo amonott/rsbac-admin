@@ -780,9 +780,10 @@ int pam_sm_open_session(pam_handle_t *pamh,int flags,int argc
       return PAM_SESSION_ERR;
     }
   login = PAM_getlogin();
-  _log_err(LOG_INFO, pamh, "session opened for user %s by %s(uid=%d)",
-           user_name,
-           login == NULL ? "*unknown*" : login, getuid());
+  if (!(flags & PAM_SILENT))
+    _log_err(LOG_INFO, pamh, "session opened for user %s by %s(uid=%d)",
+             user_name,
+             login == NULL ? "*unknown*" : login, getuid());
 
   return PAM_SUCCESS;
 }
@@ -809,8 +810,9 @@ int pam_sm_close_session(pam_handle_t *pamh,int flags,int argc
                "close_session - error recovering service");
       return PAM_SESSION_ERR;
     }
-  _log_err(LOG_INFO, pamh, "session closed for user %s",
-           user);
+  if (!(flags & PAM_SILENT))
+    _log_err(LOG_INFO, pamh, "session closed for user %s",
+             user);
 
   return PAM_SUCCESS;
 }
