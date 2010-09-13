@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 13/Sep/2010                        */
 /*************************************************** */
 
 #include <asm/unistd.h>
@@ -57,6 +57,7 @@ void use(void)
       printf(gettext("-y = allow access to IPC in the syslog jail,\n"));
       printf(gettext("-Y = this is the syslog jail,\n"));
       printf(gettext("-n = allow all network families, not only UNIX and INET (IPv4),\n"));
+      printf(gettext("-K = allow NETLINK network family,\n"));
       printf(gettext("-r = allow INET (IPv4) raw sockets (e.g. for ping),\n"));
       printf(gettext("-a = auto-adjust INET any address 0.0.0.0 to jail address, if set,\n"));
       printf(gettext("-o = additionally allow to/from remote INET (IPv4) address 127.0.0.1,\n"));
@@ -168,6 +169,9 @@ int main(int argc, char ** argv)
                 break;
               case 'n':
                 jail_flags |= JAIL_allow_all_net_family;
+                break;
+              case 'K':
+                jail_flags |= JAIL_allow_netlink;
                 break;
               case 'r':
                 jail_flags |= JAIL_allow_inet_raw;

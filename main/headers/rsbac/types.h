@@ -1,10 +1,10 @@
 /*********************************** */
 /* Rule Set Based Access Control     */
-/* Author and (c)1999-2009:          */
+/* Author and (c)1999-2010:          */
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 16/Nov/2009        */
+/* Last modified: 13/Sep/2010        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -474,6 +474,7 @@ typedef __u32 rsbac_jail_flags_t;
 #define JAIL_allow_mount 16384
 #define JAIL_this_is_syslog 32768
 #define JAIL_allow_ipc_to_syslog 65536
+#define JAIL_allow_netlink 131072
 
 #define RSBAC_JAIL_LOCALHOST ((1 << 24) | 127)
 
