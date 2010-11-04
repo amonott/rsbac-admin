@@ -14,6 +14,7 @@ endif
 
 DESTDIR		:= 
 PREFIX		:= /usr/local
+# DIR_INC must end in "/rsbac"
 DIR_INC		:= $(PREFIX)/include/rsbac
 
 
@@ -48,7 +49,7 @@ install: $(FILES_HDR)
 
 uninstall:
 	$(foreach f, $(FILES_HDR), $(ECHO) -e "  UNINSTALL\t$(f)"; \
-	rm $(DESTDIR)/$(DIR_INC)/$(f);)
+	rm $(DESTDIR)/$(DIR_INC:%/rsbac=%/)/$(f);)
 
 
 .PHONY: all install uninstall clean distclean
