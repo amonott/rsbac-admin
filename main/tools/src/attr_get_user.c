@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 05/Jan/2011                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -326,6 +326,9 @@ int main(int argc, char ** argv)
             case A_rc_role:
             case A_rc_def_role:
               printf("%u\n",value.rc_role);
+              break;
+            case A_pseudo:
+              printf("%u\n",value.pseudo);
               break;
             case A_mac_categories:
             case A_mac_initial_categories:
