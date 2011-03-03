@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 09/Jun/2010                        */
+/* Last modified: 03/Mar/2011                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -488,7 +488,7 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
           rsbac_gid_t group;
           char * tmpgroups;
 
-          tmpgroups = malloc(strlen(moregroups));
+          tmpgroups = malloc(strlen(moregroups)+1);
           if (!tmpgroups)
             error_exit(-ENOMEM);
           strcpy(tmpgroups, moregroups);

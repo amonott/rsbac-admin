@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 09/Jun/2010                        */
+/* Last modified: 03/Mar/2011                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -542,7 +542,7 @@ int main(int argc, char ** argv)
               rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
               char * tmpgroups, * tmpgroupsmarker;
 
-              tmpgroups = malloc(strlen(moregroups));
+              tmpgroups = malloc(strlen(moregroups)+1);
               if (!tmpgroups)
                 error_exit(-ENOMEM);
               strcpy(tmpgroups, moregroups);
@@ -587,7 +587,7 @@ int main(int argc, char ** argv)
               rsbac_gid_t group = RSBAC_GEN_GID(vset, RSBAC_NO_GROUP);
               char * tmpgroups, * tmpgroupsmarker;
 
-              tmpgroups = malloc(strlen(lessgroups));
+              tmpgroups = malloc(strlen(lessgroups)+1);
               if (!tmpgroups)
                 error_exit(-ENOMEM);
               strcpy(tmpgroups, lessgroups);
@@ -635,7 +635,7 @@ int main(int argc, char ** argv)
               int group_num = 0;
               char * tmpgroups, * tmpgroupsmarker;
 
-              tmpgroups = malloc(strlen(setgroups));
+              tmpgroups = malloc(strlen(setgroups)+1);
               if (!tmpgroups)
                 error_exit(-ENOMEM);
               strcpy(tmpgroups, setgroups);
