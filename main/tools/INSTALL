@@ -13,6 +13,7 @@ You need to have thoses packages before you can continue:
  - libc-dev
  - findutils
  - dialog
+ - help2man
 
 This list is non-exhaustive and you might need other packages,
 depending on your operating system.

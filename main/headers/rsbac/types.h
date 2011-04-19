@@ -593,6 +593,7 @@ enum  rsbac_adf_request_t {
                         R_IOCTL,
                         R_LOCK,
                         R_AUTHENTICATE,
+                        R_MOVETO,
                         R_NONE
                       };
 

@@ -36,9 +36,10 @@ void use(void)
     printf(gettext("     last_user: range from first_user to last_user\n"));
     printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext(" -m = set maximum length of cap entry list per file, default is %u\n"), MAXNUM);
+    printf(gettext(" -u = get or set caps for real uids, this is the default\n"));
     printf(gettext(" -e = get or set caps for effective uids, not real\n"));
     printf(gettext(" -f = get or set caps for filesystem uids, not real\n"));
-    printf(gettext(" -g = get or set caps for gids, not uids\n"));
+    printf(gettext(" -G = get or set caps for real gids, not uids\n"));
     printf(gettext(" -E = get or set for eff gids, not real uids\n"));
     printf(gettext(" -F = get or set for fs gids, not real uids\n"));
     printf(gettext(" -t = set relative time-to-live for this cap entry in seconds (add only)\n"));
@@ -92,6 +93,8 @@ int main(int argc, char ** argv)
               case 'v':
                 verbose++;
                 break;
+              case 'u':
+                break;
               case 'e':
                 cap_type = ACT_eff;
                 break;
@@ -99,6 +102,7 @@ int main(int argc, char ** argv)
                 cap_type = ACT_fs;
                 break;
               case 'g':
+              case 'G':
                 cap_type = ACT_group_real;
                 break;
               case 'E':

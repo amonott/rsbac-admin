@@ -1,9 +1,9 @@
 /************************************ */
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2008: Amon Ott */
+/* Author and (c) 1999-2010: Amon Ott */
 /* Groups of ADF request for          */
 /* administration                     */
-/* Last modified: 21/Jan/2008         */
+/* Last modified: 08/Apr/2010         */
 /************************************ */
 
 #ifndef __RSBAC_REQUEST_GROUPS_H
@@ -43,7 +43,8 @@
   ((rsbac_request_vector_t) 1 << R_WRITE) | \
   ((rsbac_request_vector_t) 1 << R_WRITE_OPEN) | \
   ((rsbac_request_vector_t) 1 << R_IOCTL) | \
-  ((rsbac_request_vector_t) 1 << R_LOCK) \
+  ((rsbac_request_vector_t) 1 << R_LOCK) | \
+  ((rsbac_request_vector_t) 1 << R_MOVETO) \
   )
 
 #define RSBAC_READ_WRITE_REQUEST_VECTOR (\
@@ -78,7 +79,8 @@
   ((rsbac_request_vector_t) 1 << R_RECEIVE) | \
   ((rsbac_request_vector_t) 1 << R_NET_SHUTDOWN) | \
   ((rsbac_request_vector_t) 1 << R_IOCTL) | \
-  ((rsbac_request_vector_t) 1 << R_LOCK) \
+  ((rsbac_request_vector_t) 1 << R_LOCK) | \
+  ((rsbac_request_vector_t) 1 << R_MOVETO) \
   )
 
 #define RSBAC_READ_WRITE_OPEN_REQUEST_VECTOR (\
@@ -143,7 +145,8 @@
   ((rsbac_request_vector_t) 1 << R_RECEIVE) | \
   ((rsbac_request_vector_t) 1 << R_NET_SHUTDOWN) | \
   ((rsbac_request_vector_t) 1 << R_IOCTL) | \
-  ((rsbac_request_vector_t) 1 << R_LOCK) \
+  ((rsbac_request_vector_t) 1 << R_LOCK) | \
+  ((rsbac_request_vector_t) 1 << R_MOVETO) \
   )
 
 #define RSBAC_DEV_REQUEST_VECTOR (\
@@ -355,7 +358,8 @@
   ((rsbac_request_vector_t) 1 << R_RECEIVE) | \
   ((rsbac_request_vector_t) 1 << R_NET_SHUTDOWN) | \
   ((rsbac_request_vector_t) 1 << R_IOCTL) | \
-  ((rsbac_request_vector_t) 1 << R_LOCK) \
+  ((rsbac_request_vector_t) 1 << R_LOCK) | \
+  ((rsbac_request_vector_t) 1 << R_MOVETO) \
   )
 
 /* NW specials */
@@ -380,7 +384,8 @@
   ((rsbac_request_vector_t) 1 << R_CLOSE) | \
   ((rsbac_request_vector_t) 1 << R_TRUNCATE) | \
   ((rsbac_request_vector_t) 1 << R_WRITE) | \
-  ((rsbac_request_vector_t) 1 << R_WRITE_OPEN) \
+  ((rsbac_request_vector_t) 1 << R_WRITE_OPEN) | \
+  ((rsbac_request_vector_t) 1 << R_MOVETO) \
   )
 
 #define RSBAC_NWC_REQUEST_VECTOR (\

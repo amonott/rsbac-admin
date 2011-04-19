@@ -80,6 +80,7 @@ static char request_list[R_NONE + 1][24] = {
 	"IOCTL",
 	"LOCK",
 	"AUTHENTICATE",
+	"MOVETO",
 	"NONE"
 };
 
