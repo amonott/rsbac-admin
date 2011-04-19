@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2009:           */
+/* Author and (c) 1999-2011:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 16/Nov/2009          */
+/* Last modified: 19/Apr/2011          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -1244,6 +1244,44 @@ int rsbac_um_check_account_name(char * name)
 
     s_arg.um_check_account_name.name = name;
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_check_account_name, &s_arg);
+  }
+
+int rsbac_um_get_max_history(rsbac_list_ta_number_t ta_number, rsbac_uid_t uid)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_get_max_history.ta_number = ta_number;
+    s_arg.um_get_max_history.uid = uid;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_max_history, &s_arg);
+  }
+
+int rsbac_um_get_max_history_name(rsbac_list_ta_number_t ta_number, char * name)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_get_max_history_name.ta_number = ta_number;
+    s_arg.um_get_max_history_name.name = name;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_max_history_name, &s_arg);
+  }
+
+int rsbac_um_set_max_history(rsbac_list_ta_number_t ta_number, rsbac_uid_t uid, __u8 max_history)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_set_max_history.ta_number = ta_number;
+    s_arg.um_set_max_history.uid = uid;
+    s_arg.um_set_max_history.max_history = max_history;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_max_history, &s_arg);
+  }
+
+int rsbac_um_set_max_history_name(rsbac_list_ta_number_t ta_number, char * name, __u8 max_history)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_set_max_history_name.ta_number = ta_number;
+    s_arg.um_set_max_history_name.name = name;
+    s_arg.um_set_max_history_name.max_history = max_history;
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_max_history_name, &s_arg);
   }
 
 int rsbac_um_select_vset(rsbac_um_set_t vset)

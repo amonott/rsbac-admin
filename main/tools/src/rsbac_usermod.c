@@ -45,6 +45,7 @@ void use(void)
       printf(gettext(" -Q password = encrypted password (from backup),\n"));
       printf(gettext(" -s shell = user shell,\n"));
       printf(gettext(" -u name = change username,\n"));
+      printf(gettext(" -i val = number of passwords to keep in history (0-255),\n"));
       printf(gettext(" -n minchange-days = minimum days between password changes,\n"));
       printf(gettext(" -x maxchange-days = maximum days between password changes,\n"));
       printf(gettext(" -w warnchange-days = warning days before password must be changed,\n"));
@@ -129,6 +130,8 @@ int main(int argc, char ** argv)
   rsbac_um_days_t expire = 0;
   int do_ttl = 0;
   rsbac_time_t ttl = 0;
+  int do_max_history = 0;
+  __u8 max_history = 0;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
   int i;
@@ -231,6 +234,17 @@ int main(int argc, char ** argv)
                 else
                   fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
                 break;
+              case 'i':
+                if(argc > 2)
+                  {
+                    max_history = strtoul(argv[2],0,0);
+                    do_max_history = 1;
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
+                break;
               case 'g':
                 if(argc > 2)
                   {
@@ -323,7 +337,6 @@ int main(int argc, char ** argv)
                 else
                   fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
                 break;
-              case 'i':
               case 'f':
                 if(argc > 2)
                   {
@@ -737,6 +750,11 @@ int main(int argc, char ** argv)
               data.ttl = ttl;
               res = rsbac_um_mod_user(ta_number, user, UM_ttl, &data);
               mod_show_error(res, "TTL");
+            }
+          if (do_max_history)
+            {
+              res = rsbac_um_set_max_history(ta_number, user, max_history);
+              mod_show_error(res, "Max-history");
             }
         }
       exit(0);

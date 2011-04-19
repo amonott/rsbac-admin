@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Jun/2010                        */
+/* Last modified: 19/Apr/2011                        */
 /*************************************************** */
 
 #include <string.h>
@@ -307,6 +307,17 @@ int process(rsbac_uid_t user)
             }
           else
             printf("Account TTL: %u\n", data.ttl);
+        }
+
+      res = rsbac_um_get_max_history(ta_number, user);
+      if(res >= 0)
+        {
+          if(backup)
+            {
+              printf(" -i %u", res);
+            }
+          else
+            printf("Max history: %u\n", res);
         }
 
       if(backup)

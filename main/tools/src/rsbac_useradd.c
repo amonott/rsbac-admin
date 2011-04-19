@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 03/Mar/2011                        */
+/* Last modified: 19/Apr/2011                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -51,6 +51,8 @@
   int mayuidreplace = 0;
   int uidreplace = 0;
   int alwaysreplace = 0;
+  int do_max_history = 0;
+ __u8 max_history = 0;
   rsbac_list_ta_number_t ta_number = 0;
   rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
   rsbac_gid_num_t * egroup_array = NULL;
@@ -70,6 +72,7 @@ void use(void)
       printf(gettext(" -Q password = encrypted password (from backup),\n"));
       printf(gettext(" -s shell = user's shell,\n"));
       printf(gettext(" -u uid = uid to use,\n"));
+      printf(gettext(" -i val = number of passwords to keep in history (0-255),\n"));
       printf(gettext(" -U = create system user (uid >= 100),\n"));
       printf(gettext(" -r = replace same username with different uid (requires -u),\n"));
       printf(gettext(" -R = replace same username in any case,\n"));
@@ -562,6 +565,11 @@ int process(char * name, rsbac_uid_t user, struct rsbac_um_user_entry_t entry)
 	  munlock(&data, data_s);
           show_error(res);
         }
+      if (do_max_history)
+        {
+          res = rsbac_um_set_max_history(ta_number, user, max_history);
+          show_error(res);
+        }
       return 0;
     }
 
@@ -834,6 +842,17 @@ int main(int argc, char ** argv)
                 else
                   fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
                 break;
+              case 'i':
+                if(argc > 2)
+                  {
+                    max_history = strtoul(argv[2],0,0);
+                    do_max_history = 1;
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
+                break;
               case 'l':
                 if(argc > 2)
                   {
@@ -874,7 +893,6 @@ int main(int argc, char ** argv)
                 else
                   fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
                 break;
-              case 'i':
               case 'f':
                 if(argc > 2)
                   {

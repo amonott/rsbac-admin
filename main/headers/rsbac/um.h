@@ -1,10 +1,10 @@
 /************************************ */
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2007:          */
+/* Author and (c) 1999-2011:          */
 /*   Amon Ott <ao@rsbac.org>          */
 /* API: Data structures               */
 /* and functions for User Management  */
-/* Last modified: 20/Sep/2007         */
+/* Last modified: 19/Apr/2011         */
 /************************************ */
 
 #ifndef __RSBAC_UM_H
@@ -162,5 +162,9 @@ int rsbac_um_set_group_pass(rsbac_gid_t gid,
                             char * pass);
 
 int rsbac_um_check_account(rsbac_uid_t user);
+
+int rsbac_um_get_max_history(rsbac_uid_t uid);
+
+int rsbac_um_set_max_history(rsbac_uid_t uid, __u8 max_history);
 
 #endif

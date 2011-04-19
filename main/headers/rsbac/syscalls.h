@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2009:           */
+/* Author and (c) 1999-2011:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 16/Nov/2009          */
+/* Last modified: 19/Apr/2011          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -123,6 +123,10 @@ enum rsbac_syscall_t
     RSYS_um_count_onetime,
     RSYS_um_count_onetime_name,
     RSYS_list_ta_begin_name,
+    RSYS_um_get_max_history,
+    RSYS_um_get_max_history_name,
+    RSYS_um_set_max_history,
+    RSYS_um_set_max_history_name,
     RSYS_none
   };
 
@@ -778,6 +782,32 @@ struct rsys_um_check_account_name_t
     char * name;
   };
 
+struct rsys_um_get_max_history_t
+  {
+    rsbac_list_ta_number_t ta_number;
+    rsbac_uid_t   uid;
+  };
+
+struct rsys_um_get_max_history_name_t
+  {
+    rsbac_list_ta_number_t ta_number;
+    char * name;
+  };
+
+struct rsys_um_set_max_history_t
+  {
+    rsbac_list_ta_number_t ta_number;
+    rsbac_uid_t   uid;
+    __u8          max_history;
+  };
+
+struct rsys_um_set_max_history_name_t
+  {
+    rsbac_list_ta_number_t ta_number;
+    char * name;
+    __u8   max_history;
+  };
+
 struct rsys_um_select_vset_t
   {
     rsbac_um_set_t vset;
@@ -960,6 +990,10 @@ union rsbac_syscall_arg_t
     struct rsys_um_set_group_pass_t um_set_group_pass;
     struct rsys_um_check_account_t um_check_account;
     struct rsys_um_check_account_name_t um_check_account_name;
+    struct rsys_um_get_max_history_t um_get_max_history;
+    struct rsys_um_get_max_history_name_t um_get_max_history_name;
+    struct rsys_um_set_max_history_t um_set_max_history;
+    struct rsys_um_set_max_history_name_t um_set_max_history_name;
     struct rsys_list_ta_begin_t list_ta_begin;
     struct rsys_list_ta_begin_name_t list_ta_begin_name;
     struct rsys_list_ta_refresh_t list_ta_refresh;
@@ -1455,6 +1489,20 @@ int rsbac_um_set_group_pass(rsbac_gid_t gid,
 int rsbac_um_check_account(rsbac_uid_t uid);
 
 int rsbac_um_check_account_name(char * name);
+
+int rsbac_um_get_max_history(rsbac_list_ta_number_t ta_number,
+                             rsbac_uid_t uid);
+
+int rsbac_um_get_max_history_name(rsbac_list_ta_number_t ta_number,
+                                  char * name);
+
+int rsbac_um_set_max_history(rsbac_list_ta_number_t ta_number,
+                             rsbac_uid_t uid,
+                             __u8 max_history);
+
+int rsbac_um_set_max_history_name(rsbac_list_ta_number_t ta_number,
+                                  char * name,
+                                  __u8 max_history);
 
 int rsbac_um_select_vset(rsbac_um_set_t vset);
 
