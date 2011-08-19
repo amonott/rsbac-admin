@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Apr/2011                        */
+/* Last modified: 11/Jul/2011                        */
 /*************************************************** */
 
 #include <string.h>
@@ -47,7 +47,9 @@ void use(void)
       printf(gettext(" -a = list all users\n"));
       printf(gettext(" -l = short list all users,\n"));
       printf(gettext(" -f = short list all users with full names,\n"));
+      printf(gettext(" -F = short list all user names with full names, no id,\n"));
       printf(gettext(" -L = short list all users with shell,\n"));
+      printf(gettext(" -M = short list all users with shell, no id,\n"));
       printf(gettext(" -s sep = separator string between items in short list (default space)\n"));
       printf(gettext(" -b = backup mode\n"));
       printf(gettext(" -r = add -r flag to rsbac_useradd (requires -b)\n"));
@@ -333,7 +335,9 @@ int main(int argc, char ** argv)
   int i;
   int list = 0;
   int listfull = 0;
+  int listfullnoid = 0;
   int listshell = 0;
+  int listshellnoid = 0;
   u_int stopflags = FALSE;
 
   locale_init();
@@ -399,8 +403,14 @@ int main(int argc, char ** argv)
               case 'L':
                 listshell = 1;
                 /* fall through */
+              case 'M':
+                listshellnoid = 1;
+                /* fall through */
               case 'f':
                 listfull = 1;
+                /* fall through */
+              case 'F':
+                listfullnoid = 1;
                 /* fall through */
               case 'l':
                 list = 1;
@@ -432,7 +442,24 @@ int main(int argc, char ** argv)
                             {
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res) {
-                                if (listshell) {
+                                if (listshellnoid) {
+                                  union rsbac_um_mod_data_t data2;
+
+                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_shell, &data2);
+                                  if(!res) {
+                                    if (RSBAC_UID_SET(user_array[i]) > 0)
+                                      printf("%u/%s%s%s\n",
+                                           RSBAC_UID_SET(user_array[i]),
+                                           data.string,
+                                           separator,
+                                           data2.string);
+                                    else
+                                      printf("%s%s%s\n",
+                                           data.string,
+                                           separator,
+                                           data2.string);
+                                  }
+                                } else if (listshell) {
                                   union rsbac_um_mod_data_t data2;
 
                                   res = rsbac_um_get_user_item(ta_number, user_array[i], UM_shell, &data2);
@@ -471,6 +498,23 @@ int main(int argc, char ** argv)
                                            data.string,
                                            separator,
                                            RSBAC_UID_NUM(user_array[i]),
+                                           separator,
+                                           data2.string);
+                                  }
+                                } else if (listfullnoid) {
+                                  union rsbac_um_mod_data_t data2;
+
+                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data2);
+                                  if(!res) {
+                                    if (RSBAC_UID_SET(user_array[i]) > 0)
+                                      printf("%u/%s%s%s\n",
+                                           RSBAC_UID_SET(user_array[i]),
+                                           data.string,
+                                           separator,
+                                           data2.string);
+                                    else
+                                      printf("%s%s%s\n",
+                                           data.string,
                                            separator,
                                            data2.string);
                                   }
