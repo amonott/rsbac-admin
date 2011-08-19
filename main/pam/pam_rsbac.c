@@ -299,7 +299,6 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
-        pam_set_item (pamh, PAM_AUTHTOK, NULL);
         return PAM_AUTH_ERR;
       case RSBAC_ENOTFOUND:
         _log_err(LOG_NOTICE, pamh,
@@ -329,7 +328,6 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
                  user);
         _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                     _("Your account or password has expired, please contact system administrator"));
-        pam_set_item (pamh, PAM_AUTHTOK, NULL);
         return PAM_ACCT_EXPIRED;
 
       default:
