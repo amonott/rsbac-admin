@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/May/2010                        */
+/* Last modified: 11/Oct/2011                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -185,12 +185,15 @@ int main(int argc, char ** argv)
                     p++;
                     tmp_name = p;
               }
-              user = strtoul(tmp_name, NULL, 0);
-              if(!user && strcmp(tmp_name,"0"))
+              for (p = tmp_name; *p; p++)
                 {
-                  fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, tmp_name);
-                  return 1;
+                  if ((*p < '0') || (*p > '9'))
+                    {
+                      fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, argv[1]);
+                      return 1;
+                    }
                 }
+              user = strtoul(tmp_name, NULL, 0);
               user = RSBAC_GEN_UID(tmp_vset, user);
         }
     }

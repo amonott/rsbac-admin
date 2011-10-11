@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 11/Oct/2011                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -172,14 +172,21 @@ int main(int argc, char ** argv)
                   *p = 0;
                   if(rsbac_um_get_uid(ta_number, m, &user))
                     {
-                      user = strtoul(m,0,0);
-                      if(!user && strcmp(m,"0"))
+                      char * q;
+
+                      for (q = m; *q; q++)
                         {
-                          fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, m);
-                          p++;
-                          m = p;
-                          continue;
+                          if ((*q < '0') || (*q > '9'))
+                            {
+                              fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, m);
+                              p++;
+                              m = p;
+                              break;
+                            }
                         }
+                      if (*q)
+                        continue;
+                      user = strtoul(m,0,0);
                     }
 //                  printf("String %s, value %u\n", m, user);
                   p++;
@@ -189,13 +196,21 @@ int main(int argc, char ** argv)
                 {
                   if(rsbac_um_get_uid(ta_number, m, &user))
                     {
-                      user = strtoul(m,0,0);
-                      if(!user && strcmp(m,"0"))
+                      char * q;
+
+                      for (q = m; *q; q++)
                         {
-                          fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, m);
-                          m = p;
-                          continue;
+                          if ((*q < '0') || (*q > '9'))
+                            {
+                              fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, m);
+                              p++;
+                              m = p;
+                              break;
+                            }
                         }
+                      if (*q)
+                        continue;
+                      user = strtoul(m,0,0);
                     }
 //                  printf("String %s, value %u\n", m, user);
                   m = p;
