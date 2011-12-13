@@ -1,3 +1,9 @@
+rsbac-admin (1.4.6) unstable; urgency=low
+
+  * Release 1.4.6
+
+ -- Amon Ott <ao@rsbac.org>  Tue, 13 Dec 2011 10:29:00 +0100
+
 rsbac-admin (1.4.5) unstable; urgency=low
 
   * Version bump. 

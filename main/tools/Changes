@@ -1,5 +1,28 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.6:
+	- add --tag=CC to specify to libtool that we are processing C source
+	  code somehow, newer versions of libtool (or unpatched, or patched
+	  i'm not sure..) this or fail to detect the C source code. This is
+	  not documented by libtool
+	- Follow pam_*_session flag PAM_SILENT.
+	- Add rsbac_jail parameter -K for allow_netlink flag
+	- Correct uninstall target
+	- Fix pseudo output.
+	- Fix off-by-one string allocation size errors in useradd and
+	  usermod.
+	- Support password history length settings in rsbac_user* tools with
+	  -i.
+	- Do not cleanup PAM password after auth fail, might be needed by
+	  next module.
+	- Add rsbac_usershow parameters to list users with shell or full
+	  name.
+	- Fix user listings in rsbac_usershow and add new -B parameter for
+	  shell+full
+	- Improve given user parameter value check: Only use as numeric, if
+	  it really is
+	- Change version strings to 1.4.6
+
 1.4.5:
 	- Fix NSS lockup and several compile warnings
 	- Make -G, -H and -I work in rsbac_useradd and rsbac_usermod with

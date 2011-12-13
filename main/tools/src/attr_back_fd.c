@@ -537,7 +537,7 @@ int main(int argc, char ** argv)
             printf(gettext(" - plus targets from file %s"), filelistname);
           printf("\n");
         }
-      for (i=1;i < (argc);i++)
+      for (i=1;i < argc;i++)
         {
           process(argv[i],tfile);
         }
