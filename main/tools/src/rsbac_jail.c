@@ -483,6 +483,10 @@ int main(int argc, char ** argv)
 			      perror("clone");
 			      exit(1);
 		      case 0:
+			      if(vset != RSBAC_UM_VIRTUAL_KEEP) {
+				res = rsbac_um_select_vset(vset);
+				error_exit(res);
+			      }
 			      rsbac_jail_ns(&args);
 		      default:
 			      wait4(pid, &status, 0, 0);
