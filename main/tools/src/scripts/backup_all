@@ -98,7 +98,7 @@ done
 echo ""
 attr_back_fd -r -m /
 attr_back_dev -b
-attr_back_user -a
+attr_back_user $PRINTALL -a
 attr_back_net -a NETDEV
 attr_back_net -a NETTEMP
 
