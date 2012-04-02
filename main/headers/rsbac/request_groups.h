@@ -43,8 +43,7 @@
   ((rsbac_request_vector_t) 1 << R_WRITE) | \
   ((rsbac_request_vector_t) 1 << R_WRITE_OPEN) | \
   ((rsbac_request_vector_t) 1 << R_IOCTL) | \
-  ((rsbac_request_vector_t) 1 << R_LOCK) | \
-  ((rsbac_request_vector_t) 1 << R_MOVETO) \
+  ((rsbac_request_vector_t) 1 << R_LOCK) \
   )
 
 #define RSBAC_READ_WRITE_REQUEST_VECTOR (\
@@ -79,8 +78,7 @@
   ((rsbac_request_vector_t) 1 << R_RECEIVE) | \
   ((rsbac_request_vector_t) 1 << R_NET_SHUTDOWN) | \
   ((rsbac_request_vector_t) 1 << R_IOCTL) | \
-  ((rsbac_request_vector_t) 1 << R_LOCK) | \
-  ((rsbac_request_vector_t) 1 << R_MOVETO) \
+  ((rsbac_request_vector_t) 1 << R_LOCK) \
   )
 
 #define RSBAC_READ_WRITE_OPEN_REQUEST_VECTOR (\
@@ -145,8 +143,7 @@
   ((rsbac_request_vector_t) 1 << R_RECEIVE) | \
   ((rsbac_request_vector_t) 1 << R_NET_SHUTDOWN) | \
   ((rsbac_request_vector_t) 1 << R_IOCTL) | \
-  ((rsbac_request_vector_t) 1 << R_LOCK) | \
-  ((rsbac_request_vector_t) 1 << R_MOVETO) \
+  ((rsbac_request_vector_t) 1 << R_LOCK) \
   )
 
 #define RSBAC_DEV_REQUEST_VECTOR (\
@@ -358,8 +355,7 @@
   ((rsbac_request_vector_t) 1 << R_RECEIVE) | \
   ((rsbac_request_vector_t) 1 << R_NET_SHUTDOWN) | \
   ((rsbac_request_vector_t) 1 << R_IOCTL) | \
-  ((rsbac_request_vector_t) 1 << R_LOCK) | \
-  ((rsbac_request_vector_t) 1 << R_MOVETO) \
+  ((rsbac_request_vector_t) 1 << R_LOCK) \
   )
 
 /* NW specials */
@@ -384,8 +380,7 @@
   ((rsbac_request_vector_t) 1 << R_CLOSE) | \
   ((rsbac_request_vector_t) 1 << R_TRUNCATE) | \
   ((rsbac_request_vector_t) 1 << R_WRITE) | \
-  ((rsbac_request_vector_t) 1 << R_WRITE_OPEN) | \
-  ((rsbac_request_vector_t) 1 << R_MOVETO) \
+  ((rsbac_request_vector_t) 1 << R_WRITE_OPEN) \
   )
 
 #define RSBAC_NWC_REQUEST_VECTOR (\
