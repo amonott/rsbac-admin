@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2011:           */
+/* Author and (c) 1999-2012:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 11/Oct/2011          */
+/* Last modified: 12/Apr/2012          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -356,13 +356,14 @@ int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
     
     if(!(user_info_p = getpwnam(sourcename)))
       {
-        uid_i = strtoul(sourcename,0,10);
-        if(   !uid_i
-           && strcmp("0", sourcename)
-          )
+        char * q;
+
+        for (q = sourcename; *q; q++)
           {
-            return -RSBAC_EINVALIDVALUE;
+            if ((*q < '0') || (*q > '9'))
+              return -RSBAC_EINVALIDVALUE;
           }
+        uid_i = strtoul(sourcename,0,10);
         if(name)
           {
             if((user_info_p = getpwuid(RSBAC_UID_NUM(uid_i))))
