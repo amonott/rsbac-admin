@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2012: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 17/Oct/2012                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -50,8 +50,10 @@ int main(int argc, char ** argv)
       argc--;
     }
   res = rsbac_version();
-  if(res<0)
-    error_exit(res);
+  if(res < 0) {
+    show_error(res);
+    res = 0;
+  }
 
   if(scripting)
     printf("%u.%u.%u %u.%u.%u %s\n",
