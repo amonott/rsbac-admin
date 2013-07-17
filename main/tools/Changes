@@ -1,5 +1,7 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.7:
+	- Add WRITE_OPEN to IPC request groups
 1.4.6:
 	- add --tag=CC to specify to libtool that we are processing C source
 	  code somehow, newer versions of libtool (or unpatched, or patched
