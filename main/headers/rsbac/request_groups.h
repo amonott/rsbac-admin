@@ -188,6 +188,7 @@
   ((rsbac_request_vector_t) 1 << R_READ_OPEN) | \
   ((rsbac_request_vector_t) 1 << R_READ_WRITE_OPEN) | \
   ((rsbac_request_vector_t) 1 << R_WRITE) | \
+  ((rsbac_request_vector_t) 1 << R_WRITE_OPEN) | \
   ((rsbac_request_vector_t) 1 << R_NET_SHUTDOWN) | \
   ((rsbac_request_vector_t) 1 << R_LISTEN) | \
   ((rsbac_request_vector_t) 1 << R_ACCEPT) | \
