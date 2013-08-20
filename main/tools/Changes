@@ -1,6 +1,8 @@
 RSBAC Changes in recent versions
 --------------------------------
 1.4.7:
+	- Ensure that user parameters used as numeric really only contain numbers.
+	- Add MOVETO to request_groups.h.
 	- Add WRITE_OPEN to IPC request groups
 1.4.6:
 	- add --tag=CC to specify to libtool that we are processing C source
