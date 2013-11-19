@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -45,7 +45,7 @@ void use(void)
       printf(gettext(" -A = list attributes and values\n"));
       printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-      printf(gettext(" module = GEN, MAC, FC, SIM, PM, MS, FF, RC or AUTH\n"));
+      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
       printf(gettext(" target-type = FILE, DIR, FIFO, SYMLINK, DEV or FD\n"));
       printf(gettext(" (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV),\n"), progname);
     }
@@ -315,20 +315,12 @@ int main(int argc, char ** argv)
             value.mac_file_flags = strtoul(argv[3],0,10);
             break;
 
-          case A_pm_object_class:
-            value.pm_object_class = strtoul(argv[3],0,10);
-            break;
-
-          case A_pm_tp:
-            value.pm_tp = strtoul(argv[3],0,10);
-            break;
-
-          case A_pm_object_type:
-            value.pm_object_type = strtoul(argv[3],0,10);
-            break;
-
           case A_daz_scanner:
             value.daz_scanner = strtoul(argv[3],0,10);
+            break;
+
+          case A_udf_checker:
+            value.udf_checker = strtoul(argv[3],0,10);
             break;
 
           case A_ff_flags:

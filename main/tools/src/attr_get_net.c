@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -47,7 +47,7 @@ void use(void)
       printf(gettext(" -a = list attributes and values\n"));
       printf(gettext(" -d = list NETDEV targets with non-default attribute values\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-      printf(gettext(" module = GEN, MAC, FC, SIM, PM, MS or RC\n"));
+      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ or RC\n"));
       printf(gettext(" target-type = NETDEV, NETTEMP or NETOBJ\n"));
       printf(gettext(" category = category number for mac_categories\n"));
       printf(gettext(" request = request number for log_array_low|high\n"));
@@ -141,7 +141,6 @@ int process(char * name, u_int request)
                 return(0);
               }
             break;
-          case A_pm_object_type:
           case A_security_level:
           case A_local_sec_level:
           case A_remote_sec_level:
@@ -152,8 +151,6 @@ int process(char * name, u_int request)
               printf("%u\n",
                      value.u_char_dummy);
             break;
-          case A_local_pm_object_type:
-          case A_remote_pm_object_type:
           case A_rc_type:
           case A_local_rc_type:
           case A_remote_rc_type:

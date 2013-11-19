@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -44,7 +44,7 @@ void use(void)
       printf(gettext(" -r = recurse into subdirs, -n = list all requests\n"));
       printf(gettext(" -a = list attributes and values\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-      printf(gettext(" module = GEN, MAC, FC, SIM, PM, MS, FF, RC or AUTH\n"));
+      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, MS, FF, RC or AUTH\n"));
       printf(gettext(" target-type = FILE, DIR, FIFO, SYMLINK, DEV or FD\n"));
       printf(gettext(" (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV)\n"), progname);
     }
@@ -91,10 +91,12 @@ int process(char * name)
           case A_mac_auto:
           case A_mac_prop_trusted:
           case A_mac_file_flags:
-          case A_pm_role:
           case A_daz_do_scan:
           case A_daz_scanner:
           case A_daz_scanned:
+          case A_udf_do_check:
+          case A_udf_checker:
+          case A_udf_checked:
           case A_auth_may_setuid:
           case A_security_level:
           case A_symlink_add_remote_ip:

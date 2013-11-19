@@ -1,10 +1,10 @@
 /*********************************** */
 /* Rule Set Based Access Control     */
-/* Author and (c)1999-2010:          */
+/* Author and (c)1999-2013:          */
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 13/Sep/2010        */
+/* Last modified: 19/Nov/2013        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -14,10 +14,10 @@
 #ifdef CONFIG_MODULES
 #endif
 
-#define RSBAC_VERSION "1.4.7"
+#define RSBAC_VERSION "1.4.8"
 #define RSBAC_VERSION_MAJOR 1
 #define RSBAC_VERSION_MID 4
-#define RSBAC_VERSION_MINOR 7
+#define RSBAC_VERSION_MINOR 8
 #define RSBAC_VERSION_NR \
  ((RSBAC_VERSION_MAJOR << 16) | (RSBAC_VERSION_MID << 8) | RSBAC_VERSION_MINOR)
 #define RSBAC_VERSION_MAKE_NR(x,y,z) \
@@ -185,8 +185,6 @@ typedef __u8 rsbac_enum_t; /* internally used for all enums */
 #else
 #define RSBAC_SECOFF_UID 400
 #endif
-#define RSBAC_DATAPROT_UID (RSBAC_SECOFF_UID+1)
-#define RSBAC_TPMAN_UID    (RSBAC_SECOFF_UID+2)
 #define RSBAC_AUDITOR_UID  (RSBAC_SECOFF_UID+4)
 
 typedef __u32 rsbac_pseudo_t;               /* For Pseudonymic Logging */
@@ -352,10 +350,6 @@ typedef struct rsbac_fs_file_t rsbac_mac_file_t;
 typedef rsbac_enum_t rsbac_mac_auto_int_t;
 enum    rsbac_mac_auto_t {MA_no, MA_yes, MA_inherit};
 
-/* PM */
-
-#include <rsbac/pm_types.h>
-
 /* DAZ */
 typedef __u8 rsbac_daz_scanned_t;
 #define DAZ_unscanned 0
@@ -515,6 +509,22 @@ typedef rsbac_res_limit_t rsbac_res_array_t[RSBAC_RES_MAX + 1];
 /**** REG ****/
 typedef __s32 rsbac_reg_handle_t;
 
+/* UDF */
+typedef __u8 rsbac_udf_checked_t;
+#define UDF_unchecked 0
+#define UDF_denied 1
+#define UDF_allowed 2
+#define UDF_max 2
+#define DEFAULT_UDF_FD_CHECKED UDF_unchecked
+typedef __u8 rsbac_udf_checker_t;
+typedef __u8 rsbac_udf_do_check_t;
+#define UDF_never 0
+#define UDF_always 1
+#define UDF_inherit 2
+#define UDF_max_do_check 2
+#define DEFAULT_UDF_FD_DO_CHECK UDF_inherit
+#define DEFAULT_UDF_FD_ROOT_DO_CHECK UDF_never
+
 
 /****************************************************************************/
 /* ADF types                                                                */
@@ -611,7 +621,7 @@ enum  rsbac_adf_req_ret_t {NOT_GRANTED,GRANTED,DO_NOT_CARE,UNDEFINED};
 /****************************************************************************/
 
 /* For switching adf-modules */
-enum  rsbac_switch_target_t {SW_GEN,SW_MAC,SW_PM,SW_DAZ,SW_FF,SW_RC,SW_AUTH,
+enum  rsbac_switch_target_t {SW_GEN,SW_MAC,SW_UDF,SW_DAZ,SW_FF,SW_RC,SW_AUTH,
 			SW_REG,SW_ACL,SW_CAP,SW_JAIL,SW_RES,SW_PAX,SW_SOFTMODE,
 			SW_DAC_DISABLE,SW_UM,SW_FREEZE,SW_NONE};
 #define RSBAC_MAX_MOD (SW_SOFTMODE - 1)
@@ -763,6 +773,10 @@ enum rsbac_attribute_t
     A_cap_ld_env,
     A_daz_do_scan,
     A_vset,
+    A_udf_role,
+    A_udf_checked,
+    A_udf_checker,
+    A_udf_do_check,
 #ifdef __KERNEL__
     /* adf-request helpers */
     A_owner,
@@ -821,17 +835,6 @@ union rsbac_attribute_value_t
          rsbac_boolean_t             mac_check;
          rsbac_boolean_t             mac_prop_trusted;
 #endif
-#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_PM)
-         rsbac_pm_role_int_t         pm_role;
-         rsbac_pm_process_type_int_t pm_process_type;
-         rsbac_pm_task_id_t          pm_current_task;
-         rsbac_pm_object_class_id_t  pm_object_class;
-         rsbac_pm_purpose_id_t       pm_ipc_purpose;
-         rsbac_pm_object_type_int_t  pm_object_type;
-         rsbac_pm_program_type_int_t pm_program_type;
-         rsbac_pm_tp_id_t            pm_tp;
-         rsbac_pm_task_set_id_t      pm_task_set;
-#endif
 #if !defined(__KERNEL__) || defined(CONFIG_RSBAC_DAZ)
          rsbac_daz_scanned_t         daz_scanned;
          rsbac_daz_scanner_t         daz_scanner;
@@ -879,6 +882,11 @@ union rsbac_attribute_value_t
 #endif
 #if !defined(__KERNEL__) || defined(CONFIG_RSBAC_RES)
          rsbac_res_array_t           res_array;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_UDF)
+         rsbac_udf_checked_t         udf_checked;
+         rsbac_udf_checker_t         udf_checker;
+         rsbac_udf_do_check_t        udf_do_check;
 #endif
          rsbac_log_array_t           log_array_low;
          rsbac_log_array_t           log_array_high;
@@ -976,6 +984,11 @@ union rsbac_attribute_value_cache_t
          rsbac_rc_role_id_t          rc_role;
          rsbac_rc_role_id_t          rc_def_role;
          rsbac_rc_type_id_t          rc_select_type;
+#endif
+#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_UDF)
+         rsbac_udf_checked_t         udf_checked;
+         rsbac_udf_checker_t         udf_checker;
+         rsbac_udf_do_check_t        udf_do_check;
 #endif
          rsbac_log_array_t           log_array_low;
          rsbac_log_array_t           log_array_high;

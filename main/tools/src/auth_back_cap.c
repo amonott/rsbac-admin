@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -550,10 +550,8 @@ int main(int argc, char ** argv)
       if(filelistname)
         {
           char item[4096];
-          char * pos;
           int last;
 
-          pos = item;
           while(fgets(item, 4095, listfile))
             {
               if(!*item)

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -45,9 +45,6 @@ __s64 def_netdev_attr[RSBAC_NETDEV_NR_ATTRIBUTES] = {
 __s64 def_nettemp_attr[RSBAC_NETTEMP_NR_ATTRIBUTES] = {
       SL_unclassified, /* sec_level */
       RSBAC_MAC_DEF_CAT_VECTOR, /* mac_categories */
-      RSBAC_PM_IPC_OBJECT_CLASS_ID, /* pm_object_class */
-      0, /* pm_ipc_purpose */
-      PO_ipc, /* pm_object_type */
       RSBAC_RC_GENERAL_TYPE, /* rc_type */
       RSBAC_RC_GENERAL_TYPE, /* rc_type_nt */
       -1,    /* log_array_low */
@@ -201,7 +198,6 @@ int process_nettemp(rsbac_net_temp_id_t id, FILE * tfile)
                           id);
                 break;
               case A_security_level:
-              case A_pm_object_type:
                 if (value.u_char_dummy != def_nettemp_attr[j])
                   fprintf(tfile,
                           "%s -V %u NETTEMP %s %u %u\n",
@@ -393,10 +389,8 @@ int main(int argc, char ** argv)
               if(filelistname)
                 {
                   char item[4096];
-                  char * pos;
                   int last;
 
-                  pos = item;
                   while(fgets(item, 4095, listfile))
                     {
                       if(!*item)
@@ -454,10 +448,8 @@ int main(int argc, char ** argv)
               if(filelistname)
                 {
                   char item[4096];
-                  char * pos;
                   int last;
 
-                  pos = item;
                   while(fgets(item, 4095, listfile))
                     {
                       if(!*item)

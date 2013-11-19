@@ -33,8 +33,8 @@ usr/bin/attr_set_user
 usr/bin/auth_back_cap
 usr/bin/auth_set_cap
 usr/bin/backup_all
-usr/bin/backup_all_1.1.2
 usr/bin/daz_flush
+usr/bin/rsbac_udf_flush
 usr/bin/get_attribute_name
 usr/bin/get_attribute_nr
 usr/bin/linux2acl
@@ -43,8 +43,6 @@ usr/bin/mac_get_levels
 usr/bin/mac_set_trusted
 usr/bin/mac_wrap
 usr/bin/net_temp
-usr/bin/pm_create
-usr/bin/pm_ct_exec
 usr/bin/rc_copy_role
 usr/bin/rc_copy_type
 usr/bin/rc_get_current_role
@@ -72,13 +70,11 @@ usr/bin/rsbac_netdev_menu
 usr/bin/rsbac_nettemp_def_menu
 usr/bin/rsbac_nettemp_menu
 usr/bin/rsbac_passwd
-usr/bin/rsbac_pm
 usr/bin/rsbac_process_menu
 usr/bin/rsbac_rc_role_menu
 usr/bin/rsbac_rc_type_menu
 usr/bin/rsbac_settings_menu
 usr/bin/rsbac_stats
-usr/bin/rsbac_stats_pm
 usr/bin/rsbac_user_menu
 usr/bin/rsbac_useradd
 usr/bin/rsbac_userdel
@@ -109,8 +105,6 @@ usr/share/man/man1/attr_set_process.1.gz
 usr/share/man/man1/attr_set_user.1.gz
 usr/share/man/man1/linux2acl.1.gz
 usr/share/man/man1/net_temp.1.gz
-usr/share/man/man1/pm_create.1.gz
-usr/share/man/man1/pm_ct_exec.1.gz
 usr/share/man/man1/rc_copy_role.1.gz
 usr/share/man/man1/rc_role_wrap.1.gz
 usr/share/man/man1/rsbac_check.1.gz

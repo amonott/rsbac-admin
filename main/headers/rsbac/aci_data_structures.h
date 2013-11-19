@@ -1,8 +1,8 @@
 /**************************************/
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2007: Amon Ott */
+/* Author and (c) 1999-2013: Amon Ott */
 /* Data structures                    */
-/* Last modified: 17/Sep/2007         */
+/* Last modified: 19/Nov/2013         */
 /**************************************/
 
 #ifndef __RSBAC_DATA_STRUC_H
@@ -16,7 +16,6 @@
 #include <asm/semaphore.h>
 #include <rsbac/types.h>
 #include <linux/spinlock.h>
-#include <rsbac/pm_types.h>
 #include <rsbac/rc_types.h>
 #include <rsbac/aci.h>
 #include <rsbac/debug.h>
@@ -26,7 +25,7 @@
 /* First of all we define dirname and filenames for saving the ACIs to disk. */
 /* The path must be a valid single dir name! Each mounted device gets its    */
 /* own file set, residing in 'DEVICE_ROOT/RSBAC_ACI_PATH/'.                  */
-/* The dynamic data structures for PM, RC and ACL are kept in their own files.*/
+/* The dynamic data structures for RC and ACL are kept in their own files.   */
 /* All user access to these files will be denied.                            */
 /* Backups are kept in FILENAMEb.                                            */
 
@@ -39,8 +38,6 @@
 #define RSBAC_GEN_OLD_FD_NAME   "fd_gen."
 #define RSBAC_MAC_FD_NAME       "fd_mac"
 #define RSBAC_MAC_OLD_FD_NAME   "fd_mac."
-#define RSBAC_PM_FD_NAME        "fd_pm"
-#define RSBAC_PM_OLD_FD_NAME    "fd_pm."
 #define RSBAC_DAZ_FD_NAME       "fd_dazt"
 #define RSBAC_DAZ_OLD_FD_NAME   "fd_dazt."
 #define RSBAC_DAZ_SCANNED_FD_NAME "fd_dazs"
@@ -57,6 +54,8 @@
 #define RSBAC_PAX_OLD_FD_NAME   "fd_pax."
 #define RSBAC_RES_FD_NAME       "fd_res"
 #define RSBAC_RES_OLD_FD_NAME   "fd_res."
+#define RSBAC_UDF_FD_NAME       "fd_udft"
+#define RSBAC_UDF_CHECKED_FD_NAME "fd_udfc"
 
 #define RSBAC_ACI_USER_NAME     "useraci"
 /* dir creation mode for discretionary access control: no rights*/
@@ -70,7 +69,6 @@
 
 #define RSBAC_GEN_NR_FD_LISTS  2
 #define RSBAC_MAC_NR_FD_LISTS  4
-#define RSBAC_PM_NR_FD_LISTS   2
 #define RSBAC_DAZ_NR_FD_LISTS   2
 #define RSBAC_DAZ_SCANNED_NR_FD_LISTS 4
 #define RSBAC_FF_NR_FD_LISTS   4
@@ -79,6 +77,8 @@
 #define RSBAC_CAP_NR_FD_LISTS  2
 #define RSBAC_PAX_NR_FD_LISTS  2
 #define RSBAC_RES_NR_FD_LISTS  2
+#define RSBAC_UDF_NR_FD_LISTS   2
+#define RSBAC_UDF_CHECKED_NR_FD_LISTS 4
 
 #ifdef CONFIG_RSBAC_INIT_THREAD
 /* Check and set init timeout */
@@ -273,23 +273,6 @@ struct rsbac_mac_fd_old_old_old_aci_t {
     }
 #endif
 
-#if defined(CONFIG_RSBAC_PM)
-#define RSBAC_PM_FD_ACI_VERSION 1
-#define RSBAC_PM_FD_ACI_KEY 1001
-struct rsbac_pm_fd_aci_t {
-	rsbac_pm_object_class_id_t pm_object_class;	/* PM  */
-	rsbac_pm_tp_id_t pm_tp;	/* PM (for FILE only) */
-	rsbac_pm_object_type_int_t pm_object_type;	/* PM (enum rsbac_pm_object_type_t -> __u8) */
-};
-
-#define DEFAULT_PM_FD_ACI \
-    { \
-      .pm_object_class = 0, \
-      .pm_tp = 0, \
-      .pm_object_type = PO_none, \
-    }
-#endif
-
 #if defined(CONFIG_RSBAC_DAZ)
 #define RSBAC_DAZ_FD_ACI_VERSION 2
 #define RSBAC_DAZ_FD_OLD_ACI_VERSION 1
@@ -439,17 +422,38 @@ struct rsbac_res_fd_aci_t {
       } \
     }
 #endif
+#if defined(CONFIG_RSBAC_UDF)
+#define RSBAC_UDF_FD_ACI_VERSION 1
+#define RSBAC_UDF_FD_ACI_KEY 764209
+#define RSBAC_UDF_CACHE_CLEANUP_INTERVAL 86400
+#define RSBAC_UDF_CHECKED_FD_ACI_VERSION 1
+struct rsbac_udf_fd_aci_t
+  {
+    rsbac_udf_checker_t  udf_checker;       /* UDF (for FILE only) */
+    rsbac_udf_do_check_t udf_do_check;
+  };
 
-#define RSBAC_FD_NR_ATTRIBUTES 34
+#define DEFAULT_UDF_FD_ACI \
+    { \
+      .udf_checker = FALSE, \
+      .udf_do_check = DEFAULT_UDF_FD_DO_CHECK \
+    }
+
+#define DEFAULT_UDF_ROOT_DIR_ACI \
+    { \
+      .udf_checker = FALSE, \
+      .udf_do_check = DEFAULT_UDF_FD_ROOT_DO_CHECK \
+    }
+#endif
+
+
+#define RSBAC_FD_NR_ATTRIBUTES 33
 #define RSBAC_FD_ATTR_LIST { \
       A_security_level, \
       A_mac_categories, \
       A_mac_auto, \
       A_mac_prop_trusted, \
       A_mac_file_flags, \
-      A_pm_object_class, \
-      A_pm_tp, \
-      A_pm_object_type, \
       A_daz_scanner, \
       A_ff_flags, \
       A_rc_type_fd, \
@@ -475,7 +479,9 @@ struct rsbac_res_fd_aci_t {
       A_fake_root_uid, \
       A_auid_exempt, \
       A_daz_do_scan, \
-      A_vset \
+      A_vset, \
+      A_udf_checker, \
+      A_udf_do_check \
       }
 
 #ifdef __KERNEL__
@@ -483,9 +489,6 @@ struct rsbac_fd_list_handles_t {
 	rsbac_list_handle_t gen;
 #if defined(CONFIG_RSBAC_MAC)
 	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_PM)
-	rsbac_list_handle_t pm;
 #endif
 #if defined(CONFIG_RSBAC_DAZ)
 	rsbac_list_handle_t daz;
@@ -510,6 +513,12 @@ struct rsbac_fd_list_handles_t {
 #endif
 #if defined(CONFIG_RSBAC_RES)
 	rsbac_list_handle_t res;
+#endif
+#if defined(CONFIG_RSBAC_UDF)
+	rsbac_list_handle_t udf;
+#if defined(CONFIG_RSBAC_UDF_CACHE)
+	rsbac_list_handle_t udfc;
+#endif
 #endif
 };
 
@@ -550,7 +559,6 @@ struct rsbac_device_list_head_t {
 
 #define RSBAC_GEN_ACI_DEV_NAME       "dev_gen"
 #define RSBAC_MAC_ACI_DEV_NAME       "dev_mac"
-#define RSBAC_PM_ACI_DEV_NAME        "dev_pm"
 #define RSBAC_RC_ACI_DEV_MAJOR_NAME  "devm_rc"
 #define RSBAC_RC_ACI_DEV_NAME        "dev_rc"
 
@@ -587,35 +595,17 @@ struct rsbac_mac_dev_aci_t {
     }
 #endif
 
-#if defined(CONFIG_RSBAC_PM)
-#define RSBAC_PM_DEV_ACI_VERSION 2
-#define RSBAC_PM_DEV_OLD_ACI_VERSION 1
-#define RSBAC_PM_DEV_ACI_KEY 1001
-struct rsbac_pm_dev_aci_t {
-	rsbac_pm_object_type_int_t pm_object_type;	/* PM (enum rsbac_pm_object_type_t) */
-	rsbac_pm_object_class_id_t pm_object_class;	/* dev only */
-};
-
-#define DEFAULT_PM_DEV_ACI \
-    { \
-      .pm_object_type = PO_none, \
-      .pm_object_class = 0, \
-    }
-#endif
-
 #if defined(CONFIG_RSBAC_RC)
 #define RSBAC_RC_DEV_ACI_VERSION 2
 #define RSBAC_RC_DEV_OLD_ACI_VERSION 1
 #define RSBAC_RC_DEV_ACI_KEY 1001
 #endif
 
-#define RSBAC_DEV_NR_ATTRIBUTES 8
+#define RSBAC_DEV_NR_ATTRIBUTES 6
 #define RSBAC_DEV_ATTR_LIST { \
       A_security_level, \
       A_mac_categories, \
       A_mac_check, \
-      A_pm_object_type, \
-      A_pm_object_class, \
       A_rc_type, \
       A_log_array_low, \
       A_log_array_high \
@@ -626,9 +616,6 @@ struct rsbac_dev_handles_t {
 	rsbac_list_handle_t gen;
 #if defined(CONFIG_RSBAC_MAC)
 	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_PM)
-	rsbac_list_handle_t pm;
 #endif
 #if defined(CONFIG_RSBAC_RC)
 	rsbac_list_handle_t rc;
@@ -641,7 +628,6 @@ struct rsbac_dev_handles_t {
 /* the ADF needs for decisions.                                           */
 
 #define RSBAC_MAC_ACI_IPC_NAME   "ipc_mac"
-#define RSBAC_PM_ACI_IPC_NAME    "ipc_pm"
 #define RSBAC_RC_ACI_IPC_NAME    "ipc_rc"
 #define RSBAC_JAIL_ACI_IPC_NAME  "ipc_jai"
 
@@ -659,22 +645,6 @@ struct rsbac_mac_ipc_aci_t {
     }
 #endif
 
-#if defined(CONFIG_RSBAC_PM)
-#define RSBAC_PM_IPC_ACI_VERSION 1
-#define RSBAC_PM_IPC_ACI_KEY 1001
-struct rsbac_pm_ipc_aci_t {
-	rsbac_pm_object_class_id_t pm_object_class;	/* ipc only */
-	rsbac_pm_purpose_id_t pm_ipc_purpose;
-	rsbac_pm_object_type_int_t pm_object_type;	/* enum rsbac_pm_object_type_t */
-};
-#define DEFAULT_PM_IPC_ACI \
-    { \
-      .pm_object_class = RSBAC_PM_IPC_OBJECT_CLASS_ID, \
-      .pm_ipc_purpose = 0, \
-      .pm_object_type = PO_ipc, \
-    }
-#endif
-
 #if defined(CONFIG_RSBAC_RC)
 #define RSBAC_RC_IPC_ACI_VERSION 1
 #define RSBAC_RC_IPC_ACI_KEY 1001
@@ -685,13 +655,10 @@ struct rsbac_pm_ipc_aci_t {
 #define RSBAC_JAIL_IPC_ACI_KEY 1001
 #endif
 
-#define RSBAC_IPC_NR_ATTRIBUTES 7
+#define RSBAC_IPC_NR_ATTRIBUTES 4
 #define RSBAC_IPC_ATTR_LIST { \
       A_security_level, \
       A_mac_categories, \
-      A_pm_object_class, \
-      A_pm_ipc_purpose, \
-      A_pm_object_type, \
       A_rc_type, \
       A_jail_id \
       }
@@ -700,9 +667,6 @@ struct rsbac_pm_ipc_aci_t {
 struct rsbac_ipc_handles_t {
 #if defined(CONFIG_RSBAC_MAC)
 	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_PM)
-	rsbac_list_handle_t pm;
 #endif
 #if defined(CONFIG_RSBAC_RC)
 	rsbac_list_handle_t rc;
@@ -718,7 +682,6 @@ struct rsbac_ipc_handles_t {
 
 #define RSBAC_GEN_ACI_USER_NAME   "u_gen"
 #define RSBAC_MAC_ACI_USER_NAME   "u_mac"
-#define RSBAC_PM_ACI_USER_NAME    "u_pm"
 #define RSBAC_DAZ_ACI_USER_NAME    "u_daz"
 #define RSBAC_FF_ACI_USER_NAME    "u_ff"
 #define RSBAC_RC_ACI_USER_NAME    "u_rc"
@@ -727,6 +690,7 @@ struct rsbac_ipc_handles_t {
 #define RSBAC_JAIL_ACI_USER_NAME  "u_jail"
 #define RSBAC_PAX_ACI_USER_NAME   "u_pax"
 #define RSBAC_RES_ACI_USER_NAME   "u_res"
+#define RSBAC_UDF_ACI_USER_NAME    "u_udf"
 
 #define RSBAC_GEN_USER_ACI_VERSION 2
 #define RSBAC_GEN_USER_OLD_ACI_VERSION 1
@@ -821,41 +785,6 @@ struct rsbac_mac_user_old_old_old_aci_t {
       .mac_min_categories = RSBAC_MAC_MIN_CAT_VECTOR, \
       .system_role = SR_auditor, \
       .mac_user_flags = RSBAC_MAC_DEF_U_FLAGS, \
-    }
-#endif
-
-#if defined(CONFIG_RSBAC_PM)
-#define RSBAC_PM_USER_ACI_VERSION 2
-#define RSBAC_PM_USER_OLD_ACI_VERSION 1
-#define RSBAC_PM_USER_ACI_KEY 1001
-struct rsbac_pm_user_aci_t {
-	rsbac_pm_task_set_id_t pm_task_set;
-	rsbac_pm_role_int_t pm_role;	/* enum rsbac_pm_role_t */
-};
-#define DEFAULT_PM_U_ACI \
-    { \
-      .pm_task_set = 0, \
-      .pm_role = PR_user, \
-    }
-#define DEFAULT_PM_U_SYSADM_ACI \
-    { \
-      .pm_task_set = 0, \
-      .pm_role = PR_system_admin, \
-    }
-#define DEFAULT_PM_U_SECOFF_ACI \
-    { \
-      .pm_task_set = 0, \
-      .pm_role = PR_security_officer, \
-    }
-#define DEFAULT_PM_U_DATAPROT_ACI \
-    { \
-      .pm_task_set = 0, \
-      .pm_role = PR_data_protection_officer, \
-    }
-#define DEFAULT_PM_U_TPMAN_ACI \
-    { \
-      .pm_task_set = 0, \
-      .pm_role = PR_tp_manager, \
     }
 #endif
 
@@ -1108,7 +1037,12 @@ struct rsbac_res_user_aci_t {
     }
 #endif
 
-#define RSBAC_USER_NR_ATTRIBUTES 24
+#if defined(CONFIG_RSBAC_UDF)
+#define RSBAC_UDF_USER_ACI_VERSION 1
+#define RSBAC_UDF_USER_ACI_KEY 429822
+#endif
+
+#define RSBAC_USER_NR_ATTRIBUTES 23
 #define RSBAC_USER_ATTR_LIST { \
       A_pseudo, \
       A_log_user_based, \
@@ -1123,8 +1057,6 @@ struct rsbac_res_user_aci_t {
       A_daz_role, \
       A_ff_role, \
       A_auth_role, \
-      A_pm_task_set, \
-      A_pm_role, \
       A_rc_def_role, \
       A_rc_type, \
       A_min_caps, \
@@ -1133,7 +1065,8 @@ struct rsbac_res_user_aci_t {
       A_cap_ld_env, \
       A_jail_role, \
       A_res_role, \
-      A_pax_role \
+      A_pax_role, \
+      A_udf_role \
       }
 
 #ifdef __KERNEL__
@@ -1141,9 +1074,6 @@ struct rsbac_user_handles_t {
 	rsbac_list_handle_t gen;
 #if defined(CONFIG_RSBAC_MAC)
 	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_PM)
-	rsbac_list_handle_t pm;
 #endif
 #if defined(CONFIG_RSBAC_DAZ)
 	rsbac_list_handle_t daz;
@@ -1169,6 +1099,9 @@ struct rsbac_user_handles_t {
 #if defined(CONFIG_RSBAC_RES)
 	rsbac_list_handle_t res;
 #endif
+#if defined(CONFIG_RSBAC_UDF)
+	rsbac_list_handle_t udf;
+#endif
 };
 #endif
 
@@ -1177,12 +1110,12 @@ struct rsbac_user_handles_t {
 
 #define RSBAC_GEN_ACI_PROCESS_NAME   "process_gen"
 #define RSBAC_MAC_ACI_PROCESS_NAME   "process_mac"
-#define RSBAC_PM_ACI_PROCESS_NAME    "process_pm"
 #define RSBAC_DAZ_ACI_PROCESS_NAME    "process_daz"
 #define RSBAC_RC_ACI_PROCESS_NAME    "process_rc"
 #define RSBAC_AUTH_ACI_PROCESS_NAME    "process_auth"
 #define RSBAC_CAP_ACI_PROCESS_NAME    "process_cap"
 #define RSBAC_JAIL_ACI_PROCESS_NAME    "process_jail"
+#define RSBAC_UDF_ACI_PROCESS_NAME    "process_udf"
 
 #define RSBAC_GEN_PROCESS_ACI_VERSION 2
 #define RSBAC_GEN_PROCESS_ACI_KEY 1001
@@ -1256,22 +1189,6 @@ struct rsbac_mac_process_aci_t {
       .max_read_open = SL_unclassified, \
       .max_read_categories = RSBAC_MAC_MIN_CAT_VECTOR, \
       .mac_process_flags = RSBAC_MAC_DEF_INIT_P_FLAGS, \
-    }
-#endif
-
-#if defined(CONFIG_RSBAC_PM)
-#define RSBAC_PM_PROCESS_ACI_VERSION 1
-#define RSBAC_PM_PROCESS_ACI_KEY 1001
-struct rsbac_pm_process_aci_t {
-	rsbac_pm_tp_id_t pm_tp;
-	rsbac_pm_task_id_t pm_current_task;
-	rsbac_pm_process_type_int_t pm_process_type;	/* enum rsbac_pm_process_type_t */
-};
-#define DEFAULT_PM_P_ACI \
-    { \
-      .pm_tp = 0, \
-      .pm_current_task = 0, \
-      .pm_process_type = PP_none, \
     }
 #endif
 
@@ -1419,7 +1336,19 @@ struct rsbac_jail_process_aci_t {
     }
 #endif
 
-#define RSBAC_PROCESS_NR_ATTRIBUTES 39
+#if defined(CONFIG_RSBAC_UDF)
+#define RSBAC_UDF_PROCESS_ACI_VERSION 1
+#define RSBAC_UDF_PROCESS_ACI_KEY 98428
+struct rsbac_udf_process_aci_t {
+	rsbac_boolean_int_t udf_checker;	/* UDF, boolean */
+};
+#define DEFAULT_UDF_P_ACI \
+    { \
+      .udf_checker = FALSE, \
+    }
+#endif
+
+#define RSBAC_PROCESS_NR_ATTRIBUTES 37
 #define RSBAC_PROCESS_ATTR_LIST { \
       A_security_level, \
       A_min_security_level, \
@@ -1432,9 +1361,6 @@ struct rsbac_jail_process_aci_t {
       A_max_read_open, \
       A_max_read_categories, \
       A_mac_process_flags, \
-      A_pm_tp, \
-      A_pm_current_task, \
-      A_pm_process_type, \
       A_daz_scanner, \
       A_rc_role, \
       A_rc_type, \
@@ -1459,7 +1385,8 @@ struct rsbac_jail_process_aci_t {
       A_auid_exempt, \
       A_auth_last_auth, \
       A_remote_ip, \
-      A_vset \
+      A_vset, \
+      A_udf_checker \
       }
 
 #ifdef __KERNEL__
@@ -1467,9 +1394,6 @@ struct rsbac_process_handles_t {
 	rsbac_list_handle_t gen;
 #if defined(CONFIG_RSBAC_MAC)
 	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_PM)
-	rsbac_list_handle_t pm;
 #endif
 #if defined(CONFIG_RSBAC_DAZ)
 	rsbac_list_handle_t daz;
@@ -1485,6 +1409,9 @@ struct rsbac_process_handles_t {
 #endif
 #if defined(CONFIG_RSBAC_JAIL)
 	rsbac_list_handle_t jail;
+#endif
+#if defined(CONFIG_RSBAC_UDF)
+	rsbac_list_handle_t udf;
 #endif
 };
 #endif				/* __KERNEL__ */
@@ -1562,14 +1489,11 @@ struct rsbac_netdev_handles_t {
 
 #define RSBAC_GEN_ACI_NETTEMP_NAME   "nt_gen"
 #define RSBAC_MAC_ACI_NETTEMP_NAME   "nt_mac"
-#define RSBAC_PM_ACI_NETTEMP_NAME    "nt_pm"
 #define RSBAC_RC_ACI_NETTEMP_NAME    "nt_rc"
 
 #define RSBAC_MAC_ACI_LNETOBJ_NAME   "lnetobj_mac"
-#define RSBAC_PM_ACI_LNETOBJ_NAME    "lnetobj_pm"
 #define RSBAC_RC_ACI_LNETOBJ_NAME    "lnetobj_rc"
 #define RSBAC_MAC_ACI_RNETOBJ_NAME   "rnetobj_mac"
-#define RSBAC_PM_ACI_RNETOBJ_NAME    "rnetobj_pm"
 #define RSBAC_RC_ACI_RNETOBJ_NAME    "rnetobj_rc"
 
 #define RSBAC_GEN_NETOBJ_ACI_VERSION 1
@@ -1598,22 +1522,6 @@ struct rsbac_mac_netobj_aci_t {
     }
 #endif
 
-#if defined(CONFIG_RSBAC_PM) || defined(CONFIG_RSBAC_PM_MAINT)
-#define RSBAC_PM_NETOBJ_ACI_VERSION 1
-#define RSBAC_PM_NETOBJ_ACI_KEY 1001
-struct rsbac_pm_netobj_aci_t {
-	rsbac_pm_object_class_id_t pm_object_class;	/* netobj only */
-	rsbac_pm_purpose_id_t pm_ipc_purpose;
-	rsbac_pm_object_type_int_t pm_object_type;	/* enum rsbac_pm_object_type_t */
-};
-#define DEFAULT_PM_NETOBJ_ACI \
-    { \
-      .pm_object_class = RSBAC_PM_IPC_OBJECT_CLASS_ID, \
-      .pm_ipc_purpose = 0, \
-      .pm_object_type = PO_ipc, \
-    }
-#endif
-
 #if defined(CONFIG_RSBAC_RC) || defined(CONFIG_RSBAC_RC_MAINT)
 #define RSBAC_RC_NETOBJ_ACI_VERSION 1
 #define RSBAC_RC_NETOBJ_ACI_KEY 1001
@@ -1631,31 +1539,22 @@ struct rsbac_rc_nettemp_aci_t {
     }
 #endif
 
-#define RSBAC_NETTEMP_NR_ATTRIBUTES 9
+#define RSBAC_NETTEMP_NR_ATTRIBUTES 6
 #define RSBAC_NETTEMP_ATTR_LIST { \
       A_security_level, \
       A_mac_categories, \
-      A_pm_object_class, \
-      A_pm_ipc_purpose, \
-      A_pm_object_type, \
       A_rc_type, \
       A_rc_type_nt, \
       A_log_array_low, \
       A_log_array_high \
       }
 
-#define RSBAC_NETOBJ_NR_ATTRIBUTES 16
+#define RSBAC_NETOBJ_NR_ATTRIBUTES 10
 #define RSBAC_NETOBJ_ATTR_LIST { \
       A_local_sec_level, \
       A_remote_sec_level, \
       A_local_mac_categories, \
       A_remote_mac_categories, \
-      A_local_pm_object_class, \
-      A_remote_pm_object_class, \
-      A_local_pm_ipc_purpose, \
-      A_remote_pm_ipc_purpose, \
-      A_local_pm_object_type, \
-      A_remote_pm_object_type, \
       A_local_rc_type, \
       A_remote_rc_type, \
       A_local_log_array_low, \
@@ -1672,9 +1571,6 @@ struct rsbac_nettemp_handles_t {
 #if defined(CONFIG_RSBAC_MAC) || defined(CONFIG_RSBAC_MAC_MAINT)
 	rsbac_list_handle_t mac;
 #endif
-#if defined(CONFIG_RSBAC_PM) || defined(CONFIG_RSBAC_PM_MAINT)
-	rsbac_list_handle_t pm;
-#endif
 #if defined(CONFIG_RSBAC_RC) || defined(CONFIG_RSBAC_RC_MAINT)
 	rsbac_list_handle_t rc;
 #endif
@@ -1684,9 +1580,6 @@ struct rsbac_lnetobj_handles_t {
 #if defined(CONFIG_RSBAC_MAC) || defined(CONFIG_RSBAC_MAC_MAINT)
 	rsbac_list_handle_t mac;
 #endif
-#if defined(CONFIG_RSBAC_PM) || defined(CONFIG_RSBAC_PM_MAINT)
-	rsbac_list_handle_t pm;
-#endif
 #if defined(CONFIG_RSBAC_RC) || defined(CONFIG_RSBAC_RC_MAINT)
 	rsbac_list_handle_t rc;
 #endif
@@ -1694,9 +1587,6 @@ struct rsbac_lnetobj_handles_t {
 struct rsbac_rnetobj_handles_t {
 #if defined(CONFIG_RSBAC_MAC) || defined(CONFIG_RSBAC_MAC_MAINT)
 	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_PM) || defined(CONFIG_RSBAC_PM_MAINT)
-	rsbac_list_handle_t pm;
 #endif
 #if defined(CONFIG_RSBAC_RC) || defined(CONFIG_RSBAC_RC_MAINT)
 	rsbac_list_handle_t rc;

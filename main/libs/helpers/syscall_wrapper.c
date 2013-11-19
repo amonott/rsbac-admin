@@ -342,48 +342,6 @@ int rsbac_mac_get_p_trulist(
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_get_p_trulist, &arg);
   }
 
-/************** PM ***************/
-
-int rsbac_stats_pm(void)
-  {
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_stats_pm, NULL);
-  }
-
-int rsbac_pm(
-        rsbac_list_ta_number_t ta_number,
-  enum  rsbac_pm_function_type_t    function,
-  union rsbac_pm_function_param_t * param_p,
-        rsbac_pm_tkt_id_t           ticket)
-  {
-    union rsbac_syscall_arg_t arg;
-
-    arg.pm.ta_number = ta_number;
-    arg.pm.function = function;
-    arg.pm.param_p = param_p;
-    arg.pm.ticket = ticket;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_pm, &arg);
-  }
-
-int rsbac_pm_change_current_task(rsbac_pm_task_id_t task)
-  {
-    union rsbac_syscall_arg_t arg;
-
-    arg.pm_change_current_task.task = task;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_pm_change_current_task, &arg);
-  }
-
-int rsbac_pm_create_file(const char * filename,
-                             int mode,
-                             rsbac_pm_object_class_id_t object_class)
-  {
-    union rsbac_syscall_arg_t arg;
-
-    arg.pm_create_file.filename = filename;
-    arg.pm_create_file.mode = mode;
-    arg.pm_create_file.object_class = object_class;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_pm_create_file, &arg);
-  }
-
 /************** DAZ **************/
 
 int rsbac_daz_flush_cache(void)
@@ -441,6 +399,14 @@ int rsbac_rc_get_item(
     arg.rc_get_item.ttl_p = ttl_p;
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_get_item, &arg);
   }
+
+/************** UDF **************/
+
+int rsbac_udf_flush_cache(void)
+  {
+    return sys_rsbac(RSBAC_VERSION_NR, RSYS_udf_flush_cache, NULL);
+  }
+
 
 /* Setting values */
 int rsbac_rc_set_item(

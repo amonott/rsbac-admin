@@ -24,7 +24,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
 fi
 for i in $RSBACMOD
 do
@@ -96,7 +96,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.4.7"
+then BACKTITLE="RSBAC Administration Tools 1.4.8"
 fi
 TITLE="`whoami`@`hostname`: RSBAC Process Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC Process Administration Help"
@@ -231,29 +231,18 @@ show_help_english () {
         $RSBACPATH""attr_get_process -A mac_process_flags
       ;;
 
-    'PM TP:')
-        echo "The PM model transaction procedure ID."
-        echo ""
-        $RSBACPATH""attr_get_process -A pm_tp
-      ;;
-
-    'PM Current Task:')
-        echo "The PM model current task of this process."
-        echo ""
-        $RSBACPATH""attr_get_process -A pm_current_task
-      ;;
-
-    'PM Process Type:')
-        echo "Set process type for PM model."
-        echo ""
-        $RSBACPATH""attr_get_process -A pm_process_type
-      ;;
-
     'DAZ Scanner:')
         echo "Toggle, whether this process is a DAZ scanner. Only scanners"
         echo "may attach to the Dazuko interface."
         echo ""
         $RSBACPATH""attr_get_process -A daz_scanner
+      ;;
+
+    'UDF Checker:')
+        echo "Toggle, whether this process is a UDF checker. Only checkers"
+        echo "may open denied files."
+        echo ""
+        $RSBACPATH""attr_get_process -A udf_checker
       ;;
 
     'RC Current Role:')
@@ -443,15 +432,13 @@ get_attributes () {
            MAXRCAT=`$RSBACPATH""attr_get_process $1 max_read_categories`
            MACFLAGS=`$RSBACPATH""attr_get_process $1 mac_process_flags`
          fi
-         if test "$SHOW_PM" = "yes"
-         then
-           PMTP=`$RSBACPATH""attr_get_process $1 pm_tp`
-           PMCTASK=`$RSBACPATH""attr_get_process $1 pm_current_task`
-           PMPROCTYPE=`$RSBACPATH""attr_get_process $1 pm_process_type`
-         fi
          if test "$SHOW_DAZ" = "yes"
          then
            DAZSCANNER=`$RSBACPATH""attr_get_process $1 daz_scanner`
+         fi
+         if test "$SHOW_UDF" = "yes"
+         then
+           UDFCHECKER=`$RSBACPATH""attr_get_process $1 udf_checker`
          fi
          if test "$SHOW_RC" = "yes"
          then
@@ -559,16 +546,6 @@ get_vname () {
         253) echo rsbac-internal
           ;;
         254) echo inherit
-          ;;
-      esac 
-      ;;
-    pmproctype)
-      case $2 in
-        0) echo None
-          ;;
-        1) echo TP
-          ;;
-        *) echo N/A
           ;;
       esac 
       ;;
@@ -872,15 +849,13 @@ get_attributes $PROCESS
       echo '            "Max Read Categories:" "`cat_print $MAXRCAT`" \'
       echo '            "Mac Process Flags:" "$MACFLAGS" \'
     fi
-    if test "$SHOW_PM" = "yes"
-    then
-      echo '            "PM TP:" "$PMTP" \'
-      echo '            "PM Current Task:" "$PMCTASK" \'
-      echo '            "PM Process Type:" "$PMPROCTYPE / `get_vname pmproctype $PMPROCTYPE`" \'
-    fi
     if test "$SHOW_DAZ" = "yes"
     then
       echo '            "DAZ Scanner:" "$DAZSCANNER / `get_vname onoff $DAZSCANNER`" \'
+    fi
+    if test "$SHOW_UDF" = "yes"
+    then
+      echo '            "UDF Checker:" "$UDFCHECKER / `get_vname onoff $UDFCHECKER`" \'
     fi
     if test "$SHOW_RC" = "yes"
     then
@@ -1485,94 +1460,6 @@ while true
         fi
       ;;
 
-    'PM TP:')
-        if test "$PROCESS" != ""
-        then \
-           if $DIALOG --title "$TITLE" \
-                     --backtitle "$BACKTITLE" \
-                     --inputbox "PM TP ID for process $PROCESS" $BL $BC "$PMTP" \
-              2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_process $PROCESS pm_tp $TMP &>$TMPFILE
-               then
-                 PMTP=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_process $PROCESS pm_tp $TMP >>"$RSBACLOGFILE"
-                 fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM TP: No process specified!" 5 $BC
-        fi
-      ;;
-
-    'PM Current Task:')
-        if test "$PROCESS" != ""
-        then \
-           if $DIALOG --title "$TITLE" \
-                     --backtitle "$BACKTITLE" \
-                     --inputbox "PM Current Task ID for process $PROCESS" $BL $BC "$PMCTASK" \
-              2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_process $PROCESS pm_current_task $TMP &>$TMPFILE
-               then
-                 PMCTASK=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_process $PROCESS pm_current_task $TMP >>"$RSBACLOGFILE"
-                 fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Current Task: No process specified!" 5 $BC
-        fi
-      ;;
-
-    'PM Process Type:')
-        if test "$PROCESS" != ""
-        then \
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose PM Process Type for $PROCESS" $BL $BC 4 \
-                                0 `get_vname proctype 0` `onoff 0 $PMPROCTYPE` \
-                                1 `get_vname proctype 1` `onoff 1 $PMPROCTYPE` \
-                                2 `get_vname proctype 2` `onoff 2 $PMPROCTYPE` \
-                                3 `get_vname proctype 3` `onoff 3 $PMPROCTYPE` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_process $PROCESS pm_process_type $TMP &>$TMPFILE
-               then
-                 PMPROCTYPE=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_process $PROCESS pm_process_type $TMP >>"$RSBACLOGFILE"
-                 fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Process Type: No process specified!" 5 $BC
-        fi
-      ;;
-
     'DAZ Scanner:')
         if test "$PROCESS" != ""
         then \
@@ -1596,6 +1483,32 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "DAZ Scanner: No process specified!" 5 $BC
+        fi
+      ;;
+
+    'UDF Checker:')
+        if test "$PROCESS" != ""
+        then \
+           if test $UDFCHECKER = "0"
+           then TMP="1"
+           else TMP="0"
+           fi
+           if $RSBACPATH""attr_set_process $PROCESS udf_checker $TMP &>$TMPFILE
+           then
+             UDFCHECKER=$TMP
+             if test -n "$RSBACLOGFILE"
+             then
+               echo $RSBACPATH""attr_set_process $PROCESS udf_checker $TMP >>"$RSBACLOGFILE"
+             fi
+           else
+             $DIALOG --title "$ERRTITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+           fi
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "UDF Checker: No process specified!" 5 $BC
         fi
       ;;
 

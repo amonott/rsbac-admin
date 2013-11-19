@@ -1,9 +1,9 @@
 /******************************* */
 /* Rule Set Based Access Control */
-/* Author and (c) 1999-2007:     */
+/* Author and (c) 1999-2013:     */
 /*   Amon Ott <ao@rsbac.org>     */
 /* debug definitions             */
-/* Last modified: 11/Apr/2007    */
+/* Last modified: 19/Nov/2013    */
 /******************************* */
 
 #ifndef __RSBAC_DEBUG_H
@@ -199,33 +199,27 @@ extern int rsbac_debug_aef_mac;
 extern int rsbac_debug_adf_mac;
 #endif
 
-#if defined(CONFIG_RSBAC_PM) || defined(CONFIG_RSBAC_PM_MAINT)
-extern int rsbac_debug_ds_pm;
-extern int rsbac_debug_aef_pm;
-extern int rsbac_debug_adf_pm;
-#endif
-
-#if defined(CONFIG_RSBAC_DAZ) || defined(CONFIG_RSBAC_DAZ_MAINT)
+#if defined(CONFIG_RSBAC_DAZ)
 extern int rsbac_debug_adf_daz;
 #endif
 
-#if defined(CONFIG_RSBAC_RC) || defined(CONFIG_RSBAC_RC_MAINT)
+#if defined(CONFIG_RSBAC_RC)
 extern int rsbac_debug_ds_rc;
 extern int rsbac_debug_aef_rc;
 extern int rsbac_debug_adf_rc;
 #endif
 
-#if defined(CONFIG_RSBAC_AUTH) || defined(CONFIG_RSBAC_AUTH_MAINT)
+#if defined(CONFIG_RSBAC_AUTH)
 extern int rsbac_debug_ds_auth;
 extern int rsbac_debug_aef_auth;
 extern int rsbac_debug_adf_auth;
 #endif
 
-#if defined(CONFIG_RSBAC_REG) || defined(CONFIG_RSBAC_REG_MAINT)
+#if defined(CONFIG_RSBAC_REG)
 extern int rsbac_debug_reg;
 #endif
 
-#if defined(CONFIG_RSBAC_ACL) || defined(CONFIG_RSBAC_ACL_MAINT)
+#if defined(CONFIG_RSBAC_ACL)
 extern int rsbac_debug_ds_acl;
 extern int rsbac_debug_aef_acl;
 extern int rsbac_debug_adf_acl;
@@ -244,6 +238,10 @@ extern int rsbac_debug_adf_pax;
 extern int rsbac_debug_ds_um;
 extern int rsbac_debug_aef_um;
 extern int rsbac_debug_adf_um;
+#endif
+
+#if defined(CONFIG_RSBAC_UDF)
+extern int rsbac_debug_adf_udf;
 #endif
 
 #endif /* DEBUG */

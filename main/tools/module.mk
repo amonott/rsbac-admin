@@ -39,9 +39,8 @@ PROGRAMS := src/rsbac_version\
 	src/mac_get_levels\
 	src/mac_set_trusted\
 	src/mac_back_trusted\
-	src/pm_create\
-	src/pm_ct_exec\
 	src/daz_flush\
+	src/rsbac_udf_flush\
 	src/rc_copy_role\
 	src/rc_copy_type\
 	src/rc_get_eff_rights_fd\
@@ -51,9 +50,7 @@ PROGRAMS := src/rsbac_version\
 	src/rc_get_current_role\
 	src/rc_create_file\
 	src/rsbac_check\
-	src/rsbac_pm\
 	src/rsbac_stats\
-	src/rsbac_stats_pm\
 	src/rsbac_write\
 	src/switch_adf_log\
 	src/switch_module\
@@ -75,7 +72,6 @@ PROGRAMS := src/rsbac_version\
 	src/rsbac_auth
 
 SCRIPTS := src/scripts/backup_all\
-	src/scripts/backup_all_1.1.2\
 	src/scripts/rsbac_acl_group_menu\
 	src/scripts/rsbac_acl_menu\
 	src/scripts/rsbac_dev_menu\

@@ -21,7 +21,7 @@ int main(int argc, char ** argv)
   char * progname = argv[0];
   u_int stopflags = FALSE;
 
-  while((argc > 1) && (argv[1][0] == '-'))
+  while((argc > 1) && (argv[1][0] == '-') && !stopflags)
     {
       char * pos = argv[1];
       pos++;

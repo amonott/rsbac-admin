@@ -4,7 +4,7 @@
 #
 # This script generates a backup of most RSBAC settings on stdout.
 #
-# Current exceptions: PM data structures, ADF log levels
+# Current exceptions: ADF log levels
 #
 # Please make sure you have READ right in all Directories and
 # READ_ATTRIBUTES for all objects,
@@ -34,10 +34,6 @@ net_temp -a -b
 # MAC
 echo ""
 mac_back_trusted -r /
-
-# PM
-# Sorry, no backup yet. Copy /rsbac/backup/pm* to backup
-# dir. To restore boot non-RSBAC kernel and copy back.
 
 # AUTH
 echo ""

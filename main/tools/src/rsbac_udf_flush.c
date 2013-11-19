@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2005: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 31/May/2005                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <rsbac/types.h>
@@ -15,7 +15,7 @@ int main(int argc, char ** argv)
 {
   int res;
   
-  res = rsbac_stats_pm();
+  res = rsbac_udf_flush_cache();
   error_exit(res);
   return (res);
 }

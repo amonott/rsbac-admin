@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -46,7 +46,7 @@ void use(void)
       printf(gettext(" -a = list attributes and values\n"));
       printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-      printf(gettext(" module = GEN, MAC, FC, SIM, PM, MS or RC\n"));
+      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ or RC\n"));
       printf(gettext(" target-type = NETDEV, NETTEMP or NETOBJ\n"));
       printf(gettext(" category = category number for mac_categories\n"));
       printf(gettext(" request = request number for log_array_low|high\n"));

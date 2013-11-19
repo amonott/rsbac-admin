@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -41,8 +41,6 @@ __s64 def_attr[RSBAC_DEV_NR_ATTRIBUTES] = {
       SL_unclassified, /* sec_level */
       RSBAC_MAC_DEF_CAT_VECTOR, /* mac_categories */
       FALSE, /* mac_check */
-      PO_none, /* pm_object_type */
-      0, /* pm_object_class */
       RSBAC_RC_GENERAL_TYPE /* rc_type */
   };
 
@@ -122,7 +120,6 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                 }
                 break;
               case A_security_level:
-              case A_pm_object_type:
                 if(value.security_level != def_attr[j]) {
                   if(backall)
                     fprintf(tfile,
@@ -384,10 +381,8 @@ int main(int argc, char ** argv)
           if(filelistname)
             {
               char item[4096];
-              char * pos;
               int last;
 
-              pos = item;
               while(fgets(item, 4095, listfile))
                 {
                   if(!*item)

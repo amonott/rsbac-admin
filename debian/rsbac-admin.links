@@ -48,12 +48,10 @@ rsbac-admin.1.gz usr/share/man/man1/rsbac_netdev_menu.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_nettemp_def_menu.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_nettemp_menu.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_passwd.1.gz
-rsbac-admin.1.gz usr/share/man/man1/rsbac_pm.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_process_menu.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_rc_role_menu.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_rc_type_menu.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_settings_menu.1.gz
-rsbac-admin.1.gz usr/share/man/man1/rsbac_stats_pm.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_user_menu.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_useradd.1.gz
 rsbac-admin.1.gz usr/share/man/man1/rsbac_userdel.1.gz

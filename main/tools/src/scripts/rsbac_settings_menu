@@ -24,7 +24,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
 fi
 for i in $RSBACMOD
 do
@@ -113,7 +113,7 @@ onoff () {
       fi
 }
 
-export BACKTITLE="RSBAC Administration Tools 1.4.7"
+export BACKTITLE="RSBAC Administration Tools 1.4.8"
 TITLE="`whoami`@`hostname`: RSBAC Administration"
 ERRTITLE="RSBAC Administration - ERROR"
 
@@ -340,7 +340,7 @@ while true ; do \
                --checklist "Select Modules to Show" $BL $BC `gl 12` \
                       "GEN" "General attributes for all modules" "`setonoff GEN`" \
                       "MAC" "Mandatory Access Control (Bell-LaPadula)" "`setonoff MAC`" \
-                      "PM"  "Privacy Model" "`setonoff PM`" \
+                      "UDF" "User Space Decision Facility" "`setonoff UDF`" \
                       "DAZ" "Dazuko (Malware Scan)" "`setonoff DAZ`" \
                       "FF"  "File Flags" "`setonoff FF`" \
                       "RC"  "Role Compatibility" "`setonoff RC`" \

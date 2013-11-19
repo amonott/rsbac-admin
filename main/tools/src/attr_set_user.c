@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <string.h>
@@ -36,7 +36,7 @@ void use(void)
     printf(gettext(" -A = list attributes and values\n"));
     printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-    printf(gettext(" module = CAP, GEN, MAC, FC, SIM, PM, DAZ, FF, RC or AUTH\n"));
+    printf(gettext(" module = CAP, GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
   }
 
 int main(int argc, char ** argv)
@@ -551,6 +551,7 @@ int main(int argc, char ** argv)
             case A_system_role:
             case A_mac_role:
             case A_daz_role:
+            case A_udf_role:
             case A_ff_role:
             case A_auth_role:
             case A_cap_role:
@@ -558,14 +559,6 @@ int main(int argc, char ** argv)
             case A_res_role:
             case A_pax_role:
               value.system_role = strtoul(argv[3],0,10);
-              break;
-
-            case A_pm_role:
-              value.pm_role = strtoul(argv[3],0,10);
-              break;
-
-            case A_pm_task_set:
-              value.pm_task_set = strtoul(argv[3],0,10);
               break;
 
             case A_rc_def_role:

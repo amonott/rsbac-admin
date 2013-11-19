@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -28,7 +28,7 @@ void use(void)
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -a = list attributes and values\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-      printf(gettext(" module = GEN, MAC, FC, SIM, PM, MS, FF, RC or AUTH\n"));
+      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
       printf(gettext(" target-type = USER or PROCESS,\n"));
     }
 
@@ -188,11 +188,11 @@ int main(int argc, char ** argv)
           switch(attr)
             {
               case A_mac_role:
-              case A_pm_role:
               case A_daz_role:
+              case A_udf_role:
               case A_ff_role:
-              case A_pm_process_type:
               case A_daz_scanner:
+              case A_udf_checker:
               case A_rc_type:
               case A_rc_type_fd:
               case A_rc_force_role:

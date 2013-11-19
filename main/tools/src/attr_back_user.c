@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/Jun/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -61,8 +61,6 @@ int def_attr[RSBAC_USER_NR_ATTRIBUTES] = {
       SR_user, /* daz_role */
       SR_user, /* ff_role */
       SR_user, /* auth_role */
-      0, /* pm_task_set */
-      PR_user, /* pm_role */
       RSBAC_RC_GENERAL_ROLE, /* rc_def_role */
       RSBAC_RC_GENERAL_TYPE, /* rc_type */
       0, /* min_caps */
@@ -72,6 +70,7 @@ int def_attr[RSBAC_USER_NR_ATTRIBUTES] = {
       SR_user, /* jail_role */
       SR_user, /* res_role */
       SR_user, /* pax_role */
+      SR_user, /* UDF_role */
   };
 
 void use()
@@ -159,7 +158,7 @@ int process(rsbac_uid_t user, char * name)
                 case A_min_security_level:
                 case A_mac_role:
                 case A_mac_user_flags:
-                case A_pm_role:
+                case A_udf_role:
                 case A_daz_role:
                 case A_ff_role:
                 case A_auth_role:
@@ -553,10 +552,8 @@ int main(int argc, char ** argv)
           if(filelistname)
             {
               char item[4096];
-              char * pos;
               int last;
 
-              pos = item;
               while(fgets(item, 4095, listfile))
                 {
                   if(!*item)

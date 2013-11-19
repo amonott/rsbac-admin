@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2010:           */
+/* Author and (c) 1999-2013:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 04/May/2010          */
+/* Last modified: 18/Nov/2013          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -123,21 +123,21 @@ static rsbac_switch_target_int_t attr_mod_list[A_none + 1] = {
 	SW_MAC,			/* mac_auto */
 	SW_MAC,			/* mac_check */
 	SW_MAC,			/* mac_prop_trusted */
-	SW_PM,			/* pm_role */
-	SW_PM,			/* pm_process_type */
-	SW_PM,			/* pm_current_task */
-	SW_PM,			/* pm_object_class */
-	SW_PM,			/* local_pm_object_class */
-	SW_PM,			/* remote_pm_object_class */
-	SW_PM,			/* pm_ipc_purpose */
-	SW_PM,			/* local_pm_ipc_purpose */
-	SW_PM,			/* remote_pm_ipc_purpose */
-	SW_PM,			/* pm_object_type */
-	SW_PM,			/* local_pm_object_type */
-	SW_PM,			/* remote_pm_object_type */
-	SW_PM,			/* pm_program_type */
-	SW_PM,			/* pm_tp */
-	SW_PM,			/* pm_task_set */
+	SW_NONE,		/* pm_role */
+	SW_NONE,		/* pm_process_type */
+	SW_NONE,		/* pm_current_task */
+	SW_NONE,		/* pm_object_class */
+	SW_NONE,		/* local_pm_object_class */
+	SW_NONE,		/* remote_pm_object_class */
+	SW_NONE,		/* pm_ipc_purpose */
+	SW_NONE,		/* local_pm_ipc_purpose */
+	SW_NONE,		/* remote_pm_ipc_purpose */
+	SW_NONE,		/* pm_object_type */
+	SW_NONE,		/* local_pm_object_type */
+	SW_NONE,		/* remote_pm_object_type */
+	SW_NONE,		/* pm_program_type */
+	SW_NONE,		/* pm_tp */
+	SW_NONE,		/* pm_task_set */
 	SW_DAZ,			/* daz_scanned */
 	SW_DAZ,			/* daz_scanner */
 	SW_FF,			/* ff_flags */
@@ -191,6 +191,10 @@ static rsbac_switch_target_int_t attr_mod_list[A_none + 1] = {
 	SW_CAP,                 /* cap_ld_env */
 	SW_DAZ,                 /* daz_do_scan */
 	SW_GEN,			/* vset */
+	SW_UDF,			/* udf_role */
+	SW_UDF,			/* udf_checked */
+	SW_UDF,			/* udf_checker */
+	SW_UDF,			/* udf_do_check */
 #ifdef __KERNEL__
 	/* adf-request helpers */
 	SW_NONE,		/* group */
@@ -226,6 +230,7 @@ static rsbac_switch_target_int_t attr_mod_list[A_none + 1] = {
 	SW_NONE,		/* f_mode */
 	SW_NONE,		/* process */
 	SW_NONE,		/* sock_type */
+	SW_NONE,		/* pagenr */
 #endif
 	SW_NONE /* none */
 };
@@ -330,6 +335,10 @@ static char attribute_list[A_none + 1][23] = {
 	"cap_ld_env",
 	"daz_do_scan",
 	"vset",
+	"udf_role",
+	"udf_checked",
+	"udf_checker",
+	"udf_do_check",
 #ifdef __KERNEL__
 	/* adf-request helpers */
 	"owner",
@@ -350,7 +359,7 @@ static char attribute_list[A_none + 1][23] = {
 	"new_object",
 	"rlimit",
 	"new_dir_dentry_p",
-	"auth_program_file",
+	"program_file",
 	"auth_start_uid",
 	"auth_start_euid",
 	"auth_start_gid",
@@ -366,6 +375,9 @@ static char attribute_list[A_none + 1][23] = {
 	"f_mode",
 	"process",
 	"sock_type",
+	"pagenr",
+	"cap_learn",
+	"rc_learn",
 #endif
 	"none"
 };
@@ -403,7 +415,7 @@ static char ipc_target_list[I_none + 1][9] = {
 static char switch_target_list[SW_NONE + 1][12] = {
 	"GEN",
 	"MAC",
-	"PM",
+	"UDF",
 	"DAZ",
 	"FF",
 	"RC",
@@ -454,7 +466,8 @@ static char error_list[RSBAC_EMAX][26] = {
 	"RSBAC_EBUSY",
 	"RSBAC_EINVALIDTRANSACTION",
 	"RSBAC_EWEAKPASSWORD",
-	"RSBAC_EINVALIDLIST"
+	"RSBAC_EINVALIDLIST",
+	"RSBAC_EFROMINTERRUPT"
 };
 
 static char scd_type_list[ST_none + 1][17] = {
@@ -589,6 +602,10 @@ static char attribute_param_list[A_none + 1][194] = {
 	"0 = disallow executing of program file with LD_ variables set,\n\t1 = do not care (default)", /* cap_ld_env */
 	"0 = never, 1 = registered, 2 = always, 3 = inherit", /* daz_do_scan */
 	"non-negative virtual set number, 0 = default main set",
+	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* udf_role */
+	"0 = unchecked, 1 = denied, 2 = allowed", /* udf_checked */
+	"0 = FALSE, 1 = TRUE", /* udf_checker */
+	"0 = never, 1 = always, 2 = inherit", /* udf_do_check */
 	"INVALID!"
 };
 #endif
@@ -638,6 +655,134 @@ static char cap_list[RSBAC_CAP_MAX + 1][17] = {
 	"MAC_ADMIN",
 	"NONE"
 };
+
+#ifdef CONFIG_RSBAC_XSTATS
+static char syscall_list[RSYS_none + 1][30] = {
+    "version",
+    "stats",
+    "check",
+    "get_attr",
+    "get_attr_n",
+    "set_attr",
+    "set_attr_n",
+    "remove_target",
+    "remove_target_n",
+    "net_list_all_netdev",
+    "net_template",
+    "net_list_all_template",
+    "switch",
+    "get_switch",
+    "adf_log_switch",
+    "get_adf_log",
+    "write",
+    "log",
+    "mac_set_curr_level",
+    "mac_get_curr_level",
+    "mac_get_max_level",
+    "mac_get_min_level",
+    "mac_add_p_tru",
+    "mac_remove_p_tru",
+    "mac_add_f_tru",
+    "mac_remove_f_tru",
+    "mac_get_f_trulist",
+    "mac_get_p_trulist",
+    "stats_pm",
+    "pm",
+    "pm_change_current_task",
+    "pm_create_file",
+    "daz_flush_cache",
+    "rc_copy_role",
+    "rc_copy_type",
+    "rc_get_item",
+    "rc_set_item",
+    "rc_change_role",
+    "rc_get_eff_rights_n",
+    "rc_get_list",
+    "auth_add_p_cap",
+    "auth_remove_p_cap",
+    "auth_add_f_cap",
+    "auth_remove_f_cap",
+    "auth_get_f_caplist",
+    "auth_get_p_caplist",
+    "acl",
+    "acl_n",
+    "acl_get_rights",
+    "acl_get_rights_n",
+    "acl_get_tlist",
+    "acl_get_tlist_n",
+    "acl_get_mask",
+    "acl_get_mask_n",
+    "acl_group",
+    "reg",
+    "jail",
+    "init",
+    "rc_get_current_role",
+    "um_auth_name",
+    "um_auth_uid",
+    "um_add_user",
+    "um_add_group",
+    "um_add_gm",
+    "um_mod_user",
+    "um_mod_group",
+    "um_get_user_item",
+    "um_get_group_item",
+    "um_remove_user",
+    "um_remove_group",
+    "um_remove_gm",
+    "um_user_exists",
+    "um_group_exists",
+    "um_get_next_user",
+    "um_get_user_list",
+    "um_get_gm_list",
+    "um_get_gm_user_list",
+    "um_get_group_list",
+    "um_get_uid",
+    "um_get_gid",
+    "um_set_pass",
+    "um_set_pass_name",
+    "um_set_group_pass",
+    "um_check_account",
+    "um_check_account_name",
+    "list_ta_begin",
+    "list_ta_refresh",
+    "list_ta_commit",
+    "list_ta_forget",
+    "list_all_dev",
+    "acl_list_all_dev",
+    "list_all_user",
+    "acl_list_all_user",
+    "list_all_group",
+    "acl_list_all_group",
+    "list_all_ipc",
+    "rc_select_fd_create_type",
+    "um_select_vset",
+    "um_add_onetime",
+    "um_add_onetime_name",
+    "um_remove_all_onetime",
+    "um_remove_all_onetime_name",
+    "um_count_onetime",
+    "um_count_onetime_name",
+    "list_ta_begin_name",
+    "um_get_max_history",
+    "um_get_max_history_name",
+    "um_set_max_history",
+    "um_set_max_history_name",
+    "udf_flush_cache",
+    "none"
+};
+
+char *get_syscall_name(char *syscall_name,
+		       enum rsbac_syscall_t syscall)
+{
+	if (!syscall_name)
+		return (NULL);
+	if (syscall >= RSYS_none)
+		strcpy(syscall_name, "ERROR!");
+	else
+		strcpy(syscall_name, syscall_list[syscall]);
+	return (syscall_name);
+}
+#endif
 
 /*****************************************/
 
@@ -802,6 +947,32 @@ char *get_attribute_value_name(char *attr_val_name,
 		case A_mode:
 			sprintf(attr_val_name, "%o", attr_val_p->mode);
 			break;
+		case A_rlimit:
+			sprintf(attr_val_name, "%u:%lu:%lu",
+			        attr_val_p->rlimit.resource,
+			        attr_val_p->rlimit.limit.rlim_cur,
+			        attr_val_p->rlimit.limit.rlim_max);
+			break;
+#ifdef CONFIG_RSBAC_UM_VIRTUAL
+		case A_owner:
+			if(RSBAC_UID_SET(attr_val_p->owner))
+				sprintf(attr_val_name, "%u/%u",
+					RSBAC_UID_SET(attr_val_p->owner),
+					RSBAC_UID_NUM(attr_val_p->owner));
+			else
+				sprintf(attr_val_name, "%u",
+					RSBAC_UID_NUM(attr_val_p->owner));
+			break;
+		case A_group:
+			if(RSBAC_GID_SET(attr_val_p->group))
+				sprintf(attr_val_name, "%u/%u",
+					RSBAC_GID_SET(attr_val_p->group),
+					RSBAC_GID_NUM(attr_val_p->group));
+			else
+				sprintf(attr_val_name, "%u",
+					RSBAC_GID_NUM(attr_val_p->group));
+			break;
+#endif
 		case A_priority:
 			sprintf(attr_val_name, "%i", attr_val_p->priority);
 			break;
@@ -939,9 +1110,6 @@ char *get_target_name(char *target_type_name,
 	char help_name[RSBAC_MAXNAMELEN + 4];
 #endif
 
-	if (!target_type_name)
-		return (NULL);
-
 #ifdef __KERNEL__
 #ifdef CONFIG_RSBAC_LOG_FULL_PATH
 	help_name = rsbac_kmalloc(CONFIG_RSBAC_MAX_PATH_LEN + 4);
@@ -955,7 +1123,8 @@ char *get_target_name(char *target_type_name,
 	switch (target) {
 #ifdef __KERNEL__
 	case T_FD:
-		strcpy(target_type_name, "FD");
+		if(target_type_name)
+			strcpy(target_type_name, "FD");
 		if (!target_id_name)
 			break;
 		sprintf(target_id_name, "Device %02u:%02u Inode %u",
@@ -984,7 +1153,8 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_FILE:
-		strcpy(target_type_name, "FILE");
+		if(target_type_name)
+			strcpy(target_type_name, "FILE");
 		if (!target_id_name)
 			break;
 		sprintf(target_id_name, "Device %02u:%02u Inode %u",
@@ -1013,7 +1183,8 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_DIR:
-		strcpy(target_type_name, "DIR");
+		if(target_type_name)
+			strcpy(target_type_name, "DIR");
 		if (!target_id_name)
 			break;
 		sprintf(target_id_name, "Device %02u:%02u Inode %u",
@@ -1042,7 +1213,8 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_FIFO:
-		strcpy(target_type_name, "FIFO");
+		if(target_type_name)
+			strcpy(target_type_name, "FIFO");
 		if (!target_id_name)
 			break;
 		sprintf(target_id_name, "Device %02u:%02u Inode %u",
@@ -1071,7 +1243,8 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_SYMLINK:
-		strcpy(target_type_name, "SYMLINK");
+		if(target_type_name)
+			strcpy(target_type_name, "SYMLINK");
 		if (!target_id_name)
 			break;
 		sprintf(target_id_name, "Device %02u:%02u Inode %u",
@@ -1102,7 +1275,8 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_UNIXSOCK:
-		strcpy(target_type_name, "UNIXSOCK");
+		if(target_type_name)
+			strcpy(target_type_name, "UNIXSOCK");
 		if (!target_id_name)
 			break;
 		sprintf(target_id_name, "Device %02u:%02u Inode %u",
@@ -1133,7 +1307,8 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_DEV:
-		strcpy(target_type_name, "DEV");
+		if(target_type_name)
+			strcpy(target_type_name, "DEV");
 		if (!target_id_name)
 			break;
 		switch (tid.dev.type) {
@@ -1159,7 +1334,8 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_NETOBJ:
-		strcpy(target_type_name, "NETOBJ");
+		if(target_type_name)
+			strcpy(target_type_name, "NETOBJ");
 		if (!target_id_name)
 			break;
 #ifdef CONFIG_NET
@@ -1187,23 +1363,14 @@ char *get_target_name(char *target_type_name,
 						sport =
 						    ntohs(addr->sin_port);
 					} else {
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)
 						saddr =
 						    inet_sk(tid.netobj.
 							    sock_p->sk)->
-						    saddr;
+						    inet_saddr;
 						sport =
 						    inet_sk(tid.netobj.
 							    sock_p->sk)->
-						    num;
-#else
-						saddr =
-						    tid.netobj.sock_p->sk->
-						    saddr;
-						sport =
-						    tid.netobj.sock_p->sk->
-						    num;
-#endif
+						    inet_num;
 					}
 					if (tid.netobj.remote_addr) {
 						struct sockaddr_in *addr =
@@ -1214,34 +1381,25 @@ char *get_target_name(char *target_type_name,
 						dport =
 						    ntohs(addr->sin_port);
 					} else {
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)
 						daddr =
 						    inet_sk(tid.netobj.
 							    sock_p->sk)->
-						    daddr;
+						    inet_daddr;
 						dport =
 						    ntohs(inet_sk
 							  (tid.netobj.
 							   sock_p->sk)->
-							  dport);
-#else
-						daddr =
-						    tid.netobj.sock_p->sk->
-						    daddr;
-						dport =
-						    ntohs(tid.netobj.
-							  sock_p->sk->
-							  dport);
-#endif
+							  inet_dport);
 					}
-					dev = ip_dev_find(saddr);
+					dev = ip_dev_find(&init_net, saddr);
+
 					if (dev) {
 						sprintf(ldevname, "%s:",
 							dev->name);
 						dev_put(dev);
 					} else
 						ldevname[0] = 0;
-					dev = ip_dev_find(daddr);
+					dev = ip_dev_find(&init_net, daddr);
 					if (dev) {
 						sprintf(rdevname, "%s:",
 							dev->name);
@@ -1254,17 +1412,10 @@ char *get_target_name(char *target_type_name,
 						rsbac_get_net_type_name
 						(type_name,
 						 tid.netobj.sock_p->type),
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)
 						rsbac_get_net_protocol_name
 						(help_name,
 						 tid.netobj.sock_p->sk->
 						 sk_protocol),
-#else
-						rsbac_get_net_protocol_name
-						(help_name,
-						 tid.netobj.sock_p->sk->
-						 protocol),
-#endif
 						ldevname,
 						NIPQUAD(saddr),
 						sport,
@@ -1272,49 +1423,36 @@ char *get_target_name(char *target_type_name,
 						NIPQUAD(daddr), dport);
 				}
 				break;
-			case AF_UNIX:
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,0)
-				if (unix_sk(tid.netobj.sock_p->sk)->addr)
-					sprintf(target_id_name,
-						"%p UNIX %s %s",
-						tid.netobj.sock_p,
-						rsbac_get_net_type_name
-						(type_name,
-						 tid.netobj.sock_p->type),
-						unix_sk(tid.netobj.sock_p->
-							sk)->addr->name[0].
-						sun_path);
-#else
-				if (tid.netobj.sock_p->sk->protinfo.
-				    af_unix.addr)
-					sprintf(target_id_name,
-						"%p UNIX %s %s",
-						tid.netobj.sock_p,
-						rsbac_get_net_type_name
-						(type_name,
-						 tid.netobj.sock_p->type),
-						tid.netobj.sock_p->sk->
-						protinfo.af_unix.addr->
-						name[0].sun_path);
-#endif
-				else if (tid.netobj.local_addr) {
-					struct sockaddr_un *addr =
-					    tid.netobj.local_addr;
+			case AF_NETLINK:
+				if (tid.netobj.local_addr || tid.netobj.remote_addr) {
+					struct sockaddr_nl *addr;
+
+					if(tid.netobj.local_addr)
+						addr = tid.netobj.local_addr;
+					else
+						addr = tid.netobj.remote_addr;
 
 					sprintf(target_id_name,
-						"%p UNIX %s %s",
+						"%p NETLINK %s %s %u",
 						tid.netobj.sock_p,
 						rsbac_get_net_type_name
 						(type_name,
 						 tid.netobj.sock_p->type),
-						addr->sun_path);
-				} else
+						rsbac_get_net_netlink_family_name(
+							help_name,
+							tid.netobj.sock_p->sk->sk_protocol),
+						addr->nl_pid);
+				} else {
 					sprintf(target_id_name,
-						"%p UNIX %s",
+						"%p NETLINK %s %s",
 						tid.netobj.sock_p,
 						rsbac_get_net_type_name
 						(type_name,
-						 tid.netobj.sock_p->type));
+						 tid.netobj.sock_p->type),
+						rsbac_get_net_netlink_family_name(
+							help_name,
+							tid.netobj.sock_p->sk->sk_protocol));
+				}
 				break;
 			default:
 				sprintf(target_id_name, "%p %s %s",
@@ -1335,7 +1473,8 @@ char *get_target_name(char *target_type_name,
 		break;
 #endif				/* __KERNEL__ */
 	case T_IPC:
-		strcpy(target_type_name, "IPC");
+		if(target_type_name)
+			strcpy(target_type_name, "IPC");
 		if (!target_id_name)
 			break;
 		switch (tid.ipc.type) {
@@ -1365,12 +1504,14 @@ char *get_target_name(char *target_type_name,
 		strcat(target_id_name, help_name);
 		break;
 	case T_SCD:
-		strcpy(target_type_name, "SCD");
+		if(target_type_name)
+			strcpy(target_type_name, "SCD");
 		if (target_id_name)
 			get_scd_type_name(target_id_name, tid.scd);
 		break;
 	case T_USER:
-		strcpy(target_type_name, "USER");
+		if(target_type_name)
+			strcpy(target_type_name, "USER");
 		if (target_id_name) {
 #ifdef CONFIG_RSBAC_UM_VIRTUAL
 			if(RSBAC_UID_SET(tid.user))
@@ -1383,12 +1524,14 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_PROCESS:
-		strcpy(target_type_name, "PROCESS");
+		if(target_type_name)
+			strcpy(target_type_name, "PROCESS");
 		if (target_id_name)
 			sprintf(target_id_name, "%u", tid.process);
 		break;
 	case T_GROUP:
-		strcpy(target_type_name, "GROUP");
+		if(target_type_name)
+			strcpy(target_type_name, "GROUP");
 		if (target_id_name) {
 #ifdef CONFIG_RSBAC_UM_VIRTUAL
 			if(RSBAC_GID_SET(tid.group))
@@ -1401,36 +1544,44 @@ char *get_target_name(char *target_type_name,
 		}
 		break;
 	case T_NETDEV:
-		strcpy(target_type_name, "NETDEV");
+		if(target_type_name)
+			strcpy(target_type_name, "NETDEV");
 		if (!target_id_name)
 			break;
-		strncpy(target_id_name, (char *) tid.netdev, RSBAC_IFNAMSIZ);
+		strncpy(target_id_name, (const char *) tid.netdev, RSBAC_IFNAMSIZ);
 		target_id_name[RSBAC_IFNAMSIZ] = 0;
 		break;
 	case T_NETTEMP:
-		strcpy(target_type_name, "NETTEMP");
+		if(target_type_name)
+			strcpy(target_type_name, "NETTEMP");
 		if (target_id_name)
 			sprintf(target_id_name, "%u", tid.nettemp);
 		break;
 	case T_NETTEMP_NT:
-		strcpy(target_type_name, "NETTEMP_NT");
+		if(target_type_name)
+			strcpy(target_type_name, "NETTEMP_NT");
 		if (target_id_name)
 			sprintf(target_id_name, "%u", tid.nettemp);
 		break;
 	case T_NONE:
-		strcpy(target_type_name, "NONE");
+		if(target_type_name)
+			strcpy(target_type_name, "NONE");
 		if (target_id_name)
 			strcpy(target_id_name, "NONE");
 		break;
 	default:
-		strcpy(target_type_name, "ERROR!!!");
+		if(target_type_name)
+			strcpy(target_type_name, "ERROR!!!");
 		if (target_id_name)
 			sprintf(target_id_name, "%u", target);
 	}
 #ifdef __KERNEL__
 	rsbac_kfree(help_name);
 #endif
-	return (target_type_name);
+	if(target_type_name)
+		return target_type_name;
+	else
+		return target_id_name;
 }
 
 char *get_target_name_only(char *target_type_name,
@@ -1493,7 +1644,7 @@ char *get_target_name_only(char *target_type_name,
 		break;
 	default:
 		strcpy(target_type_name, "ERROR!!!");
-	};
+	}
 	return (target_type_name);
 }
 

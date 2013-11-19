@@ -14,7 +14,7 @@ set -h +o posix
 
 # not used
 ATTRIBUTES="security_level mac_categories object_category data_type \
-            pm_object_type pm_ipc_purpose pm_object_class rc_type rc_type_nt \
+            rc_type rc_type_nt \
             log_array_low log_array_high"
 
 # Set conf filename
@@ -27,7 +27,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
 fi
 for i in $RSBACMOD
 do
@@ -104,7 +104,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.4.7"
+then BACKTITLE="RSBAC Administration Tools 1.4.8"
 fi
 TITLE="`whoami`@`hostname`: RSBAC Network Object Administration"
 HELPTITLE="$TITLE Help"
@@ -163,24 +163,6 @@ show_help_english () {
         echo "Set the MAC model categories."
         echo ""
         $RSBACPATH""attr_get_net -A mac_categories
-      ;;
-
-    'PM Object Type:')
-        echo "Set object type for PM model."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_object_type
-      ;;
-
-    'PM IPC Purpose:')
-        echo "Set IPC purpose for PM model."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_ipc_purpose
-      ;;
-
-    'PM Object Class:')
-        echo "Select the PM model object class."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_object_class
       ;;
 
     'RC Type:')
@@ -260,24 +242,6 @@ show_help_german () {
         $RSBACPATH""attr_get_net -A mac_categories
       ;;
 
-    'PM Object Type:')
-        echo "Setze den Objekttyp für das PM-Modell."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_object_type
-      ;;
-
-    'PM IPC Purpose:')
-        echo "Setze den IPC-Zweck für das PM-Modell."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_ipc_purpose
-      ;;
-
-    'PM Object Class:')
-        echo "Wähle die Objekt-Klasse für das PM-Modell."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_object_class
-      ;;
-
     'RC Type:')
         echo "Wähle den RC-NETOBJ-Typ für dieses Template. Dieser Wert wird auf"
         echo "die Netzwerk-Objekte vererbt."
@@ -355,24 +319,6 @@ show_help_russian () {
         $RSBACPATH""attr_get_net -A mac_categories
       ;;
 
-    'PM Object Type:')
-        echo "Set object type for PM model."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_object_type
-      ;;
-
-    'PM IPC Purpose:')
-        echo "Set IPC purpose for PM model."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_ipc_purpose
-      ;;
-
-    'PM Object Class:')
-        echo "Select the PM model object class."
-        echo ""
-        $RSBACPATH""attr_get_net -A pm_object_class
-      ;;
-
     'RC Type:')
         echo "Select the RC model NETOBJ type for this template. This value will be"
         echo "inherited to the network objects."
@@ -422,12 +368,6 @@ get_attributes () {
            SECLEVEL=`$RSBACPATH""attr_get_net MAC $TYPE security_level $OBJECT`
            MACCAT=`$RSBACPATH""attr_get_net MAC $TYPE mac_categories $OBJECT`
          fi
-         if test "$SHOW_PM" = "yes"
-         then
-           PMOBJTYPE=`$RSBACPATH""attr_get_net PM $TYPE pm_object_type $OBJECT`
-           PMIPCP=`$RSBACPATH""attr_get_net PM $TYPE pm_ipc_purpose $OBJECT`
-           PMCLASS=`$RSBACPATH""attr_get_net PM $TYPE pm_object_class $OBJECT`
-         fi
          if test "$SHOW_RC" = "yes"
          then
            RCTYPE=`$RSBACPATH""attr_get_net RC $TYPE rc_type $OBJECT`
@@ -444,9 +384,6 @@ get_attributes () {
     MACCAT=""
     OBJCAT=""
     DATATYPE=""
-    PMOBJTYPE=""
-    PMIPCP=""
-    PMCLASS=""
     RCTYPE=""
     RCTYPENT=""
     LOGLOW=""
@@ -535,24 +472,6 @@ get_vname () {
         0) echo None
           ;;
         1) echo SI
-          ;;
-        *) echo N/A
-          ;;
-      esac 
-      ;;
-    pmobjtype)
-      case $2 in
-        0) echo None
-          ;;
-        1) echo TP
-          ;;
-        2) echo Personal Data
-          ;;
-        3) echo Non-Personal Data
-          ;;
-        4) echo IPC
-          ;;
-        5) echo Directory
           ;;
         *) echo N/A
           ;;
@@ -730,12 +649,6 @@ get_attributes $OBJECT
       echo '            "MAC Security Level:" "$SECLEVEL / `get_vname seclevel $SECLEVEL`" \'
       echo '            "MAC Categories:" "`cat_print $MACCAT`" \'
     fi
-    if test "$SHOW_PM" = "yes"
-    then
-      echo '              "PM Object Class:" "$PMCLASS" \'
-      echo '              "PM IPC Purpose:" "$PMIPCP" \'
-      echo '              "PM Object Type:" "$PMOBJTYPE / `get_vname pmobjtype $PMOBJTYPE`" \'
-    fi
     if test "$SHOW_RC" = "yes"
     then
       echo '              "RC Type:" "$RCTYPE / `get_vname rctype $RCTYPE`" \'
@@ -903,97 +816,6 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "MAC Categories: No user specified!" 5 $BC
-        fi
-      ;;
-
-    'PM Object Type:')
-        if test "$TYPE" != "NONE"
-        then \
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose PM Object Type for $OBJECT / $OBJNAME" $BL $BC 6 \
-                                0 "`get_vname pmobjtype 0`" `onoff 0 $PMOBJTYPE` \
-                                1 "`get_vname pmobjtype 1`" `onoff 1 $PMOBJTYPE` \
-                                2 "`get_vname pmobjtype 2`" `onoff 2 $PMOBJTYPE` \
-                                3 "`get_vname pmobjtype 3`" `onoff 3 $PMOBJTYPE` \
-                                4 "`get_vname pmobjtype 4`" `onoff 4 $PMOBJTYPE` \
-                                5 "`get_vname pmobjtype 5`" `onoff 5 $PMOBJTYPE` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_net $TYPE pm_object_type $TMP $OBJECT &>$TMPFILE
-               then
-                 PMOBJTYPE=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_net $TYPE pm_object_type $TMP $OBJECT >>"$RSBACLOGFILE"
-                 fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Object Type: No object specified!" 5 $BC
-        fi
-      ;;
-
-    'PM Object Class:')
-        if test "$TYPE" != "NONE"
-        then \
-           if $DIALOG --title "$TITLE" \
-                     --backtitle "$BACKTITLE" \
-                     --inputbox "PM Object Class (long integer) for $OBJECT / $OBJNAME" \
-                                $BL $BC "$PMCLASS" \
-              2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_net $TYPE pm_object_class $TMP $OBJECT &>$TMPFILE
-               then
-                 PMCLASS=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_net $TYPE pm_object_class $TMP $OBJECT >>"$RSBACLOGFILE"
-                 fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Object Class: No object specified!" 5 $BC
-        fi
-      ;;
-
-    'PM IPC Purpose:')
-        if test "$TYPE" != "NONE"
-        then \
-           if $DIALOG --title "$TITLE" \
-                     --backtitle "$BACKTITLE" \
-                     --inputbox "PM IPC Purpose (long integer) for $OBJECT / $OBJNAME" \
-                                $BL $BC "$PMIPCP" \
-              2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_net $TYPE pm_ipc_purpose $TMP $OBJECT &>$TMPFILE
-               then PMIPCP=$TMP
-               if test -n "$RSBACLOGFILE"
-               then
-                 echo $RSBACPATH""attr_set_net $TYPE pm_ipc_purpose $TMP $OBJECT >>"$RSBACLOGFILE"
-               fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Object Class: No object specified!" 5 $BC
         fi
       ;;
 

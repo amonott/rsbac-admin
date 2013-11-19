@@ -293,10 +293,8 @@ int main(int argc, char ** argv)
           if(filelistname)
             {
               char item[4096];
-              char * pos;
               int last;
 
-              pos = item;
               while(fgets(item, 4095, listfile))
                 {
                   if(!*item)

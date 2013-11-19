@@ -12,7 +12,6 @@ usr/include/rsbac/cap_getname.h
 usr/include/rsbac/types.h
 usr/include/rsbac/rc_getname.h
 usr/include/rsbac/um_types.h
-usr/include/rsbac/pm_getname.h
 usr/include/rsbac/network_types.h
 usr/include/rsbac/repl_lists.h
 usr/include/rsbac/um.h
@@ -27,11 +26,9 @@ usr/include/rsbac/res_getname.h
 usr/include/rsbac/error.h
 usr/include/rsbac/network.h
 usr/include/rsbac/syscalls.h
-usr/include/rsbac/pm_types.h
 usr/include/rsbac/helpers.h
 usr/include/rsbac/fs.h
 usr/include/rsbac/reg.h
-usr/include/rsbac/pm_ticket.h
 usr/include/rsbac/jail_getname.h
 usr/include/rsbac/getname.h
 usr/include/rsbac/reg_main.h

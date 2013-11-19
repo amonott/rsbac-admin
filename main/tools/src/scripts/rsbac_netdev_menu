@@ -26,7 +26,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
 fi
 for i in $RSBACMOD
 do
@@ -103,7 +103,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.4.7"
+then BACKTITLE="RSBAC Administration Tools 1.4.8"
 fi
 TITLE="`whoami`@`hostname`: RSBAC Network Device Administration"
 HELPTITLE="$TITLE Help"

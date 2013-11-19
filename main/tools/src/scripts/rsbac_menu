@@ -36,7 +36,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
 fi
 for i in $RSBACMOD
 do
@@ -87,7 +87,7 @@ gl () {
   fi
 }
 
-export BACKTITLE="RSBAC Administration Tools 1.4.7"
+export BACKTITLE="RSBAC Administration Tools 1.4.8"
 TITLE="`whoami`@`hostname`: RSBAC Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC Administration Help"
 ERRTITLE="RSBAC Administration - ERROR"
@@ -181,10 +181,6 @@ show_help_english () {
 
     'Show Status')
         echo "Display /proc/rsbac-info/stats with status information."
-      ;;
-
-    'Show PM Status')
-        echo "Display /proc/rsbac-info/stats_pm with PM model status information."
       ;;
 
     'Show RC Status')
@@ -301,10 +297,6 @@ show_help_german () {
 
     'Show Status')
         echo "Ausgabe von /proc/rsbac-info/stats mit Status-Informationen."
-      ;;
-
-    'Show PM Status')
-        echo "Ausgabe von /proc/rsbac-info/stats_pm mit PM-Status-Informationen."
       ;;
 
     'Show RC Status')
@@ -502,10 +494,6 @@ log_menu () {
     echo '              "---------------" "" \'
     echo '              "Check Status:" "rsbac_check 1 1" \'
     echo '              "Show Status" "" \'
-    if test "$SHOW_PM" = "yes"
-    then
-      echo '              "Show PM Status" "" \'
-    fi
     if test "$SHOW_RC" = "yes"
     then
       echo '              "Show RC Status" "" \'
@@ -619,7 +607,7 @@ while true
                --default-item "$TMP" \
                --menu "Select Module to Switch" $BL $BC `gl 11` \
                       "MAC"  "Mandatory Access Control (Bell-LaPadula)" \
-                      "PM"   "Privacy Model" \
+                      "UDF"  "User Space Decision Facility" \
                       "DAZ"  "Dazuko" \
                       "FF"   "File Flags" \
                       "RC"   "Role Compatibility" \
@@ -665,7 +653,7 @@ while true
                --menu "Select Module to Switch Softmode for" $BL $BC `gl 12` \
                       "GLOBAL" "Global Softmode" \
                       "MAC"  "Mandatory Access Control (Bell-LaPadula)" \
-                      "PM"   "Privacy Model" \
+                      "UDF"  "User Space Decision Facility" \
                       "DAZ"  "Dazuko" \
                       "FF"   "File Flags" \
                       "RC"   "Role Compatibility" \
@@ -730,16 +718,6 @@ while true
 #          $DIALOG --title "$TITLE" \
 #                 --backtitle "$BACKTITLE" \
 #                 --textbox /proc/rsbac-info/stats $BL $BC
-        fi
-      ;;
-
-    'Show PM Status')
-        if test -f /proc/rsbac-info/stats_pm
-        then 
-          less /proc/rsbac-info/stats_pm
-#          $DIALOG --title "$TITLE" \
-#                 --backtitle "$BACKTITLE" \
-#                 --textbox /proc/rsbac-info/stats_pm $BL $BC
         fi
       ;;
 

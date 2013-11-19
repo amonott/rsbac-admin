@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 19/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -44,9 +44,6 @@ __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       MA_inherit, /* mac_auto */
       FALSE, /* mac_prop_trusted */
       0, /* mac_file_flags */
-      0, /* pm_object_class */
-      0, /* pm_tp */
-      PO_none, /* pm_object_type */
       FALSE, /* daz_scanner */
       RSBAC_FF_DEF, /* ff_flags */
       RC_type_inherit_parent, /* rc_type_fd */
@@ -72,7 +69,9 @@ __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       FR_off, /* fake_root_uid */
       RSBAC_NO_USER, /* auid_exempt */
       DEFAULT_DAZ_FD_DO_SCAN, /* daz_do_scan */
-      RSBAC_UM_VIRTUAL_KEEP /* vset */
+      RSBAC_UM_VIRTUAL_KEEP, /* vset */
+      FALSE, /* udf_checker */
+      DEFAULT_UDF_FD_DO_CHECK /* udf_do_check */
   };
 
 void use(void)
@@ -210,7 +209,6 @@ int process(char * name, FILE * tfile)
                           value.rc_type_fd);
                 break;
               case A_security_level:
-              case A_pm_object_type:
                 if (value.security_level != def_attr[j])
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u\n",
@@ -544,10 +542,8 @@ int main(int argc, char ** argv)
       if(filelistname)
         {
           char item[4096];
-          char * pos;
           int last;
 
-          pos = item;
           while(fgets(item, 4095, listfile))
             {
               if(!*item)

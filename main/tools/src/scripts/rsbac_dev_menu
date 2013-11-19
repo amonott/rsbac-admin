@@ -14,7 +14,7 @@ set -h +o posix
 
 # not used
 ATTRIBUTES="security_level object_category data_type mac_check \
-            pm_object_type pm_object_class rc_type \
+            rc_type \
             log_array_low log_array_high"
 
 # Set conf filename
@@ -27,7 +27,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP RES PAX'
+then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP RES PAX'
 fi
 for i in $RSBACMOD
 do
@@ -102,7 +102,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.4.7"
+then BACKTITLE="RSBAC Administration Tools 1.4.8"
 fi
 TITLE="`whoami`@`hostname`: RSBAC Device Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC Device Administration Help"
@@ -158,18 +158,6 @@ show_help () {
         echo "Toggle, whether access to this device should be controlled by MAC model."
         echo ""
         $RSBACPATH""attr_get_file_dir -A mac_check
-      ;;
-
-    'PM Object Type:')
-        echo "Set object type for PM model."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A pm_object_type
-      ;;
-
-    'PM Object Class:')
-        echo "Select the PM model object class."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A pm_object_class
       ;;
 
     'RC Type:')
@@ -232,8 +220,6 @@ get_attributes () {
               OBJCAT=""
               DATATYPE=""
               MACCHECK=""
-              PMOBJTYPE=""
-              PMCLASS=""
               RCTYPE=""
               LOGLOW=""
               LOGHIGH=""
@@ -244,11 +230,6 @@ get_attributes () {
            SECLEVEL=`$RSBACPATH""attr_get_file_dir -d DEV $DEVSPEC security_level`
            MACCAT=`$RSBACPATH""attr_get_file_dir -d DEV $DEVSPEC mac_categories`
            MACCHECK=`$RSBACPATH""attr_get_file_dir -d DEV $DEVSPEC mac_check`
-         fi
-         if test "$SHOW_PM" = "yes"
-         then
-           PMOBJTYPE=`$RSBACPATH""attr_get_file_dir -d DEV $DEVSPEC pm_object_type`
-           PMCLASS=`$RSBACPATH""attr_get_file_dir -d DEV $DEVSPEC pm_object_class`
          fi
          if test "$SHOW_RC" = "yes"
          then
@@ -713,24 +694,6 @@ get_vname () {
           ;;
       esac 
       ;;
-    pmobjtype)
-      case $2 in
-        0) echo None
-          ;;
-        1) echo TP
-          ;;
-        2) echo Personal Data
-          ;;
-        3) echo Non-Personal Data
-          ;;
-        4) echo IPC
-          ;;
-        5) echo Directory
-          ;;
-        *) echo N/A
-          ;;
-      esac 
-      ;;
     rctype)
       case $2 in
         Error*) echo N/A
@@ -919,11 +882,6 @@ fi
       echo '            "MAC Security Level:" "$SECLEVEL / `get_vname seclevel $SECLEVEL`" \'
       echo '            "MAC Categories:" "`cat_print $MACCAT`" \'
       echo '            "MAC Check:" "$MACCHECK / `get_vname maccheck $MACCHECK`" \'
-    fi
-    if test "$SHOW_PM" = "yes"
-    then
-      echo '              "PM Object Class:" "$PMCLASS" \'
-      echo '              "PM Object Type:" "$PMOBJTYPE / `get_vname pmobjtype $PMOBJTYPE`" \'
     fi
     if test "$SHOW_RC" = "yes"
     then
@@ -1162,70 +1120,6 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "Mac Check: No dev special file specified!" 5 $BC
-        fi
-      ;;
-
-
-    'PM Object Type:')
-        if test -n "DEVSPEC"
-        then \
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose PM Object Type for $FILE" $BL $BC 6 \
-                                0 "`get_vname pmobjtype 0`" `onoff 0 $PMOBJTYPE` \
-                                1 "`get_vname pmobjtype 1`" `onoff 1 $PMOBJTYPE` \
-                                2 "`get_vname pmobjtype 2`" `onoff 2 $PMOBJTYPE` \
-                                3 "`get_vname pmobjtype 3`" `onoff 3 $PMOBJTYPE` \
-                                4 "`get_vname pmobjtype 4`" `onoff 4 $PMOBJTYPE` \
-                                5 "`get_vname pmobjtype 5`" `onoff 5 $PMOBJTYPE` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_file_dir -d DEV "$DEVSPEC" pm_object_type $TMP &>$TMPFILE
-               then
-                 PMOBJTYPE=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_file_dir -d DEV \"$DEVSPEC\" pm_object_type $TMP >>"$RSBACLOGFILE"
-                 fi
-               else \
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Object Type: No dev special file specified!" 5 $BC
-        fi
-      ;;
-
-    'PM Object Class:')
-        if test -n "DEVSPEC"
-        then \
-           if $DIALOG --title "$TITLE" \
-                     --backtitle "$BACKTITLE" \
-                     --inputbox "PM Object Class (long integer) for $FILE" \
-                                $BL $BC "$PMCLASS" \
-              2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_file_dir -d DEV "$DEVSPEC" pm_object_class $TMP &>$TMPFILE
-               then
-                 PMCLASS=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_file_dir -d DEV \"$DEVSPEC\" pm_object_class $TMP >>"$RSBACLOGFILE"
-                 fi
-               else \
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Object Class: No dev special file specified!" 5 $BC
         fi
       ;;
 

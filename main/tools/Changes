@@ -1,5 +1,8 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.8:
+	- Remove PM and add UDF support
+
 1.4.7:
 	- Ensure that user parameters used as numeric really only contain numbers.
 	- Add MOVETO to request_groups.h.

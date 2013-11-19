@@ -54,8 +54,6 @@ main/tools/src/mac_get_levels
 main/tools/src/mac_set_trusted
 main/tools/src/mac_wrap
 main/tools/src/net_temp
-main/tools/src/pm_create
-main/tools/src/pm_ct_exec
 main/tools/src/rc_copy_role
 main/tools/src/rc_copy_type
 main/tools/src/rc_create_file
@@ -76,9 +74,8 @@ main/tools/src/rsbac_jail
 main/tools/src/rsbac_list_ta
 main/tools/src/rsbac_login
 main/tools/src/rsbac_passwd
-main/tools/src/rsbac_pm
 main/tools/src/rsbac_stats
-main/tools/src/rsbac_stats_pm
+main/tools/src/rsbac_udf_flush
 main/tools/src/rsbac_useradd
 main/tools/src/rsbac_userdel
 main/tools/src/rsbac_usermod

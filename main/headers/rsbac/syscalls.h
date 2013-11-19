@@ -127,6 +127,7 @@ enum rsbac_syscall_t
     RSYS_um_get_max_history_name,
     RSYS_um_set_max_history,
     RSYS_um_set_max_history_name,
+    RSYS_udf_flush_cache,
     RSYS_none
   };
 
@@ -319,26 +320,6 @@ struct rsys_mac_get_p_trulist_t
     rsbac_uid_t * trulist;
     rsbac_time_t * ttllist;
     u_int maxnum;
-  };
-
-struct rsys_pm_t
-  {
-    rsbac_list_ta_number_t ta_number;
-          rsbac_enum_t function;
-    union rsbac_pm_function_param_t * param_p;
-          rsbac_pm_tkt_id_t ticket;
-  };
-
-struct rsys_pm_change_current_task_t
-  {
-    rsbac_pm_task_id_t task;
-  };
-
-struct rsys_pm_create_file_t
-  {
-    const char * filename;
-    int mode;
-    rsbac_pm_object_class_id_t object_class;
   };
 
 struct rsys_rc_copy_role_t
@@ -929,9 +910,6 @@ union rsbac_syscall_arg_t
     struct rsys_mac_remove_f_tru_t mac_remove_f_tru;
     struct rsys_mac_get_f_trulist_t mac_get_f_trulist;
     struct rsys_mac_get_p_trulist_t mac_get_p_trulist;
-    struct rsys_pm_t pm;
-    struct rsys_pm_change_current_task_t pm_change_current_task;
-    struct rsys_pm_create_file_t pm_create_file;
     struct rsys_rc_copy_role_t rc_copy_role;
     struct rsys_rc_copy_type_t rc_copy_type;
     struct rsys_rc_get_item_t rc_get_item;
@@ -1136,22 +1114,6 @@ int rsbac_mac_get_p_trulist(
   rsbac_time_t ttllist[],
   u_int maxnum);
 
-/************** PM ***************/
-
-int rsbac_stats_pm(void);
-
-int rsbac_pm(
-        rsbac_list_ta_number_t ta_number,
-  enum  rsbac_pm_function_type_t    function,
-  union rsbac_pm_function_param_t * param_p,
-        rsbac_pm_tkt_id_t           ticket);
-
-int rsbac_pm_change_current_task(rsbac_pm_task_id_t task);
-
-int rsbac_pm_create_file(const char * filename,
-                             int mode,
-                             rsbac_pm_object_class_id_t object_class);
-
 /************** DAZ **************/
 
 int rsbac_daz_flush_cache(void);
@@ -1177,6 +1139,11 @@ int rsbac_rc_get_item(
   enum  rsbac_rc_item_t         item,
   union rsbac_rc_item_value_t * value_p,
         rsbac_time_t          * ttl_p);
+
+/************** UDF **************/
+
+int rsbac_udf_flush_cache(void);
+
 
 /* Setting values */
 int rsbac_rc_set_item(

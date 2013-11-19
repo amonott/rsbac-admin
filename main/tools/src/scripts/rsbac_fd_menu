@@ -25,7 +25,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
 fi
 for i in $RSBACMOD
 do
@@ -97,7 +97,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.4.7"
+then BACKTITLE="RSBAC Administration Tools 1.4.8"
 fi
 TITLE="`whoami`@`hostname`: RSBAC File/Dir/Fifo/Symlink Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC File/Dir/Fifo/Symlink Administration Help"
@@ -206,24 +206,6 @@ show_help_english () {
         $RSBACPATH""attr_get_file_dir -A mac_shared
       ;;
 
-    'PM Object Type:')
-        echo "Set object type for PM model."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A pm_object_type
-      ;;
-
-    'PM TP:')
-        echo "Enter the PM model transaction procedure ID."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A pm_tp
-      ;;
-
-    'PM Object Class:')
-        echo "Select the PM model object class."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A pm_object_class
-      ;;
-
     'DAZ Do Scan:')
         echo "This attribute shows, whether a file should be scanned by the DAZ module:"
         echo "Never, when Dazuko registration says, or always. Default is inherit."
@@ -235,7 +217,7 @@ show_help_english () {
         echo "This attribute shows, whether and with which result the file has been"
         echo "scanned by the DAZ module. Reset to unscanned to force a rescan."
         echo ""
-        echo "Rejected files can only be opened by DAZ trusted programs."
+        echo "Rejected files can only be opened by DAZ scanners."
         echo ""
         $RSBACPATH""attr_get_file_dir -A daz_scanned
       ;;
@@ -245,6 +227,29 @@ show_help_english () {
         echo "may attach to the Dazuko interface."
         echo ""
         $RSBACPATH""attr_get_file_dir -A daz_scanner
+      ;;
+
+    'UDF Do Check:')
+        echo "This attribute shows, whether a file should be checked by the UDF module:"
+        echo "Never, always or inherit. Default is inherit."
+        echo ""
+        $RSBACPATH""attr_get_file_dir -A udf_do_check
+      ;;
+
+    'UDF Checked:')
+        echo "This attribute shows, whether and with which result the file has been"
+        echo "checked by the UDF module. Reset to unchecked to force a recheck."
+        echo ""
+        echo "Denied files can only be opened by UDF checkers."
+        echo ""
+        $RSBACPATH""attr_get_file_dir -A udf_checked
+      ;;
+
+    'UDF Checker:')
+        echo "Toggle, whether this program file is a UDF checker. Only checkers"
+        echo "can bypass the checking to make the check."
+        echo ""
+        $RSBACPATH""attr_get_file_dir -A udf_checker
       ;;
 
     'FF Flags:')
@@ -567,12 +572,12 @@ get_attributes () {
               NEWMTUSER=""
               OBJCAT=""
               DATATYPE=""
-              PMCLASS=""
-              PMTP=""
-              PMOBJTYPE=""
               DAZSCANNED=""
               DAZDOSCAN=""
               DAZSCANNER=""
+              UDFCHECKED=""
+              UDFDOCHECK=""
+              UDFCHECKER=""
               FFFLAGS=""
               RCTYPEFD=""
               RCFORRO=""
@@ -605,17 +610,17 @@ get_attributes () {
            MACPROPTR=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" mac_prop_trusted 2>/dev/null`
            MACFLAGS=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" mac_file_flags 2>/dev/null`
         fi
-        if test "$SHOW_PM" = "yes"
-        then
-           PMCLASS=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" pm_object_class 2>/dev/null`
-           PMTP=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" pm_tp 2>/dev/null`
-           PMOBJTYPE=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" pm_object_type 2>/dev/null`
-        fi
         if test "$SHOW_DAZ" = "yes"
         then
            DAZSCANNED=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" daz_scanned 2>/dev/null`
            DAZDOSCAN=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" daz_do_scan 2>/dev/null`
            DAZSCANNER=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" daz_scanner 2>/dev/null`
+        fi
+        if test "$SHOW_UDF" = "yes"
+        then
+           UDFCHECKED=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" udf_checked 2>/dev/null`
+           UDFDOCHECK=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" udf_do_check 2>/dev/null`
+           UDFCHECKER=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" udf_checker 2>/dev/null`
         fi
         if test "$SHOW_FF" = "yes"
         then
@@ -773,24 +778,6 @@ get_vname () {
           ;;
       esac 
       ;;
-    pmobjtype)
-      case $2 in
-        0) echo None
-          ;;
-        1) echo TP
-          ;;
-        2) echo Personal Data
-          ;;
-        3) echo Non-Personal Data
-          ;;
-        4) echo IPC
-          ;;
-        5) echo Directory
-          ;;
-        *) echo N/A
-          ;;
-      esac 
-      ;;
     mactruser)
       case $2 in
         $NO_USER) echo NONE
@@ -844,6 +831,30 @@ get_vname () {
         2) echo Always
           ;;
         3) echo Inherit
+          ;;
+        *) echo N/A
+          ;;
+      esac
+      ;;
+    udfchecked)
+      case $2 in
+        0) echo Unchecked
+          ;;
+        1) echo Denied
+          ;;
+        2) echo Allowed
+          ;;
+        *) echo N/A
+          ;;
+      esac 
+      ;;
+    udfdocheck)
+      case $2 in
+        0) echo Never
+          ;;
+        1) echo Always
+          ;;
+        2) echo Inherit
           ;;
         *) echo N/A
           ;;
@@ -1524,17 +1535,17 @@ fi
       echo '              "MAC Prop Trusted:" "$MACPROPTR / `get_vname onoff $MACPROPTR`" \'
       echo '              "MAC File Flags:" "$MACFLAGS" \'
     fi
-    if test "$SHOW_PM" = "yes"
-    then
-      echo '              "PM Object Class:" "$PMCLASS" \'
-      echo '              "PM TP:" "$PMTP" \'
-      echo '              "PM Object Type:" "$PMOBJTYPE / `get_vname pmobjtype $PMOBJTYPE`" \'
-    fi
     if test "$SHOW_DAZ" = "yes"
     then
       echo '              "DAZ Scanned:" "$DAZSCANNED / $(get_vname dazscanned $DAZSCANNED)" \'
       echo '              "DAZ Do Scan:" "$DAZDOSCAN / $(get_vname dazdoscan $DAZDOSCAN)" \'
       echo '              "DAZ Scanner:" "$DAZSCANNER / $(get_vname onoff $DAZSCANNER)" \'
+    fi
+    if test "$SHOW_UDF" = "yes"
+    then
+      echo '              "UDF Checked:" "$UDFCHECKED / $(get_vname udfchecked $UDFCHECKED)" \'
+      echo '              "UDF Do Check:" "$UDFDOCHECK / $(get_vname udfdocheck $UDFDOCHECK)" \'
+      echo '              "UDF Checker:" "$UDFCHECKER / $(get_vname onoff $UDFCHECKER)" \'
     fi
     if test "$SHOW_FF" = "yes"
     then
@@ -1953,117 +1964,6 @@ while true
         fi
       ;;
 
-
-    'PM Object Class:')
-        if test "$TYPE" != "NONE"
-        then \
-          if test "$GETMODE" = "effective"
-          then
-            $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "No changes in effective mode please!" 5 $BC
-            continue
-          fi
-          if $DIALOG --title "$TITLE" \
-                     --backtitle "$BACKTITLE" \
-                     --inputbox "PM Object Class (long integer) for $FILE" \
-                                $BL $BC "$PMCLASS" \
-              2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" pm_object_class $TMP &>$TMPFILE
-               then PMCLASS=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" pm_object_class $TMP >>"$RSBACLOGFILE"
-                 fi
-               else \
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Object Class: No file/dir specified!" 5 $BC
-        fi
-      ;;
-
-    'PM TP:')
-        if test "$TYPE" != "NONE"
-        then \
-          if test "$GETMODE" = "effective"
-          then
-            $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "No changes in effective mode please!" 5 $BC
-            continue
-          fi
-           if $DIALOG --title "$TITLE" \
-                     --backtitle "$BACKTITLE" \
-                     --inputbox "PM TP (long integer) for $FILE" \
-                                $BL $BC "$PMTP" \
-              2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" pm_tp $TMP &>$TMPFILE
-               then PMTP=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" pm_tp $TMP >>"$RSBACLOGFILE"
-                 fi
-               else \
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM TP: No file/dir specified!" 5 $BC
-        fi
-      ;;
-
-    'PM Object Type:')
-        if test "$TYPE" != "NONE"
-        then \
-          if test "$GETMODE" = "effective"
-          then
-            $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "No changes in effective mode please!" 5 $BC
-            continue
-          fi
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose PM Object Type for $FILE" $BL $BC 6 \
-                                0 "`get_vname pmobjtype 0`" `onoff 0 $PMOBJTYPE` \
-                                1 "`get_vname pmobjtype 1`" `onoff 1 $PMOBJTYPE` \
-                                2 "`get_vname pmobjtype 2`" `onoff 2 $PMOBJTYPE` \
-                                3 "`get_vname pmobjtype 3`" `onoff 3 $PMOBJTYPE` \
-                                4 "`get_vname pmobjtype 4`" `onoff 4 $PMOBJTYPE` \
-                                5 "`get_vname pmobjtype 5`" `onoff 5 $PMOBJTYPE` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" pm_object_type $TMP &>$TMPFILE
-               then PMOBJTYPE=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" pm_object_type $TMP >>"$RSBACLOGFILE"
-                 fi
-               else \
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM Object Type: No file/dir specified!" 5 $BC
-        fi
-      ;;
-
     'DAZ Scanned:')
         if test "$TYPE" != "NONE"
         then \
@@ -2113,7 +2013,7 @@ while true
           fi
           if $DIALOG --title "$TITLE" \
                     --backtitle "$BACKTITLE" \
-                    --radiolist "Choose DAZ Scanned Status for $FILE" $BL $BC 4 \
+                    --radiolist "Choose DAZ Do Scan Status for $FILE" $BL $BC 4 \
                                 0 "`get_vname dazdoscan 0`" `onoff 0 $DAZDOSCAN` \
                                 1 "`get_vname dazdoscan 1`" `onoff 1 $DAZDOSCAN` \
                                 2 "`get_vname dazdoscan 2`" `onoff 2 $DAZDOSCAN` \
@@ -2168,6 +2068,112 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "DAZ Scanner: No regular file specified!" 5 $BC
+        fi
+      ;;
+
+    'UDF Checked:')
+        if test "$TYPE" != "NONE"
+        then \
+          if test "$GETMODE" = "effective"
+          then
+            $DIALOG --title "$ERRTITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --msgbox "No changes in effective mode please!" 5 $BC
+            continue
+          fi
+          if $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --radiolist "Choose UDF Checked Status for $FILE" $BL $BC 5 \
+                                0 "`get_vname udfchecked 0`" `onoff 0 $UDFCHECKED` \
+                                1 "`get_vname udfchecked 1`" `onoff 1 $UDFCHECKED` \
+                                2 "`get_vname udfchecked 2`" `onoff 2 $UDFCHECKED` \
+             2>$TMPFILE
+          then TMP=`cat $TMPFILE`
+               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" udf_checked $TMP &>$TMPFILE
+               then UDFCHECKED=$TMP
+                 if test -n "$RSBACLOGFILE"
+                 then
+                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" udf_checked $TMP >>"$RSBACLOGFILE"
+                 fi
+               else \
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+               fi
+          fi
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "UDF Checked: No file/dir specified!" 5 $BC
+        fi
+      ;;
+
+    'UDF Do Check:')
+        if test "$TYPE" != "NONE"
+        then \
+          if test "$GETMODE" = "effective"
+          then
+            $DIALOG --title "$ERRTITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --msgbox "No changes in effective mode please!" 5 $BC
+            continue
+          fi
+          if $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --radiolist "Choose UDF Do Check Status for $FILE" $BL $BC 3 \
+                                0 "`get_vname udfdocheck 0`" `onoff 0 $UDFDOCHECK` \
+                                1 "`get_vname udfdocheck 1`" `onoff 1 $UDFDOCHECK` \
+                                2 "`get_vname udfdocheck 2`" `onoff 2 $UDFDOCHECK` \
+             2>$TMPFILE
+          then TMP=`cat $TMPFILE`
+               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" udf_do_check $TMP &>$TMPFILE
+               then UDFDOCHECK=$TMP
+                 if test -n "$RSBACLOGFILE"
+                 then
+                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" udf_do_check $TMP >>"$RSBACLOGFILE"
+                 fi
+               else \
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+               fi
+          fi
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "UDF Do Check: No file/dir specified!" 5 $BC
+        fi
+      ;;
+
+    'UDF Checker:')
+        if test "$TYPE" = "FILE" -a "$SUBTYPE" = "FILE"
+        then \
+          if test "$GETMODE" = "effective"
+          then
+            $DIALOG --title "$ERRTITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --msgbox "No changes in effective mode please!" 5 $BC
+            continue
+          fi
+           if test $UDFCHECKER = "0"
+           then TMP="1"
+           else TMP="0"
+           fi
+           if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" udf_checker $TMP &>$TMPFILE
+           then UDFCHECKER=$TMP
+             if test -n "$RSBACLOGFILE"
+             then
+               echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" udf_checker $TMP >>"$RSBACLOGFILE"
+             fi
+           else \
+             $DIALOG --title "$ERRTITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+           fi
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "UDF Checker: No regular file specified!" 5 $BC
         fi
       ;;
 

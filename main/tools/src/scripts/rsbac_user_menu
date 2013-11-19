@@ -22,7 +22,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC PM DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
 fi
 for i in $RSBACMOD
 do
@@ -104,7 +104,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.4.7"
+then BACKTITLE="RSBAC Administration Tools 1.4.8"
 fi
 TITLE="`whoami`@`hostname`: RSBAC User Administration"
 ERRTITLE="RSBAC User Administration - ERROR"
@@ -194,6 +194,12 @@ show_help_english () {
         $RSBACPATH""attr_get_user -A daz_role
       ;;
 
+    'UDF Role:')
+        echo "UDF model system role for this user."
+        echo ""
+        $RSBACPATH""attr_get_user -A udf_role
+      ;;
+
     'FF Role:')
         echo "FF model system role for this user."
         echo ""
@@ -204,19 +210,6 @@ show_help_english () {
         echo "AUTH model system role for this user."
         echo ""
         $RSBACPATH""attr_get_user -A auth_role
-      ;;
-
-    'PM Role:')
-        echo "PM model system role for this user."
-        echo ""
-        $RSBACPATH""attr_get_user -A pm_role
-      ;;
-
-    'PM Task Set:')
-        echo "PM model set ID of allowed tasks for this user. This value is only an"
-        echo "index into the PM task_set data structures and thus read-only."
-        echo ""
-        $RSBACPATH""attr_get_user -A pm_task_set
       ;;
 
     'Pseudo:')
@@ -392,14 +385,13 @@ get_attributes () {
         MACROLE=`$RSBACPATH""attr_get_user $1 mac_role`
         MACFLAGS=`$RSBACPATH""attr_get_user $1 mac_user_flags`
       fi
-      if test "$SHOW_PM" = "yes"
-      then
-        PMROLE=`$RSBACPATH""attr_get_user $1 pm_role`
-        PMTASKSET=`$RSBACPATH""attr_get_user $1 pm_task_set`
-      fi
       if test "$SHOW_DAZ" = "yes"
       then
         DAZROLE=`$RSBACPATH""attr_get_user $1 daz_role`
+      fi
+      if test "$SHOW_UDF" = "yes"
+      then
+        UDFROLE=`$RSBACPATH""attr_get_user $1 udf_role`
       fi
       if test "$SHOW_FF" = "yes"
       then
@@ -490,20 +482,6 @@ get_value_name () {
         2) echo Administrator
           ;;
         3) echo Auditor
-          ;;
-      esac 
-      ;;
-    pmrole)
-      case $2 in
-        0) echo General User
-          ;;
-        1) echo Security Officer
-          ;;
-        2) echo Data Protection Officer
-          ;;
-        3) echo TP-Manager
-          ;;
-        4) echo System-Administrator
           ;;
       esac 
       ;;
@@ -710,14 +688,13 @@ fi
       echo '              "MAC Role:" "$MACROLE / `get_value_name sysrole $MACROLE`" \'
       echo '              "MAC User Flags:" "$MACFLAGS" \'
     fi
-    if test "$SHOW_PM" = "yes"
-    then
-      echo '              "PM Role:" "$PMROLE / `get_value_name pmrole $PMROLE`" \'
-      echo '              "PM Task Set:" "$PMTASKSET (read-only)" \'
-    fi
     if test "$SHOW_DAZ" = "yes"
     then
       echo '              "DAZ Role:" "$DAZROLE / `get_value_name sysrole $DAZROLE`" \'
+    fi
+    if test "$SHOW_UDF" = "yes"
+    then
+      echo '              "UDF Role:" "$UDFROLE / `get_value_name sysrole $UDFROLE`" \'
     fi
     if test "$SHOW_FF" = "yes"
     then
@@ -1143,6 +1120,38 @@ while true
         fi
       ;;
 
+    'UDF Role:')
+        if test "$USERID" != ""
+        then \
+          if $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --radiolist "Choose UDF Role for $USERID" $BL $BC 4 \
+                                0 "General User" `onoff 0 $UDFROLE` \
+                                1 "Security Officer" `onoff 1 $UDFROLE` \
+                                2 "Administrator" `onoff 2 $UDFROLE` \
+                                3 "Auditor" `onoff 3 $UDFROLE` \
+             2>$TMPFILE
+          then TMP=`cat $TMPFILE`
+               if $RSBACPATH""attr_set_user $USERID udf_role $TMP &>$TMPFILE
+               then
+                 UDFROLE=$TMP
+                 if test -n "$RSBACLOGFILE"
+                 then
+                   echo $RSBACPATH""attr_set_user $USERID udf_role $TMP >>"$RSBACLOGFILE"
+                 fi
+               else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+               fi
+          fi
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "UDF Role: No user specified!" 5 $BC
+        fi
+      ;;
+
     'FF Role:')
         if test "$USERID" != ""
         then \
@@ -1207,38 +1216,6 @@ while true
         fi
       ;;
 
-    'PM Role:')
-        if test "$USERID" != ""
-        then \
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose PM-Role for $USERID" $BL $BC 5 \
-                                0 "General User" `onoff 0 $PMROLE` \
-                                1 "Security Officer" `onoff 1 $PMROLE` \
-                                2 "Data Protection Officer" `onoff 2 $PMROLE` \
-                                3 "TP-Manager" `onoff 3 $PMROLE` \
-                                4 "System Administrator" `onoff 4 $PMROLE` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_user $USERID pm_role $TMP &>$TMPFILE
-               then
-                 PMROLE=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_user $USERID pm_role $TMP >>"$RSBACLOGFILE"
-                 fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PM-Role: No user specified!" 5 $BC
-        fi
-      ;;
     'Pseudo:')
         if test "$USERID" != ""
         then \
