@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 21/Nov/2013                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -80,7 +80,7 @@ void use(void)
       printf(gettext("Use: %s [options] file/dirname(s)\n"), progname);  
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -r = recurse in subdirs, -v = verbose, no symlinks followed,\n"));
-      printf(gettext(" -p = print requests, -s = ignore daz_scanned,\n"));
+      printf(gettext(" -p = print requests,\n"));
       printf(gettext(" -T file = read target list from file (- for stdin),\n"));
       printf(gettext(" -i = use MAC non-inherit values as default values,\n"));
       printf(gettext(" -P flags = use these PaX flags as default, preset is PeMRxS,\n"));
@@ -256,8 +256,10 @@ int process(char * name, FILE * tfile)
               case A_mac_auto:
               case A_mac_prop_trusted:
               case A_mac_file_flags:
-              case A_daz_do_scan:
               case A_daz_scanner:
+              case A_daz_do_scan:
+              case A_udf_do_check:
+              case A_udf_checker:
               case A_auth_may_setuid:
               case A_linux_dac_disable:
               case A_fake_root_uid:
