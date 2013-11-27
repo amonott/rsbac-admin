@@ -1,10 +1,10 @@
 /************************************ */
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2007:          */
+/* Author and (c) 1999-2013:          */
 /*   Amon Ott <ao@rsbac.org>          */
 /* API: Data types for attributes     */
 /*      and standard module calls     */
-/* Last modified: 25/Sep/2007         */
+/* Last modified: 27/Nov/2013         */
 /************************************ */
 
 #ifndef __RSBAC_ACL_TYPES_H
@@ -88,6 +88,7 @@ typedef __u64 rsbac_acl_rights_vector_t;
  */
 #define AST_min 32
 enum rsbac_acl_scd_type_t{AST_auth_administration = AST_min,
+                          AST_udf_administration,
                           AST_none};
 
 /* note: the desc struct must be the same as the beginning of the entry struct! */

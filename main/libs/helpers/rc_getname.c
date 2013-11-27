@@ -1,13 +1,13 @@
 /*
  * rc_getname.c: Getname functions for the RC module.
  *
- * Author and Copyright (C) 1999-2005 Amon Ott (ao@rsbac.org)
+ * Author and Copyright (C) 1999-2013 Amon Ott <ao@rsbac.org>
  *
  *      This program is free software; you can redistribute it and/or
  *      modify it under the terms of the GNU General Public License as
  *      published by the Free Software Foundation, version 2.
  *
- * Last modified 21/12/2004.
+ * Last modified 27/Nov/2013.
  */
 
 #include <rsbac/getname.h>
@@ -40,6 +40,7 @@ static char rc_admin_list[RC_none + 1][13] = {
 
 static char rc_scd_type_list[RST_none - RST_min + 1][20] = {
 	"auth_administration",
+	"udf_administration",
 	"none"
 };
 
@@ -148,6 +149,7 @@ static char rc_special_right_list[RCR_NONE - RSBAC_RC_SPECIAL_RIGHT_BASE +
 	"MODIFY_AUTH",
 	"CHANGE_AUTHED_OWNER",
 	"SELECT",
+	"MODIFY_UDF",
 	"NONE"
 };
 

@@ -1,9 +1,9 @@
 /************************************ */
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2005: Amon Ott */
+/* Author and (c) 1999-2013: Amon Ott */
 /* API: Data types for                */
 /*    Role Compatibility Module       */
-/* Last modified: 21/Dec/2005         */
+/* Last modified: 27/Nov/2013         */
 /************************************ */
 
 #ifndef __RSBAC_RC_TYPES_H
@@ -36,6 +36,7 @@ enum rsbac_rc_special_rights_t { RCR_ADMIN = RSBAC_RC_SPECIAL_RIGHT_BASE,
 	RCR_MODIFY_AUTH,
 	RCR_CHANGE_AUTHED_OWNER,
 	RCR_SELECT,
+	RCR_MODIFY_UDF,
 	RCR_NONE
 };
 
@@ -55,7 +56,8 @@ typedef __u64 rsbac_rc_role_vector_t;
   RSBAC_RC_RIGHTS_VECTOR(RCR_SUPERVISOR) | \
   RSBAC_RC_RIGHTS_VECTOR(RCR_MODIFY_AUTH) | \
   RSBAC_RC_RIGHTS_VECTOR(RCR_CHANGE_AUTHED_OWNER) | \
-  RSBAC_RC_RIGHTS_VECTOR(RCR_SELECT) \
+  RSBAC_RC_RIGHTS_VECTOR(RCR_SELECT) | \
+  RSBAC_RC_RIGHTS_VECTOR(RCR_MODIFY_UDF) \
   )
 
 #define RSBAC_RC_SUPERVISOR_RIGHT_VECTOR (\
@@ -88,6 +90,7 @@ enum rsbac_rc_admin_type_t { RC_no_admin, RC_role_admin, RC_system_admin,
  */
 #define RST_min 32
 enum rsbac_rc_scd_type_t { RST_auth_administration = RST_min,
+	RST_udf_administration,
 	RST_none
 };
 
@@ -174,7 +177,8 @@ enum rsbac_rc_scd_type_t { RST_auth_administration = RST_min,
          /* 30 */                   0, \
                                     0, \
          /* 32 = RST_auth_admin */  RSBAC_SCD_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR, \
-         /* 33 = RST_none */        0 \
+         /* 33 = RST_udf_admin */   RSBAC_SCD_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR, \
+         /* 34 = RST_none */        0 \
           }
 
 #define RSBAC_RC_SYSADM_COMP_SCD { \
@@ -219,7 +223,8 @@ enum rsbac_rc_scd_type_t { RST_auth_administration = RST_min,
          /* 30 */                   0, \
                                     0, \
          /* 32 = RST_auth_admin */  0, \
-         /* 33 = RST_none */        0 \
+         /* 33 = RST_udf_admin */   0, \
+         /* 34 = RST_none */        0 \
           }
 #ifdef CONFIG_RSBAC_USER_MOD_IOPERM
 #define RSBAC_RC_AUDITOR_COMP_SCD { \
