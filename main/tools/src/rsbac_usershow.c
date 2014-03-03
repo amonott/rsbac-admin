@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Oct/2011                        */
+/* Last modified: 03/Mar/2014                        */
 /*************************************************** */
 
 #include <string.h>
@@ -51,6 +51,7 @@ void use(void)
       printf(gettext(" -L = short list all users with shell,\n"));
       printf(gettext(" -M = short list all users with shell, no id,\n"));
       printf(gettext(" -B = short list all users with shell and full names,\n"));
+      printf(gettext(" -P = short list all users with pseudo and full names,\n"));
       printf(gettext(" -s sep = separator string between items in short list (default space)\n"));
       printf(gettext(" -b = backup mode\n"));
       printf(gettext(" -r = add -r flag to rsbac_useradd (requires -b)\n"));
@@ -340,6 +341,7 @@ int main(int argc, char ** argv)
   int listshell = 0;
   int listshellnoid = 0;
   int listshellfull = 0;
+  int listpseudofull = 0;
   u_int stopflags = FALSE;
 
   locale_init();
@@ -402,6 +404,9 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'P':
+                listpseudofull = 1;
+                /* fall through */
               case 'B':
                 listshellfull = 1;
                 /* fall through */
@@ -425,6 +430,8 @@ int main(int argc, char ** argv)
                   rsbac_uid_t * user_array = NULL;
                   int user_num = 0;
                   int i;
+                  union rsbac_attribute_value_t value;
+                  union rsbac_target_id_t tid;
 
                   user_num = rsbac_um_get_user_list(ta_number, vset, NULL, 0);
                   error_exit(user_num);
@@ -447,7 +454,36 @@ int main(int argc, char ** argv)
                             {
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res) {
-                                if (listshellfull) {
+                                if (listpseudofull) {
+                                  tid.user = user_array[i];
+                                  res = rsbac_get_attr(ta_number, SW_GEN, T_USER, &tid, A_pseudo, &value, 0);
+                                  if(!res) {
+                                    union rsbac_um_mod_data_t data3;
+
+                                    res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data3);
+                                    if(!res) {
+                                      if (RSBAC_UID_SET(user_array[i]) > 0)
+                                        printf("%u/%s%s%u%s%u%s%s\n",
+                                             RSBAC_UID_SET(user_array[i]),
+                                             data.string,
+                                             separator,
+                                             RSBAC_UID_NUM(user_array[i]),
+                                             separator,
+                                             value.pseudo,
+                                             separator,
+                                             data3.string);
+                                      else
+                                        printf("%s%s%u%s%u%s%s\n",
+                                             data.string,
+                                             separator,
+                                             RSBAC_UID_NUM(user_array[i]),
+                                             separator,
+                                             value.pseudo,
+                                             separator,
+                                             data3.string);
+                                    }
+                                  }
+                                } else if (listshellfull) {
                                   union rsbac_um_mod_data_t data2;
 
                                   res = rsbac_um_get_user_item(ta_number, user_array[i], UM_shell, &data2);
