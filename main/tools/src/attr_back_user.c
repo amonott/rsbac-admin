@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 04/Mar/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -264,7 +264,7 @@ int process(rsbac_uid_t user, char * name)
               }
           }
       }
-    if(res_usable)
+    if(module_enabled[SW_RES] && res_usable)
       {
         res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_min, &value, 0);
         if(!res)
