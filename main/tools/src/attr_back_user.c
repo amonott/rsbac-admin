@@ -153,6 +153,16 @@ int process(rsbac_uid_t user, char * name)
                             get_attribute_name(tmp1,attr_list[j]),
                             value.rc_role);
                   break;
+                case A_pseudo:
+                  if(value.pseudo != def_attr[j])
+                    fprintf(tfile,
+                            "%s -V %u %s %s %u\n",
+                            set_prog,
+                            RSBAC_VERSION_NR,
+                            intname,
+                            get_attribute_name(tmp1,attr_list[j]),
+                            value.pseudo);
+                  break;
                 case A_security_level:
                 case A_initial_security_level:
                 case A_min_security_level:
