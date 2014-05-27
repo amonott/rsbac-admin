@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 13/Sep/2010                        */
+/* Last modified: 27/May/2014                        */
 /*************************************************** */
 
 #include <asm/unistd.h>
@@ -63,6 +63,7 @@ void use(void)
       printf(gettext("-o = additionally allow to/from remote INET (IPv4) address 127.0.0.1,\n"));
       printf(gettext("-d = allow read access on devices, -D allow write access\n"));
       printf(gettext("-e = allow GET_STATUS_DATA on devices, -E allow MODIFY_SYSTEM_DATA\n"));
+      printf(gettext("-F = allow MODIFY_SYSTEM_DATA on network devices\n"));
       printf(gettext("-t = allow *_OPEN on tty devices\n"));
       printf(gettext("-s = allow to create with / set mode to suid\n"));
       printf(gettext("-u = allow to mount/umount\n"));
@@ -193,6 +194,9 @@ int main(int argc, char ** argv)
                 break;
               case 'E':
                 jail_flags |= JAIL_allow_dev_mod_system;
+                break;
+              case 'F':
+                jail_flags |= JAIL_allow_netdev_mod_system;
                 break;
               case 't':
                 jail_flags |= JAIL_allow_tty_open;
