@@ -931,9 +931,11 @@ int strcaptokcap(char * str, rsbac_cap_vector_t * i)
     if (strlen(str) < CAP_NONE)
       return -1;
 
+    i->cap[0] = 0;
+    i->cap[1] = 0;
     for(j = CAP_NONE-1; j >= 32; j--)
       {
-        if(str[j-32] != '0')
+        if(str[j-32] == '1')
           {
             i->cap[1] |= k;
           }
@@ -942,7 +944,7 @@ int strcaptokcap(char * str, rsbac_cap_vector_t * i)
     k = 1;
     off = CAP_NONE-32;
 	for(j =31+off ;j >= off; j--) {
-		if(str[j] != '0') {
+		if(str[j] == '1') {
 			i->cap[0] |= k;
 		}
 		k <<= 1;

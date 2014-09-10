@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 10/Sep/2014                        */
 /*************************************************** */
 
 #include <string.h>
@@ -403,7 +403,13 @@ int main(int argc, char ** argv)
                     tmp_cv.cap[1] = (__u32) -1;
                   }
               } else {
-                strcaptokcap(argv[1], &tmp_cv);
+                if (strcaptokcap(argv[1], &tmp_cv) < 0)
+                  {
+                    fprintf(stderr, gettext("%s: Invalid cap vector %s\n"), progname, argv[1]);
+                    exit(1);
+                  }
+                else if (verbose)
+                  printf("caps %s -> %s\n", argv[1], kcaptostrcap(tmp1, tmp_cv));
               }
               cap_vector.cap[0] |= tmp_cv.cap[0];
               cap_vector.cap[1] |= tmp_cv.cap[1];
