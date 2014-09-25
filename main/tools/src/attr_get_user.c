@@ -442,7 +442,7 @@ int main(int argc, char ** argv)
                       exit(1);
                     }
                 }
-              res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, FALSE);
+              res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, inherit);
               error_exit(res);
               printf("%u\n",
                      value.res_array[position]);
