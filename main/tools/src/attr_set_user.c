@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/Sep/2014                        */
+/* Last modified: 25/Sep/2014                        */
 /*************************************************** */
 
 #include <string.h>
@@ -687,7 +687,7 @@ int main(int argc, char ** argv)
               attr = A_res_min;
             else
               attr = A_res_max;
-            res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, FALSE);
+            res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, TRUE);
             error_exit(res);
             value.res_array[position] = res_limit;
             res = rsbac_set_attr(ta_number, module, T_USER, &tid, attr, &value);
