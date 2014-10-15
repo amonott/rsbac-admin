@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Oct/2011                        */
+/* Last modified: 15/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -24,6 +24,7 @@
 char * progname;
 int verbose = 0;
 int delhome = 0;
+int nonumeric = 0;
 rsbac_list_ta_number_t ta_number = 0;
 rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
@@ -33,6 +34,7 @@ void use(void)
       printf(gettext("Use: %s [flags] user [user2 ...]\n"), progname);
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose,\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -r = remove user's home dir\n"));
       printf(gettext(" -S n = virtual user set n\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
@@ -50,6 +52,10 @@ int process(char * name)
           char * p = name;
           rsbac_um_set_t tmp_vset = vset;
 
+          if (nonumeric) {
+            fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, name);
+            return 1;
+          }
           while (*p && (*p != '/'))
             p++;
           if (*p) {
@@ -165,6 +171,9 @@ int main(int argc, char ** argv)
                 break;
               case 'r':
                 delhome=1;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
               case 'N':
                 if(argc > 2)

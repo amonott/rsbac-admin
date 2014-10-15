@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 03/Mar/2014                        */
+/* Last modified: 15/Oct/2014                        */
 /*************************************************** */
 
 #include <string.h>
@@ -56,6 +56,7 @@ void use(void)
       printf(gettext(" -b = backup mode\n"));
       printf(gettext(" -r = add -r flag to rsbac_useradd (requires -b)\n"));
       printf(gettext(" -p = also show encrypted password\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -D = print dates as yyyymmdd, not day number\n"));
       printf(gettext(" -u = list calling user\n"));
       printf(gettext(" -S n = virtual user set n\n"));
@@ -342,6 +343,7 @@ int main(int argc, char ** argv)
   int listshellnoid = 0;
   int listshellfull = 0;
   int listpseudofull = 0;
+  int nonumeric = 0;
   u_int stopflags = FALSE;
 
   locale_init();
@@ -381,6 +383,9 @@ int main(int argc, char ** argv)
 
               case 'p':
                 showpass = 1;
+                break;
+              case 'z':
+                nonumeric = 1;
                 break;
 
               case 'D':
@@ -664,6 +669,10 @@ int main(int argc, char ** argv)
               char * p = tmp_name;
               rsbac_um_set_t tmp_vset = vset;
 
+              if (nonumeric) {
+                fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, argv[i]);
+                return 1;
+              }
               while (*p && (*p != '/'))
                 p++;
               if (*p) {

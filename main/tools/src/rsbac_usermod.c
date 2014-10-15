@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Oct/2011                        */
+/* Last modified: 15/Oct/2015                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -51,6 +51,7 @@ void use(void)
       printf(gettext(" -w warnchange-days = warning days before password must be changed,\n"));
       printf(gettext(" -f inactive-days = period between password expiry and account disabling,\n"));
       printf(gettext(" -e expire-days = days since 1/Jan/1970 when account gets disabled,\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -t = set relative time-to-live in secs (role/type comp, admin, assign only)\n"));
       printf(gettext(" -T = set absolute time-to-live in secs (role/type comp, admin, assign only)\n"));
       printf(gettext(" -D = set relative time-to-live in days (role/type comp, admin, assign only)\n"));
@@ -134,6 +135,7 @@ int main(int argc, char ** argv)
   __u8 max_history = 0;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
+  int nonumeric = 0;
   int i;
 
   locale_init();
@@ -196,6 +198,9 @@ int main(int argc, char ** argv)
               case 'P':
                  pass = NULL;
                  do_pass = 1;
+                 break;
+              case 'z':
+                 nonumeric = 1;
                  break;
               case 'Q':
                 if(argc > 2)
@@ -456,6 +461,10 @@ int main(int argc, char ** argv)
               char * p = tmp_name;
               rsbac_um_set_t tmp_vset = vset;
     
+              if (nonumeric) {
+                fprintf(stderr, gettext("%s: Unknown user %s\n"), progname, argv[i]);
+                return 1;
+              }
               while (*p && (*p != '/'))
                 p++;
               if (*p) {
