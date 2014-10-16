@@ -1,8 +1,8 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2010: Amon Ott  */
+/* Author and (c) 1999-2014: Amon Ott  */
 /* Helper functions for all parts      */
-/* Last modified:  10/Jun/2010         */
+/* Last modified:  16/Oct/2014         */
 /************************************* */
 
 #ifndef __RSBAC_HELPER_H
@@ -48,15 +48,15 @@ char * get_group_name(rsbac_list_ta_number_t ta_number,
 int rsbac_get_vset_num(char * sourcename, rsbac_um_set_t * vset_p);
 
 int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
-    rsbac_uid_t * uid, char * name, char * sourcename);
+    rsbac_uid_t * uid, char * name, char * sourcename, int nonumeric);
 
 int rsbac_get_fullname(rsbac_list_ta_number_t ta_number,
     char * fullname, rsbac_uid_t uid);
 
 static inline int rsbac_get_uid(rsbac_list_ta_number_t ta_number,
-    rsbac_uid_t * uid, char * sourcename)
+    rsbac_uid_t * uid, char * sourcename, int nonumeric)
   {
-    return rsbac_get_uid_name(ta_number, uid, NULL, sourcename);
+    return rsbac_get_uid_name(ta_number, uid, NULL, sourcename, nonumeric);
   }
 
 int rsbac_get_gid_name(rsbac_list_ta_number_t ta_number,

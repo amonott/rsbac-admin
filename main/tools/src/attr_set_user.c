@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Sep/2014                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <string.h>
@@ -33,6 +33,7 @@ void use(void)
     printf(gettext("Use: %s [switches] module user log_user_based [request-list]\n\n"), progname);  
     printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext(" -p = print requests names, -a = add, not set, -m = remove, not set\n"));
+    printf(gettext(" -z = do not also try numeric username as uid\n"));
     printf(gettext(" -A = list attributes and values\n"));
     printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
@@ -56,7 +57,7 @@ int main(int argc, char ** argv)
   int printall = 0;
   int add = 0;
   int remove = 0;
-  rsbac_version_t version=RSBAC_VERSION_NR;
+  int nonumeric = 0;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
 
@@ -95,6 +96,9 @@ int main(int argc, char ** argv)
               case 'm':
                 remove=1;
                 break;
+              case 'z':
+                nonumeric=1;
+                break;
               case 'n':
                 {
                   char tmp[80];
@@ -132,7 +136,6 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
                     exit(1);
                   }
-                version = strtoul(argv[2],0,10);
                 argv++;
                 argc--;
                 break;
@@ -179,7 +182,7 @@ int main(int argc, char ** argv)
       rsbac_request_vector_t request_vector = 0;
 
       value.log_user_based = 0;
-      if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
+      if(rsbac_get_uid(ta_number, &tid.user, argv[1], nonumeric))
         {
           fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                   progname, argv[1]);
@@ -357,7 +360,7 @@ int main(int argc, char ** argv)
       else
         mincalled = FALSE;
 
-      if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
+      if(rsbac_get_uid(ta_number, &tid.user, argv[1], nonumeric))
         {
           fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                   progname, argv[1]);
@@ -499,7 +502,7 @@ int main(int argc, char ** argv)
             fprintf(stderr, gettext("%s: Invalid Attribute %s!\n"), progname, argv[2]);
             exit(1);
           }
-        if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
+        if(rsbac_get_uid(ta_number, &tid.user, argv[1], nonumeric))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[1]);
@@ -624,7 +627,7 @@ int main(int argc, char ** argv)
         exit(0);
 
       case 5:
-        if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
+        if(rsbac_get_uid(ta_number, &tid.user, argv[1], nonumeric))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[1]);

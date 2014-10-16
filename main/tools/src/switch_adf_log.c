@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -45,7 +45,6 @@ int main(int argc, char ** argv)
   int verbose = 0;
   int getmode = 0;
   int scripting = 0;
-  rsbac_version_t version=RSBAC_VERSION_NR;
   u_int stopflags = FALSE;
 
   locale_init();
@@ -125,7 +124,6 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
                     exit(1);
                   }
-                version = strtol(argv[2],0,10);
                 argv++;
                 argc--;
                 break;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -44,7 +44,7 @@ void use(void)
       printf(gettext("     %s [flags] list_template id\n"), progname);  
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose, -l = list functions\n"));
-      printf(gettext(" -b = backup mode, -s = scripting mode,\n"));
+      printf(gettext(" -b = backup mode,\n"));
       printf(gettext(" -n = take number as address, -u = take string as address,\n"));
       printf(gettext(" -d = take DNS name as address and convert to IP address,\n"));
       printf(gettext(" -A = add new addresses or ports, do not replace old list\n"));
@@ -216,7 +216,6 @@ int main(int argc, char ** argv)
 {
   int res = 0;
   int i;
-  int scripting=0;
   int numerical=0;
   int dnsname=0;
   int listall=0;
@@ -258,7 +257,6 @@ int main(int argc, char ** argv)
                 dnsname=1;
                 break;
               case 's':
-                scripting=1;
                 break;
               case 'l':
                 {

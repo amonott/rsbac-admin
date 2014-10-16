@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -35,6 +35,7 @@ void use(void)
     printf(gettext("     target = pid or filename\n"));
     printf(gettext("     last_user: range from first_user to last_user\n"));
     printf(gettext(" -h = this help, -- = no more flags,\n"));
+    printf(gettext(" -z = do not also try numeric username as uid\n"));
     printf(gettext(" -m = set maximum length of cap entry list per file, default is %u\n"), MAXNUM);
     printf(gettext(" -u = get or set caps for real uids, this is the default\n"));
     printf(gettext(" -e = get or set caps for effective uids, not real\n"));
@@ -57,7 +58,6 @@ int main(int argc, char ** argv)
   enum rsbac_target_t target;
   rsbac_boolean_t remove = FALSE;
   int verbose = 0;
-  rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_time_t ttl = RSBAC_LIST_TTL_KEEP;
   int maxnum = MAXNUM;
   enum rsbac_auth_cap_type_t cap_type = ACT_real;
@@ -66,6 +66,7 @@ int main(int argc, char ** argv)
   int i;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
+  int nonumeric = 0;
 
   locale_init();
 
@@ -92,6 +93,9 @@ int main(int argc, char ** argv)
                 return 0;
               case 'v':
                 verbose++;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
               case 'u':
                 break;
@@ -168,7 +172,6 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
                     exit(1);
                   }
-                version = strtol(argv[2],0,10);
                 argv++;
                 argc--;
                 break;
@@ -218,7 +221,7 @@ int main(int argc, char ** argv)
             }
         if(target == T_PROCESS)
           pid=strtol(argv[3],0,10);
-        if(rsbac_get_uid(ta_number, &cap_range.first, argv[4]))
+        if(rsbac_get_uid(ta_number, &cap_range.first, argv[4], nonumeric))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[4]);
@@ -226,7 +229,7 @@ int main(int argc, char ** argv)
           }
         if(argc == 6)
           {
-            if(rsbac_get_uid(ta_number, &cap_range.last, argv[5]))
+            if(rsbac_get_uid(ta_number, &cap_range.last, argv[5], nonumeric))
               {
                 fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                         progname, argv[5]);

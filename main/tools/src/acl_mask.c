@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -34,6 +34,7 @@ int backup=0;
 int alluser = 0;
 int numdev = 0;
 int alldev = 0;
+int nonumeric = 0;
 rsbac_version_t version=RSBAC_VERSION_NR;
 rsbac_list_ta_number_t ta_number = 0;
 union rsbac_attribute_value_t value;
@@ -52,6 +53,7 @@ void use(void)
       printf(gettext(" -v = verbose, -r = recurse into subdirs,\n"));
       printf(gettext(" -p = print right names, -s = set mask, not get\n"));
       printf(gettext(" -b = backup mode, -n = list valid SCD names\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -d = numeric device specification ({b|c}major[:minor])\n"));
       printf(gettext(" -D = process all existing device masks,\n"));
       printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
@@ -171,7 +173,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               def_mask = RSBAC_ACL_DEFAULT_SCD_MASK;
               break;
             case T_USER:
-              if(name && rsbac_get_uid(ta_number, &uid, name))
+              if(name && rsbac_get_uid(ta_number, &uid, name, nonumeric))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, name);
@@ -452,6 +454,9 @@ int main(int argc, char ** argv)
                 break;
               case 'p':
                 printall=1;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
               case 'b':
                 backup=1;

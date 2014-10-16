@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -33,6 +33,7 @@ void use(void)
     printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext(" -e = show effective (maybe inherited) value, not real\n"));
     printf(gettext(" -n = numeric value, -b = both names and numbers,\n"));
+    printf(gettext(" -z = do not also try numeric username as uid\n"));
     printf(gettext(" -l list all users, -L list all Linux groups\n"));
     printf(gettext(" -p = print request names instead of values\n"));
     printf(gettext(" -c list all Linux capabilities, -R = list all RES resource names\n"));
@@ -58,6 +59,7 @@ int main(int argc, char ** argv)
   int numeric = 0;
   int both = 0;
   int bothr = 0;
+  int nonumeric = 0;
   int printall = 0;
   int scripting = 0;
   rsbac_list_ta_number_t ta_number = 0;
@@ -100,6 +102,9 @@ int main(int argc, char ** argv)
                 break;
               case 'B':
                 bothr=1;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
               case 's':
                 scripting=1;
@@ -149,7 +154,7 @@ int main(int argc, char ** argv)
                   {
                     rsbac_uid_t uid;
 
-                    if(rsbac_get_uid(ta_number, &uid, argv[2]))
+                    if(rsbac_get_uid(ta_number, &uid, argv[2], nonumeric))
                       {
                         fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                                 progname, argv[2]);
@@ -266,7 +271,7 @@ int main(int argc, char ** argv)
               }
           }
         value.dummy = -1;
-        if(rsbac_get_uid_name(ta_number, &tid.user, tmp1, argv[1]))
+        if(rsbac_get_uid_name(ta_number, &tid.user, tmp1, argv[1], nonumeric))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[1]);
@@ -392,7 +397,7 @@ int main(int argc, char ** argv)
 
       case 4:
         attr = get_attribute_nr(argv[2]);
-        if(rsbac_get_uid(ta_number, &tid.user, argv[1]))
+        if(rsbac_get_uid(ta_number, &tid.user, argv[1], nonumeric))
           {
             fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                     progname, argv[1]);

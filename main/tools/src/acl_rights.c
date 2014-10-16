@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -32,6 +32,7 @@ int effective=1;
 int scripting=0;
 int exit_res=0;
 int numdev=0;
+int nonumeric=0;
 rsbac_list_ta_number_t ta_number = 0;
 union rsbac_attribute_value_t value;
 enum rsbac_target_t target;
@@ -49,6 +50,7 @@ void use(void)
       printf(gettext(" -v = verbose, -r = recurse into subdirs,\n"));
       printf(gettext(" -p = print right names, -d = give direct, not effective rights\n"));
       printf(gettext(" -n = list valid SCD names, -s = scripting mode\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -D = numeric device specification ({b|c}major[:minor])\n"));
       printf(gettext(" -R = list valid right names [for target-type]\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
@@ -158,7 +160,7 @@ int process(char * name)
                 }
               break;
             case T_USER:
-              if(rsbac_get_uid(ta_number, &arg.tid.user, name))
+              if(rsbac_get_uid(ta_number, &arg.tid.user, name, nonumeric))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, name);
@@ -350,6 +352,9 @@ int main(int argc, char ** argv)
               case 'd':
                 effective=0;
                 break;
+              case 'z':
+                nonumeric=1;
+                break;
               case 'D':
                 numdev=1;
                 break;
@@ -438,7 +443,7 @@ int main(int argc, char ** argv)
                 {
                   rsbac_uid_t uid;
 
-                  if(rsbac_get_uid(ta_number, &uid, argv[2]))
+                  if(rsbac_get_uid(ta_number, &uid, argv[2], nonumeric))
                     {
                       fprintf(stderr, gettext("Invalid user %s!\n"), argv[2]);
                       exit(1);
@@ -517,7 +522,7 @@ int main(int argc, char ** argv)
                     {
                       rsbac_uid_t uid;
 
-                      if(rsbac_get_uid(ta_number, &uid, argv[2]))
+                      if(rsbac_get_uid(ta_number, &uid, argv[2], nonumeric))
                         {
                           fprintf(stderr, gettext("Invalid user %s!\n"), argv[2]);
                           exit(1);

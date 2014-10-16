@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2012:           */
+/* Author and (c) 1999-2014:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 12/Apr/2012          */
+/* Last modified: 16/Oct/2014          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -288,7 +288,7 @@ void show_error(int error)
   }
 
 int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
-    rsbac_uid_t * uid, char * name, char * sourcename)
+    rsbac_uid_t * uid, char * name, char * sourcename, int nonumeric)
   {
     struct passwd * user_info_p;
     rsbac_uid_t uid_i = RSBAC_NO_USER;
@@ -307,6 +307,8 @@ int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
                 {
                   int err;
 
+                  if (nonumeric)
+                    return -RSBAC_EINVALIDVALUE;
                   *p = 0;
                   err = rsbac_get_vset_num(sourcename, &tmp_vset);
 		  if (err)

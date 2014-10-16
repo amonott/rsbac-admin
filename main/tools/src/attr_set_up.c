@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -29,6 +29,7 @@ void use(void)
       printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
       printf(gettext(" target-type = USER or PROCESS\n"));
       printf(gettext(" -h = this help, -- = no more flags,\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
@@ -45,9 +46,9 @@ int main(int argc, char ** argv)
   union rsbac_target_id_t tid;
   enum rsbac_attribute_t attr;
   int verbose = 0;
-  rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
+  int nonumeric = 0;
 
   progname = argv[0];
   locale_init();
@@ -73,6 +74,9 @@ int main(int argc, char ** argv)
                 return 0;
               case 'v':
                 verbose++;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
               case 'a':
               case 'A':
@@ -115,7 +119,6 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
                     exit(1);
                   }
-                version = strtol(argv[2],0,10);
                 argv++;
                 argc--;
                 break;
@@ -289,7 +292,7 @@ int main(int argc, char ** argv)
             }
           else
             {
-              if(rsbac_get_uid(ta_number, &tid.user, argv[i+3]))
+              if(rsbac_get_uid(ta_number, &tid.user, argv[i+3], nonumeric))
                 {
                   fprintf(stderr, "Invalid User %s!\n\n", argv[i+3]);
                   continue;

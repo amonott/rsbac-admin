@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/Mar/2014                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -34,6 +34,7 @@ int alluser = 0;
 int verbose = 0;
 int printall = 0;
 int numeric = 0;
+int nonumeric = 0;
 rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_ALL;
 rsbac_list_ta_number_t ta_number = 0;
 FILE * tfile;
@@ -80,6 +81,7 @@ void use()
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -a = process all users, -v = verbose,\n"));
       printf(gettext(" -p = print requests, -n = show numeric uid not username,\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -o target-file = write to file, not stdout,\n"));
       printf(gettext(" -A = list attributes and values,\n"));
       printf(gettext(" -M module = only backup attributes for this module,\n"));
@@ -347,6 +349,9 @@ int main(int argc, char ** argv)
               case 'n':
                 numeric=1;
                 break;
+              case 'z':
+                nonumeric=1;
+                break;
               case 'o':
                 if(argc > 2)
                   {
@@ -551,7 +556,7 @@ int main(int argc, char ** argv)
             }
           for (i=1;i < argc;i++)
             {
-              if(rsbac_get_uid_name(ta_number, &user, tmp1, argv[i]))
+              if(rsbac_get_uid_name(ta_number, &user, tmp1, argv[i], nonumeric))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, argv[i]);
@@ -573,7 +578,7 @@ int main(int argc, char ** argv)
                     item[last] = 0;
                   if(*item)
                     {
-                      if(rsbac_get_uid_name(ta_number, &user, tmp1, item))
+                      if(rsbac_get_uid_name(ta_number, &user, tmp1, item, nonumeric))
                         {
                           fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                                   progname, item);

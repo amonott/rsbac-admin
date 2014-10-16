@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -26,6 +26,7 @@ void use(void)
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] user(s)\n\n"), progname);  
       printf(gettext(" -h = this help, -- = no more flags,\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
 
@@ -36,6 +37,7 @@ int main(int argc, char ** argv)
   union rsbac_target_id_t tid;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
+  int nonumeric = 0;
 
   progname = argv[0];
   locale_init();
@@ -60,6 +62,9 @@ int main(int argc, char ** argv)
               case 'h':
                 use();
                 return 0;
+              case 'z':
+                nonumeric = TRUE;
+                break;
               case 'N':
                 if(argc > 2)
                   {
@@ -88,7 +93,7 @@ int main(int argc, char ** argv)
       printf(gettext("%s: %i users\n\n"), progname, argc - 1);
       for (i=1;i < (argc);i++)
         {
-          if(rsbac_get_uid(ta_number, &tid.user, argv[i]))
+          if(rsbac_get_uid(ta_number, &tid.user, argv[i], nonumeric))
             {
               fprintf(stderr, gettext("Invalid User %s!\n\n"), argv[i]);
               continue;

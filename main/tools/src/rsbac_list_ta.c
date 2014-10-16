@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -38,6 +38,7 @@ void use(void)
       printf(gettext("  -v = verbose, -b = print bash export of RSBAC_TA\n"));
       printf(gettext("  -t ttl = reduce transaction timeout from kernel config default to ttl\n"));
       printf(gettext("  -n name = set this transaction name\n"));
+      printf(gettext("  -z = do not also try numeric username as uid\n"));
       printf(gettext("  -p password = use this password\n"));
       printf(gettext("  -P = ask for password\n"));
       printf(gettext("  -N ta = transaction number (for refresh, commit, forget)\n"));
@@ -67,6 +68,7 @@ int main(int argc, char ** argv)
   rsbac_list_ta_number_t ta_number = 0;
   rsbac_uid_t commit_uid = RSBAC_ALL_USERS;
   u_int stopflags = FALSE;
+  int nonumeric = 0;
 
   env_init();
 
@@ -94,6 +96,9 @@ int main(int argc, char ** argv)
               case 'h':
                 use();
                 return 0;
+              case 'z':
+                nonumeric=1;
+                break;
               case 't':
                 if(argc > 2)
                   {
@@ -130,7 +135,7 @@ int main(int argc, char ** argv)
               case 'u':
                 if(argc > 2)
                   {
-                    if(rsbac_get_uid(ta_number, &commit_uid, argv[2]))
+                    if(rsbac_get_uid(ta_number, &commit_uid, argv[2], nonumeric))
                       {
                         fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                                 progname, argv[2]);

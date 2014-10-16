@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -27,6 +27,7 @@ void use(void)
       printf(gettext("Remove all groups and memberships of a user\n\n"));  
       printf(gettext("Use: %s [flags] user\n"), progname);  
       printf(gettext(" -h = this help, -- = no more flags,\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -y: remove without asking\n"));  
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     }
@@ -36,6 +37,7 @@ int main(int argc, char ** argv)
   int res = 0;
   rsbac_list_ta_number_t ta_number = 0;
   int allyes = 0;
+  int nonumeric = 0;
   u_int stopflags = FALSE;
 
   locale_init();
@@ -63,6 +65,9 @@ int main(int argc, char ** argv)
                 return 0;
               case 'y':
                 allyes=1;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
 
               case 'N':
@@ -93,7 +98,7 @@ int main(int argc, char ** argv)
       struct rsbac_acl_syscall_arg_t   arg;
       char            yn;
 
-      if(rsbac_get_uid(ta_number, &arg.tid.user, argv[1]))
+      if(rsbac_get_uid(ta_number, &arg.tid.user, argv[1], nonumeric))
         {
           fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                   progname, argv[1]);

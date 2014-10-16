@@ -63,7 +63,6 @@ int main(int argc, char ** argv)
   int add = 0;
   int remove = 0;
   int numdev = 0;
-  rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
 
@@ -152,7 +151,6 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
                     exit(1);
                   }
-                version = strtol(argv[2],0,10);
                 argv++;
                 argc--;
                 break;

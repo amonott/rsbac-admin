@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -32,6 +32,7 @@ int printall=0;
 int bitstring=0;
 int exitval=0;
 int numdev=0;
+int nonumeric=0;
 rsbac_version_t version=RSBAC_VERSION_NR;
 rsbac_time_t ttl=RSBAC_ACL_TTL_KEEP;
 rsbac_list_ta_number_t ta_number = 0;
@@ -55,6 +56,7 @@ void use(void)
       printf(gettext("  -k = revoke rights, not add, -m remove entry (set back to inherit)\n"));
       printf(gettext("  -b = expect rights as bitstring, -n = list valid SCD names\n"));
       printf(gettext("  -d = numeric device specification ({b|c}major[:minor])\n"));
+      printf(gettext("  -z = do not also try numeric username as uid\n"));
       printf(gettext("  -u, -g, -l = shortcuts for USER, GROUP and ROLE\n"));
       printf(gettext("  -t = set relative time-to-live for this trustee in seconds (add and set only)\n"));
       printf(gettext("  -T = set absolute time-to-live for this trustee in seconds (add and set only)\n"));
@@ -172,7 +174,7 @@ int process(char * name)
                 }
               break;
             case T_USER:
-              if(rsbac_get_uid(ta_number, &arg.tid.user, name))
+              if(rsbac_get_uid(ta_number, &arg.tid.user, name, nonumeric))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, name);
@@ -344,6 +346,9 @@ int main(int argc, char ** argv)
               case 'd':
                 numdev=1;
                 break;
+              case 'z':
+                nonumeric=1;
+                break;
               case 'n':
                 {
                   char tmp[80];
@@ -452,7 +457,7 @@ int main(int argc, char ** argv)
         {
           rsbac_uid_t uid;
 
-          if(rsbac_get_uid(ta_number, &uid, argv[1]))
+          if(rsbac_get_uid(ta_number, &uid, argv[1], nonumeric))
             {
               fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                       progname, argv[1]);

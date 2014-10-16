@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -62,8 +62,6 @@ int main(int argc, char ** argv)
   rsbac_time_t ttl=RSBAC_LIST_TTL_KEEP;
   char tmp1[RSBAC_MAXNAMELEN],tmp2[RSBAC_MAXNAMELEN];
   int i,j;
-  rsbac_boolean_t rused = FALSE;
-  rsbac_boolean_t wused = FALSE;
   enum rsbac_rc_target_t target;
   union rsbac_rc_target_id_t tid;
   union rsbac_rc_target_id_t subtid;
@@ -76,7 +74,6 @@ int main(int argc, char ** argv)
   int bitstring=0;
   int copy=0;
   int delrights=0;
-  rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
 
@@ -207,7 +204,6 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
                     exit(1);
                   }
-                version = strtol(argv[2],0,10);
                 argv++;
                 argc--;
                 break;
@@ -647,7 +643,7 @@ int main(int argc, char ** argv)
               {
                 if(strlen(argv[5]) != RCR_NONE)
                   {
-                    fprintf(stderr, gettext("Invalid bitstring length %u, must be %u!\n"),
+                    fprintf(stderr, gettext("Invalid bitstring length %u, must be %lu!\n"),
                             strlen(argv[5]),
                             RCR_NONE);
                     exit(1);
@@ -681,7 +677,6 @@ int main(int argc, char ** argv)
                     if(!strcmp(argv[i],"W"))
                       {
                         rights_vector |= RSBAC_WRITE_REQUEST_VECTOR;
-                        wused = TRUE;
                       }
                     else
                     if(!strcmp(argv[i],"RW"))
@@ -707,7 +702,6 @@ int main(int argc, char ** argv)
                     if(!strcmp(argv[i],"R"))
                       {
                         rights_vector |= RSBAC_READ_REQUEST_VECTOR;
-                        rused = TRUE;
                       }
                     else
                     if(!strcmp(argv[i],"UA"))
@@ -728,13 +722,11 @@ int main(int argc, char ** argv)
                     if(!strcmp(argv[i],"NWR"))
                       {
                         rights_vector |= RSBAC_NWR_REQUEST_VECTOR;
-                        rused = TRUE;
                       }
                     else
                     if(!strcmp(argv[i],"NWW"))
                       {
                         rights_vector |= RSBAC_NWW_REQUEST_VECTOR;
-                        wused = TRUE;
                       }
                     else
                     if(!strcmp(argv[i],"NWC"))

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -36,6 +36,7 @@ void use(void)
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext("  -v = verbose, -g = also list global groups of other users,\n"));
       printf(gettext("  -b = backup mode, -n = use numerical values,\n"));
+      printf(gettext("  -z = do not also try numeric username as uid\n"));
       printf(gettext("  -s = scripting mode\n"));
       printf(gettext("  -t = set relative time-to-live for this membership in seconds (add_member only)\n"));
       printf(gettext("  -T = set absolute time-to-live for this trustee in seconds (add_member only)\n"));
@@ -85,8 +86,8 @@ int main(int argc, char ** argv)
   int backup=0;
   int scripting=0;
   int numerical=0;
+  int nonumeric=0;
   u_int stopflags = FALSE;
-  rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_time_t ttl=RSBAC_LIST_TTL_KEEP;
   union rsbac_acl_group_syscall_arg_t arg;
 
@@ -124,6 +125,9 @@ int main(int argc, char ** argv)
                 break;
               case 'n':
                 numerical=1;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
               case 's':
                 scripting=1;
@@ -175,7 +179,6 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
                     exit(1);
                   }
-                version = strtol(argv[2],0,10);
                 argv++;
                 argc--;
                 break;
@@ -248,7 +251,7 @@ int main(int argc, char ** argv)
                   exit(1);
                 }
               arg.change_group.id = strtol(argv[2],0,10);
-              if(rsbac_get_uid(ta_number, &arg.change_group.owner, argv[3]))
+              if(rsbac_get_uid(ta_number, &arg.change_group.owner, argv[3], nonumeric))
                 {
                   fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                           progname, argv[3]);
@@ -430,7 +433,7 @@ int main(int argc, char ** argv)
               arg.add_member.ttl = ttl;
               for(i=3;i<argc;i++)
                 {
-                  if(rsbac_get_uid(ta_number, &arg.add_member.user, argv[i]))
+                  if(rsbac_get_uid(ta_number, &arg.add_member.user, argv[i], nonumeric))
                     {
                       fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                               progname, argv[i]);
@@ -469,7 +472,7 @@ int main(int argc, char ** argv)
               arg.remove_member.group = strtol(argv[2],0,10);
               for(i=3;i<argc;i++)
                 {
-                  if(rsbac_get_uid(ta_number, &arg.remove_member.user, argv[i]))
+                  if(rsbac_get_uid(ta_number, &arg.remove_member.user, argv[i], nonumeric))
                     {
                       fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                               progname, argv[i]);
@@ -504,7 +507,7 @@ int main(int argc, char ** argv)
               if(argc <= 2)
                 arg.get_user_groups.user = RSBAC_GEN_UID(RSBAC_UM_VIRTUAL_KEEP, getuid());
               else
-                if(rsbac_get_uid(ta_number, &arg.get_user_groups.user, argv[2]))
+                if(rsbac_get_uid(ta_number, &arg.get_user_groups.user, argv[2], nonumeric))
                   {
                     fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                             progname, argv[2]);

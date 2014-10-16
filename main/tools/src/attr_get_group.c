@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -51,8 +51,6 @@ int main(int argc, char ** argv)
   int numeric = 0;
   int both = 0;
   int bothr = 0;
-  int printall = 0;
-  int scripting = 0;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
 
@@ -83,7 +81,6 @@ int main(int argc, char ** argv)
                 inherit=1;
                 break;
               case 'p':
-                printall=1;
                 break;
               case 'n':
                 numeric=1;
@@ -95,7 +92,6 @@ int main(int argc, char ** argv)
                 bothr=1;
                 break;
               case 's':
-                scripting=1;
                 break;
               case 'l':
                 {

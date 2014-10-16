@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -28,7 +28,7 @@ void use(void)
     printf(gettext("Use: %s module user attribute [position] value\n\n"), progname);  
     printf(gettext("Use: %s [switches] module user log_user_based [request-list]\n\n"), progname);  
     printf(gettext(" -h = this help, -- = no more flags,\n"));
-    printf(gettext(" -p = print resulting requests, -a = add, not set, -m = remove, not set\n"));
+    printf(gettext(" -p = print resulting requests,\n"));
     printf(gettext(" -A = list attributes and values\n"));
     printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
@@ -46,10 +46,6 @@ int main(int argc, char ** argv)
   union rsbac_target_id_t tid;
   enum rsbac_attribute_t attr;
   int verbose = 0;
-  int printall = 0;
-  int add = 0;
-  int remove = 0;
-  rsbac_version_t version=RSBAC_VERSION_NR;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
 
@@ -80,13 +76,10 @@ int main(int argc, char ** argv)
                 verbose++;
                 break;
               case 'p':
-                printall=1;
                 break;
               case 'a':
-                add=1;
                 break;
               case 'm':
-                remove=1;
                 break;
               case 'n':
                 {
@@ -125,7 +118,6 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
                     exit(1);
                   }
-                version = strtoul(argv[2],0,10);
                 argv++;
                 argc--;
                 break;

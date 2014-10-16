@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -26,6 +26,7 @@ void use(void)
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [switches] module target-type attribute user(s)/proc-no.\n\n"), progname);  
       printf(gettext(" -h = this help, -- = no more flags,\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -a = list attributes and values\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
       printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
@@ -44,6 +45,7 @@ int main(int argc, char ** argv)
   union rsbac_target_id_t tid;
   enum rsbac_attribute_t attr;
   int inherit = 0;
+  int nonumeric = 0;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
 
@@ -72,6 +74,9 @@ int main(int argc, char ** argv)
                 return 0;
               case 'e':
                 inherit=1;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
               case 'a':
               case 'A':
@@ -170,7 +175,7 @@ int main(int argc, char ** argv)
             }
           else
             {
-              if(rsbac_get_uid(ta_number, &tid.user, argv[i+2]))
+              if(rsbac_get_uid(ta_number, &tid.user, argv[i+2], nonumeric))
                 {
                   fprintf(stderr, gettext("Invalid user %s!\n\n"), argv[i+2]);
                   continue;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 16/Oct/2014                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -35,6 +35,7 @@ int recurse=0;
 int printall=0;
 int backup=0;
 int numdev = 0;
+int nonumeric = 0;
 u_int scripting=0;
 rsbac_list_ta_number_t ta_number = 0;
 union rsbac_attribute_value_t value;
@@ -52,6 +53,7 @@ void use(void)
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose, -r = recurse into subdirs,\n"));
       printf(gettext(" -p = print right names, -b = backup mode\n"));
+      printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -d = numeric device specification ({b|c}major[:minor])\n"));
       printf(gettext(" -D = process all existing device acls,\n"));
       printf(gettext(" -a = process all users,\n"));
@@ -170,7 +172,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               break;
             case T_USER:
               if(name) {
-                if(rsbac_get_uid(ta_number, &tid.user, name))
+                if(rsbac_get_uid(ta_number, &tid.user, name, nonumeric))
                   {
                     fprintf(stderr, gettext("%s: Invalid User %s!\n"),
                             progname, name);
@@ -541,6 +543,9 @@ int main(int argc, char ** argv)
                 break;
               case 's':
                 scripting=1;
+                break;
+              case 'z':
+                nonumeric=1;
                 break;
               case 'd':
                 numdev=1;
