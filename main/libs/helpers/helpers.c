@@ -360,6 +360,8 @@ int rsbac_get_uid_name(rsbac_list_ta_number_t ta_number,
       {
         char * q;
 
+        if (nonumeric)
+          return -RSBAC_EINVALIDVALUE;
         for (q = sourcename; *q; q++)
           {
             if ((*q < '0') || (*q > '9'))
