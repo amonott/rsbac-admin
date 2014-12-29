@@ -87,7 +87,7 @@ gl () {
   fi
 }
 
-export BACKTITLE="RSBAC Administration Tools 1.4.8"
+export BACKTITLE="RSBAC Administration Tools 1.4.9"
 TITLE="`whoami`@`hostname`: RSBAC Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC Administration Help"
 ERRTITLE="RSBAC Administration - ERROR"
