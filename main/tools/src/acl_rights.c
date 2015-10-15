@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2014                        */
+/* Last modified: 15/Oct/2015                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -398,7 +398,7 @@ int main(int argc, char ** argv)
                                 enum rsbac_acl_scd_type_t type;
                                 
                                 type = get_acl_scd_type_nr(argv[3]);
-                                if(type == ST_other)
+                                if(((enum rsbac_scd_type_t) type) == ST_other)
                                   rights_vector = RSBAC_NONE_REQUEST_VECTOR;
                               }
                             break;

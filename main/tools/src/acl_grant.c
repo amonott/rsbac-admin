@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2014                        */
+/* Last modified: 15/Oct/2015                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -476,7 +476,7 @@ int main(int argc, char ** argv)
         {
           if(strlen(argv[1]) != ACLR_NONE)
             {
-              fprintf(stderr, gettext("Invalid bitstring length %u, must be %u!\n"),
+              fprintf(stderr, gettext("Invalid bitstring length %lu, must be %u!\n"),
                       strlen(argv[1]),
                       ACLR_NONE);
               exit(1);
@@ -490,7 +490,7 @@ int main(int argc, char ** argv)
           while(argc > 2)
             {
               right = get_acl_special_right_nr(argv[1]);
-              if((right == R_NONE) || (right == ACLR_NONE))
+              if((((enum rsbac_adf_request_t) right) == R_NONE) || (right == ACLR_NONE))
                 {
                   if(!strcmp(argv[1],"UA"))
                     {

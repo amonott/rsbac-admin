@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/May/2010                        */
+/* Last modified: 15/Oct/2015                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -5317,11 +5317,11 @@ int main(int argc, char ** argv)
           }
         rc_right = get_rc_special_right_nr(argv[5]);
         if(   (rc_right == R_NONE)
-           || (rc_right == RCR_NONE)
+           || (((enum rsbac_rc_special_rights_t) rc_right) == RCR_NONE)
           )
           {
             rc_right = strtol(argv[5],0,10);
-            if(   (rc_right >= RCR_NONE)
+            if(   (((enum rsbac_rc_special_rights_t) rc_right) >= RCR_NONE)
                || (   (rc_right == 0)
                    && strcmp(argv[5],"0")
                   )
