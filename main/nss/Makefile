@@ -26,7 +26,7 @@ else
 LIBDIR		:= $(DIR_NSS)
 endif
 
-CFLAGS		:= -O2 -fomit-frame-pointer -Wall
+CFLAGS		:= -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
 CFLAGS		+= -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=

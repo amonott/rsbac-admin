@@ -24,7 +24,7 @@ DIR_BIN		:= $(PREFIX)/bin
 DIR_SBIN	:= $(PREFIX)/sbin
 DIR_MAN		:= $(PREFIX)/share/man/man8
 
-CFLAGS		:= -fPIC -O2 -fomit-frame-pointer
+CFLAGS		:= -fPIC -O2 -fomit-frame-pointer -D_FILE_OFFSET_BITS=64
 CFLAGS		+= -Isrc -I. -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
 LDFLAGS		:=
