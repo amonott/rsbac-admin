@@ -4,7 +4,7 @@
  * Copyright (c) 2001 by Joerg Wendland, Bret Mogilefsky
  * see included file COPYING for details
  *
- * Copyright (c) 2004-2010 by Amon Ott
+ * Copyright (c) 2004-2016 by Amon Ott
  * see included file COPYING for license details
  *
  */
@@ -41,7 +41,8 @@ _nss_rsbac_setspent_locked(void)
         user_array = malloc(user_num * sizeof(*user_array));
 	if(!user_array)
           return NSS_STATUS_UNAVAIL;
-	
+        memset(user_array, 0, user_num * sizeof(*user_array));
+
 	user_num = rsbac_um_get_user_list(0, RSBAC_UM_VIRTUAL_KEEP, user_array, user_num);
 	if(user_num < 0)
           return NSS_STATUS_UNAVAIL;
@@ -77,6 +78,7 @@ _nss_rsbac_setpwent_locked(void)
         user_array = malloc(user_num * sizeof(*user_array));
 	if(!user_array)
           return NSS_STATUS_UNAVAIL;
+        memset(user_array, 0, user_num * sizeof(*user_array));
 
 	user_num = rsbac_um_get_user_list(0, RSBAC_UM_VIRTUAL_KEEP, user_array, user_num);
 	if(user_num < 0)
@@ -142,6 +144,7 @@ static enum nss_status get_copy_user_string(rsbac_uid_t user,
     if(!pw_item_p || !buffer_p || !buflen_p || !errnop)
       return NSS_STATUS_UNAVAIL;
 
+    memset(&data, 0, sizeof(data));
     res = rsbac_um_get_user_item(0, user, mod, &data);
     if(res < 0)
       {
@@ -189,6 +192,7 @@ static enum nss_status
 
 	if(!result || !buffer || !errnop || (buflen <= 0))
 	  return NSS_STATUS_UNAVAIL;
+        memset(&data, 0, sizeof(data));
 	*errnop = 0;
 	result->pw_uid = RSBAC_UID_NUM(user);
 	buffer[0] = 0;
@@ -235,6 +239,7 @@ static enum nss_status
 
 	if(!result || !buffer || !errnop || !buflen)
 	  return NSS_STATUS_UNAVAIL;
+        memset(&data, 0, sizeof(data));
 	*errnop = 0;
 	buffer[0] = 0;
 	result->sp_pwdp = buffer;
@@ -454,6 +459,7 @@ static enum nss_status get_copy_group_string(rsbac_gid_t group,
 
     if(!gr_item_p || !buffer_p || !buflen_p || !errnop)
       return NSS_STATUS_UNAVAIL;
+    memset(&data, 0, sizeof(data));
 
     res = rsbac_um_get_group_item(0, group, mod, &data);
     if(res < 0)
@@ -513,6 +519,7 @@ static enum nss_status
 	      }
 	    else
 	      {
+                memset(g_user_array, 0, member_count * sizeof(*g_user_array));
                 member_count = rsbac_um_get_gm_user_list(0, group,
                                                          g_user_array,
                                                          member_count);
@@ -530,6 +537,7 @@ static enum nss_status
                         *errnop = ERANGE;
                         return NSS_STATUS_TRYAGAIN;
                       }
+                    memset(&data, 0, sizeof(data));
                     memset(pointers, 0, (member_count + 1) * sizeof(char *));
                     buffer += (member_count + 1) * sizeof(char *);
                     buflen -= (member_count + 1) * sizeof(char *);
@@ -590,6 +598,7 @@ _nss_rsbac_setgrent_locked(void)
         group_array = malloc(group_num * sizeof(*group_array));
 	if(!group_array)
           return NSS_STATUS_UNAVAIL;
+        memset(group_array, 0, group_num * sizeof(*group_array));
 	
 	group_num = rsbac_um_get_group_list(0, RSBAC_UM_VIRTUAL_KEEP, group_array, group_num);
 	if(group_num < 0)
@@ -726,6 +735,7 @@ _nss_rsbac_initgroups_dyn(char *user,
         gm_array = malloc(gm_num * sizeof(*gm_array));
 	if(!gm_array)
           return NSS_STATUS_UNAVAIL;
+        memset(gm_array, 0, gm_num * sizeof(*gm_array));
 	
 	gm_num = rsbac_um_get_gm_list(0, uid, gm_array, gm_num);
 	if(gm_num < 0)
