@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2011:           */
+/* Author and (c) 1999-2016:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 19/Apr/2011          */
+/* Last modified: 26/Mar/2016          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -65,7 +65,7 @@ int rsbac_get_attr_n(
                         rsbac_list_ta_number_t ta_number,
                    enum rsbac_switch_target_t module,
                    enum rsbac_target_t target,
-                   char * t_name,
+                   const char * t_name,
                    enum rsbac_attribute_t attr,
                    union rsbac_attribute_value_t * value,
                    int inherit)
@@ -106,7 +106,7 @@ int rsbac_set_attr_n(
                         rsbac_list_ta_number_t ta_number,
                    enum rsbac_switch_target_t module,
                    enum rsbac_target_t target,
-                   char * t_name,
+                   const char * t_name,
                    enum rsbac_attribute_t attr,
                    union rsbac_attribute_value_t * value)
 
@@ -138,7 +138,7 @@ int rsbac_remove_target(
 int rsbac_remove_target_n(
        rsbac_list_ta_number_t ta_number,
   enum rsbac_target_t target,
-       char * t_name)
+       const char * t_name)
   { 
     union rsbac_syscall_arg_t arg;
 
@@ -281,7 +281,7 @@ int rsbac_mac_remove_p_tru(
 
 int rsbac_mac_add_f_tru(
   rsbac_list_ta_number_t ta_number,
-  char * filename,
+  const char * filename,
   rsbac_uid_t uid,
   rsbac_time_t ttl)
   {
@@ -296,7 +296,7 @@ int rsbac_mac_add_f_tru(
 
 int rsbac_mac_remove_f_tru(
   rsbac_list_ta_number_t ta_number,
-  char * filename,
+  const char * filename,
   rsbac_uid_t uid)
   {
     union rsbac_syscall_arg_t arg;
@@ -310,7 +310,7 @@ int rsbac_mac_remove_f_tru(
 /* trulist must have space for maxnum tru_range entries - first and last each! */
 int rsbac_mac_get_f_trulist(
   rsbac_list_ta_number_t ta_number,
-  char * filename,
+  const char * filename,
   rsbac_uid_t trulist[],
   rsbac_time_t ttllist[],
   u_int maxnum)
@@ -477,7 +477,7 @@ int rsbac_rc_get_list(
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_get_list, &arg);
   }
 
-int rsbac_rc_change_role (rsbac_rc_role_id_t role, char * pass)
+int rsbac_rc_change_role (rsbac_rc_role_id_t role, const char * pass)
   {
     union rsbac_syscall_arg_t arg;
 
@@ -558,7 +558,7 @@ int rsbac_auth_remove_p_cap(
 
 int rsbac_auth_add_f_cap(
   rsbac_list_ta_number_t ta_number,
-  char * filename,
+  const char * filename,
   enum rsbac_auth_cap_type_t cap_type,
   struct rsbac_auth_cap_range_t cap_range,
   rsbac_time_t ttl)
@@ -575,7 +575,7 @@ int rsbac_auth_add_f_cap(
 
 int rsbac_auth_remove_f_cap(
   rsbac_list_ta_number_t ta_number,
-  char * filename,
+  const char * filename,
   enum rsbac_auth_cap_type_t cap_type,
   struct rsbac_auth_cap_range_t cap_range)
   {
@@ -591,7 +591,7 @@ int rsbac_auth_remove_f_cap(
 /* caplist must have space for maxnum cap_range entries - first and last each! */
 int rsbac_auth_get_f_caplist(
   rsbac_list_ta_number_t ta_number,
-  char * filename,
+  const char * filename,
   enum rsbac_auth_cap_type_t cap_type,
   struct rsbac_auth_cap_range_t caplist[],
   rsbac_time_t ttllist[],
@@ -787,7 +787,7 @@ int rsbac_acl_group(
 /************** JAIL **************/
 
 int rsbac_jail(rsbac_version_t version,
-               char * path,
+               const char * path,
                rsbac_jail_ip_t ip,
                rsbac_jail_flags_t flags,
                rsbac_cap_vector_t max_caps,
@@ -809,8 +809,8 @@ int rsbac_jail(rsbac_version_t version,
 /**********************************/
 /**************  UM  **************/
 
-int rsbac_um_auth_name(char * name,
-                       char * pass)
+int rsbac_um_auth_name(const const char * name,
+                       const const char * pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -820,7 +820,7 @@ int rsbac_um_auth_name(char * name,
   }
 
 int rsbac_um_auth_uid(rsbac_uid_t uid,
-                      char * pass)
+                      const char * pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -833,7 +833,7 @@ int rsbac_um_add_user(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t uid,
   struct rsbac_um_user_entry_t * entry_p,
-  char * pass,
+  const char * pass,
   rsbac_time_t ttl)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -850,7 +850,7 @@ int rsbac_um_add_group(
   rsbac_list_ta_number_t ta_number,
   rsbac_gid_t gid,
   struct rsbac_um_group_entry_t * entry_p,
-  char * pass,
+  const char * pass,
   rsbac_time_t ttl)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -1070,7 +1070,7 @@ int rsbac_um_get_group_list(
 
 int rsbac_um_get_uid(
   rsbac_list_ta_number_t ta_number,
-  char * name,
+  const char * name,
   rsbac_uid_t * uid_p)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -1083,7 +1083,7 @@ int rsbac_um_get_uid(
 
 int rsbac_um_get_gid(
   rsbac_list_ta_number_t ta_number,
-  char * name,
+  const char * name,
   rsbac_gid_t * gid_p)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -1095,8 +1095,8 @@ int rsbac_um_get_gid(
   }
 
 int rsbac_um_set_pass(rsbac_uid_t uid,
-                      char * old_pass,
-                      char * new_pass)
+                      const char * old_pass,
+                      const char * new_pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1106,9 +1106,9 @@ int rsbac_um_set_pass(rsbac_uid_t uid,
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_pass, &s_arg);
   }
 
-int rsbac_um_set_pass_name(char * name,
-                           char * old_pass,
-                           char * new_pass)
+int rsbac_um_set_pass_name(const char * name,
+                           const char * old_pass,
+                           const char * new_pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1119,8 +1119,8 @@ int rsbac_um_set_pass_name(char * name,
   }
 
 int rsbac_um_add_onetime(rsbac_uid_t uid,
-                      char * old_pass,
-                      char * new_pass,
+                      const char * old_pass,
+                      const char * new_pass,
                       rsbac_time_t ttl)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -1132,9 +1132,9 @@ int rsbac_um_add_onetime(rsbac_uid_t uid,
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_add_onetime, &s_arg);
   }
 
-int rsbac_um_add_onetime_name(char * name,
-                           char * old_pass,
-                           char * new_pass,
+int rsbac_um_add_onetime_name(const char * name,
+                           const char * old_pass,
+                           const char * new_pass,
                            rsbac_time_t ttl)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -1147,7 +1147,7 @@ int rsbac_um_add_onetime_name(char * name,
   }
 
 int rsbac_um_remove_all_onetime(rsbac_uid_t uid,
-                      char * old_pass)
+                      const char * old_pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1156,8 +1156,8 @@ int rsbac_um_remove_all_onetime(rsbac_uid_t uid,
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_remove_all_onetime, &s_arg);
   }
 
-int rsbac_um_remove_all_onetime_name(char * name,
-                           char * old_pass)
+int rsbac_um_remove_all_onetime_name(const char * name,
+                           const char * old_pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1167,7 +1167,7 @@ int rsbac_um_remove_all_onetime_name(char * name,
   }
 
 int rsbac_um_count_onetime(rsbac_uid_t uid,
-                      char * old_pass)
+                      const char * old_pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1176,8 +1176,8 @@ int rsbac_um_count_onetime(rsbac_uid_t uid,
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_count_onetime, &s_arg);
   }
 
-int rsbac_um_count_onetime_name(char * name,
-                           char * old_pass)
+int rsbac_um_count_onetime_name(const char * name,
+                           const char * old_pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1187,7 +1187,7 @@ int rsbac_um_count_onetime_name(char * name,
   }
 
 int rsbac_um_set_group_pass(rsbac_gid_t gid,
-                            char * new_pass)
+                            const char * new_pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1204,7 +1204,7 @@ int rsbac_um_check_account(rsbac_uid_t uid)
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_check_account, &s_arg);
   }
 
-int rsbac_um_check_account_name(char * name)
+int rsbac_um_check_account_name(const char * name)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1221,7 +1221,7 @@ int rsbac_um_get_max_history(rsbac_list_ta_number_t ta_number, rsbac_uid_t uid)
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_max_history, &s_arg);
   }
 
-int rsbac_um_get_max_history_name(rsbac_list_ta_number_t ta_number, char * name)
+int rsbac_um_get_max_history_name(rsbac_list_ta_number_t ta_number, const char * name)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1240,7 +1240,7 @@ int rsbac_um_set_max_history(rsbac_list_ta_number_t ta_number, rsbac_uid_t uid, 
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_max_history, &s_arg);
   }
 
-int rsbac_um_set_max_history_name(rsbac_list_ta_number_t ta_number, char * name, __u8 max_history)
+int rsbac_um_set_max_history_name(rsbac_list_ta_number_t ta_number, const char * name, __u8 max_history)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1261,7 +1261,7 @@ int rsbac_um_select_vset(rsbac_um_set_t vset)
 int rsbac_list_ta_begin(rsbac_time_t ttl,
                         rsbac_list_ta_number_t * ta_number_p,
                         rsbac_uid_t commit_uid,
-                        char * password)
+                        const char * password)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1275,8 +1275,8 @@ int rsbac_list_ta_begin(rsbac_time_t ttl,
 int rsbac_list_ta_begin_name(rsbac_time_t ttl,
                         rsbac_list_ta_number_t * ta_number_p,
                         rsbac_uid_t commit_uid,
-                        char * name,
-                        char * password)
+                        const char * name,
+                        const char * password)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1290,7 +1290,7 @@ int rsbac_list_ta_begin_name(rsbac_time_t ttl,
 
 int rsbac_list_ta_refresh(rsbac_time_t ttl,
                           rsbac_list_ta_number_t ta_number,
-                          char * password)
+                          const char * password)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1301,7 +1301,7 @@ int rsbac_list_ta_refresh(rsbac_time_t ttl,
   }
 
 int rsbac_list_ta_commit(rsbac_list_ta_number_t ta_number,
-                         char * password)
+                         const char * password)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1311,7 +1311,7 @@ int rsbac_list_ta_commit(rsbac_list_ta_number_t ta_number,
   }
 
 int rsbac_list_ta_forget(rsbac_list_ta_number_t ta_number,
-                         char * password)
+                         const char * password)
   {
     union rsbac_syscall_arg_t s_arg;
 
@@ -1459,7 +1459,7 @@ int rsbac_log(int type,
     return sys_rsbac(RSBAC_VERSION_NR, RSYS_log, &s_arg);
   }
 
-int rsbac_init(char * root_dev)
+int rsbac_init(const char * root_dev)
   {
     union rsbac_syscall_arg_t arg;
 

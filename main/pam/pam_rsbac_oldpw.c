@@ -206,7 +206,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
 
     if (flags & PAM_PRELIM_CHECK)
       {
-        retval = rsbac_um_get_uid(0, (char *) user, &uid);
+        retval = rsbac_um_get_uid(0, user, &uid);
         if(!retval)
           return PAM_SUCCESS;
         switch(errno)
@@ -219,7 +219,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
       }
     if (flags & PAM_CHANGE_EXPIRED_AUTHTOK)
       {
-        retval = rsbac_um_check_account_name((char *) user);
+        retval = rsbac_um_check_account_name(user);
         if(!retval)
           return PAM_SUCCESS;
         switch(errno)
@@ -280,7 +280,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
                          "failed to set PAM_OLDAUTHTOK");
         }
       }
-    retval = rsbac_um_auth_name((char *) user, p_old);
+    retval = rsbac_um_auth_name(user, p_old);
     if(retval)
       switch(errno)
         {

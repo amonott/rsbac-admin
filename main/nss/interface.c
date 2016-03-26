@@ -685,7 +685,7 @@ _nss_rsbac_getgrnam_r(const char *grnam,
 	enum nss_status retval = NSS_STATUS_UNAVAIL;
 	rsbac_gid_t group = RSBAC_GEN_GID(RSBAC_UM_VIRTUAL_KEEP, RSBAC_NO_GROUP);
 
-        if(rsbac_um_get_gid(0, (char *) grnam, &group))
+        if(rsbac_um_get_gid(0, grnam, &group))
           return retval;
         retval = fill_group(group,
                             result,

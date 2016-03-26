@@ -14,7 +14,7 @@
  *
  * Modified and glued together for RSBAC authentication by
  * Amon Ott <ao@rsbac.org>
- * Copyright (c) Amon Ott, 2004-2015
+ * Copyright (c) Amon Ott, 2004-2016
  *
  * This product may be distributed under the terms of
  * the GNU Public License.
@@ -287,7 +287,7 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
                 return retval;
 	}
       }
-    retval = rsbac_um_auth_name((char *) user, p);
+    retval = rsbac_um_auth_name(user, p);
     if(!retval)
       return PAM_SUCCESS;
   switch(errno)
@@ -373,7 +373,7 @@ int pam_sm_acct_mgmt(pam_handle_t *pamh,int flags,int argc
       return PAM_USER_UNKNOWN;
     }
 
-  retval = rsbac_um_check_account_name((char *) user);
+  retval = rsbac_um_check_account_name(user);
   if(!retval)
     return PAM_SUCCESS;
   switch(errno)
@@ -488,7 +488,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
 
     if (flags & PAM_PRELIM_CHECK)
       {
-        retval = rsbac_um_get_uid(0, (char *) user, &uid);
+        retval = rsbac_um_get_uid(0, user, &uid);
         if(!retval)
           return PAM_SUCCESS;
         switch(errno)
@@ -501,7 +501,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
       }
     if (flags & PAM_CHANGE_EXPIRED_AUTHTOK)
       {
-        retval = rsbac_um_check_account_name((char *) user);
+        retval = rsbac_um_check_account_name(user);
         if(!retval)
           return PAM_SUCCESS;
         switch(errno)
@@ -562,7 +562,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
                          "failed to set PAM_OLDAUTHTOK");
         }
       }
-    retval = rsbac_um_auth_name((char *) user, p_old);
+    retval = rsbac_um_auth_name(user, p_old);
     if(retval)
       switch(errno)
         {
@@ -682,7 +682,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
       }
     if(user)
       {
-        retval = rsbac_um_set_pass_name((char *) user, p_old, p_new);
+        retval = rsbac_um_set_pass_name(user, p_old, p_new);
       }
     else
       {
