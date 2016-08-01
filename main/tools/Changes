@@ -1,5 +1,10 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.4.10:
+ - Support 64 Bit file offsets etc.
+ - Add pointer checks and clear memory
+ - Remove dac_disable, add allow_write_exec attribute
+
 1.4.9:
  - rsbac_usershow: add -P = short list all users with pseudo and full names
  - rsbac_jail flag -F (JAIL_allow_netdev_mod_system), MODIFY_SYSTEM_DATA on
