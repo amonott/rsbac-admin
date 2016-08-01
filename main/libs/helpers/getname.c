@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2013:           */
+/* Author and (c) 1999-2016:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 18/Nov/2013          */
+/* Last modified: 01/Aug/2016          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -181,7 +181,7 @@ static rsbac_switch_target_int_t attr_mod_list[A_none + 1] = {
 	SW_GEN,			/* symlink_add_uid */
 	SW_GEN,			/* symlink_add_mac_level */
 	SW_GEN,			/* symlink_add_rc_role */
-	SW_GEN,			/* linux_dac_disable */
+	SW_GEN,			/* allow_write_exec */
 	SW_CAP,			/* cap_process_hiding */
 	SW_GEN,			/* fake_root_uid */
 	SW_GEN,			/* audit_uid */
@@ -325,7 +325,7 @@ static char attribute_list[A_none + 1][23] = {
 	"symlink_add_uid",
 	"symlink_add_mac_level",
 	"symlink_add_rc_role",
-	"linux_dac_disable",
+	"allow_write_exec",
 	"cap_process_hiding",
 	"fake_root_uid",
 	"audit_uid",
@@ -427,7 +427,7 @@ static char switch_target_list[SW_NONE + 1][12] = {
 	"RES",
 	"PAX",
 	"SOFTMODE",
-	"DAC_DISABLE",
+	"MPROTECT",
 	"UM",
 	"FREEZE",
 	"NONE"
@@ -592,7 +592,7 @@ static char attribute_param_list[A_none + 1][194] = {
 	"0 = false, 1 = true", /* symlink_add_uid */
 	"0 = false, 1 = true", /* symlink_add_mac_level */
 	"0 = false, 1 = true", /* symlink_add_rc_role */
-	"0 = false, 1 = true, 2 = inherit (default)", /* linux_dac_disable */
+	"0 = false, 1 = true, 2 = inherit (default)", /* allow_write_exec */
 	"0 = off (default), 1 = from other users, 2 = full", /* cap_process_hiding */
 	"0 = off (default), 1 = uid_only, 2 = euid_only, 3 = both", /* fake_root_uid */
 	"-3 = unset, uid otherwise", /* audit_uid */

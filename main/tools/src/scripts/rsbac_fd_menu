@@ -485,16 +485,10 @@ show_help_english () {
         $RSBACPATH""attr_get_file_dir -A symlink_add_rc_role
       ;;
 
-    'Linux DAC disable:')
-        echo "Disable the Linux access control for this object."
-        echo "Specially useful, if you want to do access control by RSBAC only"
-        echo "in some selected directory trees, without being hindered by Linux"
-        echo "modes."
+    'Allow Write+Exec:')
+        echo "Allow process memory mapping with both write and execute."
         echo ""
-        echo "Note: This flag is only applied, when RSBAC is running, so you should"
-        echo "rather use it than allow full Linux mode access."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A linux_dac_disable
+        $RSBACPATH""attr_get_file_dir -A allow_write_exec
       ;;
 
     'Fake Root UID:')
@@ -594,7 +588,7 @@ get_attributes () {
               RESMAX=""
               SYMADDUID=""
               SYMADDRC=""
-              DACDIS=""
+              ALLOWWX=""
               VSET=
               return
          fi
@@ -662,7 +656,7 @@ get_attributes () {
          SYMADDUID=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" symlink_add_uid 2>/dev/null`
          SYMADDMAC=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" symlink_add_mac_level 2>/dev/null`
          SYMADDRC=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" symlink_add_rc_role 2>/dev/null`
-         DACDIS=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" linux_dac_disable 2>/dev/null`
+         ALLOWWX=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" allow_write_exec 2>/dev/null`
          FAKERUID=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" fake_root_uid 2>/dev/null`
          AUIDEXEM=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" auid_exempt 2>/dev/null`
          VSET=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" vset 2>/dev/null`
@@ -924,7 +918,7 @@ get_vname () {
           ;;
       esac 
       ;;
-    dacdis)
+    allowwx)
       case $2 in
         0) echo False
           ;;
@@ -1593,7 +1587,7 @@ fi
       echo '              "Symlink Add UID:" "$SYMADDUID" \'
       echo '              "Symlink Add MAC Level:" "$SYMADDMAC" \'
       echo '              "Symlink Add RC Role:" "$SYMADDRC" \'
-      echo '              "Linux DAC disable:" "$DACDIS / `get_vname dacdis $DACDIS`" \'
+      echo '              "Allow Write+Exec:" "$ALLOWWX / `get_vname allowwx $ALLOWWX`" \'
       echo '              "Fake Root UID:" "$FAKERUID / `get_vname fakeruid $FAKERUID`" \'
       echo '              "Audit UID Exempt:" "$AUIDEXEM" \'
       echo '              "Virtual UM Set:" "$VSET" \'
@@ -3074,7 +3068,7 @@ while true
         fi
       ;;
 
-    'Linux DAC disable:')
+    'Allow Write+Exec:')
         if test "$TYPE" != "NONE"
         then
           if test "$GETMODE" = "effective"
@@ -3086,17 +3080,17 @@ while true
           fi
           if $DIALOG --title "$TITLE" \
                     --backtitle "$BACKTITLE" \
-                    --radiolist "Choose Linux DAC disable value for $FILE" $BL $BC 6 \
-                                0 "`get_vname dacdis 0`" `onoff 0 $DACDIS` \
-                                1 "`get_vname dacdis 1`" `onoff 1 $DACDIS` \
-                                2 "`get_vname dacdis 2`" `onoff 2 $DACDIS` \
+                    --radiolist "Choose Allow Write+Exec value for $FILE" $BL $BC 6 \
+                                0 "`get_vname allowwx 0`" `onoff 0 $ALLOWWX` \
+                                1 "`get_vname allowwx 1`" `onoff 1 $ALLOWWX` \
+                                2 "`get_vname allowwx 2`" `onoff 2 $ALLOWWX` \
              2>$TMPFILE
           then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" linux_dac_disable $TMP &>$TMPFILE
-               then DACDIS=$TMP
+               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" allow_write_exec $TMP &>$TMPFILE
+               then ALLOWWX=$TMP
                  if test -n "$RSBACLOGFILE"
                  then
-                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" linux_dac_disable $TMP >>"$RSBACLOGFILE"
+                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" allow_write_exec $TMP >>"$RSBACLOGFILE"
                  fi
                else \
                  $DIALOG --title "$ERRTITLE" \
@@ -3107,7 +3101,7 @@ while true
         else
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
-                        --msgbox "Linux DAC disable: No file/dir specified!" 5 $BC
+                        --msgbox "Allow Write+Exec: No file/dir specified!" 5 $BC
         fi
       ;;
 

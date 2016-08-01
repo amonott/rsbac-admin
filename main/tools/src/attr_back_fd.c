@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 21/Nov/2013                        */
+/* Last modified: 01/Aug/2016                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -59,7 +59,7 @@ __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       FALSE, /* symlink_add_uid */
       FALSE, /* symlink_add_mac_level */
       FALSE, /* symlink_add_rc_role */
-      LDD_inherit, /* linux_dac_disable */
+      AWX_inherit, /* allow_write_exec */
       0,     /* min_caps */
       (__u32) -1, /* max_caps */
       LD_keep, /* cap_ld_env */
@@ -261,7 +261,7 @@ int process(char * name, FILE * tfile)
               case A_udf_do_check:
               case A_udf_checker:
               case A_auth_may_setuid:
-              case A_linux_dac_disable:
+              case A_allow_write_exec:
               case A_fake_root_uid:
               case A_symlink_add_remote_ip:
               case A_cap_ld_env:

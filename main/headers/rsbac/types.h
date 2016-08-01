@@ -1,10 +1,10 @@
 /*********************************** */
 /* Rule Set Based Access Control     */
-/* Author and (c)1999-2014:          */
+/* Author and (c)1999-2016:          */
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 27/May/2014        */
+/* Last modified: 01/Aug/2016        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -253,8 +253,8 @@ union   rsbac_ipc_id_t
 
 typedef __u32 rsbac_inode_nr_t;
 
-enum    rsbac_linux_dac_disable_t {LDD_false, LDD_true, LDD_inherit, LDD_none};
-typedef rsbac_enum_t rsbac_linux_dac_disable_int_t;
+enum    rsbac_allow_write_exec_t {AWX_false, AWX_true, AWX_inherit, AWX_none};
+typedef rsbac_enum_t rsbac_allow_write_exec_int_t;
 
 #ifdef __KERNEL__
 /* We need unique identifiers for each file/dir. inode means inode in */
@@ -624,7 +624,7 @@ enum  rsbac_adf_req_ret_t {NOT_GRANTED,GRANTED,DO_NOT_CARE,UNDEFINED};
 /* For switching adf-modules */
 enum  rsbac_switch_target_t {SW_GEN,SW_MAC,SW_UDF,SW_DAZ,SW_FF,SW_RC,SW_AUTH,
 			SW_REG,SW_ACL,SW_CAP,SW_JAIL,SW_RES,SW_PAX,SW_SOFTMODE,
-			SW_DAC_DISABLE,SW_UM,SW_FREEZE,SW_NONE};
+			SW_MPROTECT,SW_UM,SW_FREEZE,SW_NONE};
 #define RSBAC_MAX_MOD (SW_SOFTMODE - 1)
 typedef rsbac_enum_t rsbac_switch_target_int_t;
 
@@ -764,7 +764,7 @@ enum rsbac_attribute_t
     A_symlink_add_uid,
     A_symlink_add_mac_level,
     A_symlink_add_rc_role,
-    A_linux_dac_disable,
+    A_allow_write_exec,
     A_cap_process_hiding,
     A_fake_root_uid,
     A_audit_uid,
@@ -897,7 +897,7 @@ union rsbac_attribute_value_t
          rsbac_boolean_t             symlink_add_uid;
          rsbac_boolean_t             symlink_add_mac_level;
          rsbac_boolean_t             symlink_add_rc_role;
-         rsbac_linux_dac_disable_int_t linux_dac_disable;
+         rsbac_allow_write_exec_int_t allow_write_exec;
 //         rsbac_net_temp_id_t         net_temp;
          rsbac_fake_root_uid_int_t   fake_root_uid;
          rsbac_uid_t                 audit_uid;
@@ -999,7 +999,7 @@ union rsbac_attribute_value_cache_t
          rsbac_boolean_t             symlink_add_uid;
          rsbac_boolean_t             symlink_add_mac_level;
          rsbac_boolean_t             symlink_add_rc_role;
-         rsbac_linux_dac_disable_int_t linux_dac_disable;
+         rsbac_allow_write_exec_int_t allow_write_exec;
 //         rsbac_net_temp_id_t         net_temp;
          rsbac_fake_root_uid_int_t   fake_root_uid;
          rsbac_uid_t                 audit_uid;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 01/Aug/2016                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -102,7 +102,7 @@ int process(char * name)
           case A_symlink_add_remote_ip:
           case A_symlink_add_uid:
           case A_symlink_add_rc_role:
-          case A_linux_dac_disable:
+          case A_allow_write_exec:
           case A_fake_root_uid:
           case A_cap_ld_env:
             printf(gettext("%s: Returned value: %u\n"),

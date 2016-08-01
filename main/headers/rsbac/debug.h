@@ -1,9 +1,9 @@
 /******************************* */
 /* Rule Set Based Access Control */
-/* Author and (c) 1999-2013:     */
+/* Author and (c) 1999-2016:     */
 /*   Amon Ott <ao@rsbac.org>     */
 /* debug definitions             */
-/* Last modified: 19/Nov/2013    */
+/* Last modified: 01/Aug/2016    */
 /******************************* */
 
 #ifndef __RSBAC_DEBUG_H
@@ -99,11 +99,6 @@ extern int rsbac_cap_log_missing;
 #endif
 #ifdef CONFIG_RSBAC_JAIL_LOG_MISSING
 extern int rsbac_jail_log_missing;
-#endif
-
-#ifdef CONFIG_RSBAC_ALLOW_DAC_DISABLE_FULL
-extern int rsbac_dac_disable;
-extern int rsbac_dac_is_disabled(void);
 #endif
 
 #ifdef CONFIG_RSBAC_RMSG_NOSYSLOG

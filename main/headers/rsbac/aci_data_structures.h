@@ -1,8 +1,8 @@
 /**************************************/
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2013: Amon Ott */
+/* Author and (c) 1999-2016: Amon Ott */
 /* Data structures                    */
-/* Last modified: 19/Nov/2013         */
+/* Last modified: 01/Aug/2016         */
 /**************************************/
 
 #ifndef __RSBAC_DATA_STRUC_H
@@ -130,7 +130,7 @@ struct rsbac_gen_fd_aci_t {
 	rsbac_enum_t symlink_add_uid;
 	rsbac_enum_t symlink_add_mac_level;
 	rsbac_enum_t symlink_add_rc_role;
-	rsbac_enum_t linux_dac_disable;
+	rsbac_enum_t allow_write_exec;
 	rsbac_fake_root_uid_int_t fake_root_uid;
 	rsbac_uid_t auid_exempt;
 	rsbac_um_set_t vset;
@@ -143,7 +143,7 @@ struct rsbac_gen_fd_aci_t {
       .symlink_add_uid = FALSE, \
       .symlink_add_mac_level = FALSE, \
       .symlink_add_rc_role = FALSE, \
-      .linux_dac_disable = LDD_inherit, \
+      .allow_write_exec = AWX_inherit, \
       .fake_root_uid = FR_off, \
       .auid_exempt = RSBAC_NO_USER, \
       .vset = RSBAC_UM_VIRTUAL_KEEP, \
@@ -157,7 +157,7 @@ struct rsbac_gen_fd_aci_t {
       .symlink_add_uid = FALSE, \
       .symlink_add_mac_level = FALSE, \
       .symlink_add_rc_role = FALSE, \
-      .linux_dac_disable = LDD_false, \
+      .allow_write_exec = AWX_false, \
       .fake_root_uid = FR_off, \
       .auid_exempt = RSBAC_NO_USER, \
       .vset = RSBAC_UM_VIRTUAL_KEEP, \
@@ -172,7 +172,7 @@ struct rsbac_gen_fd_old_aci_t {
 	rsbac_enum_t symlink_add_uid;
 	rsbac_enum_t symlink_add_mac_level;
 	rsbac_enum_t symlink_add_rc_role;
-	rsbac_enum_t linux_dac_disable;
+	rsbac_enum_t allow_write_exec;
 	rsbac_fake_root_uid_int_t fake_root_uid;
 	rsbac_old_uid_t auid_exempt;
 };
@@ -184,7 +184,7 @@ struct rsbac_gen_fd_old_old_aci_t {
 	rsbac_enum_t symlink_add_uid;
 	rsbac_enum_t symlink_add_mac_level;
 	rsbac_enum_t symlink_add_rc_role;
-	rsbac_enum_t linux_dac_disable;
+	rsbac_enum_t allow_write_exec;
 	rsbac_fake_root_uid_int_t fake_root_uid;
 	rsbac_old_uid_t auid_exempt;
 };
@@ -197,7 +197,7 @@ struct rsbac_gen_fd_old_old_old_aci_t {
 	rsbac_enum_t symlink_add_uid;
 	rsbac_enum_t symlink_add_mac_level;
 	rsbac_enum_t symlink_add_rc_role;
-	rsbac_enum_t linux_dac_disable;
+	rsbac_enum_t allow_write_exec;
 	rsbac_fake_root_uid_int_t fake_root_uid;
 };
 
@@ -469,7 +469,7 @@ struct rsbac_udf_fd_aci_t
       A_symlink_add_uid, \
       A_symlink_add_mac_level, \
       A_symlink_add_rc_role, \
-      A_linux_dac_disable, \
+      A_allow_write_exec, \
       A_min_caps, \
       A_max_caps, \
       A_cap_ld_env, \
@@ -1348,7 +1348,7 @@ struct rsbac_udf_process_aci_t {
     }
 #endif
 
-#define RSBAC_PROCESS_NR_ATTRIBUTES 37
+#define RSBAC_PROCESS_NR_ATTRIBUTES 38
 #define RSBAC_PROCESS_ATTR_LIST { \
       A_security_level, \
       A_min_security_level, \
@@ -1386,7 +1386,8 @@ struct rsbac_udf_process_aci_t {
       A_auth_last_auth, \
       A_remote_ip, \
       A_vset, \
-      A_udf_checker \
+      A_udf_checker, \
+      A_allow_write_exec \
       }
 
 #ifdef __KERNEL__

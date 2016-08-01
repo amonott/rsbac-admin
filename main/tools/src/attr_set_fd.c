@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 01/Aug/2016                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -363,8 +363,8 @@ int main(int argc, char ** argv)
             value.symlink_add_rc_role = strtoul(argv[3],0,10);
             break;
 
-          case A_linux_dac_disable:
-            value.linux_dac_disable = strtoul(argv[3],0,10);
+          case A_allow_write_exec:
+            value.allow_write_exec = strtoul(argv[3],0,10);
             break;
 
 /*          case A_min_caps:
