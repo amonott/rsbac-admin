@@ -369,6 +369,12 @@ show_help_english () {
         $RSBACPATH""attr_get_process -A vset
       ;;
 
+    'Allow Write+Exec:')
+        echo "Set Allow Write+Exec of this process."
+        echo ""
+        $RSBACPATH""attr_get_process -A allow_write_exec
+      ;;
+
     'ACL Menu:')
         echo "Go to ACL menu."
       ;;
@@ -401,6 +407,7 @@ get_attributes () {
            AUDITUID=`$RSBACPATH""attr_get_process $1 audit_uid`
            AUIDEXEM=`$RSBACPATH""attr_get_process $1 auid_exempt`
            VSET=`$RSBACPATH""attr_get_process $1 vset`
+           ALLOWWX=`$RSBACPATH""attr_get_process $1 allow_write_exec`
          fi
          OWNER=`ps axu|cut -c 1-14|grep ' '$1'$'|cut -f 1 -d ' '`
          if test -n "VSET"
@@ -608,6 +615,18 @@ get_vname () {
         *) echo N/A
           ;;
       esac 
+      ;;
+    allowwx)
+      case $2 in
+        0) echo off
+          ;;
+        1) echo on
+          ;;
+        3) echo relocate
+          ;;
+        *) echo N/A
+          ;;
+      esac
       ;;
   esac
 }
@@ -832,6 +851,7 @@ get_attributes $PROCESS
     if test "$SHOW_GEN" = "yes"
     then
       echo '            "Virtual UM Set:" "$VSET" \'
+      echo '            "Allow Write+Exec:" "$ALLOWWX" \'
     fi
     if test "$SHOW_MAC" = "yes"
     then
@@ -2046,6 +2066,37 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "Virtual UM Set: No process specified!" 5 $BC
+        fi
+      ;;
+
+    'Allow Write+Exec:')
+        if test "$TYPE" != "NONE"
+        then \
+          if $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --radiolist "Allow Write+Exec for $PROCESS" $BL $BC 3 \
+                                0 "`get_vname allowwx 0`" `onoff 0 $ALLOWWX` \
+                                1 "`get_vname allowwx 1`" `onoff 1 $ALLOWWX` \
+                                3 "`get_vname allowwx 3`" `onoff 3 $ALLOWWX` \
+             2>$TMPFILE
+          then TMP=`cat $TMPFILE`
+               if $RSBACPATH""attr_set_process $PROCESS allow_write_exec $TMP &>$TMPFILE
+               then
+                 ALLOWWX=$TMP
+                 if test -n "$RSBACLOGFILE"
+                 then
+                   echo $RSBACPATH""attr_set_process $PROCESS allow_write_exec $TMP >>"$RSBACLOGFILE"
+                 fi
+               else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+               fi
+          fi
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Allow Write+Exec: No process specified!" 5 $BC
         fi
       ;;
 

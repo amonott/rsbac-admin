@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 03/Aug/2016                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -170,6 +170,7 @@ int main(int argc, char ** argv)
             case A_cap_process_hiding:
             case A_fake_root_uid:
 	    case A_cap_ld_env:
+	    case A_allow_write_exec:
               printf("%u\n",value.u_char_dummy);
               break;
             case A_rc_type:
