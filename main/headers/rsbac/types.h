@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 01/Aug/2016        */
+/* Last modified: 03/Aug/2016        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -253,7 +253,7 @@ union   rsbac_ipc_id_t
 
 typedef __u32 rsbac_inode_nr_t;
 
-enum    rsbac_allow_write_exec_t {AWX_false, AWX_true, AWX_inherit, AWX_none};
+enum    rsbac_allow_write_exec_t {AWX_false, AWX_true, AWX_inherit, AWX_relocate, AWX_none};
 typedef rsbac_enum_t rsbac_allow_write_exec_int_t;
 
 #ifdef __KERNEL__

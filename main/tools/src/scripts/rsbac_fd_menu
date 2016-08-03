@@ -926,6 +926,8 @@ get_vname () {
           ;;
         2) echo 'inherit (default)'
           ;;
+        3) echo 'relocate (root default)'
+          ;;
         *) echo N/A
           ;;
       esac 
@@ -3084,6 +3086,7 @@ while true
                                 0 "`get_vname allowwx 0`" `onoff 0 $ALLOWWX` \
                                 1 "`get_vname allowwx 1`" `onoff 1 $ALLOWWX` \
                                 2 "`get_vname allowwx 2`" `onoff 2 $ALLOWWX` \
+                                3 "`get_vname allowwx 3`" `onoff 3 $ALLOWWX` \
              2>$TMPFILE
           then TMP=`cat $TMPFILE`
                if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" allow_write_exec $TMP &>$TMPFILE

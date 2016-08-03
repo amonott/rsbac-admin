@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2016:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 01/Aug/2016          */
+/* Last modified: 03/Aug/2016          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -592,7 +592,7 @@ static char attribute_param_list[A_none + 1][194] = {
 	"0 = false, 1 = true", /* symlink_add_uid */
 	"0 = false, 1 = true", /* symlink_add_mac_level */
 	"0 = false, 1 = true", /* symlink_add_rc_role */
-	"0 = false, 1 = true, 2 = inherit (default)", /* allow_write_exec */
+	"0 = false, 1 = true, 2 = inherit (default), 3 = relocate (root default)", /* allow_write_exec */
 	"0 = off (default), 1 = from other users, 2 = full", /* cap_process_hiding */
 	"0 = off (default), 1 = uid_only, 2 = euid_only, 3 = both", /* fake_root_uid */
 	"-3 = unset, uid otherwise", /* audit_uid */
