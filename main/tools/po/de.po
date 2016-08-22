@@ -4102,7 +4102,7 @@ msgstr "Aufruf: %s [Schalter] Modul Wert\n"
 #: src/switch_module.c:31
 #, c-format
 msgid "  -s: switch module's individual softmode, not the whole module\n"
-msgstr "  -s: schalte individellen Softmode, nicht das ganze Modul\n"
+msgstr "  -s: schalte individuellen Softmode, nicht das ganze Modul\n"
 
 #: src/switch_module.c:32
 #, c-format
