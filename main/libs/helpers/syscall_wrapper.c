@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 26/Mar/2016          */
+/* Last modified: 19/Sep/2016          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -18,12 +18,22 @@
 
 int rsbac_version(void)
 {
-	return sys_rsbac(RSBAC_VERSION_NR, RSYS_version, NULL);
+	return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_version, NULL);
+}
+
+int rsbac_api_min_version(void)
+{
+	return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_api_min_version, NULL);
+}
+
+int rsbac_api_max_version(void)
+{
+	return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_api_max_version, NULL);
 }
 
 int rsbac_stats(void)
   {
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_stats, NULL);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_stats, NULL);
   }
 
 int rsbac_check(int correct, int check_inode)
@@ -32,12 +42,12 @@ int rsbac_check(int correct, int check_inode)
 
     arg.check.correct = correct;
     arg.check.check_inode = check_inode;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_check, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_check, &arg);
   }
 
 int rsbac_write(void)
   {
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_write, NULL);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_write, NULL);
   }
 
 int rsbac_get_attr(
@@ -58,7 +68,7 @@ int rsbac_get_attr(
     arg.get_attr.attr = attr;
     arg.get_attr.value = value;
     arg.get_attr.inherit = inherit;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_get_attr, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_get_attr, &arg);
   }
 
 int rsbac_get_attr_n(
@@ -79,7 +89,7 @@ int rsbac_get_attr_n(
     arg.get_attr_n.attr = attr;
     arg.get_attr_n.value = value;
     arg.get_attr_n.inherit = inherit;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_get_attr_n, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_get_attr_n, &arg);
   }
 
 int rsbac_set_attr(
@@ -99,7 +109,7 @@ int rsbac_set_attr(
     arg.set_attr.tid = tid;
     arg.set_attr.attr = attr;
     arg.set_attr.value = value;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_set_attr, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_set_attr, &arg);
   }
 
 int rsbac_set_attr_n(
@@ -119,7 +129,7 @@ int rsbac_set_attr_n(
     arg.set_attr_n.t_name = t_name;
     arg.set_attr_n.attr = attr;
     arg.set_attr_n.value = value;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_set_attr_n, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_set_attr_n, &arg);
   }
 
 int rsbac_remove_target(
@@ -132,7 +142,7 @@ int rsbac_remove_target(
     arg.remove_target.ta_number = ta_number;
     arg.remove_target.target = target;
     arg.remove_target.tid = tid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_remove_target, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_remove_target, &arg);
   }
 
 int rsbac_remove_target_n(
@@ -145,7 +155,7 @@ int rsbac_remove_target_n(
     arg.remove_target_n.ta_number = ta_number;
     arg.remove_target_n.target = target;
     arg.remove_target_n.t_name = t_name;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_remove_target_n, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_remove_target_n, &arg);
   }
 
 int rsbac_net_list_all_netdev(
@@ -158,7 +168,7 @@ int rsbac_net_list_all_netdev(
     arg.net_list_all_netdev.ta_number = ta_number;
     arg.net_list_all_netdev.id_p = id_p;
     arg.net_list_all_netdev.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_net_list_all_netdev, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_net_list_all_netdev, &arg);
   }
 
 int rsbac_net_template(
@@ -173,7 +183,7 @@ int rsbac_net_template(
     arg.net_template.call = call;
     arg.net_template.id = id;
     arg.net_template.data_p = data_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_net_template, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_net_template, &arg);
   }
 
 int rsbac_net_list_all_template(
@@ -186,7 +196,7 @@ int rsbac_net_list_all_template(
     arg.net_list_all_template.ta_number = ta_number;
     arg.net_list_all_template.id_p = id_p;
     arg.net_list_all_template.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_net_list_all_template, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_net_list_all_template, &arg);
   }
 
 int rsbac_switch(enum rsbac_switch_target_t module, int value)
@@ -195,7 +205,7 @@ int rsbac_switch(enum rsbac_switch_target_t module, int value)
 
     arg.switch_module.module = module;
     arg.switch_module.value = value;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_switch, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_switch, &arg);
   }
 
 int rsbac_get_switch(enum rsbac_switch_target_t module, int * value_p,
@@ -206,7 +216,7 @@ int rsbac_get_switch(enum rsbac_switch_target_t module, int * value_p,
     arg.get_switch_module.module = module;
     arg.get_switch_module.value_p = value_p;
     arg.get_switch_module.switchable_p = switchable_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_get_switch, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_get_switch, &arg);
   }
 
 /************** MAC ***************/
@@ -218,7 +228,7 @@ int rsbac_mac_set_curr_level(rsbac_security_level_t level,
 
     arg.mac_set_curr_level.level = level;
     arg.mac_set_curr_level.categories_p = categories_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_set_curr_level, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_set_curr_level, &arg);
   }
 
 int rsbac_mac_get_curr_level(rsbac_security_level_t      * level_p,
@@ -228,7 +238,7 @@ int rsbac_mac_get_curr_level(rsbac_security_level_t      * level_p,
 
     arg.mac_get_curr_level.level_p = level_p;
     arg.mac_get_curr_level.categories_p = categories_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_get_curr_level, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_get_curr_level, &arg);
   }
 
 int rsbac_mac_get_max_level(rsbac_security_level_t      * level_p,
@@ -238,7 +248,7 @@ int rsbac_mac_get_max_level(rsbac_security_level_t      * level_p,
 
     arg.mac_get_max_level.level_p = level_p;
     arg.mac_get_max_level.categories_p = categories_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_get_max_level, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_get_max_level, &arg);
   }
 
 int rsbac_mac_get_min_level(rsbac_security_level_t      * level_p,
@@ -248,7 +258,7 @@ int rsbac_mac_get_min_level(rsbac_security_level_t      * level_p,
 
     arg.mac_get_curr_level.level_p = level_p;
     arg.mac_get_curr_level.categories_p = categories_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_get_min_level, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_get_min_level, &arg);
   }
 
 int rsbac_mac_add_p_tru(
@@ -263,7 +273,7 @@ int rsbac_mac_add_p_tru(
     arg.mac_add_p_tru.pid = pid;
     arg.mac_add_p_tru.uid = uid;
     arg.mac_add_p_tru.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_add_p_tru, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_add_p_tru, &arg);
   }
 
 int rsbac_mac_remove_p_tru(
@@ -276,7 +286,7 @@ int rsbac_mac_remove_p_tru(
     arg.mac_remove_p_tru.ta_number = ta_number;
     arg.mac_remove_p_tru.pid = pid;
     arg.mac_remove_p_tru.uid = uid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_remove_p_tru, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_remove_p_tru, &arg);
   }
 
 int rsbac_mac_add_f_tru(
@@ -291,7 +301,7 @@ int rsbac_mac_add_f_tru(
     arg.mac_add_f_tru.filename = filename;
     arg.mac_add_f_tru.uid = uid;
     arg.mac_add_f_tru.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_add_f_tru, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_add_f_tru, &arg);
   }
 
 int rsbac_mac_remove_f_tru(
@@ -304,7 +314,7 @@ int rsbac_mac_remove_f_tru(
     arg.mac_remove_f_tru.ta_number = ta_number;
     arg.mac_remove_f_tru.filename = filename;
     arg.mac_remove_f_tru.uid = uid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_remove_f_tru, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_remove_f_tru, &arg);
   }
 
 /* trulist must have space for maxnum tru_range entries - first and last each! */
@@ -322,7 +332,7 @@ int rsbac_mac_get_f_trulist(
     arg.mac_get_f_trulist.trulist = trulist;
     arg.mac_get_f_trulist.ttllist = ttllist;
     arg.mac_get_f_trulist.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_get_f_trulist, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_get_f_trulist, &arg);
   }
 
 int rsbac_mac_get_p_trulist(
@@ -339,14 +349,14 @@ int rsbac_mac_get_p_trulist(
     arg.mac_get_p_trulist.trulist = trulist;
     arg.mac_get_p_trulist.ttllist = ttllist;
     arg.mac_get_p_trulist.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_mac_get_p_trulist, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_get_p_trulist, &arg);
   }
 
 /************** DAZ **************/
 
 int rsbac_daz_flush_cache(void)
   {
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_daz_flush_cache, NULL);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_daz_flush_cache, NULL);
   }
 
 /************** RC ***************/
@@ -361,7 +371,7 @@ int rsbac_rc_copy_role(
     arg.rc_copy_role.ta_number = ta_number;
     arg.rc_copy_role.from_role = from_role;
     arg.rc_copy_role.to_role = to_role;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_copy_role, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_copy_role, &arg);
   }
 
 int rsbac_rc_copy_type(
@@ -376,7 +386,7 @@ int rsbac_rc_copy_type(
     arg.rc_copy_type.target = target;
     arg.rc_copy_type.from_type = from_type;
     arg.rc_copy_type.to_type = to_type;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_copy_type, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_copy_type, &arg);
   }
 
 int rsbac_rc_get_item(
@@ -397,14 +407,14 @@ int rsbac_rc_get_item(
     arg.rc_get_item.item = item;
     arg.rc_get_item.value_p = value_p;
     arg.rc_get_item.ttl_p = ttl_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_get_item, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_get_item, &arg);
   }
 
 /************** UDF **************/
 
 int rsbac_udf_flush_cache(void)
   {
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_udf_flush_cache, NULL);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_udf_flush_cache, NULL);
   }
 
 
@@ -427,7 +437,7 @@ int rsbac_rc_set_item(
     arg.rc_set_item.item = item;
     arg.rc_set_item.value_p = value_p;
     arg.rc_set_item.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_set_item, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_set_item, &arg);
   }
 
 int rsbac_rc_get_list(
@@ -474,7 +484,7 @@ int rsbac_rc_get_list(
     arg.rc_get_list.maxnum = maxnum;
     arg.rc_get_list.array_p = array_p;
     arg.rc_get_list.ttl_array_p = ttl_array_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_get_list, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_get_list, &arg);
   }
 
 int rsbac_rc_change_role (rsbac_rc_role_id_t role, const char * pass)
@@ -483,7 +493,7 @@ int rsbac_rc_change_role (rsbac_rc_role_id_t role, const char * pass)
 
     arg.rc_change_role.role = role;
     arg.rc_change_role.pass = pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_change_role, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_change_role, &arg);
   }
 
 int rsbac_rc_get_eff_rights_n(
@@ -500,7 +510,7 @@ int rsbac_rc_get_eff_rights_n(
     arg.rc_get_eff_rights_n.t_name = t_name;
     arg.rc_get_eff_rights_n.request_vector_p = request_vector_p;
     arg.rc_get_eff_rights_n.ttl_p = ttl_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_get_eff_rights_n, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_get_eff_rights_n, &arg);
   }
 
 int rsbac_rc_get_current_role (rsbac_rc_role_id_t * role_p)
@@ -508,7 +518,7 @@ int rsbac_rc_get_current_role (rsbac_rc_role_id_t * role_p)
     union rsbac_syscall_arg_t arg;
 
     arg.rc_get_current_role.role_p = role_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_get_current_role, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_get_current_role, &arg);
   }
 
 int rsbac_rc_select_fd_create_type(rsbac_rc_type_id_t type)
@@ -517,7 +527,7 @@ int rsbac_rc_select_fd_create_type(rsbac_rc_type_id_t type)
 
 	arg.rc_select_fd_create_type.type = type;
 
-	return sys_rsbac(RSBAC_VERSION_NR, RSYS_rc_select_fd_create_type, &arg);
+	return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_rc_select_fd_create_type, &arg);
 }
 
 
@@ -538,7 +548,7 @@ int rsbac_auth_add_p_cap(
     arg.auth_add_p_cap.cap_type = cap_type;
     arg.auth_add_p_cap.cap_range = cap_range;
     arg.auth_add_p_cap.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_auth_add_p_cap, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_auth_add_p_cap, &arg);
   }
 
 int rsbac_auth_remove_p_cap(
@@ -553,7 +563,7 @@ int rsbac_auth_remove_p_cap(
     arg.auth_remove_p_cap.pid = pid;
     arg.auth_remove_p_cap.cap_type = cap_type;
     arg.auth_remove_p_cap.cap_range = cap_range;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_auth_remove_p_cap, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_auth_remove_p_cap, &arg);
   }
 
 int rsbac_auth_add_f_cap(
@@ -570,7 +580,7 @@ int rsbac_auth_add_f_cap(
     arg.auth_add_f_cap.cap_type = cap_type;
     arg.auth_add_f_cap.cap_range = cap_range;
     arg.auth_add_f_cap.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_auth_add_f_cap, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_auth_add_f_cap, &arg);
   }
 
 int rsbac_auth_remove_f_cap(
@@ -585,7 +595,7 @@ int rsbac_auth_remove_f_cap(
     arg.auth_remove_f_cap.filename = filename;
     arg.auth_remove_f_cap.cap_type = cap_type;
     arg.auth_remove_f_cap.cap_range = cap_range;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_auth_remove_f_cap, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_auth_remove_f_cap, &arg);
   }
 
 /* caplist must have space for maxnum cap_range entries - first and last each! */
@@ -605,7 +615,7 @@ int rsbac_auth_get_f_caplist(
     arg.auth_get_f_caplist.caplist = caplist;
     arg.auth_get_f_caplist.ttllist = ttllist;
     arg.auth_get_f_caplist.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_auth_get_f_caplist, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_auth_get_f_caplist, &arg);
   }
 
 int rsbac_auth_get_p_caplist(
@@ -624,7 +634,7 @@ int rsbac_auth_get_p_caplist(
     arg.auth_get_p_caplist.caplist = caplist;
     arg.auth_get_p_caplist.ttllist = ttllist;
     arg.auth_get_p_caplist.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_auth_get_p_caplist, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_auth_get_p_caplist, &arg);
   }
 
 /**********************************/
@@ -637,7 +647,7 @@ int rsbac_reg(rsbac_reg_handle_t handle,
 
     s_arg.reg.handle = handle;
     s_arg.reg.arg = arg;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_reg, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_reg, &s_arg);
   }
 
 
@@ -654,7 +664,7 @@ int rsbac_acl(
     s_arg.acl.ta_number = ta_number;
     s_arg.acl.call = call;
     s_arg.acl.arg = arg;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl, &s_arg);
   }
 
 int rsbac_acl_n(
@@ -667,7 +677,7 @@ int rsbac_acl_n(
     s_arg.acl_n.ta_number = ta_number;
     s_arg.acl_n.call = call;
     s_arg.acl_n.arg = arg;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_n, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_n, &s_arg);
   }
 
 int rsbac_acl_get_rights(
@@ -682,7 +692,7 @@ int rsbac_acl_get_rights(
     s_arg.acl_get_rights.arg = arg;
     s_arg.acl_get_rights.rights_p = rights_p;
     s_arg.acl_get_rights.effective = effective;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_get_rights, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_get_rights, &s_arg);
   }
 
 int rsbac_acl_get_rights_n(
@@ -697,7 +707,7 @@ int rsbac_acl_get_rights_n(
     s_arg.acl_get_rights_n.arg = arg;
     s_arg.acl_get_rights_n.rights_p = rights_p;
     s_arg.acl_get_rights_n.effective = effective;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_get_rights_n, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_get_rights_n, &s_arg);
   }
 
 int rsbac_acl_get_tlist (
@@ -716,7 +726,7 @@ int rsbac_acl_get_tlist (
     s_arg.acl_get_tlist.entry_array = entry_array;
     s_arg.acl_get_tlist.ttl_array = ttl_array;
     s_arg.acl_get_tlist.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_get_tlist, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_get_tlist, &s_arg);
   }
 
 int rsbac_acl_get_tlist_n(
@@ -735,7 +745,7 @@ int rsbac_acl_get_tlist_n(
     s_arg.acl_get_tlist_n.entry_array = entry_array;
     s_arg.acl_get_tlist_n.ttl_array = ttl_array;
     s_arg.acl_get_tlist_n.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_get_tlist_n, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_get_tlist_n, &s_arg);
   }
 
 int rsbac_acl_get_mask (
@@ -750,7 +760,7 @@ int rsbac_acl_get_mask (
     s_arg.acl_get_mask.target = target;
     s_arg.acl_get_mask.tid = tid;
     s_arg.acl_get_mask.mask_p = mask_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_get_mask, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_get_mask, &s_arg);
   }
 
 int rsbac_acl_get_mask_n(
@@ -765,7 +775,7 @@ int rsbac_acl_get_mask_n(
     s_arg.acl_get_mask_n.target = target;
     s_arg.acl_get_mask_n.t_name = t_name;
     s_arg.acl_get_mask_n.mask_p = mask_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_get_mask_n, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_get_mask_n, &s_arg);
   }
 
 /********  ACL groups *********/
@@ -780,7 +790,7 @@ int rsbac_acl_group(
     s_arg.acl_group.ta_number = ta_number;
     s_arg.acl_group.call = call;
     s_arg.acl_group.arg_p = arg_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_group, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_group, &s_arg);
   }
 
 /**********************************/
@@ -803,7 +813,7 @@ int rsbac_jail(rsbac_version_t version,
     s_arg.jail.max_caps = max_caps;
     s_arg.jail.scd_get = scd_get;
     s_arg.jail.scd_modify = scd_modify;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_jail, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_jail, &s_arg);
   }
 
 /**********************************/
@@ -816,7 +826,7 @@ int rsbac_um_auth_name(const const char * name,
 
     s_arg.um_auth_name.name = name;
     s_arg.um_auth_name.pass = pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_auth_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_auth_name, &s_arg);
   }
 
 int rsbac_um_auth_uid(rsbac_uid_t uid,
@@ -826,7 +836,7 @@ int rsbac_um_auth_uid(rsbac_uid_t uid,
 
     s_arg.um_auth_uid.uid = uid;
     s_arg.um_auth_name.pass = pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_auth_uid, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_auth_uid, &s_arg);
   }
 
 int rsbac_um_add_user(
@@ -843,7 +853,7 @@ int rsbac_um_add_user(
     s_arg.um_add_user.entry_p = entry_p;
     s_arg.um_add_user.pass = pass;
     s_arg.um_add_user.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_add_user, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_user, &s_arg);
   }
 
 int rsbac_um_add_group(
@@ -860,7 +870,7 @@ int rsbac_um_add_group(
     s_arg.um_add_group.entry_p = entry_p;
     s_arg.um_add_group.pass = pass;
     s_arg.um_add_group.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_add_group, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_group, &s_arg);
   }
 
 int rsbac_um_add_gm(
@@ -875,7 +885,7 @@ int rsbac_um_add_gm(
     s_arg.um_add_gm.uid = uid;
     s_arg.um_add_gm.gid = gid;
     s_arg.um_add_gm.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_add_gm, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_gm, &s_arg);
   }
 
 int rsbac_um_mod_user(
@@ -890,7 +900,7 @@ int rsbac_um_mod_user(
     s_arg.um_mod_user.uid = uid;
     s_arg.um_mod_user.mod = mod;
     s_arg.um_mod_user.data_p = data_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_mod_user, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_mod_user, &s_arg);
   }
 
 int rsbac_um_mod_group(
@@ -905,7 +915,7 @@ int rsbac_um_mod_group(
     s_arg.um_mod_group.gid = gid;
     s_arg.um_mod_group.mod = mod;
     s_arg.um_mod_group.data_p = data_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_mod_group, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_mod_group, &s_arg);
   }
 
 int rsbac_um_get_user_item(
@@ -920,7 +930,7 @@ int rsbac_um_get_user_item(
     s_arg.um_get_user_item.uid = uid;
     s_arg.um_get_user_item.mod = mod;
     s_arg.um_get_user_item.data_p = data_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_user_item, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_user_item, &s_arg);
   }
 
 int rsbac_um_get_group_item(
@@ -935,7 +945,7 @@ int rsbac_um_get_group_item(
     s_arg.um_get_group_item.gid = gid;
     s_arg.um_get_group_item.mod = mod;
     s_arg.um_get_group_item.data_p = data_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_group_item, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_group_item, &s_arg);
   }
 
 int rsbac_um_remove_user(
@@ -946,7 +956,7 @@ int rsbac_um_remove_user(
 
     s_arg.um_remove_user.ta_number = ta_number;
     s_arg.um_remove_user.uid = uid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_remove_user, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_remove_user, &s_arg);
   }
 
 int rsbac_um_remove_group(
@@ -957,7 +967,7 @@ int rsbac_um_remove_group(
 
     s_arg.um_remove_group.ta_number = ta_number;
     s_arg.um_remove_group.gid = gid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_remove_group, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_remove_group, &s_arg);
   }
 
 int rsbac_um_remove_gm(
@@ -970,7 +980,7 @@ int rsbac_um_remove_gm(
     s_arg.um_remove_gm.ta_number = ta_number;
     s_arg.um_remove_gm.uid = uid;
     s_arg.um_remove_gm.gid = gid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_remove_gm, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_remove_gm, &s_arg);
   }
 
 int rsbac_um_user_exists(
@@ -981,7 +991,7 @@ int rsbac_um_user_exists(
 
     s_arg.um_user_exists.ta_number = ta_number;
     s_arg.um_user_exists.uid = uid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_user_exists, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_user_exists, &s_arg);
   }
 
 int rsbac_um_group_exists(
@@ -992,7 +1002,7 @@ int rsbac_um_group_exists(
 
     s_arg.um_group_exists.ta_number = ta_number;
     s_arg.um_group_exists.gid = gid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_group_exists, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_group_exists, &s_arg);
   }
 
 int rsbac_um_get_next_user(
@@ -1005,7 +1015,7 @@ int rsbac_um_get_next_user(
     s_arg.um_get_next_user.ta_number = ta_number;
     s_arg.um_get_next_user.old_user = old_user;
     s_arg.um_get_next_user.next_user_p = next_user_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_next_user, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_next_user, &s_arg);
   }
 
 int rsbac_um_get_user_list(
@@ -1020,7 +1030,7 @@ int rsbac_um_get_user_list(
     s_arg.um_get_user_list.vset = vset;
     s_arg.um_get_user_list.user_array = user_array;
     s_arg.um_get_user_list.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_user_list, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_user_list, &s_arg);
   }
 
 int rsbac_um_get_gm_list(
@@ -1035,7 +1045,7 @@ int rsbac_um_get_gm_list(
     s_arg.um_get_gm_list.user = user;
     s_arg.um_get_gm_list.group_array = group_array;
     s_arg.um_get_gm_list.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_gm_list, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_gm_list, &s_arg);
   }
 
 int rsbac_um_get_gm_user_list(
@@ -1050,7 +1060,7 @@ int rsbac_um_get_gm_user_list(
     s_arg.um_get_gm_user_list.group = group;
     s_arg.um_get_gm_user_list.user_array = user_array;
     s_arg.um_get_gm_user_list.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_gm_user_list, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_gm_user_list, &s_arg);
   }
 
 int rsbac_um_get_group_list(
@@ -1065,7 +1075,7 @@ int rsbac_um_get_group_list(
     s_arg.um_get_group_list.vset = vset;
     s_arg.um_get_group_list.group_array = group_array;
     s_arg.um_get_group_list.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_group_list, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_group_list, &s_arg);
   }
 
 int rsbac_um_get_uid(
@@ -1078,7 +1088,7 @@ int rsbac_um_get_uid(
     s_arg.um_get_uid.ta_number = ta_number;
     s_arg.um_get_uid.name = name;
     s_arg.um_get_uid.uid_p = uid_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_uid, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_uid, &s_arg);
   }
 
 int rsbac_um_get_gid(
@@ -1091,7 +1101,7 @@ int rsbac_um_get_gid(
     s_arg.um_get_gid.ta_number = ta_number;
     s_arg.um_get_gid.name = name;
     s_arg.um_get_gid.gid_p = gid_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_gid, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_gid, &s_arg);
   }
 
 int rsbac_um_set_pass(rsbac_uid_t uid,
@@ -1103,7 +1113,7 @@ int rsbac_um_set_pass(rsbac_uid_t uid,
     s_arg.um_set_pass.uid = uid;
     s_arg.um_set_pass.old_pass = old_pass;
     s_arg.um_set_pass.new_pass = new_pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_pass, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_pass, &s_arg);
   }
 
 int rsbac_um_set_pass_name(const char * name,
@@ -1115,7 +1125,7 @@ int rsbac_um_set_pass_name(const char * name,
     s_arg.um_set_pass_name.name = name;
     s_arg.um_set_pass_name.old_pass = old_pass;
     s_arg.um_set_pass_name.new_pass = new_pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_pass_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_pass_name, &s_arg);
   }
 
 int rsbac_um_add_onetime(rsbac_uid_t uid,
@@ -1129,7 +1139,7 @@ int rsbac_um_add_onetime(rsbac_uid_t uid,
     s_arg.um_add_onetime.old_pass = old_pass;
     s_arg.um_add_onetime.new_pass = new_pass;
     s_arg.um_add_onetime.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_add_onetime, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_onetime, &s_arg);
   }
 
 int rsbac_um_add_onetime_name(const char * name,
@@ -1143,7 +1153,7 @@ int rsbac_um_add_onetime_name(const char * name,
     s_arg.um_add_onetime_name.old_pass = old_pass;
     s_arg.um_add_onetime_name.new_pass = new_pass;
     s_arg.um_add_onetime_name.ttl = ttl;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_add_onetime_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_onetime_name, &s_arg);
   }
 
 int rsbac_um_remove_all_onetime(rsbac_uid_t uid,
@@ -1153,7 +1163,7 @@ int rsbac_um_remove_all_onetime(rsbac_uid_t uid,
 
     s_arg.um_remove_all_onetime.uid = uid;
     s_arg.um_remove_all_onetime.old_pass = old_pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_remove_all_onetime, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_remove_all_onetime, &s_arg);
   }
 
 int rsbac_um_remove_all_onetime_name(const char * name,
@@ -1163,7 +1173,7 @@ int rsbac_um_remove_all_onetime_name(const char * name,
 
     s_arg.um_remove_all_onetime_name.name = name;
     s_arg.um_remove_all_onetime_name.old_pass = old_pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_remove_all_onetime_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_remove_all_onetime_name, &s_arg);
   }
 
 int rsbac_um_count_onetime(rsbac_uid_t uid,
@@ -1173,7 +1183,7 @@ int rsbac_um_count_onetime(rsbac_uid_t uid,
 
     s_arg.um_count_onetime.uid = uid;
     s_arg.um_count_onetime.old_pass = old_pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_count_onetime, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_count_onetime, &s_arg);
   }
 
 int rsbac_um_count_onetime_name(const char * name,
@@ -1183,7 +1193,7 @@ int rsbac_um_count_onetime_name(const char * name,
 
     s_arg.um_count_onetime_name.name = name;
     s_arg.um_count_onetime_name.old_pass = old_pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_count_onetime_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_count_onetime_name, &s_arg);
   }
 
 int rsbac_um_set_group_pass(rsbac_gid_t gid,
@@ -1193,7 +1203,7 @@ int rsbac_um_set_group_pass(rsbac_gid_t gid,
 
     s_arg.um_set_group_pass.gid = gid;
     s_arg.um_set_group_pass.new_pass = new_pass;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_group_pass, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_group_pass, &s_arg);
   }
 
 int rsbac_um_check_account(rsbac_uid_t uid)
@@ -1201,7 +1211,7 @@ int rsbac_um_check_account(rsbac_uid_t uid)
     union rsbac_syscall_arg_t s_arg;
 
     s_arg.um_check_account.uid = uid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_check_account, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_check_account, &s_arg);
   }
 
 int rsbac_um_check_account_name(const char * name)
@@ -1209,7 +1219,7 @@ int rsbac_um_check_account_name(const char * name)
     union rsbac_syscall_arg_t s_arg;
 
     s_arg.um_check_account_name.name = name;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_check_account_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_check_account_name, &s_arg);
   }
 
 int rsbac_um_get_max_history(rsbac_list_ta_number_t ta_number, rsbac_uid_t uid)
@@ -1218,7 +1228,7 @@ int rsbac_um_get_max_history(rsbac_list_ta_number_t ta_number, rsbac_uid_t uid)
 
     s_arg.um_get_max_history.ta_number = ta_number;
     s_arg.um_get_max_history.uid = uid;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_max_history, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_max_history, &s_arg);
   }
 
 int rsbac_um_get_max_history_name(rsbac_list_ta_number_t ta_number, const char * name)
@@ -1227,7 +1237,7 @@ int rsbac_um_get_max_history_name(rsbac_list_ta_number_t ta_number, const char *
 
     s_arg.um_get_max_history_name.ta_number = ta_number;
     s_arg.um_get_max_history_name.name = name;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_get_max_history_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_get_max_history_name, &s_arg);
   }
 
 int rsbac_um_set_max_history(rsbac_list_ta_number_t ta_number, rsbac_uid_t uid, __u8 max_history)
@@ -1237,7 +1247,7 @@ int rsbac_um_set_max_history(rsbac_list_ta_number_t ta_number, rsbac_uid_t uid, 
     s_arg.um_set_max_history.ta_number = ta_number;
     s_arg.um_set_max_history.uid = uid;
     s_arg.um_set_max_history.max_history = max_history;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_max_history, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_max_history, &s_arg);
   }
 
 int rsbac_um_set_max_history_name(rsbac_list_ta_number_t ta_number, const char * name, __u8 max_history)
@@ -1247,7 +1257,7 @@ int rsbac_um_set_max_history_name(rsbac_list_ta_number_t ta_number, const char *
     s_arg.um_set_max_history_name.ta_number = ta_number;
     s_arg.um_set_max_history_name.name = name;
     s_arg.um_set_max_history_name.max_history = max_history;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_set_max_history_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_max_history_name, &s_arg);
   }
 
 int rsbac_um_select_vset(rsbac_um_set_t vset)
@@ -1255,7 +1265,7 @@ int rsbac_um_select_vset(rsbac_um_set_t vset)
     union rsbac_syscall_arg_t s_arg;
 
     s_arg.um_select_vset.vset = vset;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_um_select_vset, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_select_vset, &s_arg);
   }
 
 int rsbac_list_ta_begin(rsbac_time_t ttl,
@@ -1269,7 +1279,7 @@ int rsbac_list_ta_begin(rsbac_time_t ttl,
     s_arg.list_ta_begin.ta_number_p = ta_number_p;
     s_arg.list_ta_begin.commit_uid = commit_uid;
     s_arg.list_ta_begin.password = password;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_ta_begin, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_ta_begin, &s_arg);
   }
 
 int rsbac_list_ta_begin_name(rsbac_time_t ttl,
@@ -1285,7 +1295,7 @@ int rsbac_list_ta_begin_name(rsbac_time_t ttl,
     s_arg.list_ta_begin_name.commit_uid = commit_uid;
     s_arg.list_ta_begin_name.name = name;
     s_arg.list_ta_begin_name.password = password;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_ta_begin_name, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_ta_begin_name, &s_arg);
   }
 
 int rsbac_list_ta_refresh(rsbac_time_t ttl,
@@ -1297,7 +1307,7 @@ int rsbac_list_ta_refresh(rsbac_time_t ttl,
     s_arg.list_ta_refresh.ttl = ttl;
     s_arg.list_ta_refresh.ta_number = ta_number;
     s_arg.list_ta_refresh.password = password;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_ta_refresh, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_ta_refresh, &s_arg);
   }
 
 int rsbac_list_ta_commit(rsbac_list_ta_number_t ta_number,
@@ -1307,7 +1317,7 @@ int rsbac_list_ta_commit(rsbac_list_ta_number_t ta_number,
 
     s_arg.list_ta_commit.ta_number = ta_number;
     s_arg.list_ta_commit.password = password;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_ta_commit, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_ta_commit, &s_arg);
   }
 
 int rsbac_list_ta_forget(rsbac_list_ta_number_t ta_number,
@@ -1317,7 +1327,7 @@ int rsbac_list_ta_forget(rsbac_list_ta_number_t ta_number,
 
     s_arg.list_ta_forget.ta_number = ta_number;
     s_arg.list_ta_forget.password = password;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_ta_forget, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_ta_forget, &s_arg);
   }
 
 int rsbac_list_all_dev(
@@ -1330,7 +1340,7 @@ int rsbac_list_all_dev(
     arg.list_all_dev.ta_number = ta_number;
     arg.list_all_dev.id_p = id_p;
     arg.list_all_dev.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_all_dev, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_all_dev, &arg);
   }
 
 int rsbac_acl_list_all_dev(
@@ -1343,7 +1353,7 @@ int rsbac_acl_list_all_dev(
     arg.acl_list_all_dev.ta_number = ta_number;
     arg.acl_list_all_dev.id_p = id_p;
     arg.acl_list_all_dev.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_list_all_dev, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_list_all_dev, &arg);
   }
 
 int rsbac_list_all_user(
@@ -1356,7 +1366,7 @@ int rsbac_list_all_user(
     arg.list_all_user.ta_number = ta_number;
     arg.list_all_user.id_p = id_p;
     arg.list_all_user.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_all_user, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_all_user, &arg);
   }
 
 int rsbac_acl_list_all_user(
@@ -1369,7 +1379,7 @@ int rsbac_acl_list_all_user(
     arg.acl_list_all_user.ta_number = ta_number;
     arg.acl_list_all_user.id_p = id_p;
     arg.acl_list_all_user.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_list_all_user, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_list_all_user, &arg);
   }
 
 int rsbac_list_all_group(
@@ -1382,7 +1392,7 @@ int rsbac_list_all_group(
     arg.list_all_group.ta_number = ta_number;
     arg.list_all_group.id_p = id_p;
     arg.list_all_group.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_all_group, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_all_group, &arg);
   }
 
 int rsbac_acl_list_all_group(
@@ -1395,7 +1405,7 @@ int rsbac_acl_list_all_group(
     arg.acl_list_all_group.ta_number = ta_number;
     arg.acl_list_all_group.id_p = id_p;
     arg.acl_list_all_group.maxnum = maxnum;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_acl_list_all_group, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_acl_list_all_group, &arg);
   }
 
 int rsbac_list_all_ipc(rsbac_list_ta_number_t ta_number,
@@ -1406,7 +1416,7 @@ int rsbac_list_all_ipc(rsbac_list_ta_number_t ta_number,
        arg.list_all_ipc.ta_number = ta_number;
        arg.list_all_ipc.id_p = id_p;
        arg.list_all_ipc.maxnum = maxnum;
-       return sys_rsbac(RSBAC_VERSION_NR, RSYS_list_all_ipc, &arg);
+       return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_all_ipc, &arg);
 }
 
 /************************************************* */
@@ -1422,7 +1432,7 @@ int rsbac_adf_log_switch(enum rsbac_adf_request_t request,
     s_arg.adf_log_switch.request = request;
     s_arg.adf_log_switch.target = target;
     s_arg.adf_log_switch.value = value;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_adf_log_switch, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_adf_log_switch, &s_arg);
   }
 
 int rsbac_get_adf_log(enum rsbac_adf_request_t request,
@@ -1434,7 +1444,7 @@ int rsbac_get_adf_log(enum rsbac_adf_request_t request,
     s_arg.get_adf_log.request = request;
     s_arg.get_adf_log.target = target;
     s_arg.get_adf_log.value_p = value_p;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_get_adf_log, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_get_adf_log, &s_arg);
   }
 
 /*
@@ -1456,7 +1466,7 @@ int rsbac_log(int type,
     s_arg.log.type = type;
     s_arg.log.buf = buf;
     s_arg.log.len = len;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_log, &s_arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_log, &s_arg);
   }
 
 int rsbac_init(const char * root_dev)
@@ -1464,7 +1474,7 @@ int rsbac_init(const char * root_dev)
     union rsbac_syscall_arg_t arg;
 
     arg.init.root_dev = root_dev;
-    return sys_rsbac(RSBAC_VERSION_NR, RSYS_init, &arg);
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_init, &arg);
   }
 
 

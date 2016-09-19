@@ -150,7 +150,7 @@ int process(rsbac_uid_t user, char * name)
                     fprintf(tfile,
                             "%s -V %u %s %s %u\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.rc_role);
@@ -160,7 +160,7 @@ int process(rsbac_uid_t user, char * name)
                     fprintf(tfile,
                             "%s -V %u %s %s %u\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.pseudo);
@@ -183,7 +183,7 @@ int process(rsbac_uid_t user, char * name)
                     fprintf(tfile,
                             "%s -V %u %s %s %u\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.u_char_dummy);
@@ -193,7 +193,7 @@ int process(rsbac_uid_t user, char * name)
                     fprintf(tfile,
                             "%s -V %u %s %s %s\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             u64tostrlog(tmp2,value.log_user_based));
@@ -209,7 +209,7 @@ int process(rsbac_uid_t user, char * name)
                           fprintf(tfile,
                             "%s -V %u %s %s",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]));
                           for (i=0; i<32; i++)
@@ -225,7 +225,7 @@ int process(rsbac_uid_t user, char * name)
                           fprintf(tfile,
                             "%s -V %u %s %s %s\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             kcaptostrcap(tmp2, value.max_caps));
@@ -238,7 +238,7 @@ int process(rsbac_uid_t user, char * name)
                     fprintf(tfile,
                             "%s -V %u %s %s %s\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             u64tostrmac(tmp2,value.mac_categories));
@@ -248,7 +248,7 @@ int process(rsbac_uid_t user, char * name)
                     fprintf(tfile,
                             "%s -V %u %s %s %s\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             u64tostrmac(tmp2,value.mac_categories));
@@ -259,7 +259,7 @@ int process(rsbac_uid_t user, char * name)
                     fprintf(tfile,
                             "%s -V %u %s %s %i\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.dummy);
@@ -277,7 +277,7 @@ int process(rsbac_uid_t user, char * name)
                   fprintf(tfile,
                           "%s -V %u %s res_min %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           intname,
                           get_res_name(tmp1, j),
                           value.res_array[j]);
@@ -291,7 +291,7 @@ int process(rsbac_uid_t user, char * name)
                       fprintf(tfile,
                               "%s -V %u %s res_max %s %u\n",
                               set_prog,
-                              RSBAC_VERSION_NR,
+                              RSBAC_API_VERSION_NR,
                               intname,
                               get_res_name(tmp1, j),
                               value.res_array[j]);
@@ -476,7 +476,7 @@ int main(int argc, char ** argv)
                 fprintf(tfile,
                         "%s -V %u %u res_min %s %u\n",
                         set_prog,
-                        RSBAC_VERSION_NR,
+                        RSBAC_API_VERSION_NR,
                         RSBAC_ALL_USERS,
                         get_res_name(tmp1, i),
                         res_min_def[i]);
@@ -493,7 +493,7 @@ int main(int argc, char ** argv)
                     fprintf(tfile,
                             "%s -V %u %u res_max %s %u\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             RSBAC_ALL_USERS,
                             get_res_name(tmp1, i),
                             res_max_def[i]);

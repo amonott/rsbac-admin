@@ -111,7 +111,7 @@ int process(rsbac_gid_t group, char * name)
                     fprintf(tfile,
                             "%s -V %u %s %s %i\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             intname,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.dummy);

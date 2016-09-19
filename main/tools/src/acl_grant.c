@@ -33,7 +33,7 @@ int bitstring=0;
 int exitval=0;
 int numdev=0;
 int nonumeric=0;
-rsbac_version_t version=RSBAC_VERSION_NR;
+rsbac_version_t version=RSBAC_API_VERSION_NR;
 rsbac_time_t ttl=RSBAC_ACL_TTL_KEEP;
 rsbac_list_ta_number_t ta_number = 0;
 union rsbac_attribute_value_t value;

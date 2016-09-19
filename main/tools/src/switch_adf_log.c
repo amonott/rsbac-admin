@@ -109,7 +109,7 @@ int main(int argc, char ** argv)
                                 )
                                 printf("%s -V %u %s %s %u\n",
                                        SETPROG,
-                                       RSBAC_VERSION_NR,
+                                       RSBAC_API_VERSION_NR,
                                        get_request_name(name,i),
                                        get_target_name_only(name2,j),
                                        value);

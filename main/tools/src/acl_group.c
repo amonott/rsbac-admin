@@ -382,7 +382,7 @@ int main(int argc, char ** argv)
                   if(backup)
                     printf("%s -V %u add_group %c '%s' %u\n",
                            GROUP_PROG,
-                           RSBAC_VERSION_NR,
+                           RSBAC_API_VERSION_NR,
                            type,
                            entry_array[i].name,
                            entry_array[i].id);
@@ -596,7 +596,7 @@ int main(int argc, char ** argv)
 
                   printf("%s -V %u add_member %u",
                          GROUP_PROG,
-                         RSBAC_VERSION_NR,
+                         RSBAC_API_VERSION_NR,
                          arg.get_group_members.group);
                   for(i=0; i<res; i++)
                     {
@@ -624,7 +624,7 @@ int main(int argc, char ** argv)
                             if (RSBAC_UID_SET(user_array[i]))
                               printf("%s -V %u -T %u add_member %u %u/%u\n",
                                    GROUP_PROG,
-                                   RSBAC_VERSION_NR,
+                                   RSBAC_API_VERSION_NR,
                                    ttl_array[i] + now,
                                    arg.get_group_members.group,
                                    RSBAC_UID_SET(user_array[i]),
@@ -632,14 +632,14 @@ int main(int argc, char ** argv)
                             else
                               printf("%s -V %u -T %u add_member %u %u\n",
                                    GROUP_PROG,
-                                   RSBAC_VERSION_NR,
+                                   RSBAC_API_VERSION_NR,
                                    ttl_array[i] + now,
                                    arg.get_group_members.group,
                                    RSBAC_UID_NUM(user_array[i]));
                           } else
                             printf("%s -V %u -T %u add_member %u %s\n",
                                    GROUP_PROG,
-                                   RSBAC_VERSION_NR,
+                                   RSBAC_API_VERSION_NR,
                                    ttl_array[i] + now,
                                    arg.get_group_members.group,
                                    get_user_name(ta_number, user_array[i], tmp));

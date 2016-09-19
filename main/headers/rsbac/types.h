@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 03/Aug/2016        */
+/* Last modified: 19/Sep/2016        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -22,6 +22,13 @@
  ((RSBAC_VERSION_MAJOR << 16) | (RSBAC_VERSION_MID << 8) | RSBAC_VERSION_MINOR)
 #define RSBAC_VERSION_MAKE_NR(x,y,z) \
  ((x << 16) | (y << 8) | z)
+
+#define RSBAC_API_VERSION "1.4.10"
+#define RSBAC_API_VERSION_MAJOR 1
+#define RSBAC_API_VERSION_MID 4
+#define RSBAC_API_VERSION_MINOR 10
+#define RSBAC_API_VERSION_NR \
+ ((RSBAC_API_VERSION_MAJOR << 16) | (RSBAC_API_VERSION_MID << 8) | RSBAC_API_VERSION_MINOR)
 
 #ifdef __KERNEL__
 #include <linux/types.h>

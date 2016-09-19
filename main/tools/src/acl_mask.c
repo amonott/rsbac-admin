@@ -35,7 +35,7 @@ int alluser = 0;
 int numdev = 0;
 int alldev = 0;
 int nonumeric = 0;
-rsbac_version_t version=RSBAC_VERSION_NR;
+rsbac_version_t version=RSBAC_API_VERSION_NR;
 rsbac_list_ta_number_t ta_number = 0;
 union rsbac_attribute_value_t value;
 enum rsbac_target_t target;
@@ -308,7 +308,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
               {
                 printf("%s -V %u -sv%c",
                        MASK_PROG,
-                       RSBAC_VERSION_NR,
+                       RSBAC_API_VERSION_NR,
                        numdev ? 'd' : ' ');
                 if(printall)
                   {

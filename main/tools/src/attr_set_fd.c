@@ -26,7 +26,7 @@
 
 int verbose=0;
 int recurse=0;
-rsbac_version_t version=RSBAC_VERSION_NR;
+rsbac_version_t version=RSBAC_API_VERSION_NR;
 union rsbac_attribute_value_t value;
 enum rsbac_switch_target_t module;
 enum rsbac_target_t target;

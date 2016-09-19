@@ -31,7 +31,7 @@
 int verbose=0;
 int doremove=0;
 int recurse=0;
-rsbac_version_t version=RSBAC_VERSION_NR;
+rsbac_version_t version=RSBAC_API_VERSION_NR;
 char * target_n;
 char * attr_n;
 rsbac_list_ta_number_t ta_number = 0;

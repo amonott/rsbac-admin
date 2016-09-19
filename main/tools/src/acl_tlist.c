@@ -267,7 +267,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                       if (RSBAC_UID_SET(entry_array[j].subj_id))
                         printf("%s -V %u -vs%c -T %u %s %u/%u",
                              GRANT_PROG,
-                             RSBAC_VERSION_NR,
+                             RSBAC_API_VERSION_NR,
                              numdev ? 'd' : ' ',
                              ttl_array[j] + now,
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
@@ -276,7 +276,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                       else
                         printf("%s -V %u -vs%c -T %u %s %u",
                              GRANT_PROG,
-                             RSBAC_VERSION_NR,
+                             RSBAC_API_VERSION_NR,
                              numdev ? 'd' : ' ',
                              ttl_array[j] + now,
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
@@ -285,7 +285,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                       if (RSBAC_UID_SET(entry_array[j].subj_id))
                         printf("%s -V %u -vs%c %s %u/%u",
                              GRANT_PROG,
-                             RSBAC_VERSION_NR,
+                             RSBAC_API_VERSION_NR,
                              numdev ? 'd' : ' ',
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
                              RSBAC_UID_SET(entry_array[j].subj_id),
@@ -293,7 +293,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                       else
                         printf("%s -V %u -vs%c %s %u",
                              GRANT_PROG,
-                             RSBAC_VERSION_NR,
+                             RSBAC_API_VERSION_NR,
                              numdev ? 'd' : ' ',
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
                              RSBAC_UID_NUM(entry_array[j].subj_id));
@@ -319,7 +319,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                       if (RSBAC_UID_SET(entry_array[j].subj_id))
                         printf("%s -V %u -vsb%c -T %u %s %u/%u %s %s ",
                              GRANT_PROG,
-                             RSBAC_VERSION_NR,
+                             RSBAC_API_VERSION_NR,
                              numdev ? 'd' : ' ',
                              ttl_array[j] + now,
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
@@ -330,7 +330,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                       else
                         printf("%s -V %u -vsb%c -T %u %s %u %s %s ",
                              GRANT_PROG,
-                             RSBAC_VERSION_NR,
+                             RSBAC_API_VERSION_NR,
                              numdev ? 'd' : ' ',
                              ttl_array[j] + now,
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
@@ -341,7 +341,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                       if (RSBAC_UID_SET(entry_array[j].subj_id))
                         printf("%s -V %u -vsb%c %s %u/%u %s %s ",
                              GRANT_PROG,
-                             RSBAC_VERSION_NR,
+                             RSBAC_API_VERSION_NR,
                              numdev ? 'd' : ' ',
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
                              RSBAC_UID_SET(entry_array[j].subj_id),
@@ -351,7 +351,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p, rsbac_uid_t uid)
                       else
                         printf("%s -V %u -vsb%c %s %u %s %s ",
                              GRANT_PROG,
-                             RSBAC_VERSION_NR,
+                             RSBAC_API_VERSION_NR,
                              numdev ? 'd' : ' ',
                              get_acl_subject_type_name(tmp1, entry_array[j].subj_type),
                              RSBAC_UID_NUM(entry_array[j].subj_id),

@@ -12,7 +12,7 @@
  *
  * Modified and glued together for RSBAC authentication by
  * Amon Ott <ao@rsbac.org>
- * Copyright (c) Amon Ott, 2004
+ * Copyright (c) Amon Ott, 2004-2016
  *
  * This product may be distributed under the terms of
  * the GNU Public License.
@@ -309,8 +309,8 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
 
           case RSBAC_EINVALIDVERSION:
             _log_err(LOG_NOTICE, pamh,
-                     "Incompatible RSBAC version, this PAM module was compiled for %s",
-                     RSBAC_VERSION);
+                     "Incompatible RSBAC API version, this PAM module was compiled for %s",
+                     RSBAC_API_VERSION);
             _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                          _("Incompatible RSBAC version"));
             return PAM_USER_UNKNOWN;

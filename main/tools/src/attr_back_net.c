@@ -103,7 +103,7 @@ int process_netdev(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u NETDEV %s %s %s\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           get_attribute_name(tmp1,netdev_attr_list[j]),
                           u64tostrlog(tmp2,value.log_array_low),
                           name);
@@ -113,7 +113,7 @@ int process_netdev(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u NETDEV %s %u %s\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           get_attribute_name(tmp1,netdev_attr_list[j]),
                           value.rc_type,
                           name);
@@ -123,7 +123,7 @@ int process_netdev(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u NETDEV %s %i %s\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           get_attribute_name(tmp1,netdev_attr_list[j]),
                           value.dummy,
                           name);
@@ -172,7 +172,7 @@ int process_nettemp(rsbac_net_temp_id_t id, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u NETTEMP %s %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           get_attribute_name(tmp1,nettemp_attr_list[j]),
                           u64tostrlog(tmp2,value.log_array_low),
                           id);
@@ -182,7 +182,7 @@ int process_nettemp(rsbac_net_temp_id_t id, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u NETTEMP %s %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           get_attribute_name(tmp1,nettemp_attr_list[j]),
                           u64tostrmac(tmp2,value.mac_categories),
                           id);
@@ -192,7 +192,7 @@ int process_nettemp(rsbac_net_temp_id_t id, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u NETTEMP %s %u %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           get_attribute_name(tmp1,nettemp_attr_list[j]),
                           value.rc_type,
                           id);
@@ -202,7 +202,7 @@ int process_nettemp(rsbac_net_temp_id_t id, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u NETTEMP %s %u %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           get_attribute_name(tmp1,nettemp_attr_list[j]),
                           value.u_char_dummy,
                           id);
@@ -212,7 +212,7 @@ int process_nettemp(rsbac_net_temp_id_t id, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u NETTEMP %s %u %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           get_attribute_name(tmp1,nettemp_attr_list[j]),
                           value.u_dummy,
                           id);

@@ -32,7 +32,7 @@
 int verbose=0;
 int backup=0;
 int add=0;
-rsbac_version_t version=RSBAC_VERSION_NR;
+rsbac_version_t version=RSBAC_API_VERSION_NR;
 rsbac_list_ta_number_t ta_number = 0;
 char * progname;
 
@@ -91,11 +91,11 @@ void list_template(rsbac_net_temp_id_t id)
       {
         printf("%s -V %u new_template %u \"%s\"\n",
                SETPROG,
-               RSBAC_VERSION_NR,
+               RSBAC_API_VERSION_NR,
                id, data.name);
         printf("%s -V %u set_name %u \"%s\"\n",
                SETPROG,
-               RSBAC_VERSION_NR,
+               RSBAC_API_VERSION_NR,
                id, data.name);
       }
     else
@@ -104,7 +104,7 @@ void list_template(rsbac_net_temp_id_t id)
     if(backup)
       printf("%s -V %u set_address_family %u %s\n",
              SETPROG,
-             RSBAC_VERSION_NR,
+             RSBAC_API_VERSION_NR,
              id,
              rsbac_get_net_family_name(tmp, data2.address_family));
     else
@@ -114,7 +114,7 @@ void list_template(rsbac_net_temp_id_t id)
     if(backup)
       printf("%s -V %u set_type %u %s\n",
              SETPROG,
-             RSBAC_VERSION_NR,
+             RSBAC_API_VERSION_NR,
              id,
              rsbac_get_net_type_name(tmp, data.type));
     else
@@ -128,7 +128,7 @@ void list_template(rsbac_net_temp_id_t id)
 			if(data.address.inet.nr_addr > 0) {
 				printf("%s -V %u set_address %u",
 					SETPROG,
-					RSBAC_VERSION_NR,
+					RSBAC_API_VERSION_NR,
 					id);
 				for(i=0; i<data.address.inet.nr_addr; i++) {
 					printf(" %u.%u.%u.%u/%u",
@@ -170,7 +170,7 @@ void list_template(rsbac_net_temp_id_t id)
     if(backup)
       printf("%s -V %u set_protocol %u %s\n",
              SETPROG,
-             RSBAC_VERSION_NR,
+             RSBAC_API_VERSION_NR,
              id,
              tmp);
     else
@@ -180,7 +180,7 @@ void list_template(rsbac_net_temp_id_t id)
     if(backup)
       printf("%s -V %u set_netdev %u \"%s\"\n",
              SETPROG,
-             RSBAC_VERSION_NR,
+             RSBAC_API_VERSION_NR,
              id, data.netdev);
     else
       printf("Netdev:\t\t%s\n", data.netdev);
@@ -189,7 +189,7 @@ void list_template(rsbac_net_temp_id_t id)
 	if(data.ports.nr_ports > 0) {
 		printf("%s -V %u set_ports %u",
 			SETPROG,
-			RSBAC_VERSION_NR,
+			RSBAC_API_VERSION_NR,
 			id);
 		for(i=0; i<data.ports.nr_ports; i++) {
 			printf(" %u:%u",

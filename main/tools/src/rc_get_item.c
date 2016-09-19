@@ -764,7 +764,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_fd_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -781,7 +781,7 @@ int main(int argc, char ** argv)
                           printf("<td><font color=\"008F00\">yes</td></tr>\n");
                         else
                           printf("%s -V %u TYPE %u type_fd_need_secdel %u\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.need_secdel);
                       }
@@ -842,7 +842,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_dev_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -898,7 +898,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_ipc_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -1005,7 +1005,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_user_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -1061,7 +1061,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_process_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -1117,7 +1117,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_group_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -1173,7 +1173,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_netdev_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -1229,7 +1229,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_nettemp_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -1285,7 +1285,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u TYPE %u type_netobj_name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  type_array[j],
                                  value.name);
                       }
@@ -1331,7 +1331,7 @@ int main(int argc, char ** argv)
                       {
                         if(remove && !doprint)
                           printf("%s -V %u ROLE %u remove_role\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  role_array[j]);
                         if(doprint)
                           printf("\n\n%u\t%s\n",
@@ -1345,7 +1345,7 @@ int main(int argc, char ** argv)
                                  value.name);
                         else
                           printf("%s -V %u ROLE %u name \"%s\"\n",
-                                 SETPROG, RSBAC_VERSION_NR,
+                                 SETPROG, RSBAC_API_VERSION_NR,
                                  role_array[j],
                                  value.name);
                         /* get role_comp number */
@@ -1387,7 +1387,7 @@ int main(int argc, char ** argv)
                                                ttl_array[i]);
                                       else
                                         printf("%s -V %u -T %u ROLE %u role_comp %u 1\n",
-                                               SETPROG, RSBAC_VERSION_NR,
+                                               SETPROG, RSBAC_API_VERSION_NR,
                                                now + ttl_array[i],
                                                role_array[j],
                                                sub_array[i]);
@@ -1402,7 +1402,7 @@ int main(int argc, char ** argv)
                                                sub_array[i]);
                                       else
                                         printf("%s -V %u ROLE %u role_comp %u 1\n",
-                                               SETPROG, RSBAC_VERSION_NR,
+                                               SETPROG, RSBAC_API_VERSION_NR,
                                                role_array[j],
                                                sub_array[i]);
                                   }
@@ -1457,7 +1457,7 @@ int main(int argc, char ** argv)
                                                ttl_array[i]);
                                       else
                                         printf("%s -V %u -T %u ROLE %u admin_roles %u 1\n",
-                                               SETPROG, RSBAC_VERSION_NR,
+                                               SETPROG, RSBAC_API_VERSION_NR,
                                                now + ttl_array[i],
                                                role_array[j],
                                                sub_array[i]);
@@ -1472,7 +1472,7 @@ int main(int argc, char ** argv)
                                                sub_array[i]);
                                       else
                                         printf("%s -V %u ROLE %u admin_roles %u 1\n",
-                                               SETPROG, RSBAC_VERSION_NR,
+                                               SETPROG, RSBAC_API_VERSION_NR,
                                                role_array[j],
                                                sub_array[i]);
                                   }
@@ -1527,7 +1527,7 @@ int main(int argc, char ** argv)
                                                ttl_array[i]);
                                       else
                                         printf("%s -V %u -T %u ROLE %u assign_roles %u 1\n",
-                                               SETPROG, RSBAC_VERSION_NR,
+                                               SETPROG, RSBAC_API_VERSION_NR,
                                                now + ttl_array[i],
                                                role_array[j],
                                                sub_array[i]);
@@ -1542,7 +1542,7 @@ int main(int argc, char ** argv)
                                                sub_array[i]);
                                       else
                                         printf("%s -V %u ROLE %u assign_roles %u 1\n",
-                                               SETPROG, RSBAC_VERSION_NR,
+                                               SETPROG, RSBAC_API_VERSION_NR,
                                                role_array[j],
                                                sub_array[i]);
                                   }
@@ -1580,7 +1580,7 @@ int main(int argc, char ** argv)
                                 }
                               else
                                 printf("%s -V %u ROLE %u admin_type %u\n",
-                                       SETPROG, RSBAC_VERSION_NR,
+                                       SETPROG, RSBAC_API_VERSION_NR,
                                        role_array[j],
                                        value.admin_type);
                             }
@@ -1604,7 +1604,7 @@ int main(int argc, char ** argv)
                               }
                             else
                               printf("%s -V %u ROLE %u def_fd_create_type %u\n",
-                                     SETPROG, RSBAC_VERSION_NR,
+                                     SETPROG, RSBAC_API_VERSION_NR,
                                      role_array[j],
                                      value.type_id);
                           }
@@ -1716,7 +1716,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u def_fd_ind_create_type %u %u\n",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl_array[i],
                                                          role_array[j],
                                                          sub_array[i],
@@ -1776,7 +1776,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u def_fd_ind_create_type %u %u\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        value.type_id);
@@ -1802,7 +1802,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -T %u ROLE %u def_fd_ind_create_type %u %u\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl_array[i],
                                                        role_array[j],
                                                        sub_array[i],
@@ -1821,7 +1821,7 @@ int main(int argc, char ** argv)
                                                        value.type_id);
                                               else
                                                 printf("%s -V %u ROLE %u def_fd_ind_create_type %u %u\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        value.type_id);
@@ -1858,7 +1858,7 @@ int main(int argc, char ** argv)
                               }
                             else
                               printf("%s -V %u ROLE %u def_user_create_type %u\n",
-                                     SETPROG, RSBAC_VERSION_NR,
+                                     SETPROG, RSBAC_API_VERSION_NR,
                                      role_array[j],
                                      value.type_id);
                           }
@@ -1881,7 +1881,7 @@ int main(int argc, char ** argv)
                               }
                             else
                               printf("%s -V %u ROLE %u def_process_create_type %u\n",
-                                     SETPROG, RSBAC_VERSION_NR,
+                                     SETPROG, RSBAC_API_VERSION_NR,
                                      role_array[j],
                                      value.type_id);
                           }
@@ -1904,7 +1904,7 @@ int main(int argc, char ** argv)
                               }
                             else
                               printf("%s -V %u ROLE %u def_process_chown_type %u\n",
-                                     SETPROG, RSBAC_VERSION_NR,
+                                     SETPROG, RSBAC_API_VERSION_NR,
                                      role_array[j],
                                      value.type_id);
                           }
@@ -1927,7 +1927,7 @@ int main(int argc, char ** argv)
                               }
                             else
                               printf("%s -V %u ROLE %u def_process_execute_type %u\n",
-                                     SETPROG, RSBAC_VERSION_NR,
+                                     SETPROG, RSBAC_API_VERSION_NR,
                                      role_array[j],
                                      value.type_id);
                           }
@@ -1950,7 +1950,7 @@ int main(int argc, char ** argv)
                               }
                             else
                               printf("%s -V %u ROLE %u def_ipc_create_type %u\n",
-                                     SETPROG, RSBAC_VERSION_NR,
+                                     SETPROG, RSBAC_API_VERSION_NR,
                                      role_array[j],
                                      value.type_id);
                           }
@@ -1973,7 +1973,7 @@ int main(int argc, char ** argv)
                               }
                             else
                               printf("%s -V %u ROLE %u def_group_create_type %u\n",
-                                     SETPROG, RSBAC_VERSION_NR,
+                                     SETPROG, RSBAC_API_VERSION_NR,
                                      role_array[j],
                                      value.type_id);
                           }
@@ -1996,7 +1996,7 @@ int main(int argc, char ** argv)
                               }
                             else
                               printf("%s -V %u ROLE %u def_unixsock_create_type %u\n",
-                                     SETPROG, RSBAC_VERSION_NR,
+                                     SETPROG, RSBAC_API_VERSION_NR,
                                      role_array[j],
                                      value.type_id);
                           }
@@ -2022,7 +2022,7 @@ int main(int argc, char ** argv)
                                  || value.boot_role
                                 )
                                 printf("%s -V %u ROLE %u boot_role %u\n",
-                                       SETPROG, RSBAC_VERSION_NR,
+                                       SETPROG, RSBAC_API_VERSION_NR,
                                        role_array[j],
                                        value.boot_role);
                           }
@@ -2048,7 +2048,7 @@ int main(int argc, char ** argv)
                                  || value.req_reauth
                                 )
                                 printf("%s -V %u ROLE %u req_reauth %u\n",
-                                       SETPROG, RSBAC_VERSION_NR,
+                                       SETPROG, RSBAC_API_VERSION_NR,
                                        role_array[j],
                                        value.req_reauth);
                           }
@@ -2142,7 +2142,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_fd %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -2178,7 +2178,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_fd %u",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i]);
                                               if(htmlprint)
@@ -2223,7 +2223,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_fd %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -2255,7 +2255,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_fd %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2353,7 +2353,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_dev %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -2389,7 +2389,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_dev %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          role_array[j],
                                                          sub_array[i]);
                                               if(htmlprint)
@@ -2434,7 +2434,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_dev %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -2466,7 +2466,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_dev %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2564,7 +2564,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_ipc %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -2600,7 +2600,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_ipc %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          role_array[j],
                                                          sub_array[i]);
                                               if(htmlprint)
@@ -2645,7 +2645,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_ipc %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -2677,7 +2677,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_ipc %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2775,7 +2775,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_scd %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -2811,7 +2811,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_scd %u",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i]);
                                               if(htmlprint)
@@ -2856,7 +2856,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_scd %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -2888,7 +2888,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_scd %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -2986,7 +2986,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_user %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -3022,7 +3022,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_user %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          role_array[j],
                                                          sub_array[i]);
                                               if(htmlprint)
@@ -3067,7 +3067,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_user %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -3099,7 +3099,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_user %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -3197,7 +3197,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_process %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -3233,7 +3233,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_process %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          role_array[j],
                                                          sub_array[i]);
                                               if(htmlprint)
@@ -3278,7 +3278,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_process %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -3310,7 +3310,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_process %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -3408,7 +3408,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_group %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -3444,7 +3444,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_group %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          role_array[j],
                                                          sub_array[i]);
                                               if(htmlprint)
@@ -3489,7 +3489,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_group %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -3521,7 +3521,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_group %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -3619,7 +3619,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_netdev %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -3655,7 +3655,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_netdev %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          role_array[j],
                                                          sub_array[i]);
                                               if(htmlprint)
@@ -3700,7 +3700,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_netdev %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -3732,7 +3732,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_netdev %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -3830,7 +3830,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_nettemp %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -3866,7 +3866,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_nettemp %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          role_array[j],
                                                          sub_array[i]);
                                               if(htmlprint)
@@ -3911,7 +3911,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_nettemp %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -3943,7 +3943,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_nettemp %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));
@@ -4041,7 +4041,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u -T %u ROLE %u type_comp_netobj %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          now + ttl,
                                                          role_array[j],
                                                          sub_array[i]);
@@ -4077,7 +4077,7 @@ int main(int argc, char ** argv)
                                                   }
                                                 else
                                                   printf("%s -V %u ROLE %u type_comp_netobj %u",
-                                                         SETPROG, RSBAC_VERSION_NR,
+                                                         SETPROG, RSBAC_API_VERSION_NR,
                                                          role_array[j],
                                                          sub_array[i]);
                                               if(htmlprint)
@@ -4122,7 +4122,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -bT %u ROLE %u type_comp_netobj %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        now + ttl,
                                                        role_array[j],
                                                        sub_array[i],
@@ -4154,7 +4154,7 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_netobj %u %s\n",
-                                                       SETPROG, RSBAC_VERSION_NR,
+                                                       SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
                                                        u64tostrrcr(tmp1,value.rights));

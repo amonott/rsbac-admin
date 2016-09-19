@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2016:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 03/Aug/2016          */
+/* Last modified: 19/Sep/2016          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -768,6 +768,8 @@ static char syscall_list[RSYS_none + 1][30] = {
     "um_set_max_history",
     "um_set_max_history_name",
     "udf_flush_cache",
+    "api_min_version",
+    "api_max_version",
     "none"
 };
 

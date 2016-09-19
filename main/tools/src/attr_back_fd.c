@@ -140,7 +140,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %s\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           u64tostrlog(tmp2,value.log_array_low));
@@ -150,7 +150,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %s\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           u64tostrlog(tmp2,value.log_program_based));
@@ -160,7 +160,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %s\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           u64tostrmac(tmp2,value.mac_categories));
@@ -170,7 +170,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           value.ff_flags);
@@ -181,7 +181,7 @@ int process(char * name, FILE * tfile)
                     fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u/%u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           RSBAC_UID_SET(value.auid_exempt),
@@ -190,7 +190,7 @@ int process(char * name, FILE * tfile)
                     fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           RSBAC_UID_NUM(value.auid_exempt));
@@ -203,7 +203,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           value.rc_type_fd);
@@ -213,7 +213,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           value.security_level);
@@ -229,7 +229,7 @@ int process(char * name, FILE * tfile)
                         fprintf(tfile,
                             "%s -V %u FD \"%s\" %s",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             name,
                             get_attribute_name(tmp1,attr_list[j]));
                         for (i=0; i<32; i++)
@@ -246,7 +246,7 @@ int process(char * name, FILE * tfile)
                         fprintf(tfile,
                             "%s -V %u FD \"%s\" %s %s\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             tmp2);
@@ -269,7 +269,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           value.u_char_dummy);
@@ -282,7 +282,7 @@ int process(char * name, FILE * tfile)
                       fprintf(tfile,
                               "%s -V %u FD \"%s\" %s %s %u\n",
                               set_prog,
-                              RSBAC_VERSION_NR,
+                              RSBAC_API_VERSION_NR,
                               name,
                               get_attribute_name(tmp1,attr_list[j]),
                               get_res_name(tmp2,k),
@@ -296,7 +296,7 @@ int process(char * name, FILE * tfile)
                     fprintf(tfile,
                             "%s -V %u FD \"%s\" %s %s\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             tmp2);
@@ -307,7 +307,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %u\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           value.vset);
@@ -317,7 +317,7 @@ int process(char * name, FILE * tfile)
                   fprintf(tfile,
                           "%s -V %u FD \"%s\" %s %i\n",
                           set_prog,
-                          RSBAC_VERSION_NR,
+                          RSBAC_API_VERSION_NR,
                           name,
                           get_attribute_name(tmp1,attr_list[j]),
                           value.dummy);

@@ -264,6 +264,11 @@ int rsbac_lib_version(void)
     return RSBAC_VERSION_NR;
   }
 
+int rsbac_api_version(void)
+  {
+    return RSBAC_API_VERSION_NR;
+  }
+
 void error_exit(int error)
   {
     char tmp1[80];

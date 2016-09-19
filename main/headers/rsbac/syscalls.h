@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 26/Mar/2016          */
+/* Last modified: 19/Sep/2016          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -128,6 +128,8 @@ enum rsbac_syscall_t
     RSYS_um_set_max_history,
     RSYS_um_set_max_history_name,
     RSYS_udf_flush_cache,
+    RSYS_api_min_version,
+    RSYS_api_max_version,
     RSYS_none
   };
 
@@ -991,6 +993,10 @@ union rsbac_syscall_arg_t
 
 #ifndef __KERNEL__
 int rsbac_version(void);
+
+int rsbac_api_min_version(void);
+
+int rsbac_api_max_version(void);
 
 int rsbac_stats(void);
 

@@ -316,8 +316,8 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
 
       case RSBAC_EINVALIDVERSION:
         _log_err(LOG_NOTICE, pamh,
-                 "Incompatible RSBAC version, this PAM module was compiled for %s",
-                 RSBAC_VERSION);
+                 "Incompatible RSBAC API version, this PAM module was compiled for %s",
+                 RSBAC_API_VERSION);
         _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                      _("Incompatible RSBAC version"));
         return PAM_USER_UNKNOWN;
@@ -396,8 +396,8 @@ int pam_sm_acct_mgmt(pam_handle_t *pamh,int flags,int argc
 
       case RSBAC_EINVALIDVERSION:
         _log_err(LOG_NOTICE, pamh,
-                 "Incompatible RSBAC version, this PAM module was compiled for %s",
-                 RSBAC_VERSION);
+                 "Incompatible RSBAC API version, this PAM module was compiled for %s",
+                 RSBAC_API_VERSION);
         _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                      _("Incompatible RSBAC version"));
         return PAM_USER_UNKNOWN;
@@ -591,8 +591,8 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
 
           case RSBAC_EINVALIDVERSION:
             _log_err(LOG_NOTICE, pamh,
-                     "Incompatible RSBAC version, this PAM module was compiled for %s",
-                     RSBAC_VERSION);
+                     "Incompatible RSBAC API version, this PAM module was compiled for %s",
+                     RSBAC_API_VERSION);
             _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                          _("Incompatible RSBAC version"));
             return PAM_USER_UNKNOWN;
@@ -722,8 +722,8 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
 
       case RSBAC_EINVALIDVERSION:
         _log_err(LOG_NOTICE, pamh,
-                 "Incompatible RSBAC version, this PAM module was compiled for %s",
-                 RSBAC_VERSION);
+                 "Incompatible RSBAC API version, this PAM module was compiled for %s",
+                 RSBAC_API_VERSION);
         _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                      _("Incompatible RSBAC version"));
         return PAM_USER_UNKNOWN;

@@ -105,7 +105,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                     fprintf(tfile,
                             "%s -V %u -d DEV \"%s\" %s %s\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             devdesctostr(tmpname,*desc_p),
                             get_attribute_name(tmp1,attr_list[j]),
                             u64tostrlog(tmp2,value.log_array_low));
@@ -113,7 +113,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                     fprintf(tfile,
                             "%s -V %u DEV \"%s\" %s %s\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             u64tostrlog(tmp2,value.log_array_low));
@@ -125,7 +125,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                     fprintf(tfile,
                             "%s -V %u -d DEV \"%s\" %s %u\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             devdesctostr(tmpname,*desc_p),
                             get_attribute_name(tmp1,attr_list[j]),
                             value.security_level);
@@ -133,7 +133,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                     fprintf(tfile,
                             "%s -V %u DEV \"%s\" %s %u\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.security_level);
@@ -152,7 +152,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                       fprintf(tfile,
                               "%s -V %u -d DEV \"%s\" %s %u\n",
                               set_prog,
-                              RSBAC_VERSION_NR,
+                              RSBAC_API_VERSION_NR,
                               devdesctostr(tmpname,*desc_p),
                               get_attribute_name(tmp1,attr_list[j]),
                               value.rc_type);
@@ -163,7 +163,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                       fprintf(tfile,
                               "%s -V %u DEV \"%s\" %s %u\n",
                               set_prog,
-                              RSBAC_VERSION_NR,
+                              RSBAC_API_VERSION_NR,
                               name,
                               get_attribute_name(tmp1,attr_list[j]),
                               value.rc_type);
@@ -175,7 +175,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                     fprintf(tfile,
                             "%s -V %u -d DEV \"%s\" %s %i\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             devdesctostr(tmpname,*desc_p),
                             get_attribute_name(tmp1,attr_list[j]),
                             value.dummy);
@@ -183,7 +183,7 @@ int process(char * name, struct rsbac_dev_desc_t * desc_p)
                     fprintf(tfile,
                             "%s -V %u DEV \"%s\" %s %i\n",
                             set_prog,
-                            RSBAC_VERSION_NR,
+                            RSBAC_API_VERSION_NR,
                             name,
                             get_attribute_name(tmp1,attr_list[j]),
                             value.dummy);
