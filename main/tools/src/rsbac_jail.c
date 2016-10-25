@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 27/May/2014                        */
+/* Last modified: 25/Oct/2016                        */
 /*************************************************** */
 
 #include <asm/unistd.h>
@@ -56,6 +56,7 @@ void use(void)
       printf(gettext("-P = allow access to IPC in the parent jail,\n"));
       printf(gettext("-y = allow access to IPC in the syslog jail,\n"));
       printf(gettext("-Y = this is the syslog jail,\n"));
+      printf(gettext("-T = allow access from current jail to processes in subjail,\n"));
       printf(gettext("-n = allow all network families, not only UNIX and INET (IPv4),\n"));
       printf(gettext("-K = allow NETLINK network family,\n"));
       printf(gettext("-r = allow INET (IPv4) raw sockets (e.g. for ping),\n"));
@@ -164,6 +165,9 @@ int main(int argc, char ** argv)
                 break;
               case 'Y':
                 jail_flags |= JAIL_this_is_syslog;
+                break;
+              case 'T':
+                jail_flags |= JAIL_allow_process_by_parent;
                 break;
               case 's':
                 jail_flags |= JAIL_allow_suid_files;

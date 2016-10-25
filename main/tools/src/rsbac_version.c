@@ -87,7 +87,7 @@ int main(int argc, char ** argv)
            res_max >> 8 & 255,
            res_max & 255);
   else
-    printf("Tools: %u.%u.%u, API: %u.%u.%u,\nKernel: %u.%u.%u, API min: %u.%u.%u, API max: %u.%u.%u\n",
+    printf("Tools:  %u.%u.%u, API: %u.%u.%u\nKernel: %u.%u.%u, API min: %u.%u.%u, API max: %u.%u.%u\n",
            RSBAC_VERSION_MAJOR,
            RSBAC_VERSION_MID,
            RSBAC_VERSION_MINOR,
