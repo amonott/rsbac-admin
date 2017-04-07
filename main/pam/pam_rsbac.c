@@ -301,6 +301,7 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
                  user);
         return PAM_AUTH_ERR;
       case RSBAC_ENOTFOUND:
+      case ENOENT:
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
@@ -379,6 +380,7 @@ int pam_sm_acct_mgmt(pam_handle_t *pamh,int flags,int argc
   switch(errno)
     {
       case RSBAC_ENOTFOUND:
+      case ENOENT:
         _log_err(LOG_NOTICE, pamh,
                  "could not identify user %s",
                  user);
@@ -576,6 +578,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
             pam_set_item (pamh, PAM_OLDAUTHTOK, NULL);
             return PAM_PERM_DENIED;
           case RSBAC_ENOTFOUND:
+          case ENOENT:
             _log_err(LOG_NOTICE, pamh,
                      "could not authenticate user %s",
                      user);
@@ -700,6 +703,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
                  user);
         return PAM_AUTH_ERR;
       case RSBAC_ENOTFOUND:
+      case ENOENT:
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
