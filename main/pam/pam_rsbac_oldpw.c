@@ -12,7 +12,7 @@
  *
  * Modified and glued together for RSBAC authentication by
  * Amon Ott <ao@rsbac.org>
- * Copyright (c) Amon Ott, 2004-2016
+ * Copyright (c) Amon Ott, 2004-2017
  *
  * This product may be distributed under the terms of
  * the GNU Public License.
@@ -295,6 +295,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
             return PAM_PERM_DENIED;
           case RSBAC_ENOTFOUND:
           case ENOENT:
+          case 0:
             _log_err(LOG_NOTICE, pamh,
                      "could not authenticate user %s",
                      user);
