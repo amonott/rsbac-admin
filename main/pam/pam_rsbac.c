@@ -290,33 +290,34 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
     retval = rsbac_um_auth_name(user, p);
     if(!retval)
       return PAM_SUCCESS;
-  switch(errno)
+    if (retval == -1 && errno != 0)
+      retval = -errno;
+  switch(retval)
     {
-      case RSBAC_EMUSTCHANGE:
+      case -RSBAC_EMUSTCHANGE:
         return PAM_SUCCESS;
 
-      case EPERM:
+      case -EPERM:
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
         return PAM_AUTH_ERR;
-      case RSBAC_ENOTFOUND:
-      case ENOENT:
-      case 0:
+      case -RSBAC_ENOTFOUND:
+      case -ENOENT:
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
         return PAM_USER_UNKNOWN;
 
-      case RSBAC_EINVALIDMODULE:
-      case ENOSYS:
+      case -RSBAC_EINVALIDMODULE:
+      case -ENOSYS:
         _log_err(LOG_NOTICE, pamh,
                  "RSBAC user management not available");
         _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                      _("RSBAC user management not available"));
         return PAM_USER_UNKNOWN;
 
-      case RSBAC_EINVALIDVERSION:
+      case -RSBAC_EINVALIDVERSION:
         _log_err(LOG_NOTICE, pamh,
                  "Incompatible RSBAC API version, this PAM module was compiled for %s",
                  RSBAC_API_VERSION);
@@ -324,7 +325,7 @@ int pam_sm_authenticate(pam_handle_t *pamh,int flags,int argc
                      _("Incompatible RSBAC version"));
         return PAM_USER_UNKNOWN;
 
-      case RSBAC_EEXPIRED:
+      case -RSBAC_EEXPIRED:
         _log_err(LOG_NOTICE, pamh,
                  "account %s or its password has expired (account expired)",
                  user);
@@ -378,52 +379,6 @@ int pam_sm_acct_mgmt(pam_handle_t *pamh,int flags,int argc
   retval = rsbac_um_check_account_name(user);
   if(!retval)
     return PAM_SUCCESS;
-  switch(errno)
-    {
-      case RSBAC_ENOTFOUND:
-      case ENOENT:
-        _log_err(LOG_NOTICE, pamh,
-                 "could not identify user %s",
-                 user);
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                     _("Cannot lookup your account data"));
-        return PAM_USER_UNKNOWN;
-
-      case RSBAC_EINVALIDMODULE:
-      case ENOSYS:
-        _log_err(LOG_NOTICE, pamh,
-                 _("RSBAC user management not available"));
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                     _("RSBAC user management not available"));
-        return PAM_USER_UNKNOWN;
-
-      case RSBAC_EINVALIDVERSION:
-        _log_err(LOG_NOTICE, pamh,
-                 "Incompatible RSBAC API version, this PAM module was compiled for %s",
-                 RSBAC_API_VERSION);
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                     _("Incompatible RSBAC version"));
-        return PAM_USER_UNKNOWN;
-
-      case RSBAC_EMUSTCHANGE:
-        _log_err(LOG_NOTICE, pamh,
-                 "expired password for user %s",
-                 user);
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                     _("You are required to change your password immediately"));
-        return PAM_NEW_AUTHTOK_REQD;
-
-      case RSBAC_EEXPIRED:
-        _log_err(LOG_NOTICE, pamh,
-                 "account %s has expired (account expired)",
-                 user);
-        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
-                    _("Your account has expired, please contact system administrator"));
-        return PAM_ACCT_EXPIRED;
-
-      default:
-        break;
-    }
   /* within warning period? */
   if(retval > 0)
     {
@@ -438,20 +393,67 @@ int pam_sm_acct_mgmt(pam_handle_t *pamh,int flags,int argc
       _make_remark(pamh, ctrl, PAM_TEXT_INFO, tmp);
       return PAM_SUCCESS;
     }
+  if (retval == -1 && errno != 0)
+    retval = -errno;
   /* other error? */
-  if(retval < 0)
+  switch(retval)
     {
-      char tmp[RSBAC_MAXNAMELEN];
-      char tmp2[RSBAC_MAXNAMELEN];
+      case -RSBAC_ENOTFOUND:
+      case -ENOENT:
+        _log_err(LOG_NOTICE, pamh,
+                 "could not identify user %s",
+                 user);
+        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
+                     _("Cannot lookup your account data"));
+        return PAM_USER_UNKNOWN;
 
-      _log_err(LOG_NOTICE, pamh,
-               "error not handled: %s",
-               get_error_name(tmp, retval));
-      snprintf(tmp2, RSBAC_MAXNAMELEN - 1, _("Unhandled error %s, please contact system administrator!"),
-               get_error_name(tmp, retval));
-      tmp2[RSBAC_MAXNAMELEN - 1] = 0;
-      _make_remark(pamh, ctrl, PAM_TEXT_INFO, tmp2);
-      return PAM_AUTHINFO_UNAVAIL;
+      case -RSBAC_EINVALIDMODULE:
+      case -ENOSYS:
+        _log_err(LOG_NOTICE, pamh,
+                 _("RSBAC user management not available"));
+        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
+                     _("RSBAC user management not available"));
+        return PAM_USER_UNKNOWN;
+
+      case -RSBAC_EINVALIDVERSION:
+        _log_err(LOG_NOTICE, pamh,
+                 "Incompatible RSBAC API version, this PAM module was compiled for %s",
+                 RSBAC_API_VERSION);
+        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
+                     _("Incompatible RSBAC version"));
+        return PAM_USER_UNKNOWN;
+
+      case -RSBAC_EMUSTCHANGE:
+        _log_err(LOG_NOTICE, pamh,
+                 "expired password for user %s",
+                 user);
+        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
+                     _("You are required to change your password immediately"));
+        return PAM_NEW_AUTHTOK_REQD;
+
+      case -RSBAC_EEXPIRED:
+        _log_err(LOG_NOTICE, pamh,
+                 "account %s has expired (account expired)",
+                 user);
+        _make_remark(pamh, ctrl, PAM_ERROR_MSG,
+                    _("Your account has expired, please contact system administrator"));
+        return PAM_ACCT_EXPIRED;
+
+      default:
+        {
+          char tmp[RSBAC_MAXNAMELEN];
+          char tmp2[RSBAC_MAXNAMELEN];
+
+          _log_err(LOG_NOTICE, pamh,
+                   "error not handled: %s",
+                   get_error_name(tmp, retval));
+          snprintf(tmp2, RSBAC_MAXNAMELEN - 1, _("Unhandled error %s, please contact system administrator!"),
+                   get_error_name(tmp, retval));
+          tmp2[RSBAC_MAXNAMELEN - 1] = 0;
+          _make_remark(pamh, ctrl, PAM_TEXT_INFO, tmp2);
+          return PAM_AUTHINFO_UNAVAIL;
+        }
+        break;
     }
   /* OK, we got it. */
   return PAM_SUCCESS;
@@ -494,9 +496,11 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
         retval = rsbac_um_get_uid(0, user, &uid);
         if(!retval)
           return PAM_SUCCESS;
-        switch(errno)
+        if (retval == -1 && errno != 0)
+          retval = -errno;
+        switch(retval)
           {
-            case RSBAC_EEXPIRED:
+            case -RSBAC_EEXPIRED:
               return PAM_ACCT_EXPIRED;
             default:
               return PAM_TRY_AGAIN;
@@ -507,10 +511,12 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
         retval = rsbac_um_check_account_name(user);
         if(!retval)
           return PAM_SUCCESS;
-        switch(errno)
+        if (retval == -1 && errno != 0)
+          retval = -errno;
+        switch(retval)
           {
-            case RSBAC_EEXPIRED:
-            case RSBAC_EMUSTCHANGE:
+            case -RSBAC_EEXPIRED:
+            case -RSBAC_EMUSTCHANGE:
               break;
             default:
               return PAM_TRY_AGAIN;
@@ -566,34 +572,35 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
         }
       }
     retval = rsbac_um_auth_name(user, p_old);
-    if(retval)
-      switch(errno)
+    if (retval == -1 && errno != 0)
+      retval = -errno;
+    switch(retval)
         {
-          case RSBAC_EMUSTCHANGE:
+          case -RSBAC_EMUSTCHANGE:
             break;
 
-          case EPERM:
+          case -EPERM:
             _log_err(LOG_NOTICE, pamh,
                      "could not authenticate user %s",
                      user);
             pam_set_item (pamh, PAM_OLDAUTHTOK, NULL);
             return PAM_PERM_DENIED;
-          case RSBAC_ENOTFOUND:
-          case ENOENT:
+          case -RSBAC_ENOTFOUND:
+          case -ENOENT:
             _log_err(LOG_NOTICE, pamh,
                      "could not authenticate user %s",
                      user);
             return PAM_USER_UNKNOWN;
 
-          case RSBAC_EINVALIDMODULE:
-          case ENOSYS:
+          case -RSBAC_EINVALIDMODULE:
+          case -ENOSYS:
             _log_err(LOG_NOTICE, pamh,
                      "RSBAC user management not available");
             _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                        _("RSBAC user management not available"));
             return PAM_USER_UNKNOWN;
 
-          case RSBAC_EINVALIDVERSION:
+          case -RSBAC_EINVALIDVERSION:
             _log_err(LOG_NOTICE, pamh,
                      "Incompatible RSBAC API version, this PAM module was compiled for %s",
                      RSBAC_API_VERSION);
@@ -601,7 +608,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
                          _("Incompatible RSBAC version"));
             return PAM_USER_UNKNOWN;
 
-          case RSBAC_EEXPIRED:
+          case -RSBAC_EEXPIRED:
             _log_err(LOG_NOTICE, pamh,
                      "account %s or its password has expired (account expired)",
                      user);
@@ -696,20 +703,22 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
     
   if(!retval)
     return PAM_SUCCESS;
-  switch(errno)
+  if (retval == -1 && errno != 0)
+    retval = -errno;
+  switch(retval)
     {
-      case EPERM:
+      case -EPERM:
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
         return PAM_AUTH_ERR;
-      case RSBAC_ENOTFOUND:
-      case ENOENT:
+      case -RSBAC_ENOTFOUND:
+      case -ENOENT:
         _log_err(LOG_NOTICE, pamh,
                  "could not authenticate user %s",
                  user);
         return PAM_USER_UNKNOWN;
-      case RSBAC_EWEAKPASSWORD:
+      case -RSBAC_EWEAKPASSWORD:
         _log_err(LOG_NOTICE, pamh,
                  "new password for user %s is too weak",
                  user);
@@ -717,15 +726,15 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
                      _("New password is too weak"));
         return PAM_TRY_AGAIN;
 
-      case RSBAC_EINVALIDMODULE:
-      case ENOSYS:
+      case -RSBAC_EINVALIDMODULE:
+      case -ENOSYS:
         _log_err(LOG_NOTICE, pamh,
                  "RSBAC user management not available");
         _make_remark(pamh, ctrl, PAM_ERROR_MSG,
                      _("RSBAC user management not available"));
         return PAM_USER_UNKNOWN;
 
-      case RSBAC_EINVALIDVERSION:
+      case -RSBAC_EINVALIDVERSION:
         _log_err(LOG_NOTICE, pamh,
                  "Incompatible RSBAC API version, this PAM module was compiled for %s",
                  RSBAC_API_VERSION);
@@ -733,7 +742,7 @@ int pam_sm_chauthtok(pam_handle_t *pamh,int flags,int argc
                      _("Incompatible RSBAC version"));
         return PAM_USER_UNKNOWN;
 
-      case RSBAC_EEXPIRED:
+      case -RSBAC_EEXPIRED:
         _log_err(LOG_NOTICE, pamh,
                  "account %s has expired (account expired)",
                  user);
