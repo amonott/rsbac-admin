@@ -1,9 +1,9 @@
 /************************************ */
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2013: Amon Ott */
+/* Author and (c) 1999-2017: Amon Ott */
 /* API: Data types for                */
 /*    Role Compatibility Module       */
-/* Last modified: 27/Nov/2013         */
+/* Last modified: 20/Sep/2017         */
 /************************************ */
 
 #ifndef __RSBAC_RC_TYPES_H
@@ -354,6 +354,26 @@ enum rsbac_rc_item_t { RI_role_comp,
 	RI_type_netdev_remove,
 	RI_type_nettemp_remove,
 	RI_type_netobj_remove,
+	RI_type_comp_fd_log_always,
+	RI_type_comp_dev_log_always,
+	RI_type_comp_user_log_always,
+	RI_type_comp_process_log_always,
+	RI_type_comp_ipc_log_always,
+	RI_type_comp_scd_log_always,
+	RI_type_comp_group_log_always,
+	RI_type_comp_netdev_log_always,
+	RI_type_comp_nettemp_log_always,
+	RI_type_comp_netobj_log_always,
+	RI_type_comp_fd_log_never,
+	RI_type_comp_dev_log_never,
+	RI_type_comp_user_log_never,
+	RI_type_comp_process_log_never,
+	RI_type_comp_ipc_log_never,
+	RI_type_comp_scd_log_never,
+	RI_type_comp_group_log_never,
+	RI_type_comp_netdev_log_never,
+	RI_type_comp_nettemp_log_never,
+	RI_type_comp_netobj_log_never,
 #ifdef __KERNEL__
 #endif
 	RI_none

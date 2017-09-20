@@ -2,9 +2,9 @@
 # 
 # This script is used for Administration of RSBAC RC Role entries
 #
-# Author and (c) 1999-2013 Amon Ott
+# Author and (c) 1999-2017 Amon Ott
 #
-# Last changed on 19/Nov/2013
+# Last changed on 21/Sep/2017
 #
 # Make sure we're really running bash.
 #
@@ -14,14 +14,6 @@
 # Cache function definitions, turn off posix compliance
 #
 set -h +o posix
-
-ITEMS="name role_comp admin_roles assign_roles type_comp_fd type_comp_dev \
-       type_comp_ipc type_comp_process type_comp_group type_comp_netdev \
-       type_comp_netobj type_comp_nettemp \
-       type_comp_scd admin_type \
-       def_fd_create_type def_process_create_type \
-       def_process_chown_type def_process_execute_type \
-       def_ipc_create_type def_group_create_type def_unixsock_create_type"
 
 # Set conf filename
 RSBACCONF=/etc/rsbac.conf
@@ -115,7 +107,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.5.1"
+then BACKTITLE="RSBAC Administration Tools 1.5.2"
 fi
 TITLE="`whoami`@`hostname`: RSBAC RC Role Administration"
 HELPTITLE="$TITLE Help"
@@ -867,10 +859,12 @@ gen_right_list () {
 
 
 check_rights () {
-  ALLREQUESTS=`$RSBACPATH""rc_get_item list_$2_rights`
+  LISTNAME=${2//_log_always/}
+  LISTNAME=${LISTNAME//_log_never/}
+  ALLREQUESTS=`$RSBACPATH""rc_get_item list_${LISTNAME}_rights`
   COMPBITS=`$RSBACPATH""rc_get_item ROLE $ROLE type_comp_$2 $3`
-  TYPENAME="`${RSBACPATH}rc_get_item TYPE $3 type_$2_name`"
-  if $DIALOG --title "$1 Compatibilites for Role $ROLE \"$NAME\", Type $3 \"$TYPENAME\"" \
+  TYPENAME="`${RSBACPATH}rc_get_item TYPE $3 type_${LISTNAME}_name`"
+  if $DIALOG --title "$1 for Role $ROLE \"$NAME\", Type $3 \"$TYPENAME\"" \
             --backtitle "$BACKTITLE" \
             --checklist "Bits: $COMPBITS" $BL $BC $MAXLINES \
               `gen_right_list $2 $3` \
@@ -939,7 +933,7 @@ while true ; do \
   $DIALOG --title "$TITLE" \
          --backtitle "$BACKTITLE" \
          --help-button --default-item "$CHOICE" \
-         --menu "Main Menu" $BL $BC `gl 33` \
+         --menu "Main Menu" $BL $BC `gl 53` \
                 "Rolelist:" "Choose role from list" \
                 "---------------" " "\
                 "Role Number:" "$ROLE" \
@@ -969,6 +963,26 @@ while true ; do \
                 "Def Unixsock Create Type:" "$DEFUSCR / `type_name fd $DEFUSCR`" \
                 "Boot Role:" "$(onoffb $BOOTROLE)" \
 		"Req Reauth:" "$(onoffb $REQREAUTH)" \
+                "Log FD always:" "(Matrix not printable)" \
+                "Log FD never:" "(Matrix not printable)" \
+                "Log DEV always:" "(Matrix not printable)" \
+                "Log DEV never:" "(Matrix not printable)" \
+                "Log User always:" "(Matrix not printable)" \
+                "Log User never:" "(Matrix not printable)" \
+                "Log Process always:" "(Matrix not printable)" \
+                "Log Process never:" "(Matrix not printable)" \
+                "Log IPC always:" "(Matrix not printable)" \
+                "Log IPC never:" "(Matrix not printable)" \
+                "Log SCD always:" "(Matrix not printable)" \
+                "Log SCD never:" "(Matrix not printable)" \
+                "Log Group always:" "(Matrix not printable)" \
+                "Log Group never:" "(Matrix not printable)" \
+                "Log NETDEV always:" "(Matrix not printable)" \
+                "Log NETDEV never:" "(Matrix not printable)" \
+                "Log NETTEMP always:" "(Matrix not printable)" \
+                "Log NETTEMP never:" "(Matrix not printable)" \
+                "Log NETOBJ always:" "(Matrix not printable)" \
+                "Log NETOBJ never:" "(Matrix not printable)" \
                 "---------------" " "\
                 "New Role" "" \
                 "Copy Role" "(To other role)" \
@@ -1882,7 +1896,405 @@ while true ; do \
         fi
       ;;
 
+    'Log FD always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "FD Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_fd_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "FD-Log-always" fd_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log FD always: No role specified!" 5 $BC
+        fi
+      ;;
 
+    'Log FD never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "FD Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_fd_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "FD-Log-never" fd_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log FD never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log DEV always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "DEV Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_dev_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "DEV-Log-always" dev_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log DEV always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log DEV never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "DEV Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_dev_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "DEV-Log-never" dev_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log DEV never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log User always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "User Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_user_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "User-Log-always" user_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log User always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log User never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "User Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_user_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "User-Log-never" user_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log User never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log Process always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "Process Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_process_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "Process-Log-always" process_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log Process always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log Process never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "Process Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_process_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "Process-Log-never" process_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log Process never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log IPC always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "IPC Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_ipc_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "IPC-Log-always" ipc_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log IPC always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log IPC never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "IPC Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_ipc_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "IPC-Log-never" ipc_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log IPC never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log SCD always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "SCD Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_scd_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "SCD-Log-always" scd_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log SCD always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log SCD never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "SCD Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_scd_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "SCD-Log-never" scd_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log SCD never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log Group always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "Group Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_group_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "Group-Log-always" group_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log Group always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log Group never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "Group Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_group_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "Group-Log-never" group_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log Group never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log NETDEV always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "NETDEV Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_netdev_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "NETDEV-Log-always" netdev_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log NETDEV always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log NETDEV never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "NETDEV Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_netdev_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "NETDEV-Log-never" netdev_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log NETDEV never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log NETTEMP always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "NETTEMP Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_nettemp_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "NETTEMP-Log-always" nettemp_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log NETTEMP always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log NETTEMP never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "NETTEMP Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_nettemp_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "NETTEMP-Log-never" nettemp_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log NETTEMP never: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log NETOBJ always:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "NETOBJ Type log always for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_netobj_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "NETOBJ-Log-always" netobj_log_always $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log NETOBJ always: No role specified!" 5 $BC
+        fi
+      ;;
+
+    'Log NETOBJ never:')
+        if test "$ROLE" != ""
+        then \
+          TMPTYPE=
+          while $DIALOG --title "$TITLE" \
+                    --backtitle "$BACKTITLE" \
+                    --default-item "$TMPTYPE" \
+                    --menu "NETOBJ Type log never for Role $ROLE \"$NAME\" - Choose type" $BL $BC $MAXLINES \
+                    `${RSBACPATH}rc_get_item list_netobj_types` \
+             2>$TMPFILE
+          do TMPTYPE=`cat $TMPFILE|tr -d '"'`
+            check_rights "NETOBJ-Log-never" netobj_log_never $TMPTYPE
+          done
+        else
+                 $DIALOG --title "$ERRTITLE" \
+                        --backtitle "$BACKTITLE" \
+                        --msgbox "Log NETOBJ never: No role specified!" 5 $BC
+        fi
+      ;;
 
 
     "Go to Type Menu")

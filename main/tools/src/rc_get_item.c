@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2017: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 15/Oct/2015                        */
+/* Last modified: 21/Sep/2017                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -614,7 +614,9 @@ int main(int argc, char ** argv)
                 tid.role = j;
                 res = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &tid, item, &value, NULL);
               }
-            if((res == -1) && (errno == RSBAC_ENOTFOUND))
+            if(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+               || (res == -RSBAC_ENOTFOUND)
+              )
               {
                 printf("%u\n", j);
                 res = 0;
@@ -669,7 +671,9 @@ int main(int argc, char ** argv)
                 tid.type = j;
                 res = rsbac_rc_get_item(ta_number, RT_TYPE, &tid, &tid, item, &value, NULL);
               }
-            if((res == -1) && (errno == RSBAC_ENOTFOUND))
+            if(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+               || (res == -RSBAC_ENOTFOUND)
+              )
               {
                 printf("%u\n", j);
                 res = 0;
@@ -2093,7 +2097,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_fd, &value, &ttl);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -2271,6 +2275,432 @@ int main(int argc, char ** argv)
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
 
+                        /* get type_comp_fd_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_fd_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_fd_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_fd_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_fd_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  {
+                                    printf("\nFD Type log always:\n");
+                                  }
+                                else
+                                if(htmlprint)
+                                  printf("<h3>FD Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_fd_log_always, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_fd_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_fd_log_always %u",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_FD);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_fd_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_fd_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_fd_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_fd_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_fd_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_fd_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_fd_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  {
+                                    printf("\nFD Type log never:\n");
+                                  }
+                                else
+                                if(htmlprint)
+                                  printf("<h3>FD Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_fd_log_never, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_fd_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_fd_log_never %u",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_FD);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_fd_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_fd_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypefd%u\"></a><tr><td><a href=\"#typerightsfd%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_fd_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+
+
                         /* get type_comp_dev number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_dev_name, 0, NULL, NULL);
@@ -2304,7 +2734,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_dev, &value, &ttl);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -2482,6 +2912,428 @@ int main(int argc, char ** argv)
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
 
+                        /* get type_comp_dev_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_dev_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_dev_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_dev_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_dev_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nDEV Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>DEV Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_dev_log_always, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_dev_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_dev_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_DEV);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_dev_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_dev_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_dev_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_dev_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_dev_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_dev_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_dev_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nDEV Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>DEV Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_dev_log_never, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_dev_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_dev_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_DEV);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_dev_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_dev_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypedev%u\"></a><tr><td><a href=\"#typerightsdev%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_dev_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+
+
                         /* get type_comp_ipc number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_ipc_name, 0, NULL, NULL);
@@ -2515,7 +3367,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_ipc, &value, &ttl);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -2693,6 +3545,427 @@ int main(int argc, char ** argv)
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
 
+                        /* get type_comp_ipc_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_ipc_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_ipc_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_ipc_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_ipc_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nIPC Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>IPC Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_ipc_log_always, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_ipc_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_ipc_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_IPC);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_ipc_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_ipc_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_ipc_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_ipc_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_ipc_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_ipc_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_ipc_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nIPC Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>IPC Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_ipc_log_never, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_ipc_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_ipc_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_IPC);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_ipc_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_ipc_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeipc%u\"></a><tr><td><a href=\"#typerightsipc%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_ipc_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+
                         /* get type_comp_scd number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_scd_name, 0, NULL, NULL);
@@ -2726,7 +3999,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_scd, &value, &ttl);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -2903,6 +4176,426 @@ int main(int argc, char ** argv)
                         else
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
+                        /* get type_comp_scd_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_scd_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_scd_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_scd_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_scd_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nSCD Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>SCD Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_scd_log_always, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_scd_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_scd_log_always %u",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_SCD);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_scd_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_scd_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_scd_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_scd_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_scd_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_scd_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_scd_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nSCD Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>SCD Type Compatibilities of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_scd_log_never, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_scd_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_scd_log_never %u",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_SCD);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_scd_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_scd_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypescd%u\"></a><tr><td><a href=\"#typerightsscd%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_scd_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
 
                         /* get type_comp_user number */
                         if (norights)
@@ -2937,7 +4630,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_user, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -3114,6 +4807,426 @@ int main(int argc, char ** argv)
                         else
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
+                        /* get type_comp_user_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_user_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_user_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_user_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_user_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nUSER Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>USER Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_user_log_always, &value, NULL);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_user_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_user_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_USER);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_user_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_user_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_user_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_user_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_user_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_user_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_user_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nUSER Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>USER Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_user_log_never, &value, NULL);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_user_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_user_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_USER);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_user_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_user_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeuser%u\"></a><tr><td><a href=\"#typerightsuser%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_user_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
 
                         /* get type_comp_process number */
                         if (norights)
@@ -3148,7 +5261,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_process, &value, &ttl);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -3325,6 +5438,426 @@ int main(int argc, char ** argv)
                         else
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
+                        /* get type_comp_process_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_process_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_process_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_process_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_process_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nPROCESS Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>PROCESS Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_process_log_always, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_process_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_process_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_PROCESS);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_process_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_process_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_process_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_process_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_process_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_process_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_process_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nPROCESS Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>PROCESS Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_process_log_never, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_process_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_process_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_PROCESS);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_process_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_process_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypeprocess%u\"></a><tr><td><a href=\"#typerightsprocess%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_process_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
 
                         /* get type_comp_group number */
                         if (norights)
@@ -3359,7 +5892,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_group, &value, NULL);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -3536,6 +6069,426 @@ int main(int argc, char ** argv)
                         else
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
+                        /* get type_comp_group_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_group_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_group_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_group_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_group_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nGROUP Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>GROUP Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_group_log_always, &value, NULL);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_group_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_group_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_GROUP);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_group_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_group_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_group_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_group_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_group_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_group_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_group_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nGROUP Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>GROUP Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_group_log_never, &value, NULL);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_group_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_group_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_GROUP);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_group_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_group_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypegroup%u\"></a><tr><td><a href=\"#typerightsgroup%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_group_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
 
                         /* get type_comp_netdev number */
                         if (norights)
@@ -3570,7 +6523,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netdev, &value, &ttl);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -3747,6 +6700,426 @@ int main(int argc, char ** argv)
                         else
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
+                        /* get type_comp_netdev_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netdev_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netdev_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netdev_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netdev_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nNETDEV Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>NETDEV Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netdev_log_always, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_netdev_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_netdev_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_NETDEV);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_netdev_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_netdev_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_netdev_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netdev_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netdev_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netdev_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netdev_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nNETDEV Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>NETDEV Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netdev_log_never, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_netdev_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_netdev_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_NETDEV);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_netdev_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netdev_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenetdev%u\"></a><tr><td><a href=\"#typerightsnetdev%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_netdev_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
 
                         /* get type_comp_nettemp number */
                         if (norights)
@@ -3781,7 +7154,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_nettemp, &value, &ttl);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -3958,6 +7331,426 @@ int main(int argc, char ** argv)
                         else
                           if(errno != RSBAC_ENOTFOUND)
                             show_error(sub_nr);
+                        /* get type_comp_nettemp_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_nettemp_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_nettemp_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_nettemp_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_nettemp_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nNETTEMP Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>NETTEMP Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_nettemp_log_always, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_nettemp_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_nettemp_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_NETTEMP);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_nettemp_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_nettemp_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_nettemp_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_nettemp_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_nettemp_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_nettemp_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_nettemp_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nNETTEMP Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>NETTEMP Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_nettemp_log_never, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_nettemp_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_nettemp_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_NETTEMP);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_nettemp_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_nettemp_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenettemp%u\"></a><tr><td><a href=\"#typerightsnettemp%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_nettemp_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
 
                         /* get type_comp_netobj number */
                         if (norights)
@@ -3992,7 +7785,7 @@ int main(int argc, char ** argv)
                                     res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netobj, &value, &ttl);
                                     if(!res)
                                       {
-                                        if(   norights                                        
+                                        if(   norights
                                            || (   (role_array[j] < 3)
                                                && (sub_array[i] < 3)
                                               )
@@ -4154,6 +7947,426 @@ int main(int argc, char ** argv)
                                                 }
                                               else
                                                 printf("%s -V %u -b ROLE %u type_comp_netobj %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_netobj_log_always number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netobj_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netobj_log_always, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netobj_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netobj_log_always, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nNETOBJ Type log always:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>NETOBJ Type log always of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netobj_log_always, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_netobj_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_netobj_log_always %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_NETOBJ);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_netobj_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typenetobj%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typenetobj%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_netobj_log_always %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                        }
+                                      }
+                                  }
+                                if(htmlprint)
+                                  printf("</table>\n");
+                              }
+                            free(sub_array);
+                          }
+                        else
+                          if(errno != RSBAC_ENOTFOUND)
+                            show_error(sub_nr);
+                        /* get type_comp_netobj_log_never number */
+                        if (norights)
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netobj_name, 0, NULL, NULL);
+                        else
+                          sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netobj_log_never, 0, NULL, NULL);
+                        if(sub_nr >= 0)
+                          {
+                            /* alloc with some extra room */
+                            sub_nr += LISTROOM;
+                            sub_array = malloc(sub_nr * sizeof(__u32));
+                            if(!sub_array)
+                              {
+                                error_exit(-ENOMEM);
+                              }
+                            /* get values */
+                            if (norights)
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netobj_name, sub_nr, sub_array, NULL);
+                            else
+                              sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_type_comp_netobj_log_never, sub_nr, sub_array, NULL);
+                            if(sub_nr > 0)
+                              {
+                                if(doprint)
+                                  printf("\nNETOBJ Type log never:\n");
+                                else
+                                if(htmlprint)
+                                  printf("<h3>NETOBJ Type log never of Role %u:</h3>\n<table border=\"1\">\n", role_array[j]);
+                                qsort(sub_array, sub_nr, sizeof(*sub_array), rsbac_u32_void_compare);
+                                for (i=0; i<sub_nr; i++)
+                                  {
+                                    subtid.type = sub_array[i];
+                                    res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, RI_type_comp_netobj_log_never, &value, &ttl);
+                                    if(!res)
+                                      {
+                                        if(   norights
+                                           || (   (role_array[j] < 3)
+                                               && (sub_array[i] < 3)
+                                              )
+                                           || (   value.rights
+                                              && (role_array[j] != RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                           || (   (value.rights != RSBAC_RC_SPECIAL_RIGHTS_VECTOR)
+                                               && (role_array[j] == RSBAC_RC_ROLE_ADMIN_ROLE)
+                                              )
+                                          ) {
+                                          if(printall)
+                                            {
+                                              if(ttl)
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s) (ttl %us):",
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  %u (ttl %us):",
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s) (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name,
+                                                             ttl);
+                                                    else
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (ttl %us)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             ttl);
+                                                  }
+                                                else
+                                                  printf("%s -V %u -T %u ROLE %u type_comp_netobj_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         now + ttl,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              else
+                                                if(doprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  %u (%s):",
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  %u:",
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                if(htmlprint)
+                                                  {
+                                                    res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                    if(!res)
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s)</td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             value2.name);
+                                                    else
+                                                      printf("  <a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a></td><td>",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                             sub_array[i],
+                                                             sub_array[i]);
+                                                  }
+                                                else
+                                                  printf("%s -V %u ROLE %u type_comp_netobj_log_never %u",
+                                                         SETPROG, RSBAC_API_VERSION_NR,
+                                                         role_array[j],
+                                                         sub_array[i]);
+                                              if(htmlprint)
+                                                {
+                                                  print_html_rights(value.rights, T_NETOBJ);
+                                                  printf("</td></tr>");
+                                                }
+                                              else
+                                                print_rights(value.rights);
+                                              printf("\n");
+                                              if(doprint)
+                                                printf("\n");
+                                            }
+                                          else
+                                            if(ttl)
+                                              if(doprint)
+                                                printf("%8u(ttl %us): %s\n",
+                                                       sub_array[i],
+                                                       ttl,
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a> (%s) (ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typerightsnetobj%u\">%u</a>(ttl %us)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           ttl,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -bT %u ROLE %u type_comp_netobj_log_never %u %s\n",
+                                                       SETPROG, RSBAC_API_VERSION_NR,
+                                                       now + ttl,
+                                                       role_array[j],
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                            else
+                                              if(doprint)
+                                                printf("%8u: %s\n",
+                                                       sub_array[i],
+                                                       u64tostrrcr(tmp1,value.rights));
+                                              else
+                                              if(htmlprint)
+                                                {
+                                                  res = rsbac_rc_get_item(ta_number, RT_TYPE, &subtid, &subtid, RI_type_netobj_name, &value2, NULL);
+                                                  if(!res)
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typenetobj%u\">%u</a> (%s)</td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           value2.name,
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                  else
+                                                    printf("<a name=\"role%utypenetobj%u\"></a><tr><td><a href=\"#typenetobj%u\">%u</a></td><td>%s</td></tr>\n",
+                                                             role_array[j],
+                                                             sub_array[i],
+                                                           sub_array[i],
+                                                           sub_array[i],
+                                                           print_html_bitstring(tmp1,value.rights));
+                                                }
+                                              else
+                                                printf("%s -V %u -b ROLE %u type_comp_netobj_log_never %u %s\n",
                                                        SETPROG, RSBAC_API_VERSION_NR,
                                                        role_array[j],
                                                        sub_array[i],
@@ -4945,7 +9158,9 @@ int main(int argc, char ** argv)
             nr_types = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, item, 0, NULL, NULL);
             if(nr_types < 0)
               {
-                if((nr_types == -1) && (errno == RSBAC_ENOTFOUND))
+                if(   ((nr_types == -1) && (errno == RSBAC_ENOTFOUND))
+                   || (nr_types == -RSBAC_ENOTFOUND)
+                  )
                   exit(0);
                 error_exit(nr_types);
               }
@@ -5184,6 +9399,26 @@ int main(int argc, char ** argv)
             case RI_type_comp_netdev:
             case RI_type_comp_nettemp:
             case RI_type_comp_netobj:
+            case RI_type_comp_fd_log_always:
+            case RI_type_comp_dev_log_always:
+            case RI_type_comp_user_log_always:
+            case RI_type_comp_process_log_always:
+            case RI_type_comp_ipc_log_always:
+            case RI_type_comp_scd_log_always:
+            case RI_type_comp_group_log_always:
+            case RI_type_comp_netdev_log_always:
+            case RI_type_comp_nettemp_log_always:
+            case RI_type_comp_netobj_log_always:
+            case RI_type_comp_fd_log_never:
+            case RI_type_comp_dev_log_never:
+            case RI_type_comp_user_log_never:
+            case RI_type_comp_process_log_never:
+            case RI_type_comp_ipc_log_never:
+            case RI_type_comp_scd_log_never:
+            case RI_type_comp_group_log_never:
+            case RI_type_comp_netdev_log_never:
+            case RI_type_comp_nettemp_log_never:
+            case RI_type_comp_netobj_log_never:
               break;
             default:
               fprintf(stderr, gettext("Invalid item %s or invalid number of arguments\n"), argv[3]);
@@ -5249,6 +9484,26 @@ int main(int argc, char ** argv)
             case RI_type_comp_netdev:
             case RI_type_comp_nettemp:
             case RI_type_comp_netobj:
+            case RI_type_comp_fd_log_always:
+            case RI_type_comp_dev_log_always:
+            case RI_type_comp_user_log_always:
+            case RI_type_comp_process_log_always:
+            case RI_type_comp_ipc_log_always:
+            case RI_type_comp_scd_log_always:
+            case RI_type_comp_group_log_always:
+            case RI_type_comp_netdev_log_always:
+            case RI_type_comp_nettemp_log_always:
+            case RI_type_comp_netobj_log_always:
+            case RI_type_comp_fd_log_never:
+            case RI_type_comp_dev_log_never:
+            case RI_type_comp_user_log_never:
+            case RI_type_comp_process_log_never:
+            case RI_type_comp_ipc_log_never:
+            case RI_type_comp_scd_log_never:
+            case RI_type_comp_group_log_never:
+            case RI_type_comp_netdev_log_never:
+            case RI_type_comp_nettemp_log_never:
+            case RI_type_comp_netobj_log_never:
               if(verbose)
                 {
                   printf(gettext("Getting %s rights for ROLE %u to TYPE %u\n"),
@@ -5302,6 +9557,26 @@ int main(int argc, char ** argv)
             case RI_type_comp_netdev:
             case RI_type_comp_nettemp:
             case RI_type_comp_netobj:
+            case RI_type_comp_fd_log_always:
+            case RI_type_comp_dev_log_always:
+            case RI_type_comp_user_log_always:
+            case RI_type_comp_process_log_always:
+            case RI_type_comp_ipc_log_always:
+            case RI_type_comp_scd_log_always:
+            case RI_type_comp_group_log_always:
+            case RI_type_comp_netdev_log_always:
+            case RI_type_comp_nettemp_log_always:
+            case RI_type_comp_netobj_log_always:
+            case RI_type_comp_fd_log_never:
+            case RI_type_comp_dev_log_never:
+            case RI_type_comp_user_log_never:
+            case RI_type_comp_process_log_never:
+            case RI_type_comp_ipc_log_never:
+            case RI_type_comp_scd_log_never:
+            case RI_type_comp_group_log_never:
+            case RI_type_comp_netdev_log_never:
+            case RI_type_comp_nettemp_log_never:
+            case RI_type_comp_netobj_log_never:
               break;
             default:
               fprintf(stderr, gettext("Invalid item-position combination %s\n"), argv[3]);
@@ -5347,6 +9622,26 @@ int main(int argc, char ** argv)
             case RI_type_comp_netdev:
             case RI_type_comp_nettemp:
             case RI_type_comp_netobj:
+            case RI_type_comp_fd_log_always:
+            case RI_type_comp_dev_log_always:
+            case RI_type_comp_user_log_always:
+            case RI_type_comp_process_log_always:
+            case RI_type_comp_ipc_log_always:
+            case RI_type_comp_scd_log_always:
+            case RI_type_comp_group_log_always:
+            case RI_type_comp_netdev_log_always:
+            case RI_type_comp_nettemp_log_always:
+            case RI_type_comp_netobj_log_always:
+            case RI_type_comp_fd_log_never:
+            case RI_type_comp_dev_log_never:
+            case RI_type_comp_user_log_never:
+            case RI_type_comp_process_log_never:
+            case RI_type_comp_ipc_log_never:
+            case RI_type_comp_scd_log_never:
+            case RI_type_comp_group_log_never:
+            case RI_type_comp_netdev_log_never:
+            case RI_type_comp_nettemp_log_never:
+            case RI_type_comp_netobj_log_never:
               if(ttl)
                 {
                   if(value.rights & RSBAC_RC_RIGHTS_VECTOR(rc_right))

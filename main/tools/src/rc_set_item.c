@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2017: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2015                        */
+/* Last modified: 20/Sep/2017                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -267,6 +267,8 @@ int main(int argc, char ** argv)
       __u32 * role_array;
       int nr_roles;
       int tmpres = 0;
+      enum rsbac_rc_item_t item_log_always;
+      enum rsbac_rc_item_t item_log_never;
 
       if(argc < 5)
         {
@@ -314,42 +316,62 @@ int main(int argc, char ** argv)
           case RI_type_comp_fd:
           case RI_type_fd_name:
             item = RI_type_comp_fd;
+            item_log_always = RI_type_comp_fd_log_always;
+            item_log_never = RI_type_comp_fd_log_never;
             break;
           case RI_type_comp_dev:
           case RI_type_dev_name:
             item = RI_type_comp_dev;
+            item_log_always = RI_type_comp_dev_log_always;
+            item_log_never = RI_type_comp_dev_log_never;
             break;
           case RI_type_comp_user:
           case RI_type_user_name:
             item = RI_type_comp_user;
+            item_log_always = RI_type_comp_user_log_always;
+            item_log_never = RI_type_comp_user_log_never;
             break;
           case RI_type_comp_process:
           case RI_type_process_name:
             item = RI_type_comp_process;
+            item_log_always = RI_type_comp_process_log_always;
+            item_log_never = RI_type_comp_process_log_never;
             break;
           case RI_type_comp_ipc:
           case RI_type_ipc_name:
             item = RI_type_comp_ipc;
+            item_log_always = RI_type_comp_ipc_log_always;
+            item_log_never = RI_type_comp_ipc_log_never;
             break;
           case RI_type_comp_scd:
           case RI_type_scd_name:
             item = RI_type_comp_scd;
+            item_log_always = RI_type_comp_scd_log_always;
+            item_log_never = RI_type_comp_scd_log_never;
             break;
           case RI_type_comp_group:
           case RI_type_group_name:
             item = RI_type_comp_group;
+            item_log_always = RI_type_comp_group_log_always;
+            item_log_never = RI_type_comp_group_log_never;
             break;
           case RI_type_comp_netdev:
           case RI_type_netdev_name:
             item = RI_type_comp_netdev;
+            item_log_always = RI_type_comp_netdev_log_always;
+            item_log_never = RI_type_comp_netdev_log_never;
             break;
           case RI_type_comp_nettemp:
           case RI_type_nettemp_name:
             item = RI_type_comp_nettemp;
+            item_log_always = RI_type_comp_nettemp_log_always;
+            item_log_never = RI_type_comp_nettemp_log_never;
             break;
           case RI_type_comp_netobj:
           case RI_type_netobj_name:
             item = RI_type_comp_netobj;
+            item_log_always = RI_type_comp_netobj_log_always;
+            item_log_never = RI_type_comp_netobj_log_never;
             break;
           default:
             fprintf(stderr, gettext("Invalid item %s\n"), argv[3]);
@@ -402,6 +424,26 @@ int main(int argc, char ** argv)
                   res = tmpres;
                 }
             }
+          if(!(tmpres = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, item_log_always, &value, &ttl)))
+            {
+              if((tmpres = rsbac_rc_set_item(ta_number, RT_ROLE, &tid, &t_subtid, item_log_always, &value, ttl)))
+                {
+                  fprintf(stderr, gettext("Changing role %u log always failed: %s\n"),
+                          role_array[i],
+                          get_error_name(tmp1, tmpres));
+                  res = tmpres;
+                }
+            }
+          if(!(tmpres = rsbac_rc_get_item(ta_number, RT_ROLE, &tid, &subtid, item_log_never, &value, &ttl)))
+            {
+              if((tmpres = rsbac_rc_set_item(ta_number, RT_ROLE, &tid, &t_subtid, item_log_never, &value, ttl)))
+                {
+                  fprintf(stderr, gettext("Changing role %u log never failed: %s\n"),
+                          role_array[i],
+                          get_error_name(tmp1, tmpres));
+                  res = tmpres;
+                }
+            }
         }
       free(role_array);
       exit(res);
@@ -413,6 +455,8 @@ int main(int argc, char ** argv)
       rsbac_rc_type_id_t t_type;
       __u32 * role_array;
       int nr_roles;
+      enum rsbac_rc_item_t item_log_always;
+      enum rsbac_rc_item_t item_log_never;
 
       t_type = tid.type;
       if(t_type > RC_type_max_value)
@@ -425,42 +469,62 @@ int main(int argc, char ** argv)
           case RI_type_comp_fd:
           case RI_type_fd_name:
             item = RI_type_comp_fd;
+            item_log_always = RI_type_comp_fd_log_always;
+            item_log_never = RI_type_comp_fd_log_never;
             break;
           case RI_type_comp_dev:
           case RI_type_dev_name:
             item = RI_type_comp_dev;
+            item_log_always = RI_type_comp_dev_log_always;
+            item_log_never = RI_type_comp_dev_log_never;
             break;
           case RI_type_comp_user:
           case RI_type_user_name:
-            item = RI_type_comp_dev;
+            item = RI_type_comp_user;
+            item_log_always = RI_type_comp_user_log_always;
+            item_log_never = RI_type_comp_user_log_never;
             break;
           case RI_type_comp_process:
           case RI_type_process_name:
             item = RI_type_comp_process;
+            item_log_always = RI_type_comp_process_log_always;
+            item_log_never = RI_type_comp_process_log_never;
             break;
           case RI_type_comp_ipc:
           case RI_type_ipc_name:
             item = RI_type_comp_ipc;
+            item_log_always = RI_type_comp_ipc_log_always;
+            item_log_never = RI_type_comp_ipc_log_never;
             break;
           case RI_type_comp_scd:
           case RI_type_scd_name:
             item = RI_type_comp_scd;
+            item_log_always = RI_type_comp_scd_log_always;
+            item_log_never = RI_type_comp_scd_log_never;
             break;
           case RI_type_comp_group:
           case RI_type_group_name:
             item = RI_type_comp_group;
+            item_log_always = RI_type_comp_group_log_always;
+            item_log_never = RI_type_comp_group_log_never;
             break;
           case RI_type_comp_netdev:
           case RI_type_netdev_name:
             item = RI_type_comp_netdev;
+            item_log_always = RI_type_comp_netdev_log_always;
+            item_log_never = RI_type_comp_netdev_log_never;
             break;
           case RI_type_comp_nettemp:
           case RI_type_nettemp_name:
             item = RI_type_comp_nettemp;
+            item_log_always = RI_type_comp_nettemp_log_always;
+            item_log_never = RI_type_comp_nettemp_log_never;
             break;
           case RI_type_comp_netobj:
           case RI_type_netobj_name:
             item = RI_type_comp_netobj;
+            item_log_always = RI_type_comp_netobj_log_always;
+            item_log_never = RI_type_comp_netobj_log_never;
             break;
           default:
             fprintf(stderr, gettext("Invalid item %s\n"), argv[3]);
@@ -499,6 +563,22 @@ int main(int argc, char ** argv)
                       role_array[i],
                       get_error_name(tmp1, tmpres));
               res = tmpres;
+            }
+          if(   (tmpres = rsbac_rc_set_item(ta_number, RT_ROLE, &tid, &subtid, item_log_always, &value, 0))
+             && (errno != RSBAC_ENOTFOUND)
+            )
+            {
+              fprintf(stderr, gettext("Changing role %u log always failed: %s\n"),
+                      role_array[i],
+                      get_error_name(tmp1, tmpres));
+            }
+          if(   (tmpres = rsbac_rc_set_item(ta_number, RT_ROLE, &tid, &subtid, item_log_never, &value, 0))
+             && (errno != RSBAC_ENOTFOUND)
+            )
+            {
+              fprintf(stderr, gettext("Changing role %u log never failed: %s\n"),
+                      role_array[i],
+                      get_error_name(tmp1, tmpres));
             }
         }
       exit(res);
@@ -623,6 +703,26 @@ int main(int argc, char ** argv)
       case RI_type_comp_netdev:
       case RI_type_comp_nettemp:
       case RI_type_comp_netobj:
+      case RI_type_comp_fd_log_always:
+      case RI_type_comp_dev_log_always:
+      case RI_type_comp_user_log_always:
+      case RI_type_comp_process_log_always:
+      case RI_type_comp_ipc_log_always:
+      case RI_type_comp_scd_log_always:
+      case RI_type_comp_group_log_always:
+      case RI_type_comp_netdev_log_always:
+      case RI_type_comp_nettemp_log_always:
+      case RI_type_comp_netobj_log_always:
+      case RI_type_comp_fd_log_never:
+      case RI_type_comp_dev_log_never:
+      case RI_type_comp_user_log_never:
+      case RI_type_comp_process_log_never:
+      case RI_type_comp_ipc_log_never:
+      case RI_type_comp_scd_log_never:
+      case RI_type_comp_group_log_never:
+      case RI_type_comp_netdev_log_never:
+      case RI_type_comp_nettemp_log_never:
+      case RI_type_comp_netobj_log_never:
         if(argc<5)
           {
             fprintf(stderr, gettext("parameter comp_type missing\n"));
@@ -779,33 +879,53 @@ int main(int argc, char ** argv)
               fprintf(stderr, gettext("Invalid item %s\n"), argv[3]);
               exit(1);
             case RI_type_comp_fd:
+            case RI_type_comp_fd_log_always:
+            case RI_type_comp_fd_log_never:
               rights_vector &= (RSBAC_FD_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_dev:
+            case RI_type_comp_dev_log_always:
+            case RI_type_comp_dev_log_never:
               rights_vector &= (RSBAC_DEV_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_user:
+            case RI_type_comp_user_log_always:
+            case RI_type_comp_user_log_never:
               rights_vector &= (RSBAC_USER_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_process:
+            case RI_type_comp_process_log_always:
+            case RI_type_comp_process_log_never:
               rights_vector &= (RSBAC_RC_PROCESS_RIGHTS_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_ipc:
+            case RI_type_comp_ipc_log_always:
+            case RI_type_comp_ipc_log_never:
               rights_vector &= (RSBAC_IPC_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_scd:
+            case RI_type_comp_scd_log_always:
+            case RI_type_comp_scd_log_never:
               rights_vector &= (RSBAC_SCD_REQUEST_VECTOR | RSBAC_NONE_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_group:
+            case RI_type_comp_group_log_always:
+            case RI_type_comp_group_log_never:
               rights_vector &= (RSBAC_GROUP_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_netdev:
+            case RI_type_comp_netdev_log_always:
+            case RI_type_comp_netdev_log_never:
               rights_vector &= (RSBAC_NETDEV_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_nettemp:
+            case RI_type_comp_nettemp_log_always:
+            case RI_type_comp_nettemp_log_never:
               rights_vector &= (RSBAC_NETTEMP_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             case RI_type_comp_netobj:
+            case RI_type_comp_netobj_log_always:
+            case RI_type_comp_netobj_log_never:
               rights_vector &= (RSBAC_NETOBJ_REQUEST_VECTOR | RSBAC_RC_SPECIAL_RIGHTS_VECTOR);
               break;
             default:

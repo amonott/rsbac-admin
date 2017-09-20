@@ -1,10 +1,10 @@
 /*********************************/
 /* Rule Set Based Access Control */
-/* Author and (c) 1999-2005:     */
+/* Author and (c) 1999-2017:     */
 /*   Amon Ott <ao@rsbac.org>     */
 /* Data structures for Role      */
 /* Compatibility module          */
-/* Last modified: 21/Dec/2005    */
+/* Last modified: 20/Sep/2017    */
 /*********************************/
 
 
@@ -201,7 +201,7 @@ struct rsbac_rc_old_old_old_old_role_entry_t {
 	rsbac_rc_type_id_t def_ipc_create_type;
 };
 
-#define RSBAC_RC_NR_ROLE_ENTRY_ITEMS 25
+#define RSBAC_RC_NR_ROLE_ENTRY_ITEMS 45
 #define RSBAC_RC_ROLE_ENTRY_ITEM_LIST { \
       RI_role_comp, \
       RI_admin_roles, \
@@ -227,7 +227,27 @@ struct rsbac_rc_old_old_old_old_role_entry_t {
       RI_def_ipc_create_type, \
       RI_def_group_create_type, \
       RI_boot_role, \
-      RI_req_reauth \
+      RI_req_reauth, \
+      RI_type_comp_fd_log_always, \
+      RI_type_comp_dev_log_always, \
+      RI_type_comp_user_log_always, \
+      RI_type_comp_process_log_always, \
+      RI_type_comp_ipc_log_always, \
+      RI_type_comp_scd_log_always, \
+      RI_type_comp_group_log_always, \
+      RI_type_comp_netdev_log_always, \
+      RI_type_comp_nettemp_log_always, \
+      RI_type_comp_netobj_log_always, \
+      RI_type_comp_fd_log_never, \
+      RI_type_comp_dev_log_never, \
+      RI_type_comp_user_log_never, \
+      RI_type_comp_process_log_never, \
+      RI_type_comp_ipc_log_never, \
+      RI_type_comp_scd_log_never, \
+      RI_type_comp_group_log_never, \
+      RI_type_comp_netdev_log_never, \
+      RI_type_comp_nettemp_log_never, \
+      RI_type_comp_netobj_log_never, \
       }
 
 /***************************************

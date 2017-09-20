@@ -1,13 +1,13 @@
 /*
  * rc_getname.c: Getname functions for the RC module.
  *
- * Author and Copyright (C) 1999-2013 Amon Ott <ao@rsbac.org>
+ * Author and Copyright (C) 1999-2017 Amon Ott <ao@rsbac.org>
  *
  *      This program is free software; you can redistribute it and/or
  *      modify it under the terms of the GNU General Public License as
  *      published by the Free Software Foundation, version 2.
  *
- * Last modified 27/Nov/2013.
+ * Last modified 20/Sep/2017.
  */
 
 #include <rsbac/getname.h>
@@ -93,6 +93,26 @@ static char rc_item_list[RI_none + 1][30] = {
 	"type_netdev_remove",
 	"type_nettemp_remove",
 	"type_netobj_remove",
+	"type_comp_fd_log_always",
+	"type_comp_dev_log_always",
+	"type_comp_user_log_always",
+	"type_comp_process_log_always",
+	"type_comp_ipc_log_always",
+	"type_comp_scd_log_always",
+	"type_comp_group_log_always",
+	"type_comp_netdev_log_always",
+	"type_comp_nettemp_log_always",
+	"type_comp_netobj_log_always",
+	"type_comp_fd_log_never",
+	"type_comp_dev_log_never",
+	"type_comp_user_log_never",
+	"type_comp_process_log_never",
+	"type_comp_ipc_log_never",
+	"type_comp_scd_log_never",
+	"type_comp_group_log_never",
+	"type_comp_netdev_log_never",
+	"type_comp_nettemp_log_never",
+	"type_comp_netobj_log_never",
 #ifdef __KERNEL__
 #endif
 	"none"
@@ -136,6 +156,38 @@ static char rc_item_param_list[RI_none + 1][100] = {
 	"String, max. 15 chars",
 	"0 = FALSE, 1 = TRUE",
 	"\tString, max. 15 chars (read-only)",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
+	"0 = FALSE, 1 = TRUE",
 	"\t\t(none)"
 };
 #endif
