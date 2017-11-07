@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2017: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 21/Sep/2017                        */
+/* Last modified: 07/Nov/2017                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -1419,7 +1419,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
 
                         /* get admin_roles number */
@@ -1489,7 +1492,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
 
                         /* get assign_roles number */
@@ -1559,7 +1565,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
 
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_admin_type, &value, NULL);
@@ -1590,7 +1599,10 @@ int main(int argc, char ** argv)
                             }
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_def_fd_create_type, &value, NULL);
                         if(!res)
@@ -1613,7 +1625,10 @@ int main(int argc, char ** argv)
                                      value.type_id);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         /* get def_fd_ind_create_type number */
                         sub_nr = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_def_fd_ind_create_type, 0, NULL, NULL);
@@ -1843,7 +1858,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
 
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_def_user_create_type, &value, NULL);
@@ -1867,7 +1885,10 @@ int main(int argc, char ** argv)
                                      value.type_id);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_def_process_create_type, &value, NULL);
                         if(!res)
@@ -1890,7 +1911,10 @@ int main(int argc, char ** argv)
                                      value.type_id);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_def_process_chown_type, &value, NULL);
                         if(!res)
@@ -1913,7 +1937,10 @@ int main(int argc, char ** argv)
                                      value.type_id);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_def_process_execute_type, &value, NULL);
                         if(!res)
@@ -1936,7 +1963,10 @@ int main(int argc, char ** argv)
                                      value.type_id);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_def_ipc_create_type, &value, NULL);
                         if(!res)
@@ -1959,7 +1989,10 @@ int main(int argc, char ** argv)
                                      value.type_id);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_def_group_create_type, &value, NULL);
                         if(!res)
@@ -1982,7 +2015,10 @@ int main(int argc, char ** argv)
                                      value.type_id);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_def_unixsock_create_type, &value, NULL);
                         if(!res)
@@ -2005,7 +2041,10 @@ int main(int argc, char ** argv)
                                      value.type_id);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_boot_role, &value, NULL);
                         if(!res)
@@ -2031,7 +2070,10 @@ int main(int argc, char ** argv)
                                        value.boot_role);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         res = rsbac_rc_get_item(ta_number, target, &tid, &tid, RI_req_reauth, &value, NULL);
                         if(!res)
@@ -2057,7 +2099,10 @@ int main(int argc, char ** argv)
                                        value.req_reauth);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(res);
                         if(htmlprint)
                           printf("</table>\n");
@@ -2272,7 +2317,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
 
                         /* get type_comp_fd_log_always number */
@@ -2484,9 +2532,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_fd_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_fd_name, 0, NULL, NULL);
@@ -2696,10 +2741,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
-
 
                         /* get type_comp_dev number */
                         if (norights)
@@ -2909,7 +2950,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
 
                         /* get type_comp_dev_log_always number */
@@ -3119,9 +3163,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_dev_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_dev_name, 0, NULL, NULL);
@@ -3329,9 +3370,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
 
 
                         /* get type_comp_ipc number */
@@ -3542,7 +3580,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
 
                         /* get type_comp_ipc_log_always number */
@@ -3752,9 +3793,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_ipc_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_ipc_name, 0, NULL, NULL);
@@ -3962,9 +4000,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
 
                         /* get type_comp_scd number */
                         if (norights)
@@ -4174,7 +4209,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
                         /* get type_comp_scd_log_always number */
                         if (norights)
@@ -4383,9 +4421,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_scd_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_scd_name, 0, NULL, NULL);
@@ -4593,9 +4628,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
 
                         /* get type_comp_user number */
                         if (norights)
@@ -4805,7 +4837,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
                         /* get type_comp_user_log_always number */
                         if (norights)
@@ -5014,9 +5049,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_user_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_user_name, 0, NULL, NULL);
@@ -5224,9 +5256,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
 
                         /* get type_comp_process number */
                         if (norights)
@@ -5436,7 +5465,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
                         /* get type_comp_process_log_always number */
                         if (norights)
@@ -5645,9 +5677,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_process_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_process_name, 0, NULL, NULL);
@@ -5855,9 +5884,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
 
                         /* get type_comp_group number */
                         if (norights)
@@ -6067,7 +6093,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
                         /* get type_comp_group_log_always number */
                         if (norights)
@@ -6276,9 +6305,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_group_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_group_name, 0, NULL, NULL);
@@ -6486,9 +6512,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
 
                         /* get type_comp_netdev number */
                         if (norights)
@@ -6698,7 +6721,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
                         /* get type_comp_netdev_log_always number */
                         if (norights)
@@ -6907,9 +6933,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_netdev_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netdev_name, 0, NULL, NULL);
@@ -7117,9 +7140,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
 
                         /* get type_comp_nettemp number */
                         if (norights)
@@ -7329,7 +7349,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
                         /* get type_comp_nettemp_log_always number */
                         if (norights)
@@ -7538,9 +7561,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_nettemp_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_nettemp_name, 0, NULL, NULL);
@@ -7748,9 +7768,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
 
                         /* get type_comp_netobj number */
                         if (norights)
@@ -7960,7 +7977,10 @@ int main(int argc, char ** argv)
                             free(sub_array);
                           }
                         else
-                          if(errno != RSBAC_ENOTFOUND)
+                          if(!(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                               || (res == -RSBAC_ENOTFOUND)
+                              )
+                            )
                             show_error(sub_nr);
                         /* get type_comp_netobj_log_always number */
                         if (norights)
@@ -8169,9 +8189,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                         /* get type_comp_netobj_log_never number */
                         if (norights)
                           sub_nr = rsbac_rc_get_list(ta_number, RT_TYPE, &tid, RI_type_netobj_name, 0, NULL, NULL);
@@ -8379,9 +8396,6 @@ int main(int argc, char ** argv)
                               }
                             free(sub_array);
                           }
-                        else
-                          if(errno != RSBAC_ENOTFOUND)
-                            show_error(sub_nr);
                       }
                   }
                 else
