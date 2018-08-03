@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2018: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2014                        */
+/* Last modified: 03/Aug/2018                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -123,8 +123,8 @@ void list_template(rsbac_net_temp_id_t id)
     error_exit(rsbac_net_template(ta_number, NTS_get_address, id, &data));
     switch(data2.address_family)
       {
-        case AF_INET:
-        	if(backup) {
+	case AF_INET:
+		if(backup) {
 			if(data.address.inet.nr_addr > 0) {
 				printf("%s -V %u set_address %u",
 					SETPROG,
@@ -143,13 +143,41 @@ void list_template(rsbac_net_temp_id_t id)
 				for(i=0; i<data.address.inet.nr_addr; i++) {
 					printf("%u.%u.%u.%u/%u ",
 						NIPQUAD(data.address.inet.addr[i]),
-                                        data.address.inet.valid_bits[i]);
-                                }
+	                                data.address.inet.valid_bits[i]);
+	                        }
 			}
 			printf("\n");
 		}
 		break;
-        default:
+	case AF_INET6:
+		if(backup) {
+			if(data.address.inet6.nr_addr > 0) {
+				char tmp[RSBAC_NET_MAX_ADDRESS_LEN];
+
+				printf("%s -V %u set_address %u",
+					SETPROG,
+					RSBAC_API_VERSION_NR,
+					id);
+				for(i=0; i<data.address.inet6.nr_addr; i++) {
+					printf(" %s/%u",
+						inet_ntop(AF_INET6, &data.address.inet6.addr[i * RSBAC_NET_INET6_ADDR_SIZE], tmp, RSBAC_NET_MAX_ADDRESS_LEN),
+						data.address.inet6.valid_bits[i]);
+				}
+				printf("\n");
+			}
+	        } else {
+			printf("Addresses:\t");
+			if(data.address.inet6.nr_addr > 0) {
+				for(i=0; i<data.address.inet6.nr_addr; i++) {
+					printf("%s/%u ",
+						inet_ntop(AF_INET6, &data.address.inet6.addr[i * RSBAC_NET_INET6_ADDR_SIZE], tmp, RSBAC_NET_MAX_ADDRESS_LEN),
+						data.address.inet6.valid_bits[i]);
+	                        }
+			}
+			printf("\n");
+		}
+		break;
+	default:
 		if(!backup)
 			printf("Address:\t(addresses of family %s not supported)\n",
 				rsbac_get_net_family_name(tmp, data2.address_family));
@@ -158,6 +186,7 @@ void list_template(rsbac_net_temp_id_t id)
     switch(data2.address_family)
       {
         case AF_INET:
+        case AF_INET6:
           rsbac_get_net_protocol_name(tmp, data.protocol);
           break;
         case AF_NETLINK:
@@ -418,67 +447,141 @@ int main(int argc, char ** argv)
 		int i;
 		char * pos;
 		int offset = 0;
+		__u8 address_family;
 
-		if(add) {
-			error_exit(rsbac_net_template(ta_number, NTS_get_address, id, &data));
-			offset = data.address.inet.nr_addr;
-		}
-                for(i=3 ; (i < argc) && (offset + i < RSBAC_NET_NR_INET_ADDR + 3); i++) {
-			pos = argv[i];
-			if(!*pos || (*pos == '/')) {
-				fprintf(stderr, gettext("Invalid Address %s\n"),
-					pos);
-				error_exit(-RSBAC_EINVALIDVALUE);
+		error_exit(rsbac_net_template(ta_number, NTS_get_address_family, id, &data));
+		address_family = data.address_family;
+
+		if (address_family == AF_INET) {
+			if(add) {
+				error_exit(rsbac_net_template(ta_number, NTS_get_address, id, &data));
+				offset = data.address.inet.nr_addr;
 			}
-			while(*pos && (*pos != '/'))
-				pos++;
-			if(*pos) {
-				*pos = 0;
-				pos++;
+	                for(i=3 ; (i < argc) && (offset + i < RSBAC_NET_NR_INET_ADDR + 3); i++) {
+				pos = argv[i];
 				if(!*pos || (*pos == '/')) {
 					fprintf(stderr, gettext("Invalid Address %s\n"),
 						pos);
 					error_exit(-RSBAC_EINVALIDVALUE);
 				}
-				data.address.inet.valid_bits[offset + i-3] = strtoul(pos,0,0);
-			} else
-				data.address.inet.valid_bits[offset + i-3] = 32;
-			if(numerical)
-				data.address.inet.addr[offset + i-3] = strtoul(argv[i],0,0);
-			else if(dnsname) {
-				struct hostent * host;
-				struct in_addr * addr_p;
+				while(*pos && (*pos != '/'))
+					pos++;
+				if(*pos) {
+					*pos = 0;
+					pos++;
+					if(!*pos || (*pos == '/')) {
+						fprintf(stderr, gettext("Invalid Address %s\n"),
+							pos);
+						error_exit(-RSBAC_EINVALIDVALUE);
+					}
+					data.address.inet.valid_bits[offset + i-3] = strtoul(pos,0,0);
+				} else
+					data.address.inet.valid_bits[offset + i-3] = 32;
+				if(numerical)
+					data.address.inet.addr[offset + i-3] = strtoul(argv[i],0,0);
+				else if(dnsname) {
+					struct hostent * host;
+					struct in_addr * addr_p;
 
-				host = gethostbyname(argv[i]);
-				if(!host) {
-					fprintf(stderr, gettext("DNS lookup of address %s failed!\n"), argv[i]);
-					error_exit(-RSBAC_ENOTFOUND);
+					host = gethostbyname2(argv[i], AF_INET);
+					if(!host) {
+						fprintf(stderr, gettext("DNS lookup of address %s failed!\n"), argv[i]);
+						error_exit(-RSBAC_ENOTFOUND);
+					}
+					addr_p = (struct in_addr *) host->h_addr;
+					data.address.inet.addr[offset + i-3] = addr_p->s_addr;
+	 			} else {
+					struct in_addr addr;
+
+					error_exit(inet_aton(argv[i], &addr));
+					data.address.inet.addr[offset + i-3] = addr.s_addr;
 				}
-				addr_p = (struct in_addr *) host->h_addr;
-				data.address.inet.addr[offset + i-3] = addr_p->s_addr;
-			} else {
-				struct in_addr addr;
-
-				error_exit(inet_aton(argv[i], &addr));
-				data.address.inet.addr[offset + i-3] = addr.s_addr;
+				if(verbose)
+					printf("Adding IPv4 address %u.%u.%u.%u/%u for template %u\n",
+						NIPQUAD(data.address.inet.addr[offset + i-3]),
+						data.address.inet.valid_bits[offset + i-3],
+						id);
 			}
-			if(verbose)
-				printf("Adding IP address %u.%u.%u.%u/%u for template %u\n",
-					NIPQUAD(data.address.inet.addr[offset + i-3]),
-					data.address.inet.valid_bits[offset + i-3],
-					id);
-		}
-		if(verbose) {
-			int j;
+			if(verbose) {
+				int j;
 
-			printf("Setting %u IP addresses for template %u:", offset + i-3, id);
-			for(j=0; j < offset + i-3; j++)
-				printf(" %u.%u.%u.%u/%u",
-					NIPQUAD(data.address.inet.addr[j]),
-					data.address.inet.valid_bits[j]);
-			printf("\n");
+				printf("Setting %u IPv4 addresses for template %u:", offset + i-3, id);
+				for(j=0; j < offset + i-3; j++)
+					printf(" %u.%u.%u.%u/%u",
+						NIPQUAD(data.address.inet.addr[j]),
+						data.address.inet.valid_bits[j]);
+				printf("\n");
+			}
+			data.address.inet.nr_addr = offset + i-3;
+		} else if (address_family == AF_INET6) {
+			char tmp[RSBAC_NET_MAX_ADDRESS_LEN];
+			if(add) {
+				error_exit(rsbac_net_template(ta_number, NTS_get_address, id, &data));
+				offset = data.address.inet6.nr_addr;
+			}
+	                for(i=3 ; (i < argc) && (offset + i < RSBAC_NET_NR_INET6_ADDR + 3); i++) {
+				pos = argv[i];
+				if(!*pos || (*pos == '/')) {
+					fprintf(stderr, gettext("Invalid Address %s\n"),
+						pos);
+					error_exit(-RSBAC_EINVALIDVALUE);
+				}
+				while(*pos && (*pos != '/'))
+					pos++;
+				if(*pos) {
+					*pos = 0;
+					pos++;
+					if(!*pos || (*pos == '/')) {
+						fprintf(stderr, gettext("Invalid Address %s\n"),
+							pos);
+						error_exit(-RSBAC_EINVALIDVALUE);
+					}
+					data.address.inet6.valid_bits[offset + i-3] = strtoul(pos,0,0);
+				} else
+					data.address.inet6.valid_bits[offset + i-3] = 128;
+				if(dnsname) {
+					struct hostent * host;
+
+					host = gethostbyname2(argv[i], AF_INET6);
+					if(!host) {
+						fprintf(stderr, gettext("DNS lookup of address %s failed!\n"), argv[i]);
+						error_exit(-RSBAC_ENOTFOUND);
+					}
+					if (host->h_length != RSBAC_NET_INET6_ADDR_SIZE) {
+						fprintf(stderr, gettext("host->h_length %u != RSBAC_NET_INET6_ADDR_SIZE %u\n"), host->h_length, RSBAC_NET_INET6_ADDR_SIZE);
+						exit(1);
+					}
+					memcpy(&data.address.inet6.addr[(offset + i-3) * RSBAC_NET_INET6_ADDR_SIZE], host->h_addr, RSBAC_NET_INET6_ADDR_SIZE);
+	 			} else {
+					__u8 addr[RSBAC_NET_INET6_ADDR_SIZE];
+
+					if (inet_pton(AF_INET6, argv[i], &addr) <= 0) {
+						fprintf(stderr, "invalid INET6/IPv6 addresse %s\n", argv[i]);
+						exit(1);
+					}
+					memcpy(&data.address.inet6.addr[(offset + i-3) * RSBAC_NET_INET6_ADDR_SIZE], addr, RSBAC_NET_INET6_ADDR_SIZE);
+				}
+				if(verbose)
+					printf("Adding IPv6 address %s/%u for template %u\n",
+						inet_ntop(AF_INET6, &data.address.inet6.addr[(offset + i-3) * RSBAC_NET_INET6_ADDR_SIZE], tmp, RSBAC_NET_MAX_ADDRESS_LEN),
+						data.address.inet6.valid_bits[offset + i-3],
+						id);
+			}
+			data.address.inet6.nr_addr = offset + i-3;
+			if(verbose) {
+				int j;
+
+				printf("Setting %u IPv6 addresses for template %u:", offset + i-3, id);
+				for(j=0; j < data.address.inet6.nr_addr; j++)
+					printf(" %s/%u",
+						inet_ntop(AF_INET6, &data.address.inet6.addr[j * RSBAC_NET_INET6_ADDR_SIZE], tmp, RSBAC_NET_MAX_ADDRESS_LEN),
+						data.address.inet6.valid_bits[j]);
+				printf("\n");
+			}
+		} else {
+			fprintf(stderr, "can only set addresses for INET and INET6\n");
+			exit(1);
 		}
-		data.address.inet.nr_addr = offset + i-3;
               }
             else
               arg_exit(argv[1]);
@@ -676,6 +779,18 @@ int main(int argc, char ** argv)
 			printf("\n");
 		    }
                     break;
+                  case AF_INET6:
+		    if(data.address.inet6.nr_addr > 0) {
+			int i;
+			char tmp[RSBAC_NET_MAX_ADDRESS_LEN];
+
+			for(i=0; i < data.address.inet6.nr_addr; i++)
+				printf("%s/%u ",
+					inet_ntop(AF_INET6, &data.address.inet6.addr[i * RSBAC_NET_INET6_ADDR_SIZE], tmp, RSBAC_NET_MAX_ADDRESS_LEN),
+					data.address.inet6.valid_bits[i]);
+			printf("\n");
+		    }
+                    break;
                   default:
                     printf("(address family not supported)\n");
                 }
@@ -709,6 +824,7 @@ int main(int argc, char ** argv)
               switch(data2.address_family)
                 {
                   case AF_INET:
+                  case AF_INET6:
                     printf("%s\n",
                            rsbac_get_net_protocol_name(tmp, data.protocol));
                     break;
@@ -798,6 +914,13 @@ int main(int argc, char ** argv)
 			error_exit(rsbac_net_template(ta_number, NTS_get_address, id, &data));
 			if(data.address.inet.nr_addr > 0) {
 				data.address.inet.valid_bits[0] = strtoul(argv[3],0,0);
+				error_exit(rsbac_net_template(ta_number, NTS_set_address, id, &data));
+			}
+		}
+		else if(data.address_family == AF_INET6) {
+			error_exit(rsbac_net_template(ta_number, NTS_get_address, id, &data));
+			if(data.address.inet6.nr_addr > 0) {
+				data.address.inet6.valid_bits[0] = strtoul(argv[3],0,0);
 				error_exit(rsbac_net_template(ta_number, NTS_set_address, id, &data));
 			}
 		}

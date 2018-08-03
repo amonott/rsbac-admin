@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2009:           */
+/* Author and (c) 1999-2018:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Network access control data structs */
-/* Last modified: 03/Feb/2009          */
+/* Last modified: 02/Aug/2018          */
 /************************************* */
 
 #ifndef __RSBAC_NETWORK_TYPES_H
@@ -26,6 +26,8 @@ typedef __u32 rsbac_net_temp_id_t;
 #define RSBAC_NET_MAX_PORT 65535
 
 #define RSBAC_NET_NR_INET_ADDR 25
+#define RSBAC_NET_NR_INET6_ADDR 7
+#define RSBAC_NET_INET6_ADDR_SIZE 16
 #define RSBAC_NET_NR_PORTS 10
 
 struct rsbac_net_temp_port_range_t {
@@ -36,6 +38,12 @@ struct rsbac_net_temp_port_range_t {
 struct rsbac_net_temp_inet_addr_t {
 	__u32 addr[RSBAC_NET_NR_INET_ADDR];
 	__u8 valid_bits[RSBAC_NET_NR_INET_ADDR];
+	__u8 nr_addr;
+};
+
+struct rsbac_net_temp_inet6_addr_t {
+	__u8 addr[RSBAC_NET_NR_INET6_ADDR * RSBAC_NET_INET6_ADDR_SIZE];
+	__u8 valid_bits[RSBAC_NET_NR_INET6_ADDR];
 	__u8 nr_addr;
 };
 
@@ -51,6 +59,7 @@ struct rsbac_net_temp_ports_t {
 
 union rsbac_net_temp_addr_t {
 	struct rsbac_net_temp_inet_addr_t inet;
+	struct rsbac_net_temp_inet6_addr_t inet6;
 	struct rsbac_net_temp_other_addr_t other;
 };
 
@@ -149,5 +158,15 @@ union rsbac_net_temp_syscall_data_t {
 	((unsigned char *)&addr)[1], \
 	((unsigned char *)&addr)[0]
 #endif
+
+#define NIPOCT(addr) \
+	((__u16 *)addr)[0], \
+	((__u16 *)addr)[1], \
+	((__u16 *)addr)[2], \
+	((__u16 *)addr)[3], \
+	((__u16 *)addr)[4], \
+	((__u16 *)addr)[5], \
+	((__u16 *)addr)[6], \
+	((__u16 *)addr)[7]
 
 #endif

@@ -156,7 +156,8 @@ show_help () {
       ;;
 
     Address)
-      echo "Enter Address - only INET (IPv4, a.b.c.d/n address)"
+      echo "Enter Address."
+      echo "Only INET (IPv4, a.b.c.d/n address) or INET6 (IPv6 address)"
       echo "family addresses are currently supported. For all other families, the"
       echo "address is ignored by the matching code."
       echo ""
@@ -166,7 +167,7 @@ show_help () {
       ;;
 
     "Protocol")
-      echo "INET (IPv4) family protocol type."
+      echo "INET (IPv4) or INET6 (IPv6) family protocol type."
       echo ""
       echo "Set to ANY to match any protocol."
       ;;
@@ -179,7 +180,7 @@ show_help () {
       ;;
 
     "Ports")
-      echo "Port ranges matched. Useful mostly for INET family."
+      echo "Port ranges matched. Useful mostly for INET and INET6 families."
       echo "Note: ICMP protocol packet types are also matched as port numbers."
       ;;
 
@@ -364,6 +365,8 @@ template_menu () {
           case $ADDRFAM in
             INET)
               ;;
+            INET6)
+              ;;
             *)
               $DIALOG --title "$ERRTITLE" \
                       --backtitle "$BACKTITLE" \
@@ -373,13 +376,13 @@ template_menu () {
           if $DIALOG --title "$TITLE" \
                     --backtitle "$BACKTITLE" \
                     --max-input 127 \
-                    --inputbox "New $ADDRFAM Addresses for Template $TEMPLATE (a.b.c.d/n, separate multiple addresses with spaces (max. 20), leave empty to never match)" \
+                    --inputbox "New $ADDRFAM Addresses for Template $TEMPLATE (a.b.c.d/n or IPv6 address, separate multiple addresses with spaces (max. 25/INET or 7/INET6), leave empty to never match)" \
                         $BL $BC "$ADDR" \
             2>$TMPFILE
           then
             TMP="`cat $TMPFILE`"
             case $ADDRFAM in
-              INET)
+              INET|INET6)
                   if $RSBACPATH""net_temp -d set_address $TEMPLATE $TMP &>$TMPFILE
                   then
                     ADDR="`$RSBACPATH""net_temp get_address $TEMPLATE`"
@@ -400,7 +403,7 @@ template_menu () {
 
       "Protocol")
         case "$ADDRFAM" in
-          INET)
+          INET|INET6)
             if $DIALOG --title "$TITLE" \
                    --backtitle "$BACKTITLE" \
                    --default-item "$PROTO" \
