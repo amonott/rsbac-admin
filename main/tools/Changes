@@ -1,5 +1,16 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.5.3:
+ - net_temp: support INET6/IPv6 addresses
+
+1.5.2:
+ - Add new syscalls rsbac_api_min_version() and rsbac_api_max_version()
+ - rsbac_jail parameter -T to set flag JAIL_allow_process_by_parent
+ - Support RC log force feature
+
+1.5.1:
+ - Call RSBAC syscalls with API version, not tools version
+
 1.5.0:
  - Support 64 Bit file offsets etc.
  - Add pointer checks and clear memory
