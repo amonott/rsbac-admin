@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2016:           */
+/* Author and (c) 1999-2018:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 19/Sep/2016          */
+/* Last modified: 30/Oct/2018          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -496,6 +496,7 @@ static char scd_type_list[ST_none + 1][17] = {
 	"capability",
 	"kexec",
 	"videomem",
+	"bpf",
 	"none"
 };
 
