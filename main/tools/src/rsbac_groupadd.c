@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2011: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2018: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Oct/2011                        */
+/* Last modified: 17/Dec/2018                        */
 /*************************************************** */
 
 #include <string.h>
@@ -102,14 +102,13 @@ int process(char * name, rsbac_gid_t group,
                      name, RSBAC_GID_NUM(group));
           }
         }
-      else
-        if(sysgroup) {
+      else if(sysgroup) {
           if(RSBAC_GID_NUM(group) == RSBAC_NO_GROUP)
             group = RSBAC_GEN_GID(RSBAC_GID_SET(group), 100);
           while (rsbac_um_group_exists(ta_number, group))
             group++;
-        }
-        if(verbose) {
+      }
+      if(verbose) {
           if(RSBAC_GID_SET(group) != RSBAC_UM_VIRTUAL_KEEP)
             printf("Adding group %u/%u:%s", RSBAC_GID_SET(group), RSBAC_GID_NUM(group), name);
           else
@@ -120,7 +119,7 @@ int process(char * name, rsbac_gid_t group,
             if(gidreplace && maygidreplace)
               printf(" (replace different uid)");
           printf("\n");
-        }
+      }
       strncpy(entry.name, name, RSBAC_UM_NAME_LEN);
       entry.name[RSBAC_UM_NAME_LEN - 1] = 0;
       if((gidreplace && maygidreplace) || alwaysreplace)

@@ -43,7 +43,7 @@ build-indep-stamp:
 clean:
 	dh_testdir
 	dh_testroot
-	rm -f build-arch-stamp build-indep-stamp
+	rm -f build-arch-stamp build-indep-stamp build-arch-stamp
 
 	# Add here commands to clean up after the build process.
 	$(MAKE) distclean

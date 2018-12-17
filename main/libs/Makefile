@@ -21,11 +21,7 @@ HOST		:= $(shell uname -m)
 DESTDIR		:= 
 PREFIX		:= /usr/local
 ifeq ($(DIR_LIBS),)
-ifeq ($(HOST), x86_64)
-LIBDIR		:= $(PREFIX)/lib64
-else
 LIBDIR		:= $(PREFIX)/lib
-endif
 else
 LIBDIR		:= $(DIR_LIBS)
 endif

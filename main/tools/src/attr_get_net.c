@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2013: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2018: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 19/Nov/2013                        */
+/* Last modified: 17/Dec/2018                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -96,80 +96,79 @@ int process(char * name, u_int request)
     if(res)
       return res;
 
-      switch (attr)
-        {
-          case A_mac_categories:
-          case A_local_mac_categories:
-          case A_remote_mac_categories:
-            if(request <= RSBAC_MAC_MAX_CAT)
-              if(verbose)
-                printf(gettext("%s: Returned value: %u\n"),
-                       name, (u_int) (value.mac_categories & RSBAC_MAC_CAT_VECTOR(request)) >> request);
-              else
-                printf("%u\n",
-                       (u_int) (value.mac_categories & RSBAC_MAC_CAT_VECTOR(request)) >> request);
+    switch (attr)
+      {
+        case A_mac_categories:
+        case A_local_mac_categories:
+        case A_remote_mac_categories:
+          if(request <= RSBAC_MAC_MAX_CAT)
+            if(verbose)
+              printf(gettext("%s: Returned value: %u\n"),
+                     name, (u_int) (value.mac_categories & RSBAC_MAC_CAT_VECTOR(request)) >> request);
             else
+              printf("%u\n",
+                     (u_int) (value.mac_categories & RSBAC_MAC_CAT_VECTOR(request)) >> request);
+          else
+            if(verbose)
+              printf(gettext("%s: Returned value: %s\n"),
+                     name, u64tostrmac(tmp1,value.mac_categories));
+            else
+              printf("%s\n",
+                     u64tostrmac(tmp1,value.mac_categories));
+          break;
+        case A_log_array_low:
+        case A_log_array_high:
+          if(request == R_NONE)
+            {
               if(verbose)
                 printf(gettext("%s: Returned value: %s\n"),
-                       name, u64tostrmac(tmp1,value.mac_categories));
+                       name, u64tostrlog(tmp1,value.log_array_low));
               else
-                printf("%s\n",
-                       u64tostrmac(tmp1,value.mac_categories));
-            break;
-          case A_log_array_low:
-          case A_log_array_high:
-            if(request == R_NONE)
-              {
-                if(verbose)
-                  printf(gettext("%s: Returned value: %s\n"),
-                         name, u64tostrlog(tmp1,value.log_array_low));
-                else
-                  printf("%s\n",u64tostrlog(tmp1,value.log_array_low));
-              }
-            else
-              {
-                union rsbac_attribute_value_t value2;
-                int log_level;
-
-                res = rsbac_get_attr(ta_number, module, target, &tid, A_log_array_low, &value, FALSE);
-                error_exit(res);
-                res = rsbac_get_attr(ta_number, module, target, &tid, A_log_array_high, &value2, FALSE);
-                error_exit(res);
-                log_level =     ((value.log_array_low   >> request) & 1)
-                            | ( ((value2.log_array_high >> request) & 1) << 1);
-                printf("%u\n",log_level);
-                return(0);
-              }
-            break;
-          case A_security_level:
-          case A_local_sec_level:
-          case A_remote_sec_level:
-            if(verbose)
-              printf(gettext("%s: Returned value: %u\n"),
-                     name, value.u_char_dummy);
-            else
-              printf("%u\n",
-                     value.u_char_dummy);
-            break;
-          case A_rc_type:
-          case A_local_rc_type:
-          case A_remote_rc_type:
-          case A_rc_type_nt:
-            if(verbose)
-              printf(gettext("%s: Returned value: %u\n"),
-                     name, value.u_dummy);
-            else
-              printf("%u\n",
-                     value.u_dummy);
-            break;
-          default:
-            if(verbose)
-              printf(gettext("%s: Returned value: %i\n"),
-                     name, value.dummy);
-            else
-              printf("%i\n",
-                     value.dummy);
-        }
+                printf("%s\n",u64tostrlog(tmp1,value.log_array_low));
+            }
+          else
+            {
+              union rsbac_attribute_value_t value2;
+              int log_level;
+               res = rsbac_get_attr(ta_number, module, target, &tid, A_log_array_low, &value, FALSE);
+              error_exit(res);
+              res = rsbac_get_attr(ta_number, module, target, &tid, A_log_array_high, &value2, FALSE);
+              error_exit(res);
+              log_level =     ((value.log_array_low   >> request) & 1)
+                          | ( ((value2.log_array_high >> request) & 1) << 1);
+              printf("%u\n",log_level);
+              return(0);
+            }
+          break;
+        case A_security_level:
+        case A_local_sec_level:
+        case A_remote_sec_level:
+          if(verbose)
+            printf(gettext("%s: Returned value: %u\n"),
+                   name, value.u_char_dummy);
+          else
+            printf("%u\n",
+                   value.u_char_dummy);
+          break;
+        case A_rc_type:
+        case A_local_rc_type:
+        case A_remote_rc_type:
+        case A_rc_type_nt:
+          if(verbose)
+            printf(gettext("%s: Returned value: %u\n"),
+                   name, value.u_dummy);
+          else
+            printf("%u\n",
+                   value.u_dummy);
+          break;
+        default:
+          if(verbose)
+            printf(gettext("%s: Returned value: %i\n"),
+                   name, value.dummy);
+          else
+            printf("%i\n",
+                   value.dummy);
+      }
     return(0);
   }
 

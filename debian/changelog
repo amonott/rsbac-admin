@@ -1,3 +1,14 @@
+rsbac-admin (1.5.3) unstable; urgency=low
+
+  * Release 1.5.3
+    - Call RSBAC syscalls with API version, not tools version
+    - Add new syscalls rsbac_api_min_version() and rsbac_api_max_version()
+    - rsbac_jail parameter -T to set flag JAIL_allow_process_by_parent
+    - Support RC log force feature
+    - net_temp: support INET6/IPv6 addresses
+
+ -- Amon Ott <ao@rsbac.org>  Tue, 14 Aug 2018 10:46:25 +0200
+
 rsbac-admin (1.5.0) unstable; urgency=low
 
   * Release 1.5.0
