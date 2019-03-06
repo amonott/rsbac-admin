@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2018:           */
+/* Author and (c) 1999-2019:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 30/Oct/2018          */
+/* Last modified: 06/Mar/2019          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -1551,7 +1551,7 @@ char *get_target_name(char *target_type_name,
 			strcpy(target_type_name, "NETDEV");
 		if (!target_id_name)
 			break;
-		strncpy(target_id_name, (const char *) tid.netdev, RSBAC_IFNAMSIZ);
+		strncpy(target_id_name, (const char *) tid.netdev, RSBAC_IFNAMSIZ + 1);
 		target_id_name[RSBAC_IFNAMSIZ] = 0;
 		break;
 	case T_NETTEMP:

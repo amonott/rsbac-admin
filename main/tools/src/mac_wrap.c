@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 15/Oct/2015                        */
+/* Last modified: 06/Mar/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -77,7 +77,7 @@ int main(int argc, char ** argv)
                   {
                     if(strlen(argv[2]) != RSBAC_MAC_NR_CATS)
                       {
-                        fprintf(stderr, gettext("%s: Invalid category string length %lu, must be %u\n"),
+                        fprintf(stderr, gettext("%s: Invalid category string length %zu, must be %u\n"),
                                 progname,
                                 strlen(argv[2]),
                                 RSBAC_MAC_NR_CATS);

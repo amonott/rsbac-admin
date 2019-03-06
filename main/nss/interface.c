@@ -4,7 +4,7 @@
  * Copyright (c) 2001 by Joerg Wendland, Bret Mogilefsky
  * see included file COPYING for details
  *
- * Copyright (c) 2004-2016 by Amon Ott
+ * Copyright (c) 2004-2019 by Amon Ott
  * see included file COPYING for license details
  *
  */
@@ -163,12 +163,12 @@ static enum nss_status get_copy_user_string(rsbac_uid_t user,
       }
     else
       {
-        if((*buflen_p) <= len)
+        if((*buflen_p) <= len + 1)
           {
             *errnop = ERANGE;
             return NSS_STATUS_TRYAGAIN;
           }
-        strncpy((*buffer_p), data.string, len);
+        strncpy((*buffer_p), data.string, len + 1);
       }
     (*buffer_p)[len] = 0;
     (*pw_item_p) = (*buffer_p);
@@ -468,12 +468,12 @@ static enum nss_status get_copy_group_string(rsbac_gid_t group,
         return NSS_STATUS_UNAVAIL;
       }
     len = strlen(data.string);
-    if((*buflen_p) < len+1)
+    if((*buflen_p) <= len + 1)
       {
         *errnop = ERANGE;
         return NSS_STATUS_TRYAGAIN;
       }
-    strncpy((*buffer_p), data.string, len);
+    strncpy((*buffer_p), data.string, len + 1);
     (*buffer_p)[len] = 0;
     (*gr_item_p) = (*buffer_p);
     (*buffer_p) += len+1;
@@ -551,12 +551,12 @@ static enum nss_status
                         if(res < 0)
                           continue;
                         len = strlen(data.string);
-                        if(buflen < len+1)
+                        if(buflen <= len + 1)
                           {
                             *errnop = ERANGE;
                             return NSS_STATUS_TRYAGAIN;
                           }
-                        strncpy(buffer, data.string, len);
+                        strncpy(buffer, data.string, len + 1);
                         buffer[len] = 0;
                         pointers[count] = buffer;
                         count++;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2017: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 20/Sep/2017                        */
+/* Last modified: 06/Mar/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -743,7 +743,7 @@ int main(int argc, char ** argv)
               {
                 if(strlen(argv[5]) != RCR_NONE)
                   {
-                    fprintf(stderr, gettext("Invalid bitstring length %lu, must be %u!\n"),
+                    fprintf(stderr, gettext("Invalid bitstring length %zu, must be %u!\n"),
                             strlen(argv[5]),
                             RCR_NONE);
                     exit(1);

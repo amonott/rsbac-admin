@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2007: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 20/Sep/2007                        */
+/* Last modified: 06/Mar/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -164,14 +164,14 @@ int main(int argc, char ** argv)
 	error_exit(res);
 	{
 		char * execargs[2];
-		char arg0[RSBAC_MAXNAMELEN];
+		char arg0[RSBAC_MAXNAMELEN + 10];
 
 		if(!preserve) {
 			char * termvar;
 
 			termvar = getenv("TERM");
 			if(termvar) {
-				strncpy(arg0, termvar, RSBAC_MAXNAMELEN - 1);
+				strncpy(arg0, termvar, RSBAC_MAXNAMELEN + 9);
 				arg0[RSBAC_MAXNAMELEN - 1] = 0;
 			}
 			clearenv();

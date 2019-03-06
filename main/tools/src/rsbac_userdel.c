@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 15/Oct/2014                        */
+/* Last modified: 06/Mar/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -114,10 +114,10 @@ int process(char * name)
         }
       if(dh_tmp)
         {
-          char command[RSBAC_MAXNAMELEN];
+          char command[RSBAC_MAXNAMELEN + 20];
           FILE * pfile;
 
-          snprintf(command, RSBAC_MAXNAMELEN, "/bin/rm -rf \"%s\"",
+          snprintf(command, RSBAC_MAXNAMELEN + 19, "/bin/rm -rf \"%s\"",
                    data.string);
           pfile = popen(command, "w");
           if(!pfile)

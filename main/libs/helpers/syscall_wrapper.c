@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2016:           */
+/* Author and (c) 1999-2019:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 19/Sep/2016          */
+/* Last modified: 06/Mar/2019          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -819,8 +819,8 @@ int rsbac_jail(rsbac_version_t version,
 /**********************************/
 /**************  UM  **************/
 
-int rsbac_um_auth_name(const const char * name,
-                       const const char * pass)
+int rsbac_um_auth_name(const char * name,
+                       const char * pass)
   {
     union rsbac_syscall_arg_t s_arg;
 
