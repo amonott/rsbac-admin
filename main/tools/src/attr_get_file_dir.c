@@ -3,9 +3,10 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 06/Mar/2019                        */
+/* Last modified: 14/Jun/2019                        */
 /*************************************************** */
 
+#include <sys/sysmacros.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
