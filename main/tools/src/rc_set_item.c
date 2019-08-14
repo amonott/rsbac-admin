@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 06/Mar/2019                        */
+/* Last modified: 14/Aug/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -54,7 +54,7 @@ void use(void)
         exit(1);
     }
 
-int main(int argc, char ** argv)
+int mainloop(int argc, char ** argv)
 {
   int res = 0;
   enum rsbac_adf_request_t right;
@@ -155,7 +155,7 @@ int main(int argc, char ** argv)
                       {
                         fprintf(stderr,
                                 gettext("%s: ttl value for parameter %c is in the past, exiting\n"), progname, *pos);
-                        exit(1);
+                        return __LINE__;
                       }
                   }
                 else
@@ -173,7 +173,7 @@ int main(int argc, char ** argv)
                       get_rc_item_name(tmp1, item);
                       get_rc_item_param(tmp2, item);
                       printf("%s\t%s\n",tmp1,tmp2);
-                      exit(0);
+                      return 0;
                     }
                   printf(gettext("- items and returned values = see following list:\n"));
                   printf("- ROLE:\n");
@@ -196,13 +196,13 @@ int main(int argc, char ** argv)
                       get_rc_item_name(tmp1, j);
                       printf("%s  \tRemove type, no value\n",tmp1);
                     }
-                  exit(0);
+                  return 0;
                 }
               case 'V':
                 if(argc < 3)
                   {
                     fprintf(stderr, gettext("%s: no version number for switch V\n"), progname);
-                    exit(1);
+                    return __LINE__;
                   }
                 argv++;
                 argc--;
@@ -217,13 +217,13 @@ int main(int argc, char ** argv)
                 else
                   {
                     fprintf(stderr, gettext("%s: missing transaction number value for parameter %c\n"), progname, *pos);
-                    exit(1);
+                    return __LINE__;
                   }
                 break;
 
               default:
                 fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);
-                exit(1);
+                return __LINE__;
             }
           pos++;
         }
@@ -234,7 +234,7 @@ int main(int argc, char ** argv)
   if(argc < 4)
     {
       use();
-      return 1;
+      return __LINE__;
     }  
 
   target = get_rc_target_nr(argv[1]);
@@ -248,13 +248,13 @@ int main(int argc, char ** argv)
         break;
       default:
         fprintf(stderr, gettext("Invalid target %s\n"), argv[1]);
-        exit(1);
+        return __LINE__;
     }
   item = get_rc_item_nr(argv[3]);
   if(item == RI_none)
     {
       fprintf(stderr, gettext("Invalid item %s\n"), argv[3]);
-      exit(1);
+      return __LINE__;
     }
 
   if(copy)
@@ -273,13 +273,13 @@ int main(int argc, char ** argv)
       if(argc < 5)
         {
           fprintf(stderr, gettext("Too few arguments with option -c\n"));
-          exit(1);
+          return __LINE__;
         }
       s_type = strtoul(argv[4],0,10);
       if(s_type > RC_type_max_value)
         {
           fprintf(stderr, gettext("Invalid source type %u\n"), s_type);
-          exit(1);
+          return __LINE__;
         }
       if(argc > 5)
         {
@@ -287,7 +287,7 @@ int main(int argc, char ** argv)
           if(first_role > RC_role_max_value)
             {
               fprintf(stderr, gettext("Invalid first role %u\n"), first_role);
-              exit(1);
+              return __LINE__;
             }
           last_role = first_role;
         }
@@ -297,19 +297,19 @@ int main(int argc, char ** argv)
           if(last_role > RC_role_max_value)
             {
               fprintf(stderr, gettext("Invalid last role %u\n"), last_role);
-              exit(1);
+              return __LINE__;
             }
         }
       t_type = tid.type;
       if(t_type > RC_type_max_value)
         {
           fprintf(stderr, gettext("Invalid target type %u\n"), t_type);
-          exit(1);
+          return __LINE__;
         }
       if(s_type == t_type)
         {
           fprintf(stderr, gettext("Source and target must differ\n"));
-          exit(1);
+          return __LINE__;
         }
       switch(item)
         {
@@ -375,7 +375,7 @@ int main(int argc, char ** argv)
             break;
           default:
             fprintf(stderr, gettext("Invalid item %s\n"), argv[3]);
-            exit(1);
+            return __LINE__;
         }
       if(verbose)
         {
@@ -389,12 +389,13 @@ int main(int argc, char ** argv)
       subtid.type = s_type;
       t_subtid.type = t_type;
       nr_roles = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_name, 0, NULL, NULL);
-      error_exit(nr_roles);
+      if (nr_roles < 0)
+        return nr_roles;
       nr_roles += LISTROOM;
       role_array = malloc(nr_roles * sizeof(__u32));
       if(!role_array)
         {
-          error_exit(-ENOMEM);
+          return -ENOMEM;
         }
       nr_roles = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_name, nr_roles, role_array, NULL);
       for(i=0; i<nr_roles; i++)
@@ -446,7 +447,7 @@ int main(int argc, char ** argv)
             }
         }
       free(role_array);
-      exit(res);
+      return res;
     } /* end of type rights copy */
 
   if(delrights)
@@ -462,7 +463,7 @@ int main(int argc, char ** argv)
       if(t_type > RC_type_max_value)
         {
           fprintf(stderr, gettext("Invalid target type %u\n"), t_type);
-          exit(1);
+          return __LINE__;
         }
       switch(item)
         {
@@ -528,7 +529,7 @@ int main(int argc, char ** argv)
             break;
           default:
             fprintf(stderr, gettext("Invalid item %s\n"), argv[3]);
-            exit(1);
+            return __LINE__;
         }
       if(verbose)
         {
@@ -539,12 +540,13 @@ int main(int argc, char ** argv)
       subtid.type = t_type;
       value.rights = 0;
       nr_roles = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_name, 0, NULL, NULL);
-      error_exit(nr_roles);
+      if (nr_roles < 0)
+        return nr_roles;
       nr_roles += LISTROOM;
       role_array = malloc(nr_roles * sizeof(__u32));
       if(!role_array)
         {
-          error_exit(-ENOMEM);
+          return -ENOMEM;
         }
       nr_roles = rsbac_rc_get_list(ta_number, RT_ROLE, &tid, RI_name, nr_roles, role_array, NULL);
       if(verbose)
@@ -581,7 +583,7 @@ int main(int argc, char ** argv)
                       get_error_name(tmp1, tmpres));
             }
         }
-      exit(res);
+      return res;
     } /* end of set type rights to 0 */
 
   switch (item)
@@ -629,7 +631,7 @@ int main(int argc, char ** argv)
                     res = tmpres;
                   }
               }
-            exit(0);
+            return 0;
           }
         else
         if(argc==6)
@@ -640,7 +642,7 @@ int main(int argc, char ** argv)
               {
                 fprintf(stderr, gettext("Invalid role %u!\n"),
                         subtid.role);
-                exit(1);
+                return __LINE__;
               }
 #endif
             value.comp = strtol(argv[5],0,10);
@@ -650,7 +652,7 @@ int main(int argc, char ** argv)
           {
             fprintf(stderr, gettext("Invalid number of arguments for item %s!\n"),
                     get_rc_item_name(tmp1, item));
-            exit(1);
+            return __LINE__;
           }
         break;
 
@@ -662,7 +664,7 @@ int main(int argc, char ** argv)
               {
                 fprintf(stderr, gettext("Invalid type %u!\n"),
                         subtid.type);
-                exit(1);
+                return __LINE__;
               }
             value.type_id = strtoul(argv[5],0,10);
           }
@@ -670,7 +672,7 @@ int main(int argc, char ** argv)
           {
             fprintf(stderr, gettext("Invalid number of arguments for item %s!\n"),
                     get_rc_item_name(tmp1, item));
-            exit(1);
+            return __LINE__;
           }
         break;
 
@@ -682,14 +684,14 @@ int main(int argc, char ** argv)
               {
                 fprintf(stderr, gettext("Invalid type %u!\n"),
                         subtid.type);
-                exit(1);
+                return __LINE__;
               }
           }
         else
           {
             fprintf(stderr, gettext("Invalid number of arguments for item %s!\n"),
                     get_rc_item_name(tmp1, item));
-            exit(1);
+            return __LINE__;
           }
         break;
 
@@ -726,17 +728,18 @@ int main(int argc, char ** argv)
         if(argc<5)
           {
             fprintf(stderr, gettext("parameter comp_type missing\n"));
-            exit(1);
+            return __LINE__;
           }
         subtid.type = strtoul(argv[4],0,10);
         if(subtid.type > RC_type_max_value)
           {
             fprintf(stderr, gettext("invalid subtid.type %s\n"), argv[4]);
-            exit(1);
+            return __LINE__;
           }
         if(add || revoke)
           res = rsbac_rc_get_item(ta_number, target, &tid, &subtid, item, &value, NULL);
-        error_exit(res);
+        if (res < 0)
+          return res;
         if(bitstring)
           {
             if(argc > 5)
@@ -746,13 +749,13 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("Invalid bitstring length %zu, must be %u!\n"),
                             strlen(argv[5]),
                             RCR_NONE);
-                    exit(1);
+                    return __LINE__;
                   }
               }
             else
               {
                 fprintf(stderr, gettext("No bitstring given!\n"));
-                exit(1);
+                return __LINE__;
               }
             strtou64rcr(argv[5], &rights_vector);
             argv++;
@@ -877,7 +880,7 @@ int main(int argc, char ** argv)
           {
             case RI_none:
               fprintf(stderr, gettext("Invalid item %s\n"), argv[3]);
-              exit(1);
+              return __LINE__;
             case RI_type_comp_fd:
             case RI_type_comp_fd_log_always:
             case RI_type_comp_fd_log_never:
@@ -983,21 +986,21 @@ int main(int argc, char ** argv)
         if(argc<5)
           {
             fprintf(stderr, gettext("parameter name missing\n"));
-            exit(1);
+            return __LINE__;
           }
         if(strlen(argv[4]) >= RSBAC_RC_NAME_LEN)
           {
-            fprintf(stderr, gettext("Name string too long\n"));
-            exit(1);
+            fprintf(stderr, gettext("Name string \"%s\" too long, reducing to max len %u\n"), argv[4], RSBAC_RC_NAME_LEN - 1);
           }
-        strcpy(value.name, argv[4]);
+        strncpy(value.name, argv[4], RSBAC_RC_NAME_LEN - 1);
+        value.name[RSBAC_RC_NAME_LEN - 1] = 0;
         break;
 
       case RI_admin_type:
         if(argc<5)
           {
             fprintf(stderr, gettext("parameter admin_type missing\n"));
-            exit(1);
+            return __LINE__;
           }
         value.admin_type = get_rc_admin_nr(argv[4]);
         if(value.admin_type == RC_none)
@@ -1008,7 +1011,7 @@ int main(int argc, char ** argv)
         if(argc<5)
           {
             fprintf(stderr, gettext("parameter boot_role missing\n"));
-            exit(1);
+            return __LINE__;
           }
         value.boot_role = strtol(argv[4],0,10);
         break;
@@ -1017,7 +1020,7 @@ int main(int argc, char ** argv)
 	if(argc<5)
 	{
 		fprintf(stderr, gettext("parameter req_reauth missing\n"));
-		exit(1);
+		return __LINE__;
 	}
 	value.req_reauth = strtol(argv[4],0,10);
 	break;
@@ -1029,6 +1032,104 @@ int main(int argc, char ** argv)
           value.dummy = -1;
     }
   res = rsbac_rc_set_item(ta_number, target, &tid, &subtid, item, &value, ttl);
-  error_exit(res);
-  exit(0);
+  return res;
+}
+
+#define MAXLINE 65536
+#define MAXARGS 256
+
+int main(int argc, char ** argv)
+{
+  char * line;
+  int tmpargc;
+  char ** tmpargv;
+  int tmperr;
+  char * p;
+  char * tmpargp;
+  int linenumber = 0;
+  int inquotes;
+  int verbose = 0;
+
+/* classic call */
+  if (argc <= 1 || strcmp(argv[1],"-"))
+    exit(mainloop(argc, argv));
+
+  if (argc > 2 && !strcmp(argv[2],"-v"))
+    verbose = 1;
+
+/* piped in backup script */
+  line = (char *) malloc(MAXLINE);
+  if (!line)
+    error_exit(-RSBAC_ENOMEM);
+  tmpargv = (char **) malloc(MAXARGS * sizeof(char *));
+  if (!tmpargv) {
+    free(line);
+    error_exit(-RSBAC_ENOMEM);
+  }
+
+  while(fgets(line, MAXLINE, stdin)) {
+    linenumber++;
+    /* require line to start with rc_set_item */
+    if (strncmp(line, "rc_set_item ", strlen("rc_set_item "))) {
+      if (verbose)
+        printf("Skipping line: %u\n", linenumber);
+      continue;
+    }
+    if (verbose)
+      printf("Processing line: %u\n", linenumber);
+
+    tmpargc = 0;
+    p = line;
+    inquotes = 0;
+    while (*p && tmpargc < MAXARGS) {
+      while (*p == ' ')
+        p++;
+      tmpargp = p;
+      while (*p && *p != '\n' && (*p != ' ' || inquotes)) {
+        if (*p == '"') {
+          if (inquotes == 0)
+            inquotes = 1;
+          else
+            inquotes = 0;
+        }
+        p++;
+      }
+      if (p > tmpargp) {
+        *p = 0;
+        if (*tmpargp == '"') {
+          char * q;
+
+          tmpargp++;
+          q = tmpargp;
+          while (*q && *q != '"')
+            q++;
+          if (*q)
+            *q = 0;
+        }
+        tmpargv[tmpargc] = tmpargp;
+        p++;
+        tmpargc++;
+      }
+    }
+    if (tmpargc > 0) {
+      int i;
+
+      if (verbose)
+        for (i=0; i < tmpargc ; i++)
+          printf("  arg %u: %s\n", i, tmpargv[i]);
+      tmperr = mainloop(tmpargc, tmpargv);
+      if (tmperr) {
+        if (tmperr < 0) {
+          fprintf(stderr, "line %u: ", linenumber);
+          show_error(tmperr);
+        } else {
+          fprintf(stderr, "line %u: error in program source line %u\n", linenumber, tmperr);
+        }
+      }
+    }
+  }
+
+  free(line);
+  free(tmpargv);
+  return 0;
 }
