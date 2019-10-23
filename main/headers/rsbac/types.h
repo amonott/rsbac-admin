@@ -1,10 +1,10 @@
 /*********************************** */
 /* Rule Set Based Access Control     */
-/* Author and (c)1999-2016:          */
+/* Author and (c)1999-2019:          */
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 25/Oct/2016        */
+/* Last modified: 23/Oct/2019        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -530,7 +530,8 @@ typedef __u8 rsbac_udf_do_check_t;
 #define UDF_never 0
 #define UDF_always 1
 #define UDF_inherit 2
-#define UDF_max_do_check 2
+#define UDF_remoteonly 3
+#define UDF_max_do_check 3
 #define DEFAULT_UDF_FD_DO_CHECK UDF_inherit
 #define DEFAULT_UDF_FD_ROOT_DO_CHECK UDF_never
 

@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2019:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 06/Mar/2019          */
+/* Last modified: 23/Oct/2019          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -606,7 +606,7 @@ static char attribute_param_list[A_none + 1][194] = {
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* udf_role */
 	"0 = unchecked, 1 = denied, 2 = allowed", /* udf_checked */
 	"0 = FALSE, 1 = TRUE", /* udf_checker */
-	"0 = never, 1 = always, 2 = inherit", /* udf_do_check */
+	"0 = never, 1 = always, 2 = inherit, 3 = remoteonly", /* udf_do_check */
 	"INVALID!"
 };
 #endif

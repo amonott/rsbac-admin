@@ -850,6 +850,8 @@ get_vname () {
           ;;
         2) echo Inherit
           ;;
+        3) echo RemoteOnly
+          ;;
         *) echo N/A
           ;;
       esac
@@ -2116,10 +2118,11 @@ while true
           fi
           if $DIALOG --title "$TITLE" \
                     --backtitle "$BACKTITLE" \
-                    --radiolist "Choose UDF Do Check Status for $FILE" $BL $BC 3 \
+                    --radiolist "Choose UDF Do Check Status for $FILE" $BL $BC 4 \
                                 0 "`get_vname udfdocheck 0`" `onoff 0 $UDFDOCHECK` \
                                 1 "`get_vname udfdocheck 1`" `onoff 1 $UDFDOCHECK` \
                                 2 "`get_vname udfdocheck 2`" `onoff 2 $UDFDOCHECK` \
+                                3 "`get_vname udfdocheck 3`" `onoff 3 $UDFDOCHECK` \
              2>$TMPFILE
           then TMP=`cat $TMPFILE`
                if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" udf_do_check $TMP &>$TMPFILE
