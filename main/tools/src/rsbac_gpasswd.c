@@ -33,6 +33,7 @@ void use(void)
       printf(gettext(" -d user = remove user from group,\n"));
       printf(gettext(" -M user,... = add user(s) to group,\n"));
       printf(gettext(" -A user,... = ignored, for compatibility\n"));
+      printf(gettext(" -H hash-algo = hash algorithm to use, e.g. sha256 (default: use kernel default),\n"));
       printf(gettext(" -r = remove group password,\n"));
       printf(gettext(" -R = ignored, for compatibility\n"));
       printf(gettext(" -N ta = transaction number (group memberships only)\n"));
@@ -49,6 +50,7 @@ int main(int argc, char ** argv)
   int verbose = 0;
   char * new_pass;
   char * new_pass2;
+  char * hash_algo = NULL;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
 
@@ -110,10 +112,21 @@ int main(int argc, char ** argv)
               case 'A':
                 if(argc > 2)
                   {
-                    exit(0);
+                    argc--;
+                    argv++;
                   }
                 else
                   fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
+                break;
+              case 'H':
+                if(argc > 2)
+                  {
+                    hash_algo = argv[2];
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing value for parameter %c\n"), progname, *pos);
                 break;
               case 'N':
                 if(argc > 2)
@@ -340,7 +353,10 @@ int main(int argc, char ** argv)
           fprintf(stderr, gettext("%s: new passwords do not match!\n"), progname);
           exit(1);
         }
-      res = rsbac_um_set_group_pass(group, new_pass);
+      if (hash_algo)
+        res = rsbac_um_set_group_pass_hash(group, new_pass, hash_algo);
+      else
+        res = rsbac_um_set_group_pass(group, new_pass);
       error_exit(res);
       exit(0);
     }

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2015: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 15/Oct/2015                        */
+/* Last modified: 29/Nov/2015                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -25,6 +25,7 @@
 
 char * progname;
 char password[RSBAC_MAXNAMELEN] = "";
+char hash_algo[RSBAC_UM_ALGO_NAME_LEN] = "";
 rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
 #define ROOM 20
@@ -43,6 +44,7 @@ void use(void)
       printf(gettext(" -p password = password in plaintext,\n"));
       printf(gettext(" -P = disable password,\n"));
       printf(gettext(" -Q password = encrypted password (from backup),\n"));
+      printf(gettext(" -A hash-algo = hash algorithm to use, e.g. sha256 (default: use kernel default),\n"));
       printf(gettext(" -s shell = user shell,\n"));
       printf(gettext(" -u name = change username,\n"));
       printf(gettext(" -i val = number of passwords to keep in history (0-255),\n"));
@@ -66,7 +68,7 @@ int password_read(char * to, char * from)
     char   tmp[3];
     int i;
 
-    if(strlen(from) != RSBAC_UM_PASS_LEN * 2)
+    if((strlen(from) != RSBAC_UM_PASS_LEN * 2) && (strlen(from) != RSBAC_UM_PWDATA_LEN * 2))
       {
         fprintf(stderr, "Wrong encrypted password length!\n");
         return -RSBAC_EINVALIDVALUE;
@@ -83,7 +85,7 @@ int password_read(char * to, char * from)
         t++;
         f += 2;
       }
-    return 0;
+    return strlen(from) / 2;
   }
 
 void mod_show_error(int res, char * item)
@@ -110,6 +112,7 @@ int main(int argc, char ** argv)
   int do_pass = 0;
   char * pass = NULL;
   char * crypt_pass = NULL;
+  rsbac_boolean_t oldcryptpass = TRUE;
   char * shell = NULL;
   char * name = NULL;
   char * moregroups = NULL;
@@ -195,6 +198,17 @@ int main(int argc, char ** argv)
                 else
                   fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
                 break;
+              case 'A':
+                if(argc > 2)
+                  {
+                   strncpy(hash_algo, argv[2], RSBAC_UM_ALGO_NAME_LEN);
+                    hash_algo[RSBAC_UM_ALGO_NAME_LEN - 1] = 0;
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
+                break;
               case 'P':
                  pass = NULL;
                  do_pass = 1;
@@ -211,6 +225,12 @@ int main(int argc, char ** argv)
 		    }
 		    err = password_read(password, argv[2]);
                     error_exit(err);
+                    if (err == RSBAC_UM_PASS_LEN)
+                      oldcryptpass = TRUE;
+                    else if (err == RSBAC_UM_PWDATA_LEN)
+                      oldcryptpass = FALSE;
+                    else
+                      error_exit(-RSBAC_EINVALIDVALUE);
                     crypt_pass = password;
                     do_pass = 1;
                     argc--;
@@ -515,31 +535,46 @@ int main(int argc, char ** argv)
             }
           if(do_pass)
             {
-              res = mlock(&data, RSBAC_UM_PASS_LEN);
+              res = mlock(&data, RSBAC_MAXNAMELEN);
     	      if (res) {
     		  fprintf(stderr, gettext("Unable to lock password into physical memory, continue anyway!\n"));
     	      }
     	      if(crypt_pass)
                 {
-                  memcpy(data.string, crypt_pass, RSBAC_UM_PASS_LEN);
-                  memset(crypt_pass, 0, RSBAC_UM_PASS_LEN);
-                  res = rsbac_um_mod_user(ta_number, user, UM_cryptpass, &data);
+                  if (oldcryptpass) {
+                    memcpy(data.string, crypt_pass, RSBAC_UM_PASS_LEN);
+                    memset(crypt_pass, 0, RSBAC_UM_PASS_LEN);
+                    res = rsbac_um_mod_user(ta_number, user, UM_cryptpass, &data);
+                  } else {
+                    memcpy(data.string, crypt_pass, RSBAC_UM_PWDATA_LEN);
+                    memset(crypt_pass, 0, RSBAC_UM_PWDATA_LEN);
+                    res = rsbac_um_mod_user(ta_number, user, UM_cryptpass_algo, &data);
+                  }
                   memset(&data, 0, sizeof(data));
                 }
               else
               if(pass)
                 {
-                  strncpy(data.string, pass, RSBAC_MAXNAMELEN);
-                  data.string[RSBAC_MAXNAMELEN - 1] = 0;
-                  memset(pass, 0, strlen(pass));
-                  res = rsbac_um_mod_user(ta_number, user, UM_pass, &data);
+                  if (hash_algo[0] == 0) {
+                    strncpy(data.string, pass, RSBAC_MAXNAMELEN);
+                    data.string[RSBAC_MAXNAMELEN - 1] = 0;
+                    memset(pass, 0, strlen(pass));
+                    res = rsbac_um_mod_user(ta_number, user, UM_pass, &data);
+                  } else {
+                    strncpy(data.string, hash_algo, RSBAC_UM_ALGO_NAME_LEN);
+                    data.string[RSBAC_UM_ALGO_NAME_LEN - 1] = 0;
+                    strncpy(data.string + RSBAC_UM_ALGO_NAME_LEN, pass, RSBAC_MAXNAMELEN - RSBAC_UM_ALGO_NAME_LEN);
+                    data.string[RSBAC_MAXNAMELEN - 1] = 0;
+                    memset(pass, 0, strlen(pass));
+                    res = rsbac_um_mod_user(ta_number, user, UM_pass_algo, &data);
+                  }
                   memset(&data, 0, sizeof(data));
                 }
               else
                 res = rsbac_um_mod_user(ta_number, user, UM_pass, NULL);
               mod_show_error(res, "Password");
-    	      memset(data.string, 0, RSBAC_UM_PASS_LEN);
-    	      munlock(data.string, RSBAC_UM_PASS_LEN);
+              memset(data.string, 0, RSBAC_MAXNAMELEN);
+              munlock(data.string, RSBAC_MAXNAMELEN);
             }
           if(shell)
             {

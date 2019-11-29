@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Jun/2010                        */
+/* Last modified: 29/Nov/2019                        */
 /*************************************************** */
 
 #include <string.h>
@@ -107,18 +107,28 @@ int process(rsbac_gid_t group)
         }
       if(showpass)
         {
-          res = rsbac_um_get_group_item(ta_number, group, UM_pass, &data);
+          rsbac_boolean_t oldpass = FALSE;
+
+          res = rsbac_um_get_group_item(ta_number, group, UM_pass_algo, &data);
+          if (res || data.string[0] == RSBAC_UM_PW_HASH_OLD_DEFAULT_NUM) {
+            if (res) {
+              fprintf(stderr, gettext("rsbac_um_get_group_item for UM_pass_algo: fallback to UM_pass: "));
+              show_error(res);
+            }
+            oldpass = TRUE;
+            res = rsbac_um_get_group_item(ta_number, group, UM_pass, &data);
+          }
           if(!res)
             {
               if(backup)
                 {
                   printf(" -Q ");
-                  pass_print((__u8 *) data.string, RSBAC_UM_PASS_LEN);
+                  pass_print((__u8 *) data.string, oldpass ? RSBAC_UM_PASS_LEN : RSBAC_UM_PWDATA_LEN);
                 }
               else
                 {
                   printf("Password: ");
-                  pass_print((__u8 *) data.string, RSBAC_UM_PASS_LEN);
+                  pass_print((__u8 *) data.string, oldpass ? RSBAC_UM_PASS_LEN : RSBAC_UM_PWDATA_LEN);
                   printf("\n");
                 }
             }

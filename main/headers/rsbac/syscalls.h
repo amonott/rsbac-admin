@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2016:           */
+/* Author and (c) 1999-2019:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 19/Sep/2016          */
+/* Last modified: 29/Nov/2019          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -130,6 +130,11 @@ enum rsbac_syscall_t
     RSYS_udf_flush_cache,
     RSYS_api_min_version,
     RSYS_api_max_version,
+    RSYS_um_add_user_hash,
+    RSYS_um_add_group_hash,
+    RSYS_um_set_pass_hash,
+    RSYS_um_set_pass_name_hash,
+    RSYS_um_set_group_pass_hash,
     RSYS_none
   };
 
@@ -555,10 +560,20 @@ struct rsys_um_auth_uid_t
 
 struct rsys_um_add_user_t
   {
-           rsbac_list_ta_number_t ta_number;
+           rsbac_list_ta_number_t  ta_number;
            rsbac_uid_t             uid;
     struct rsbac_um_user_entry_t * entry_p;
-           const char            * pass;
+           char                  * pass;
+           rsbac_time_t            ttl;
+  };
+
+struct rsys_um_add_user_hash_t
+  {
+           rsbac_list_ta_number_t  ta_number;
+           rsbac_uid_t             uid;
+    struct rsbac_um_user_entry_t * entry_p;
+           char                  * pass;
+           char                  * hash_algo;
            rsbac_time_t            ttl;
   };
 
@@ -568,6 +583,16 @@ struct rsys_um_add_group_t
            rsbac_gid_t              gid;
     struct rsbac_um_group_entry_t * entry_p;
            const char             * pass;
+           rsbac_time_t             ttl;
+  };
+
+struct rsys_um_add_group_hash_t
+  {
+           rsbac_list_ta_number_t ta_number;
+           rsbac_gid_t              gid;
+    struct rsbac_um_group_entry_t * entry_p;
+           char                   * pass;
+           char                   * hash_algo;
            rsbac_time_t             ttl;
   };
 
@@ -709,6 +734,22 @@ struct rsys_um_set_pass_name_t
     const char * new_pass;
   };
 
+struct rsys_um_set_pass_hash_t
+  {
+    rsbac_uid_t   uid;
+    const char  * old_pass;
+    const char  * new_pass;
+    const char  * hash_algo;
+  };
+
+struct rsys_um_set_pass_name_hash_t
+  {
+    const char * name;
+    const char * old_pass;
+    const char * new_pass;
+    const char * hash_algo;
+  };
+
 struct rsys_um_add_onetime_t
   {
     rsbac_uid_t   uid;
@@ -753,6 +794,13 @@ struct rsys_um_set_group_pass_t
   {
     rsbac_gid_t   gid;
     const char  * new_pass;
+  };
+
+struct rsys_um_set_group_pass_hash_t
+  {
+    rsbac_gid_t   gid;
+    const char  * new_pass;
+    const char  * hash_algo;
   };
 
 struct rsys_um_check_account_t
@@ -988,6 +1036,11 @@ union rsbac_syscall_arg_t
     struct rsys_list_all_ipc_t list_all_ipc;
     struct rsys_rc_select_fd_create_type_t rc_select_fd_create_type;
     struct rsys_um_select_vset_t um_select_vset;
+    struct rsys_um_add_user_hash_t um_add_user_hash;
+    struct rsys_um_add_group_hash_t um_add_group_hash;
+    struct rsys_um_set_pass_hash_t um_set_pass_hash;
+    struct rsys_um_set_pass_name_hash_t um_set_pass_name_hash;
+    struct rsys_um_set_group_pass_hash_t um_set_group_pass_hash;
            int dummy;
   };
 
@@ -1326,14 +1379,30 @@ int rsbac_um_add_user(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t uid,
   struct rsbac_um_user_entry_t * entry_p,
-  const char * pass,
+  char * pass,
   rsbac_time_t ttl);
 
 int rsbac_um_add_group(
   rsbac_list_ta_number_t ta_number,
   rsbac_gid_t gid,
   struct rsbac_um_group_entry_t * entry_p,
-  const char * pass,
+  char * pass,
+  rsbac_time_t ttl);
+
+int rsbac_um_add_user_hash(
+  rsbac_list_ta_number_t ta_number,
+  rsbac_uid_t uid,
+  struct rsbac_um_user_entry_t * entry_p,
+  char * pass,
+  char * hash_algo,
+  rsbac_time_t ttl);
+
+int rsbac_um_add_group_hash(
+  rsbac_list_ta_number_t ta_number,
+  rsbac_gid_t gid,
+  struct rsbac_um_group_entry_t * entry_p,
+  char * pass,
+  char * hash_algo,
   rsbac_time_t ttl);
 
 int rsbac_um_add_gm(
@@ -1434,6 +1503,16 @@ int rsbac_um_set_pass_name(const char * name,
                       const char * old_pass,
                       const char * new_pass);
 
+int rsbac_um_set_pass_hash(rsbac_uid_t uid,
+                      const char * old_pass,
+                      const char * new_pass,
+                      const char * hash_algo);
+
+int rsbac_um_set_pass_name_hash(const char * name,
+                      const char * old_pass,
+                      const char * new_pass,
+                      const char * hash_algo);
+
 int rsbac_um_add_onetime(rsbac_uid_t uid,
                       const char * old_pass,
                       const char * new_pass,
@@ -1458,6 +1537,10 @@ int rsbac_um_count_onetime_name(const char * name,
 
 int rsbac_um_set_group_pass(rsbac_gid_t gid,
                             const char * new_pass);
+
+int rsbac_um_set_group_pass_hash(rsbac_gid_t gid,
+                            const char * new_pass,
+                            const char * hash_algo);
 
 int rsbac_um_check_account(rsbac_uid_t uid);
 

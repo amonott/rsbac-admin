@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 06/Mar/2019          */
+/* Last modified: 29/Nov/2019          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -843,7 +843,7 @@ int rsbac_um_add_user(
   rsbac_list_ta_number_t ta_number,
   rsbac_uid_t uid,
   struct rsbac_um_user_entry_t * entry_p,
-  const char * pass,
+  char * pass,
   rsbac_time_t ttl)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -860,7 +860,7 @@ int rsbac_um_add_group(
   rsbac_list_ta_number_t ta_number,
   rsbac_gid_t gid,
   struct rsbac_um_group_entry_t * entry_p,
-  const char * pass,
+  char * pass,
   rsbac_time_t ttl)
   {
     union rsbac_syscall_arg_t s_arg;
@@ -871,6 +871,44 @@ int rsbac_um_add_group(
     s_arg.um_add_group.pass = pass;
     s_arg.um_add_group.ttl = ttl;
     return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_group, &s_arg);
+  }
+
+int rsbac_um_add_user_hash(
+  rsbac_list_ta_number_t ta_number,
+  rsbac_uid_t uid,
+  struct rsbac_um_user_entry_t * entry_p,
+  char * pass,
+  char * hash_algo,
+  rsbac_time_t ttl)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_add_user_hash.ta_number = ta_number;
+    s_arg.um_add_user_hash.uid = uid;
+    s_arg.um_add_user_hash.entry_p = entry_p;
+    s_arg.um_add_user_hash.pass = pass;
+    s_arg.um_add_user_hash.hash_algo = hash_algo;
+    s_arg.um_add_user_hash.ttl = ttl;
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_user_hash, &s_arg);
+  }
+
+int rsbac_um_add_group_hash(
+  rsbac_list_ta_number_t ta_number,
+  rsbac_gid_t gid,
+  struct rsbac_um_group_entry_t * entry_p,
+  char * pass,
+  char * hash_algo,
+  rsbac_time_t ttl)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_add_group_hash.ta_number = ta_number;
+    s_arg.um_add_group_hash.gid = gid;
+    s_arg.um_add_group_hash.entry_p = entry_p;
+    s_arg.um_add_group_hash.pass = pass;
+    s_arg.um_add_group_hash.hash_algo = hash_algo;
+    s_arg.um_add_group_hash.ttl = ttl;
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_group_hash, &s_arg);
   }
 
 int rsbac_um_add_gm(
@@ -1128,6 +1166,34 @@ int rsbac_um_set_pass_name(const char * name,
     return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_pass_name, &s_arg);
   }
 
+int rsbac_um_set_pass_hash(rsbac_uid_t uid,
+                      const char * old_pass,
+                      const char * new_pass,
+                      const char * hash_algo)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_set_pass_hash.uid = uid;
+    s_arg.um_set_pass_hash.old_pass = old_pass;
+    s_arg.um_set_pass_hash.new_pass = new_pass;
+    s_arg.um_set_pass_hash.hash_algo = hash_algo;
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_pass_hash, &s_arg);
+  }
+
+int rsbac_um_set_pass_name_hash(const char * name,
+                           const char * old_pass,
+                           const char * new_pass,
+                           const char * hash_algo)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_set_pass_name_hash.name = name;
+    s_arg.um_set_pass_name_hash.old_pass = old_pass;
+    s_arg.um_set_pass_name_hash.new_pass = new_pass;
+    s_arg.um_set_pass_name_hash.hash_algo = hash_algo;
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_pass_name_hash, &s_arg);
+  }
+
 int rsbac_um_add_onetime(rsbac_uid_t uid,
                       const char * old_pass,
                       const char * new_pass,
@@ -1204,6 +1270,18 @@ int rsbac_um_set_group_pass(rsbac_gid_t gid,
     s_arg.um_set_group_pass.gid = gid;
     s_arg.um_set_group_pass.new_pass = new_pass;
     return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_group_pass, &s_arg);
+  }
+
+int rsbac_um_set_group_pass_hash(rsbac_gid_t gid,
+                            const char * new_pass,
+                            const char * hash_algo)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_set_group_pass_hash.gid = gid;
+    s_arg.um_set_group_pass_hash.new_pass = new_pass;
+    s_arg.um_set_group_pass_hash.hash_algo = hash_algo;
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_set_group_pass_hash, &s_arg);
   }
 
 int rsbac_um_check_account(rsbac_uid_t uid)

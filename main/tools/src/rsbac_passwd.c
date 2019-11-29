@@ -39,6 +39,7 @@ int main(int argc, char ** argv)
   char * old_pass;
   char * new_pass;
   char * new_pass2;
+  char * hash_algo = NULL;
   struct termios old_term;
   struct termios tmp_term;
   u_int stopflags = FALSE;
@@ -84,6 +85,7 @@ int main(int argc, char ** argv)
                 printf(gettext(" -v = verbose,\n"));
                 printf(gettext(" -n = do not ask for old password\n"));
                 printf(gettext(" -S n = virtual user set n\n"));
+                printf(gettext(" -A hash-algo = hash algorithm to use, e.g. sha256 (default: use kernel default),\n"));
                 printf(gettext(" -o = add a onetime password, do not change main password\n"));
                 printf(gettext(" -O = remove all onetime passwords, do not change main password\n"));
                 printf(gettext(" -C = count onetime passwords\n"));
@@ -153,6 +155,16 @@ int main(int argc, char ** argv)
                   }
                 break;
 
+              case 'A':
+                if(argc > 2)
+                  {
+                    hash_algo = argv[2];
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing value for parameter %c\n"), progname, *pos);
+                break;
               default:
                 fprintf(stderr, gettext("%s: unknown parameter %c\n"), progname, *pos);
                 exit(1);
@@ -326,8 +338,12 @@ int main(int argc, char ** argv)
 
   if(onetime)
     res = rsbac_um_add_onetime(user, old_pass, new_pass, ttl);
-  else
-    res = rsbac_um_set_pass(user, old_pass, new_pass);
+  else {
+    if (hash_algo)
+      res = rsbac_um_set_pass_hash(user, old_pass, new_pass, hash_algo);
+    else
+      res = rsbac_um_set_pass(user, old_pass, new_pass);
+  }
   error_exit(res);
   exit(0);
 }

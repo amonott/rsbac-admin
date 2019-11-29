@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 15/Oct/2014                        */
+/* Last modified: 29/Nov/2019                        */
 /*************************************************** */
 
 #include <string.h>
@@ -142,27 +142,37 @@ int process(rsbac_uid_t user)
         }
       if(showpass)
         {
-          res = mlock(&data, RSBAC_UM_PASS_LEN);
+          rsbac_boolean_t oldpass = FALSE;
+
+          res = mlock(&data, RSBAC_MAXNAMELEN);
 	  if (res) {
 		  fprintf(stderr, gettext("Unable to lock password into physical memory, continue anyway!\n"));
 	  }
-	  res = rsbac_um_get_user_item(ta_number, user, UM_pass, &data);
+	  res = rsbac_um_get_user_item(ta_number, user, UM_pass_algo, &data);
+	  if (res || data.string[0] == RSBAC_UM_PW_HASH_OLD_DEFAULT_NUM) {
+	    if (res) {
+	      fprintf(stderr, gettext("rsbac_um_get_user_item for UM_pass_algo: fallback to UM_pass: "));
+	      show_error(res);
+            }
+	    oldpass = TRUE;
+	    res = rsbac_um_get_user_item(ta_number, user, UM_pass, &data);
+          }
           if(!res)
             {
               if(backup)
                 {
                   printf(" -Q ");
-                  pass_print((__u8 *) data.string, RSBAC_UM_PASS_LEN);
+                  pass_print((__u8 *) data.string, oldpass ? RSBAC_UM_PASS_LEN : RSBAC_UM_PWDATA_LEN);
                 }
               else
                 {
                   printf("Password: ");
-                  pass_print((__u8 *) data.string, RSBAC_UM_PASS_LEN);
+                  pass_print((__u8 *) data.string, oldpass ? RSBAC_UM_PASS_LEN : RSBAC_UM_PWDATA_LEN);
                   printf("\n");
                 }
             }
-	  memset(&data, 0, RSBAC_UM_PASS_LEN);
-	  munlock(&data, RSBAC_UM_PASS_LEN);
+	  memset(&data, 0, RSBAC_MAXNAMELEN);
+	  munlock(&data, RSBAC_MAXNAMELEN);
         }
       res = rsbac_um_get_user_item(ta_number, user, UM_group, &data);
       if(!res)

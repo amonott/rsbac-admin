@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2018: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 17/Dec/2018                        */
+/* Last modified: 29/Nov/2019                        */
 /*************************************************** */
 
 #include <string.h>
@@ -26,6 +26,7 @@
 
   char * progname;
   char password[RSBAC_MAXNAMELEN] = "";
+  char hash_algo[RSBAC_UM_ALGO_NAME_LEN] = "";
   char * crypt_pass = NULL;
   rsbac_time_t ttl = 0;
   int verbose = 0;
@@ -44,6 +45,7 @@ void use(void)
       printf(gettext("Use: %s [flags] groupname\n"), progname);
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -p password = password in plaintext,\n"));
+      printf(gettext(" -A hash-algo = hash algorithm to use, e.g. sha256 (default: use kernel default),\n"));
       printf(gettext(" -g gid = gid to use,\n"));
       printf(gettext(" -G = create system group (gid >= 100),\n"));
       printf(gettext(" -r = replace same groupname with different gid (requires -g),\n"));
@@ -159,7 +161,10 @@ int process(char * name, rsbac_gid_t group,
                 }
             }
         }
-      res = rsbac_um_add_group(ta_number, group, &entry, password, ttl);
+      if (hash_algo[0] == 0)
+        res = rsbac_um_add_group(ta_number, group, &entry, password, ttl);
+      else
+        res = rsbac_um_add_group_hash(ta_number, group, &entry, password, hash_algo, ttl);
       if(res)
         {
           fprintf(stderr, "%s: ", name);
@@ -315,6 +320,17 @@ int main(int argc, char ** argv)
                   {
                     strncpy(password, argv[2], RSBAC_MAXNAMELEN);
                     password[RSBAC_MAXNAMELEN - 1] = 0;
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing argument for parameter %c\n"), progname, *pos);
+                break;
+              case 'A':
+                if(argc > 2)
+                  {
+                   strncpy(hash_algo, argv[2], RSBAC_UM_ALGO_NAME_LEN);
+                    hash_algo[RSBAC_UM_ALGO_NAME_LEN - 1] = 0;
                     argc--;
                     argv++;
                   }

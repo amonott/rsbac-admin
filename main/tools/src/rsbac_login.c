@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 06/Mar/2019                        */
+/* Last modified: 29/Nov/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -192,7 +192,7 @@ int main(int argc, char ** argv)
 		else
 			putenv("PATH=/bin:/usr/bin");
 
-		snprintf(arg0, RSBAC_MAXNAMELEN - 1, "-%s", um_data.string);
+		snprintf(arg0, RSBAC_MAXNAMELEN+2, "-%s", um_data.string);
 		execargs[0] = arg0;
 		execargs[1] = NULL;
 		res = execv(um_data.string, execargs);
