@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 29/Nov/2019                        */
+/* Last modified: 02/Dec/2019                        */
 /*************************************************** */
 
 #include <string.h>
@@ -150,7 +150,7 @@ int process(rsbac_uid_t user)
 	  }
 	  res = rsbac_um_get_user_item(ta_number, user, UM_pass_algo, &data);
 	  if (res || data.string[0] == RSBAC_UM_PW_HASH_OLD_DEFAULT_NUM) {
-	    if (res) {
+	    if (res && verbose) {
 	      fprintf(stderr, gettext("rsbac_um_get_user_item for UM_pass_algo: fallback to UM_pass: "));
 	      show_error(res);
             }

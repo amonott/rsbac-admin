@@ -1,3 +1,9 @@
+rsbac-admin (1.5.4) unstable; urgency=low
+
+  * Bump version to 1.5.4 for new password code
+
+ -- Amon Ott <ao@rsbac.org>  Mon, 02 Dec 2019 08:37:00 +0100
+
 rsbac-admin (1.5.3) unstable; urgency=low
 
   * Release 1.5.3
