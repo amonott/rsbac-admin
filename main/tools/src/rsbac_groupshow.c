@@ -111,7 +111,7 @@ int process(rsbac_gid_t group)
 
           res = rsbac_um_get_group_item(ta_number, group, UM_pass_algo, &data);
           if (res || data.string[0] == RSBAC_UM_PW_HASH_OLD_DEFAULT_NUM) {
-            if (res) {
+            if (res && verbose) {
               fprintf(stderr, gettext("rsbac_um_get_group_item for UM_pass_algo: fallback to UM_pass: "));
               show_error(res);
             }
