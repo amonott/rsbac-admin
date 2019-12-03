@@ -114,6 +114,9 @@ RCPARINHERIT=4294967293
 RCMIXINHERIT=4294967292
 RCUSEFR=4294967291
 
+AUTHSELF=4294967293
+AUTHDACS=4294967292
+
 show_help () {
   case "$RSBACLANG" in
     *)
@@ -393,6 +396,11 @@ show_help_english () {
 #  sleep 1
 }
 
+get_caps () {
+  $RSBACPATH""auth_set_cap $1 PROCESS get "$PROCESS" 2>/dev/null
+}
+
+
 get_attributes () {
   if test "$1" != "" 
     then \
@@ -494,11 +502,11 @@ onoffb () {
 list_item () {
    TMP2=""
    if test -f /proc/$1/cmdline
-   then TMP2=`cat /proc/$1/stat|cut -f 2 -d ' '`
+   then TMP2=$(tr "\0" " " < /proc/$1/cmdline)
    fi
    if test "$TMP2" = ""
    then echo "not_available"
-   else echo $TMP2
+   else echo ${TMP2:0:30}
    fi
 }
 
@@ -507,13 +515,13 @@ role_name () {
   then echo " "
   else \
       case $1 in
-        $RCUSERINHERIT) echo "always inherit from user"
+        $RCUSERINHERIT) echo "always inherit user"
           ;;
-        $RCPROCINHERIT) echo "inherit from process (keep)"
+        $RCPROCINHERIT) echo "inherit process (keep)"
           ;;
-        $RCPARINHERIT) echo "inherit from parent (keep)"
+        $RCPARINHERIT) echo "inherit parent (keep)"
           ;;
-        $RCMIXINHERIT) echo "inh. from user on chown only"
+        $RCMIXINHERIT) echo "inh. user on chown only"
           ;;
         Error*) echo N/A
           ;;
@@ -824,6 +832,96 @@ jail_flags_menu () {
   return
 }
 
+gen_cap_rem_user () {
+  if test "$1" != ""
+  then for i in $* ; do echo $i `$RSBACPATH""attr_get_user $i user_name | sed -e "s/$AUTHSELF/Start-User/g" -e "s/$AUTHDACS/Start-Eff-FS-User/g"` ; done
+  fi
+}
+
+gen_cap_rem_group () {
+  if test "$1" != ""
+  then
+    for i in $*
+    do
+      echo $i $($RSBACPATH""attr_get_user $i group_name)
+    done
+  fi
+}
+
+choose_user () {
+        while $DIALOG --title "$TITLE" \
+                  --backtitle "$BACKTITLE" \
+                  --default-item "$TMP2" \
+                  --menu "Username/ID" $BL $BC `gl 15` \
+                         "Enter" "Name / Uid / Range A:B" \
+                         `${RSBACPATH}attr_get_user -bl` \
+           2>$TMPFILE
+        do TMP2=`cat $TMPFILE`
+             case "$TMP2" in
+               "Enter")
+                 if $DIALOG --title "$TITLE" \
+                            --backtitle "$BACKTITLE" \
+                            --inputbox "Username/number, range from A to B with A:B" $BL $BC "" \
+                   2>$TMPFILE
+                 then
+                   NEWMTUSER="`cat $TMPFILE|tr ':' ' '`"
+                 else
+                   NEWMTUSER=""
+                 fi
+                 return
+                 ;;
+               *)
+                 if $RSBACPATH""attr_get_user $TMP2 user_nr >$TMPFILE
+                 then NEWMTUSER=`cat $TMPFILE`
+                   return
+                 else \
+                     $DIALOG --title "$ERRTITLE" \
+                            --backtitle "$BACKTITLE" \
+                            --msgbox "User: Unknown user $TMP2!" 5 $BC
+                     NEWMTUSER=""
+                 fi
+             esac
+        done
+        NEWMTUSER=""
+}
+
+choose_group () {
+        while $DIALOG --title "$TITLE" \
+                  --backtitle "$BACKTITLE" \
+                  --default-item "$TMP2" \
+                  --menu "Groupname/ID" $BL $BC `gl 15` \
+                         "Enter" "Name / Gid / Range A:B" \
+                         `${RSBACPATH}attr_get_user -bL` \
+           2>$TMPFILE
+        do TMP2=`cat $TMPFILE`
+             case "$TMP2" in
+               "Enter")
+                 if $DIALOG --title "$TITLE" \
+                            --backtitle "$BACKTITLE" \
+                            --inputbox "Groupname/number, range from A to B with A:B" $BL $BC "" \
+                   2>$TMPFILE
+                 then
+                   NEWMTUSER="`cat $TMPFILE|tr ':' ' '`"
+                 else
+                   NEWMTUSER=""
+                 fi
+                 return
+                 ;;
+               *)
+                 if $RSBACPATH""attr_get_user $TMP2 group_nr >$TMPFILE
+                 then NEWMTUSER=`cat $TMPFILE`
+                   return
+                 else \
+                     $DIALOG --title "$ERRTITLE" \
+                            --backtitle "$BACKTITLE" \
+                            --msgbox "User: Unknown group $TMP2!" 5 $BC
+                     NEWMTUSER=""
+                 fi
+             esac
+        done
+        NEWMTUSER=""
+}
+
 if test "$1" != ""
 then PROCESS=$1
 else PROCESS=$$
@@ -888,6 +986,12 @@ get_attributes $PROCESS
       echo '            "AUTH May Setuid:" "$AUTHSUID / `get_vname onoff $AUTHSUID`" \'
       echo '            "AUTH May Set Cap:" "$AUTHSCAP / `get_vname onoff $AUTHSCAP`" \'
       echo '            "AUTH Learn:" "$AUTHLEARN / `get_vname onoff $AUTHLEARN`" \'
+      echo '            "AUTH Capabilities:" "`get_caps`" \'
+      echo '            "AUTH Eff Capabilities:" "`get_caps -e`" \'
+      echo '            "AUTH FS Capabilities:" "`get_caps -f`" \'
+      echo '            "AUTH Group Capabilities:" "`get_caps -g`" \'
+      echo '            "AUTH Group Eff Capabilities:" "`get_caps -E`" \'
+      echo '            "AUTH Group FS Capabilities:" "`get_caps -F`" \'
     fi
     if test "$SHOW_CAP" = "yes"
     then
@@ -906,7 +1010,7 @@ get_attributes $PROCESS
     fi
     if test "$SHOW_GEN" = "yes"
     then
-      echo '            "Log Program Based:" "$LOGPROG" \'
+      echo '            "Log Program Based:" "`cat_print $LOGPROG`" \'
       echo '            "Fake Root UID:" "$FAKERUID / `get_vname fakeruid $FAKERUID`" \'
       echo '            "Audit UID:" "$AUDITUID" \'
       echo '            "Audit UID Exempt:" "$AUIDEXEM" \'
@@ -1781,6 +1885,128 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "AUTH Learn: No process specified!" 5 $BC
+        fi
+      ;;
+
+    'AUTH Capabilities:' | 'AUTH Eff Capabilities:' | 'AUTH FS Capabilities:'\
+    | 'AUTH Group Capabilities:' | 'AUTH Group Eff Capabilities:' \
+    | 'AUTH Group FS Capabilities:')
+        if test "$PROCESS" != ""
+        then \
+          case "$CHOICE" in
+            'AUTH Eff Capabilities:')
+              CAPFLAGS='-e'
+              CHOOSER=choose_user
+              ;;
+            'AUTH FS Capabilities:')
+              CAPFLAGS='-f'
+              CHOOSER=choose_user
+              ;;
+            'AUTH Group Capabilities:')
+              CAPFLAGS='-g'
+              CHOOSER=choose_group
+              ;;
+            'AUTH Group Eff Capabilities:')
+              CAPFLAGS='-E'
+              CHOOSER=choose_group
+              ;;
+            'AUTH Group FS Capabilities:')
+              CAPFLAGS='-F'
+              CHOOSER=choose_group
+              ;;
+            *)
+              CAPFLAGS=''
+              CHOOSER=choose_user
+              ;;
+          esac
+          while true ; do
+            if \
+            SUBCHOICE=
+            $DIALOG --title "$TITLE" \
+                   --backtitle "$BACKTITLE" \
+                   --default-item "$SUBCHOICE" \
+                   --menu "$PROCESS: $CHOICE `get_caps $CAPFLAGS`" $BL $BC `gl 3` \
+                          "Add" "Capability" \
+                          "Remove" "Capability" \
+                          "Quit" "" \
+               2>$TMPFILE
+            then
+              SUBCHOICE=`cat $TMPFILE`
+              case $SUBCHOICE in
+                Quit)
+                  break
+                  ;;
+                Add)
+                  $CHOOSER
+                  if test -n "$NEWMTUSER"
+                  then
+                    if $RSBACPATH""auth_set_cap $CAPFLAGS PROCESS add "$PROCESS" $NEWMTUSER &>$TMPFILE
+                    then
+                      if test -n "$RSBACLOGFILE"
+                      then
+                        echo $RSBACPATH""auth_set_cap $CAPFLAGS PROCESS add \"$PROCESS\" $NEWMTUSER >>"$RSBACLOGFILE"
+                      fi
+                    else
+                      $DIALOG --title "$ERRTITLE" \
+                             --backtitle "$BACKTITLE" \
+                             --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+                    fi
+                  fi
+                  ;;
+                Remove)
+                  TMP=`get_caps $CAPFLAGS`
+                  if test "$CHOOSER" = "choose_group"
+                  then
+                    while $DIALOG --title "$TITLE" \
+                              --backtitle "$BACKTITLE" \
+                              --menu "Groupname/ID to be removed from $PROCESS process caps" $BL $BC $MAXLINES \
+                                `gen_cap_rem_group $TMP` \
+                      2>$TMPFILE
+                    do TMP=`cat $TMPFILE|tr ':' ' '`
+                      if $RSBACPATH""auth_set_cap $CAPFLAGS PROCESS remove "$PROCESS" $TMP &>$TMPFILE
+                      then
+                        if test -n "$RSBACLOGFILE"
+                        then
+                          echo $RSBACPATH""auth_set_cap $CAPFLAGS PROCESS remove \"$PROCESS\" $TMP >>"$RSBACLOGFILE"
+                        fi
+                        break
+                      else
+                        $DIALOG --title "$ERRTITLE" \
+                                --backtitle "$BACKTITLE" \
+                                --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+                      fi
+                    done
+                  else
+                    while $DIALOG --title "$TITLE" \
+                              --backtitle "$BACKTITLE" \
+                              --menu "Username/ID to be removed from $PROCESS process caps" $BL $BC $MAXLINES \
+                                `gen_cap_rem_user $TMP` \
+                      2>$TMPFILE
+                    do TMP=`cat $TMPFILE|tr ':' ' '`
+                      if $RSBACPATH""auth_set_cap $CAPFLAGS PROCESS remove "$PROCESS" $TMP &>$TMPFILE
+                      then
+                        if test -n "$RSBACLOGFILE"
+                        then
+                          echo $RSBACPATH""auth_set_cap $CAPFLAGS PROCESS remove \"$PROCESS\" $TMP >>"$RSBACLOGFILE"
+                        fi
+                        break
+                      else
+                        $DIALOG --title "$ERRTITLE" \
+                                --backtitle "$BACKTITLE" \
+                                --msgbox "`head -n 1 $TMPFILE`" $BL $BC
+                      fi
+                    done
+                  fi
+                  ;;
+              esac
+            else
+              break
+            fi
+          done
+        else
+          $DIALOG --title "$ERRTITLE" \
+                 --backtitle "$BACKTITLE" \
+                 --msgbox "$CHOICE: No process specified!" 5 $BC
         fi
       ;;
 
