@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 29/Nov/2019          */
+/* Last modified: 04/Dec/2019          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -135,6 +135,8 @@ enum rsbac_syscall_t
     RSYS_um_set_pass_hash,
     RSYS_um_set_pass_name_hash,
     RSYS_um_set_group_pass_hash,
+    RSYS_um_add_onetime_hash,
+    RSYS_um_add_onetime_name_hash,
     RSYS_none
   };
 
@@ -766,6 +768,24 @@ struct rsys_um_add_onetime_name_t
     rsbac_time_t ttl;
   };
 
+struct rsys_um_add_onetime_hash_t
+  {
+    rsbac_uid_t   uid;
+    const char  * old_pass;
+    const char  * new_pass;
+    const char  * hash_algo;
+    rsbac_time_t  ttl;
+  };
+
+struct rsys_um_add_onetime_name_hash_t
+  {
+    const char * name;
+    const char * old_pass;
+    const char * new_pass;
+    const char * hash_algo;
+    rsbac_time_t ttl;
+  };
+
 struct rsys_um_remove_all_onetime_t
   {
     rsbac_uid_t   uid;
@@ -1041,6 +1061,8 @@ union rsbac_syscall_arg_t
     struct rsys_um_set_pass_hash_t um_set_pass_hash;
     struct rsys_um_set_pass_name_hash_t um_set_pass_name_hash;
     struct rsys_um_set_group_pass_hash_t um_set_group_pass_hash;
+    struct rsys_um_add_onetime_hash_t um_add_onetime_hash;
+    struct rsys_um_add_onetime_name_hash_t um_add_onetime_name_hash;
            int dummy;
   };
 
@@ -1521,6 +1543,18 @@ int rsbac_um_add_onetime(rsbac_uid_t uid,
 int rsbac_um_add_onetime_name(const char * name,
                       const char * old_pass,
                       const char * new_pass,
+                      rsbac_time_t ttl);
+
+int rsbac_um_add_onetime_hash(rsbac_uid_t uid,
+                      const char * old_pass,
+                      const char * new_pass,
+                      const char * hash_algo,
+                      rsbac_time_t ttl);
+
+int rsbac_um_add_onetime_name_hash(const char * name,
+                      const char * old_pass,
+                      const char * new_pass,
+                      const char * hash_algo,
                       rsbac_time_t ttl);
 
 int rsbac_um_remove_all_onetime(rsbac_uid_t uid,

@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2019:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 23/Oct/2019          */
+/* Last modified: 04/Dec/2019          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -771,6 +771,13 @@ static char syscall_list[RSYS_none + 1][30] = {
     "udf_flush_cache",
     "api_min_version",
     "api_max_version",
+    "um_add_user_hash",
+    "um_add_group_hash",
+    "um_set_pass_hash",
+    "um_set_pass_name_hash",
+    "um_set_group_pass_hash",
+    "um_add_onetime_hash",
+    "um_add_onetime_name_hash",
     "none"
 };
 

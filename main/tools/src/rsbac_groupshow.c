@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 29/Nov/2019                        */
+/* Last modified: 03/Dec/2019                        */
 /*************************************************** */
 
 #include <string.h>

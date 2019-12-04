@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 29/Nov/2019                        */
+/* Last modified: 04/Dec/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -336,9 +336,12 @@ int main(int argc, char ** argv)
       exit(1);
     }
 
-  if(onetime)
-    res = rsbac_um_add_onetime(user, old_pass, new_pass, ttl);
-  else {
+  if(onetime) {
+    if (hash_algo)
+      res = rsbac_um_add_onetime_hash(user, old_pass, new_pass, hash_algo, ttl);
+    else
+      res = rsbac_um_add_onetime(user, old_pass, new_pass, ttl);
+  } else {
     if (hash_algo)
       res = rsbac_um_set_pass_hash(user, old_pass, new_pass, hash_algo);
     else

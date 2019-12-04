@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 29/Nov/2019          */
+/* Last modified: 04/Dec/2019          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -1220,6 +1220,38 @@ int rsbac_um_add_onetime_name(const char * name,
     s_arg.um_add_onetime_name.new_pass = new_pass;
     s_arg.um_add_onetime_name.ttl = ttl;
     return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_onetime_name, &s_arg);
+  }
+
+int rsbac_um_add_onetime_hash(rsbac_uid_t uid,
+                      const char * old_pass,
+                      const char * new_pass,
+                      const char * hash_algo,
+                      rsbac_time_t ttl)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_add_onetime_hash.uid = uid;
+    s_arg.um_add_onetime_hash.old_pass = old_pass;
+    s_arg.um_add_onetime_hash.new_pass = new_pass;
+    s_arg.um_add_onetime_hash.hash_algo = hash_algo;
+    s_arg.um_add_onetime_hash.ttl = ttl;
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_onetime_hash, &s_arg);
+  }
+
+int rsbac_um_add_onetime_name_hash(const char * name,
+                           const char * old_pass,
+                           const char * new_pass,
+                           const char * hash_algo,
+                           rsbac_time_t ttl)
+  {
+    union rsbac_syscall_arg_t s_arg;
+
+    s_arg.um_add_onetime_name_hash.name = name;
+    s_arg.um_add_onetime_name_hash.old_pass = old_pass;
+    s_arg.um_add_onetime_name_hash.new_pass = new_pass;
+    s_arg.um_add_onetime_name_hash.hash_algo = hash_algo;
+    s_arg.um_add_onetime_name_hash.ttl = ttl;
+    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_um_add_onetime_name_hash, &s_arg);
   }
 
 int rsbac_um_remove_all_onetime(rsbac_uid_t uid,
