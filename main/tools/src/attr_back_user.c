@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2014                        */
+/* Last modified: 10/Dec/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -12,6 +12,7 @@
 #include <pwd.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <sys/time.h>
 #include <dirent.h>
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
@@ -41,9 +42,12 @@ FILE * tfile;
 char * filename = NULL;
 union rsbac_target_id_t       tid;
 union rsbac_attribute_value_t value;
+rsbac_res_limit_t rlimit_value;
+rsbac_time_t ttl;
+struct timeval now;
 
-rsbac_res_array_t res_min_def;
-rsbac_res_array_t res_max_def;
+rsbac_res_old_array_t res_min_def;
+rsbac_res_old_array_t res_max_def;
 rsbac_boolean_t res_usable = FALSE;
 char * progname;
 rsbac_boolean_t module_enabled[SW_NONE+1];
@@ -268,33 +272,88 @@ int process(rsbac_uid_t user, char * name)
       }
     if(module_enabled[SW_RES] && res_usable)
       {
-        res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_min, &value, 0);
-        if(!res)
+        for(j=0; j < RLIM_NLIMITS; j++)
           {
-            for(j=0; j<= RSBAC_RES_MAX; j++)
+            res = rsbac_res_get_user_limit(ta_number, tid.user, A_res_min, j, &rlimit_value, &ttl, FALSE);
+            if(   ((res == -1) && (errno == RSBAC_EINVALIDREQUEST))
+               || (res == -RSBAC_EINVALIDREQUEST)
+              )
               {
-                if(value.res_array[j] != res_min_def[j])
+                res = -RSBAC_EINVALIDREQUEST;
+                break;
+              }
+            if (!res)
+              {
+                if (ttl && !gettimeofday(&now, NULL))
                   fprintf(tfile,
-                          "%s -V %u %s res_min %s %u\n",
+                          "%s -V %u -T %lu %s res_min %s %llu\n",
+                          set_prog,
+                          RSBAC_API_VERSION_NR,
+                          ttl + now.tv_sec,
+                          intname,
+                          get_res_name(tmp1, j),
+                          rlimit_value);
+                else
+                  fprintf(tfile,
+                          "%s -V %u %s res_min %s %llu\n",
                           set_prog,
                           RSBAC_API_VERSION_NR,
                           intname,
                           get_res_name(tmp1, j),
-                          value.res_array[j]);
+                          rlimit_value);
               }
-            res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_max, &value, 0);
+            res = rsbac_res_get_user_limit(ta_number, tid.user, A_res_max, j, &rlimit_value, &ttl, FALSE);
+            if (!res)
+              {
+                if (ttl && !gettimeofday(&now, NULL))
+                  fprintf(tfile,
+                          "%s -V %u -T %lu %s res_max %s %llu\n",
+                          set_prog,
+                          RSBAC_API_VERSION_NR,
+                          ttl + now.tv_sec,
+                          intname,
+                          get_res_name(tmp1, j),
+                          rlimit_value);
+                else
+                  fprintf(tfile,
+                          "%s -V %u %s res_max %s %llu\n",
+                          set_prog,
+                          RSBAC_API_VERSION_NR,
+                          intname,
+                          get_res_name(tmp1, j),
+                          rlimit_value);
+              }
+          }
+        if (res == -RSBAC_EINVALIDREQUEST)
+          {
+            res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_min, &value, 0);
             if(!res)
               {
                 for(j=0; j<= RSBAC_RES_MAX; j++)
                   {
-                    if(value.res_array[j] != res_max_def[j])
+                    if(value.res_array[j] != res_min_def[j])
                       fprintf(tfile,
-                              "%s -V %u %s res_max %s %u\n",
+                              "%s -V %u %s res_min %s %u\n",
                               set_prog,
                               RSBAC_API_VERSION_NR,
                               intname,
                               get_res_name(tmp1, j),
                               value.res_array[j]);
+                  }
+                res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_max, &value, 0);
+                if(!res)
+                  {
+                    for(j=0; j<= RSBAC_RES_MAX; j++)
+                      {
+                        if(value.res_array[j] != res_max_def[j])
+                          fprintf(tfile,
+                                  "%s -V %u %s res_max %s %u\n",
+                                  set_prog,
+                                  RSBAC_API_VERSION_NR,
+                                  intname,
+                                  get_res_name(tmp1, j),
+                                  value.res_array[j]);
+                      }
                   }
               }
           }
@@ -464,41 +523,98 @@ int main(int argc, char ** argv)
             }
         }
       tid.user = RSBAC_ALL_USERS;
-      res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_min, &value, 0);
-      if(!res)
+
+      for(i=0; i < RLIM_NLIMITS; i++)
         {
-          for(i=0; i<= RSBAC_RES_MAX; i++)
+          res = rsbac_res_get_user_limit(ta_number, tid.user, A_res_min, i, &rlimit_value, &ttl, FALSE);
+          if(   ((res == -1) && (errno == RSBAC_EINVALIDREQUEST))
+                  || (res == -RSBAC_EINVALIDREQUEST)
+            )
             {
-              res_min_def[i] = value.res_array[i];
-              if(   alluser
-                 && res_min_def[i]
-                )
+              res = -RSBAC_EINVALIDREQUEST;
+              break;
+            }
+          res_usable = TRUE;
+          if (!res)
+            {
+              if (ttl)
                 fprintf(tfile,
-                        "%s -V %u %u res_min %s %u\n",
+                        "%s -V %u -t %u %u res_min %s %llu\n",
+                        set_prog,
+                        RSBAC_API_VERSION_NR,
+                        ttl,
+                        RSBAC_ALL_USERS,
+                        get_res_name(tmp1, i),
+                        rlimit_value);
+              else
+                fprintf(tfile,
+                        "%s -V %u %u res_min %s %llu\n",
                         set_prog,
                         RSBAC_API_VERSION_NR,
                         RSBAC_ALL_USERS,
                         get_res_name(tmp1, i),
-                        res_min_def[i]);
+                        rlimit_value);
             }
-          res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_max, &value, 0);
+          res = rsbac_res_get_user_limit(ta_number, tid.user, A_res_max, i, &rlimit_value, &ttl, FALSE);
+          if (!res)
+            {
+              if (ttl)
+                fprintf(tfile,
+                        "%s -V %u -t %u %u res_max %s %llu\n",
+                        set_prog,
+                        RSBAC_API_VERSION_NR,
+                        ttl,
+                        RSBAC_ALL_USERS,
+                        get_res_name(tmp1, i),
+                        rlimit_value);
+              else
+                fprintf(tfile,
+                        "%s -V %u %u res_max %s %llu\n",
+                        set_prog,
+                        RSBAC_API_VERSION_NR,
+                        RSBAC_ALL_USERS,
+                        get_res_name(tmp1, i),
+                        rlimit_value);
+            }
+        }
+      if (res == -RSBAC_EINVALIDREQUEST)
+        {
+          res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_min, &value, 0);
           if(!res)
             {
               for(i=0; i<= RSBAC_RES_MAX; i++)
                 {
-                  res_max_def[i] = value.res_array[i];
+                  res_min_def[i] = value.res_array[i];
                   if(   alluser
-                     && res_max_def[i]
+                     && res_min_def[i]
                     )
                     fprintf(tfile,
-                            "%s -V %u %u res_max %s %u\n",
+                            "%s -V %u %u res_min %s %u\n",
                             set_prog,
                             RSBAC_API_VERSION_NR,
                             RSBAC_ALL_USERS,
                             get_res_name(tmp1, i),
-                            res_max_def[i]);
+                            res_min_def[i]);
                 }
-              res_usable = TRUE;
+              res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_max, &value, 0);
+              if(!res)
+                {
+                  for(i=0; i<= RSBAC_RES_MAX; i++)
+                    {
+                      res_max_def[i] = value.res_array[i];
+                      if(   alluser
+                         && res_max_def[i]
+                        )
+                        fprintf(tfile,
+                                "%s -V %u %u res_max %s %u\n",
+                                set_prog,
+                                RSBAC_API_VERSION_NR,
+                                RSBAC_ALL_USERS,
+                                get_res_name(tmp1, i),
+                                res_max_def[i]);
+                    }
+                  res_usable = TRUE;
+                }
             }
         }
       if(alluser)

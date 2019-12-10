@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 01/Aug/2016                        */
+/* Last modified: 10/Dec/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -11,6 +11,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <sys/time.h>
 #include <dirent.h>
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
@@ -99,6 +100,9 @@ int process(char * name, FILE * tfile)
     struct stat buf;
     union rsbac_attribute_value_t value;
     enum  rsbac_switch_target_t module;
+    rsbac_res_limit_t rlimit_value;
+    rsbac_time_t ttl;
+    struct timeval now;
 
     if(verbose)
       printf(gettext("# Processing FD '%s'\n"), name);
@@ -112,6 +116,46 @@ int process(char * name, FILE * tfile)
         if (!module_enabled[module])
           continue;
         value.dummy = -1;
+
+        if (attr_list[j] == A_res_min || attr_list[j] == A_res_max)
+          {
+            for (k=0; k<RLIM_NLIMITS; k++)
+              {
+                res = rsbac_res_get_file_limit(ta_number, name, attr_list[j], k, &rlimit_value, &ttl);
+                if(   ((res == -1) && (errno == RSBAC_EINVALIDREQUEST))
+                   || (res == -RSBAC_EINVALIDREQUEST)
+                  )
+                  {
+                    res = -RSBAC_EINVALIDREQUEST;
+                    break;
+                  }
+                if (!res && rlimit_value > 0)
+                  {
+                    if (ttl && !gettimeofday(&now, NULL))
+                      fprintf(tfile,
+                              "%s -V %u -T %lu FD \"%s\" %s %s %llu\n",
+                              set_prog,
+                              RSBAC_API_VERSION_NR,
+                              ttl + now.tv_sec,
+                              name,
+                              get_attribute_name(tmp1,attr_list[j]),
+                              get_res_name(tmp2,k),
+                              rlimit_value);
+                    else
+                      fprintf(tfile,
+                              "%s -V %u FD \"%s\" %s %s %llu\n",
+                              set_prog,
+                              RSBAC_API_VERSION_NR,
+                              name,
+                              get_attribute_name(tmp1,attr_list[j]),
+                              get_res_name(tmp2,k),
+                              rlimit_value);
+                  }
+              }
+            if (res != -RSBAC_EINVALIDREQUEST)
+              continue;
+          }
+
         res = rsbac_get_attr_n(ta_number, module, T_FD, name, attr_list[j], &value, 0);
         if(res)
           {

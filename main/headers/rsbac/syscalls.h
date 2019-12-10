@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 04/Dec/2019          */
+/* Last modified: 10/Dec/2019          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -137,6 +137,10 @@ enum rsbac_syscall_t
     RSYS_um_set_group_pass_hash,
     RSYS_um_add_onetime_hash,
     RSYS_um_add_onetime_name_hash,
+    RSYS_res_get_user_limit,
+    RSYS_res_set_user_limit,
+    RSYS_res_get_file_limit,
+    RSYS_res_set_file_limit,
     RSYS_none
   };
 
@@ -952,6 +956,47 @@ struct rsys_rc_select_fd_create_type_t {
 	rsbac_rc_type_id_t type;
 };
 
+struct rsys_res_get_user_limit_t
+  {
+	rsbac_list_ta_number_t ta_number;
+	rsbac_uid_t uid;
+	enum rsbac_attribute_t attr;
+	rsbac_res_desc_t res_num;
+	rsbac_res_limit_t * value_p;
+	rsbac_time_t * ttl_p;
+	rsbac_boolean_t inherit;
+  };
+
+struct rsys_res_set_user_limit_t
+  {
+	rsbac_list_ta_number_t ta_number;
+	rsbac_uid_t uid;
+	enum rsbac_attribute_t attr;
+	rsbac_res_desc_t res_num;
+	rsbac_res_limit_t * value_p;
+	rsbac_time_t ttl;
+  };
+
+struct rsys_res_get_file_limit_t
+  {
+	rsbac_list_ta_number_t ta_number;
+	char * t_name;
+	enum rsbac_attribute_t attr;
+	rsbac_res_desc_t res_num;
+	rsbac_res_limit_t * value_p;
+	rsbac_time_t * ttl_p;
+  };
+
+struct rsys_res_set_file_limit_t
+  {
+	rsbac_list_ta_number_t ta_number;
+	char * t_name;
+	enum rsbac_attribute_t attr;
+	rsbac_res_desc_t res_num;
+	rsbac_res_limit_t * value_p;
+	rsbac_time_t ttl;
+  };
+
 
 union rsbac_syscall_arg_t
   {
@@ -1063,6 +1108,10 @@ union rsbac_syscall_arg_t
     struct rsys_um_set_group_pass_hash_t um_set_group_pass_hash;
     struct rsys_um_add_onetime_hash_t um_add_onetime_hash;
     struct rsys_um_add_onetime_name_hash_t um_add_onetime_name_hash;
+    struct rsys_res_get_user_limit_t res_get_user_limit;
+    struct rsys_res_set_user_limit_t res_set_user_limit;
+    struct rsys_res_get_file_limit_t res_get_file_limit;
+    struct rsys_res_set_file_limit_t res_set_file_limit;
            int dummy;
   };
 
@@ -1303,6 +1352,42 @@ int rsbac_auth_get_p_caplist(
   struct rsbac_auth_cap_range_t caplist[],
   rsbac_time_t ttllist[],
   u_int maxnum);
+
+/**********************************/
+/************** RES ***************/
+
+int rsbac_res_get_user_limit(
+  rsbac_list_ta_number_t ta_number,
+  rsbac_uid_t uid,
+  enum rsbac_attribute_t attr,
+  rsbac_res_desc_t res_num,
+  rsbac_res_limit_t * value_p,
+  rsbac_time_t * ttl_p,
+  rsbac_boolean_t inherit);
+
+int rsbac_res_set_user_limit(
+  rsbac_list_ta_number_t ta_number,
+  rsbac_uid_t uid,
+  enum rsbac_attribute_t attr,
+  rsbac_res_desc_t res_num,
+  rsbac_res_limit_t * value_p,
+  rsbac_time_t ttl);
+
+int rsbac_res_get_file_limit(
+  rsbac_list_ta_number_t ta_number,
+  char * t_name,
+  enum rsbac_attribute_t attr,
+  rsbac_res_desc_t res_num,
+  rsbac_res_limit_t * value_p,
+  rsbac_time_t * ttl_p);
+
+int rsbac_res_set_file_limit(
+  rsbac_list_ta_number_t ta_number,
+  char * t_name,
+  enum rsbac_attribute_t attr,
+  rsbac_res_desc_t res_num,
+  rsbac_res_limit_t * value_p,
+  rsbac_time_t ttl);
 
 /**********************************/
 /************** REG ***************/

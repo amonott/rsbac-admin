@@ -19,7 +19,7 @@
 
 #include <string.h>
 
-static char res_list[RSBAC_RES_MAX + 2][8] = {
+static char res_list[RLIM_NLIMITS + 2][11] = {
 	"cpu",
 	"fsize",
 	"data",
@@ -31,14 +31,20 @@ static char res_list[RSBAC_RES_MAX + 2][8] = {
 	"memlock",
 	"as",
 	"locks",
-	"NONE"
+        "sigpending",
+        "msgqueue",
+        "nice",
+        "rtprio",
+        "rttime",
+        "unknown",
+        "unknown"
 };
 
 char *get_res_name(char *name, u_int value)
 {
 	if (!name)
 		return (NULL);
-	if (value > RSBAC_RES_MAX)
+	if (value >= RLIM_NLIMITS)
 		strcpy(name, "ERROR!");
 	else
 		strcpy(name, res_list[value]);
@@ -50,13 +56,13 @@ int get_res_nr(const char *name)
 	int i;
 
 	if (!name)
-		return (RSBAC_RES_NONE);
-	for (i = 0; i <= RSBAC_RES_MAX; i++) {
+		return RSBAC_RES_NONE;
+	for (i = 0; i < RLIM_NLIMITS; i++) {
 		if (!strcmp(name, res_list[i])) {
 			return (i);
 		}
 	}
-	return (RSBAC_RES_NONE);
+	return RSBAC_RES_NONE;
 };
 
 #endif

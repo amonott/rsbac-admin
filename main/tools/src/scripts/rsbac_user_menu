@@ -110,6 +110,8 @@ TITLE="`whoami`@`hostname`: RSBAC User Administration"
 ERRTITLE="RSBAC User Administration - ERROR"
 
 ALL_USERS=4294967292
+GETMODE=real
+GETSWITCH=
 
 show_help () {
   case "$RSBACLANG" in
@@ -376,61 +378,61 @@ get_attributes () {
     then
       if test "$SHOW_MAC" = "yes"
       then
-        SECLEVEL=`$RSBACPATH""attr_get_user $1 security_level`
-        ISECLEVEL=`$RSBACPATH""attr_get_user $1 initial_security_level`
-        MSECLEVEL=`$RSBACPATH""attr_get_user $1 min_security_level`
-        MACCAT=`$RSBACPATH""attr_get_user $1 mac_categories`
-        MACICAT=`$RSBACPATH""attr_get_user $1 mac_initial_categories`
-        MACMCAT=`$RSBACPATH""attr_get_user $1 mac_min_categories`
-        MACROLE=`$RSBACPATH""attr_get_user $1 mac_role`
-        MACFLAGS=`$RSBACPATH""attr_get_user $1 mac_user_flags`
+        SECLEVEL=`$RSBACPATH""attr_get_user $GETSWITCH $1 security_level`
+        ISECLEVEL=`$RSBACPATH""attr_get_user $GETSWITCH $1 initial_security_level`
+        MSECLEVEL=`$RSBACPATH""attr_get_user $GETSWITCH $1 min_security_level`
+        MACCAT=`$RSBACPATH""attr_get_user $GETSWITCH $1 mac_categories`
+        MACICAT=`$RSBACPATH""attr_get_user $GETSWITCH $1 mac_initial_categories`
+        MACMCAT=`$RSBACPATH""attr_get_user $GETSWITCH $1 mac_min_categories`
+        MACROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 mac_role`
+        MACFLAGS=`$RSBACPATH""attr_get_user $GETSWITCH $1 mac_user_flags`
       fi
       if test "$SHOW_DAZ" = "yes"
       then
-        DAZROLE=`$RSBACPATH""attr_get_user $1 daz_role`
+        DAZROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 daz_role`
       fi
       if test "$SHOW_UDF" = "yes"
       then
-        UDFROLE=`$RSBACPATH""attr_get_user $1 udf_role`
+        UDFROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 udf_role`
       fi
       if test "$SHOW_FF" = "yes"
       then
-        FFROLE=`$RSBACPATH""attr_get_user $1 ff_role`
+        FFROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 ff_role`
       fi
       if test "$SHOW_RC" = "yes"
       then
-        RCDEFROLE=`$RSBACPATH""attr_get_user $1 rc_def_role`
-        RCTYPE=`$RSBACPATH""attr_get_user $1 rc_type`
+        RCDEFROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 rc_def_role`
+        RCTYPE=`$RSBACPATH""attr_get_user $GETSWITCH $1 rc_type`
       fi
       if test "$SHOW_AUTH" = "yes"
       then
-        AUTHROLE=`$RSBACPATH""attr_get_user $1 auth_role`
+        AUTHROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 auth_role`
       fi
       if test "$SHOW_CAP" = "yes"
       then
-        MINCAPS=`$RSBACPATH""attr_get_user $1 min_caps`
-        MAXCAPS=`$RSBACPATH""attr_get_user $1 max_caps`
-        CAPROLE=`$RSBACPATH""attr_get_user $1 cap_role`
-	CAPLDENV=`$RSBACPATH""attr_get_user $1 cap_ld_env`
+        MINCAPS=`$RSBACPATH""attr_get_user $GETSWITCH $1 min_caps`
+        MAXCAPS=`$RSBACPATH""attr_get_user $GETSWITCH $1 max_caps`
+        CAPROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 cap_role`
+	CAPLDENV=`$RSBACPATH""attr_get_user $GETSWITCH $1 cap_ld_env`
       fi
       if test "$SHOW_JAIL" = "yes"
       then
-        JAILROLE=`$RSBACPATH""attr_get_user $1 jail_role`
+        JAILROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 jail_role`
       fi
       if test "$SHOW_RES" = "yes"
       then
-        RESMIN=`$RSBACPATH""attr_get_user -s $1 res_min`
-        RESMAX=`$RSBACPATH""attr_get_user -s $1 res_max`
-        RESROLE=`$RSBACPATH""attr_get_user $1 res_role`
+        RESMIN=`$RSBACPATH""attr_get_user $GETSWITCH -s $1 res_min`
+        RESMAX=`$RSBACPATH""attr_get_user $GETSWITCH -s $1 res_max`
+        RESROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 res_role`
       fi
       if test "$SHOW_PAX" = "yes"
       then
-        PAXROLE=`$RSBACPATH""attr_get_user $1 pax_role`
+        PAXROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 pax_role`
       fi
       if test "$SHOW_GEN" = "yes"
       then
-        PSEUDO=`$RSBACPATH""attr_get_user $1 pseudo`
-        LOGUSER=`$RSBACPATH""attr_get_user $1 log_user_based`
+        PSEUDO=`$RSBACPATH""attr_get_user $GETSWITCH $1 pseudo`
+        LOGUSER=`$RSBACPATH""attr_get_user $GETSWITCH $1 log_user_based`
       fi
   fi
 }
@@ -491,14 +493,14 @@ get_value_name () {
 full_name () {
   if test "$USERID" = ""
   then echo " "
-  else echo `$RSBACPATH""attr_get_user $1 full_name`
+  else echo `$RSBACPATH""attr_get_user $GETSWITCH $1 full_name`
   fi
 }
 
 get_uid () {
   if test "$USERID" = ""
   then echo " "
-  else echo `$RSBACPATH""attr_get_user $1 user_nr`
+  else echo `$RSBACPATH""attr_get_user $GETSWITCH $1 user_nr`
   fi
 }
 
@@ -531,7 +533,7 @@ cat_print () {
 gen_cat_list () {
     for i in $*
     do
-      TMP=`$RSBACPATH""attr_get_user $USERID mac_categories $i`
+      TMP=`$RSBACPATH""attr_get_user $GETSWITCH $USERID mac_categories $i`
       echo $i `onoffb $TMP` `onoffb $TMP`
     done
 }
@@ -539,7 +541,7 @@ gen_cat_list () {
 gen_initial_cat_list () {
     for i in $*
     do
-      TMP=`$RSBACPATH""attr_get_user $USERID mac_initial_categories $i`
+      TMP=`$RSBACPATH""attr_get_user $GETSWITCH $USERID mac_initial_categories $i`
       echo $i `onoffb $TMP` `onoffb $TMP`
     done
 }
@@ -547,7 +549,7 @@ gen_initial_cat_list () {
 gen_min_cat_list () {
     for i in $*
     do
-      TMP=`$RSBACPATH""attr_get_user $USERID mac_min_categories $i`
+      TMP=`$RSBACPATH""attr_get_user $GETSWITCH $USERID mac_min_categories $i`
       echo $i `onoffb $TMP` `onoffb $TMP`
     done
 }
@@ -556,7 +558,7 @@ gen_request_list () {
     if test -z "$REQUESTS"
       then REQUESTS=`$RSBACPATH""attr_get_file_dir -n`
     fi
-    SETREQUESTS=`$RSBACPATH""attr_get_user -p $USERID log_user_based`
+    SETREQUESTS=`$RSBACPATH""attr_get_user $GETSWITCH -p $USERID log_user_based`
     for i in $REQUESTS
     do
       if echo $SETREQUESTS | grep -q "\\<$i\\>"
@@ -572,7 +574,7 @@ gen_min_caps_list () {
     if test -z "$CAPS"
       then CAPS=`$RSBACPATH""attr_get_file_dir -c`
     fi
-    SETCAPS=`$RSBACPATH""attr_get_user -p $USERID min_caps`
+    SETCAPS=`$RSBACPATH""attr_get_user $GETSWITCH -p $USERID min_caps`
     for i in $CAPS
     do
       if echo $SETCAPS | grep -q "\\<$i\\>"
@@ -588,7 +590,7 @@ gen_max_caps_list () {
     if test -z "$CAPS"
       then CAPS=`$RSBACPATH""attr_get_file_dir -c`
     fi
-    SETCAPS=`$RSBACPATH""attr_get_user -p $USERID max_caps`
+    SETCAPS=`$RSBACPATH""attr_get_user $GETSWITCH -p $USERID max_caps`
     for i in $CAPS
     do
       if echo $SETCAPS | grep -q "\\<$i\\>"
@@ -677,6 +679,7 @@ fi
     echo '              "Userlist:" "Choose user from list" \'
     echo '               "-------------------" " " \'
     echo '              "User:" "$USERID | `get_uid $USERID` | `full_name $USERID`" \'
+    echo '              "Attribute Get Mode:" "$GETMODE" \'
     if test "$SHOW_MAC" = "yes"
     then
       echo '              "MAC Security Level:" "$SECLEVEL / `get_value_name seclevel $SECLEVEL`" \'
@@ -799,6 +802,15 @@ while true
              fi
         fi
       ;;
+
+    'Attribute Get Mode:')
+        if test $GETMODE = "real"
+        then GETMODE="effective" ; GETSWITCH="-e"
+        else GETMODE="real" ; GETSWITCH=""
+        fi
+        get_attributes $USERID
+      ;;
+
     'MAC Security Level:')
         if test "$USERID" != ""
         then \
@@ -938,7 +950,7 @@ while true
                    continue
                  fi
                done
-               MACCAT=`$RSBACPATH""attr_get_user $USERID mac_categories`
+               MACCAT=`$RSBACPATH""attr_get_user $GETSWITCH $USERID mac_categories`
           fi
         else
                  $DIALOG --title "$ERRTITLE" \
@@ -987,7 +999,7 @@ while true
                    continue
                  fi
                done
-               MACICAT=`$RSBACPATH""attr_get_user $USERID mac_initial_categories`
+               MACICAT=`$RSBACPATH""attr_get_user $GETSWITCH $USERID mac_initial_categories`
           fi
         else
                  $DIALOG --title "$ERRTITLE" \
@@ -1036,7 +1048,7 @@ while true
                    continue
                  fi
                done
-               MACMCAT=`$RSBACPATH""attr_get_user $USERID mac_min_categories`
+               MACMCAT=`$RSBACPATH""attr_get_user $GETSWITCH $USERID mac_min_categories`
           fi
         else
                  $DIALOG --title "$ERRTITLE" \
@@ -1365,7 +1377,7 @@ while true
           then TMP=`cat $TMPFILE|tr -d '"'`
             if $RSBACPATH""attr_set_user $USERID min_caps $TMP &>$TMPFILE
             then
-              MINCAPS=`$RSBACPATH""attr_get_user $USERID min_caps`
+              MINCAPS=`$RSBACPATH""attr_get_user $GETSWITCH $USERID min_caps`
               if test -n "$RSBACLOGFILE"
               then
                 echo $RSBACPATH""attr_set_user $USERID min_caps $TMP >>"$RSBACLOGFILE"
@@ -1398,7 +1410,7 @@ while true
           then TMP=`cat $TMPFILE|tr -d '"'`
             if $RSBACPATH""attr_set_user $USERID max_caps $TMP &>$TMPFILE
             then
-              MAXCAPS=`$RSBACPATH""attr_get_user $USERID max_caps`
+              MAXCAPS=`$RSBACPATH""attr_get_user $GETSWITCH $USERID max_caps`
               if test -n "$RSBACLOGFILE"
               then
                 echo $RSBACPATH""attr_set_user $USERID max_caps $TMP >>"$RSBACLOGFILE"
@@ -1518,7 +1530,7 @@ while true
                     --backtitle "$BACKTITLE" \
                     --help-button --default-item "$RESSEL" \
                     --menu "RES Minimum Resources for User $USERID" $BL $BC $MAXLINES \
-              `$RSBACPATH""attr_get_user "$USERID" res_min` \
+              `$RSBACPATH""attr_get_user $GETSWITCH "$USERID" res_min` \
              2>$TMPFILE
           do
             RESSEL=`cat $TMPFILE`
@@ -1530,12 +1542,12 @@ while true
               *)
                   if $DIALOG --title "$TITLE" \
                              --backtitle "$BACKTITLE" \
-                             --inputbox "Minimum $RESSEL resource limit for $USERID (0 = unset)" \
-                               $BL $BC "`$RSBACPATH""attr_get_user "$USERID" res_min $RESSEL`" \
+                             --inputbox "Minimum $RESSEL resource limit for $USERID (unset = unset)" \
+                               $BL $BC "`$RSBACPATH""attr_get_user $GETSWITCH "$USERID" res_min $RESSEL`" \
                     2>$TMPFILE
                   then TMP=`cat $TMPFILE`
                      if $RSBACPATH""attr_set_user $USERID res_min $RESSEL $TMP &>$TMPFILE
-                     then RESMIN=`$RSBACPATH""attr_get_user -s $USERID res_min`
+                     then RESMIN=`$RSBACPATH""attr_get_user $GETSWITCH -s $USERID res_min`
                        if test -n "$RSBACLOGFILE"
                        then
                          echo $RSBACPATH""attr_set_user $USERID res_min $RESSEL $TMP >>"$RSBACLOGFILE"
@@ -1563,7 +1575,7 @@ while true
                     --backtitle "$BACKTITLE" \
                     --help-button --default-item "$RESSEL" \
                     --menu "RES Maximum Resources for User $USERID" $BL $BC $MAXLINES \
-              `$RSBACPATH""attr_get_user "$USERID" res_max` \
+              `$RSBACPATH""attr_get_user $GETSWITCH "$USERID" res_max` \
              2>$TMPFILE
           do
             RESSEL=`cat $TMPFILE`
@@ -1575,12 +1587,12 @@ while true
               *)
                   if $DIALOG --title "$TITLE" \
                              --backtitle "$BACKTITLE" \
-                             --inputbox "Maximum $RESSEL resource limit for $USERID (0 = unset)" \
-                               $BL $BC "`$RSBACPATH""attr_get_user "$USERID" res_max $RESSEL`" \
+                             --inputbox "Maximum $RESSEL resource limit for $USERID (unset = unset)" \
+                               $BL $BC "`$RSBACPATH""attr_get_user $GETSWITCH "$USERID" res_max $RESSEL`" \
                     2>$TMPFILE
                   then TMP=`cat $TMPFILE`
                      if $RSBACPATH""attr_set_user $USERID res_max $RESSEL $TMP &>$TMPFILE
-                     then RESMAX=`$RSBACPATH""attr_get_user -s $USERID res_max`
+                     then RESMAX=`$RSBACPATH""attr_get_user $GETSWITCH -s $USERID res_max`
                        if test -n "$RSBACLOGFILE"
                        then
                          echo $RSBACPATH""attr_set_user $USERID res_max $RESSEL $TMP >>"$RSBACLOGFILE"
@@ -1684,7 +1696,7 @@ while true
           then TMP=`cat $TMPFILE|tr -d '"'`
             if $RSBACPATH""attr_set_user $USERID log_user_based $TMP &>$TMPFILE
             then
-              LOGUSER=`$RSBACPATH""attr_get_user $USERID log_user_based`
+              LOGUSER=`$RSBACPATH""attr_get_user $GETSWITCH $USERID log_user_based`
               if test -n "$RSBACLOGFILE"
               then
                 echo $RSBACPATH""attr_set_user $USERID log_user_based $TMP >>"$RSBACLOGFILE"

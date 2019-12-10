@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2014                        */
+/* Last modified: 10/Dec/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -55,6 +55,8 @@ int main(int argc, char ** argv)
   union rsbac_attribute_value_t value;
   union rsbac_target_id_t tid;
   enum rsbac_attribute_t attr;
+  rsbac_res_limit_t rlimit_value;
+  rsbac_time_t ttl;
   int inherit = 0;
   int numeric = 0;
   int both = 0;
@@ -304,6 +306,65 @@ int main(int argc, char ** argv)
             exit(1);
           }
 
+        if (attr == A_res_min || attr == A_res_max)
+          {
+            int i;
+            int tmperr = 0;
+
+            for (i=0; i<RLIM_NLIMITS; i++)
+              {
+                res = rsbac_res_get_user_limit(ta_number, tid.user, attr, i, &rlimit_value, &ttl, inherit);
+                if (res < 0)
+                  {
+                    if(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                       || (res == -RSBAC_ENOTFOUND)
+                      )
+                      {
+                        if(scripting)
+                          {
+                            printf("u ");
+                          }
+                        else
+                          {
+                            get_res_name(tmp1,i);
+                            printf("%s\tunset\n", tmp1);
+                          }
+                      }
+                    else
+                      {
+//                        fprintf(stderr, gettext("%s: rsbac_res_get_user_limit() return error: "), progname);
+//                        show_error(res);
+                        tmperr = res;
+                        break;
+                      }
+                  }
+                else
+                  {
+                    if(scripting)
+                      {
+                        if (ttl)
+                          printf("%llu[%us] ", rlimit_value, ttl);
+                        else
+                          printf("%llu ", rlimit_value);
+                      }
+                    else
+                      {
+                        get_res_name(tmp1,i);
+                        if (ttl)
+                          printf("%s\t%llu[%us]\n", tmp1, rlimit_value, ttl);
+                        else
+                          printf("%s\t%llu\n", tmp1, rlimit_value);
+                      }
+                  }
+              }
+            if(scripting)
+              {
+                printf("\n");
+              }
+            if (!tmperr)
+              exit(0);
+          }
+
         res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, inherit);
         error_exit(res);
         switch(attr)
@@ -440,17 +501,38 @@ int main(int argc, char ** argv)
                 {
                   position = strtoul(argv[3],0,10);
                   if(   (!position && strcmp(argv[3], "0"))
-                     || (position > RSBAC_RES_MAX)
+                     || (position >= RLIM_NLIMITS)
                     )
                     {
                       fprintf(stderr, gettext("Invalid position counter %s\n"), argv[3]);
                       exit(1);
                     }
                 }
-              res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, inherit);
-              error_exit(res);
-              printf("%u\n",
+              res = rsbac_res_get_user_limit(ta_number, tid.user, attr, position, &rlimit_value, &ttl, inherit);
+              if(   ((res == -1) && (errno == RSBAC_ENOTFOUND))
+                 || (res == -RSBAC_ENOTFOUND)
+                )
+                {
+                  printf("unset\n");
+                  res = 0;
+                }
+              else if (!res)
+                {
+                  if (ttl)
+                    printf("%llu[%us]\n", rlimit_value, ttl);
+                  else
+                    printf("%llu\n", rlimit_value);
+                }
+              else if(   ((res == -1) && (errno == RSBAC_EINVALIDREQUEST))
+                      || (res == -RSBAC_EINVALIDREQUEST)
+                )
+                {
+                  res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, inherit);
+                  error_exit(res);
+                  printf("%u\n",
                      value.res_array[position]);
+                }
+              error_exit(res);
               exit(0);
 
             default:

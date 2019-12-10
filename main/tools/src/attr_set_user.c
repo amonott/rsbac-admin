@@ -1,15 +1,16 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2014                        */
+/* Last modified: 10/Dec/2019                        */
 /*************************************************** */
 
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/types.h>
+#include <sys/time.h>
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
@@ -34,6 +35,7 @@ void use(void)
     printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext(" -p = print requests names, -a = add, not set, -m = remove, not set\n"));
     printf(gettext(" -z = do not also try numeric username as uid\n"));
+    printf(gettext(" -t = rel. time-to-live in seconds, -T = absolute ttl since epoch\n"));
     printf(gettext(" -A = list attributes and values\n"));
     printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
@@ -52,6 +54,8 @@ int main(int argc, char ** argv)
   enum rsbac_attribute_t attr;
   u_int position, catval;
   rsbac_res_limit_t res_limit;
+  rsbac_boolean_t do_unset = FALSE;
+  rsbac_time_t ttl = RSBAC_LIST_TTL_KEEP;
   __u64 k;
   int verbose = 0;
   int printall = 0;
@@ -98,6 +102,34 @@ int main(int argc, char ** argv)
                 break;
               case 'z':
                 nonumeric=1;
+                break;
+              case 't':
+                if(argc > 2)
+                  {
+                    ttl = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing ttl value for parameter %c\n"), progname, *pos);
+                break;
+              case 'T':
+                if(argc > 2)
+                  {
+                    struct timeval now;
+                    gettimeofday(&now, NULL);
+                    ttl = strtoul(argv[2], 0, 10);
+                    if (ttl <= now.tv_sec)
+                      {
+                        fprintf(stderr, gettext("%s: invalid ttl value for parameter %c\n"), progname, *pos);
+                        exit(1);
+                      }
+                    ttl -= now.tv_sec;
+                    argc--;
+                    argv++;
+                  }
+                else
+                  fprintf(stderr, gettext("%s: missing ttl value for parameter %c\n"), progname, *pos);
                 break;
               case 'n':
                 {
@@ -678,22 +710,45 @@ int main(int argc, char ** argv)
               {
                 position = strtoul(argv[3],0,10);
                 if(   (!position && strcmp(argv[3], "0"))
-                   || (position > RSBAC_RES_MAX)
+                   || (position >= RLIM_NLIMITS)
                   )
                   {
                     fprintf(stderr, gettext("Invalid position counter %s\n"), argv[4]);
                     exit(1);
                   }
               }
-            res_limit = strtoul(argv[4],0,10);
+            if(!strcmp(argv[4],"unset") || !strcmp(argv[4],"u"))
+              {
+                res_limit = 0;
+                do_unset = TRUE;
+              }
+            else
+              {
+                res_limit = strtoul(argv[4],0,10);
+              }
             if(!strcmp(argv[2],"res_min"))
               attr = A_res_min;
             else
               attr = A_res_max;
-            res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, TRUE);
-            error_exit(res);
-            value.res_array[position] = res_limit;
-            res = rsbac_set_attr(ta_number, module, T_USER, &tid, attr, &value);
+
+            if (do_unset)
+              res = rsbac_res_set_user_limit(ta_number, tid.user, attr, position, NULL, ttl);
+            else
+              res = rsbac_res_set_user_limit(ta_number, tid.user, attr, position, &res_limit, ttl);
+            if(   ((res == -1) && (errno == RSBAC_EINVALIDREQUEST))
+               || (res == -RSBAC_EINVALIDREQUEST)
+              )
+              {
+                if(position > RSBAC_RES_MAX)
+                  {
+                    fprintf(stderr, gettext("Invalid position counter %s\n"), argv[4]);
+                    exit(1);
+                  }
+                res = rsbac_get_attr(ta_number, module, T_USER, &tid, attr, &value, TRUE);
+                error_exit(res);
+                value.res_array[position] = res_limit;
+                res = rsbac_set_attr(ta_number, module, T_USER, &tid, attr, &value);
+              }
             error_exit(res);
             exit(0);
           }

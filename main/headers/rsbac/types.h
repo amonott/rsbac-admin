@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 23/Oct/2019        */
+/* Last modified: 09/Dec/2019        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -507,13 +507,20 @@ typedef unsigned long rsbac_pax_flags_t;
 
 /**** RES ****/
 
-typedef __u32 rsbac_res_limit_t;
+typedef __u8 rsbac_res_desc_t;
+typedef __u64 rsbac_res_limit_t;
+typedef __u32 rsbac_res_old_limit_t;
 #define RSBAC_RES_UNSET 0
 
 #define RSBAC_RES_MAX 10 /* RLIMIT_LOCKS in 2.4.x kernels */
 #define RSBAC_RES_NONE 11
 
-typedef rsbac_res_limit_t rsbac_res_array_t[RSBAC_RES_MAX + 1];
+#ifndef RLIM_NLIMITS
+#define RLIM_NLIMITS 16
+#endif
+
+typedef rsbac_res_limit_t rsbac_res_array_t[RLIM_NLIMITS];
+typedef rsbac_res_old_limit_t rsbac_res_old_array_t[RSBAC_RES_MAX + 1];
 
 /**** REG ****/
 typedef __s32 rsbac_reg_handle_t;
@@ -891,7 +898,7 @@ union rsbac_attribute_value_t
          rsbac_pax_flags_t           pax_flags;
 #endif
 #if !defined(__KERNEL__) || defined(CONFIG_RSBAC_RES)
-         rsbac_res_array_t           res_array;
+         rsbac_res_old_array_t       res_array;
 #endif
 #if !defined(__KERNEL__) || defined(CONFIG_RSBAC_UDF)
          rsbac_udf_checked_t         udf_checked;

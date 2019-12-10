@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 04/Dec/2019          */
+/* Last modified: 10/Dec/2019          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -1527,6 +1527,71 @@ int rsbac_list_all_ipc(rsbac_list_ta_number_t ta_number,
        arg.list_all_ipc.id_p = id_p;
        arg.list_all_ipc.maxnum = maxnum;
        return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_list_all_ipc, &arg);
+}
+
+int rsbac_res_get_user_limit(rsbac_list_ta_number_t ta_number,
+               rsbac_uid_t uid, enum rsbac_attribute_t attr,
+               rsbac_res_desc_t res_num, rsbac_res_limit_t * value_p,
+               rsbac_time_t * ttl_p, rsbac_boolean_t inherit)
+{
+       union rsbac_syscall_arg_t arg;
+
+       arg.res_get_user_limit.ta_number = ta_number;
+       arg.res_get_user_limit.uid = uid;
+       arg.res_get_user_limit.attr = attr;
+       arg.res_get_user_limit.res_num = res_num;
+       arg.res_get_user_limit.value_p = value_p;
+       arg.res_get_user_limit.ttl_p = ttl_p;
+       arg.res_get_user_limit.inherit = inherit;
+       return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_res_get_user_limit, &arg);
+}
+
+int rsbac_res_set_user_limit(rsbac_list_ta_number_t ta_number,
+               rsbac_uid_t uid, enum rsbac_attribute_t attr,
+               rsbac_res_desc_t res_num, rsbac_res_limit_t * value_p,
+               rsbac_time_t ttl)
+{
+       union rsbac_syscall_arg_t arg;
+
+       arg.res_set_user_limit.ta_number = ta_number;
+       arg.res_set_user_limit.uid = uid;
+       arg.res_set_user_limit.attr = attr;
+       arg.res_set_user_limit.res_num = res_num;
+       arg.res_set_user_limit.value_p = value_p;
+       arg.res_set_user_limit.ttl = ttl;
+       return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_res_set_user_limit, &arg);
+}
+
+int rsbac_res_get_file_limit(rsbac_list_ta_number_t ta_number,
+               char * t_name, enum rsbac_attribute_t attr,
+               rsbac_res_desc_t res_num, rsbac_res_limit_t * value_p,
+               rsbac_time_t * ttl_p)
+{
+       union rsbac_syscall_arg_t arg;
+
+       arg.res_get_file_limit.ta_number = ta_number;
+       arg.res_get_file_limit.t_name = t_name;
+       arg.res_get_file_limit.attr = attr;
+       arg.res_get_file_limit.res_num = res_num;
+       arg.res_get_file_limit.value_p = value_p;
+       arg.res_get_file_limit.ttl_p = ttl_p;
+       return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_res_get_file_limit, &arg);
+}
+
+int rsbac_res_set_file_limit(rsbac_list_ta_number_t ta_number,
+               char * t_name, enum rsbac_attribute_t attr,
+               rsbac_res_desc_t res_num, rsbac_res_limit_t * value_p,
+               rsbac_time_t ttl)
+{
+       union rsbac_syscall_arg_t arg;
+
+       arg.res_set_file_limit.ta_number = ta_number;
+       arg.res_set_file_limit.t_name = t_name;
+       arg.res_set_file_limit.attr = attr;
+       arg.res_set_file_limit.res_num = res_num;
+       arg.res_set_file_limit.value_p = value_p;
+       arg.res_set_file_limit.ttl = ttl;
+       return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_res_set_file_limit, &arg);
 }
 
 /************************************************* */
