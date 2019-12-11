@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/Dec/2019                        */
+/* Last modified: 11/Dec/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -97,7 +97,8 @@ int main(int argc, char ** argv)
               case 't':
                 if(argc > 2)
                   {
-                    ttl = strtoul(argv[2], 0, 10);
+                    res = strtokmgu32(argv[2], &ttl);
+                    error_exit(res);
                     argc--;
                     argv++;
                   }

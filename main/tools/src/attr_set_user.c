@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/Dec/2019                        */
+/* Last modified: 11/Dec/2019                        */
 /*************************************************** */
 
 #include <string.h>
@@ -106,7 +106,8 @@ int main(int argc, char ** argv)
               case 't':
                 if(argc > 2)
                   {
-                    ttl = strtoul(argv[2], 0, 10);
+                    res = strtokmgu32(argv[2], &ttl);
+                    error_exit(res);
                     argc--;
                     argv++;
                   }
@@ -724,7 +725,8 @@ int main(int argc, char ** argv)
               }
             else
               {
-                res_limit = strtoul(argv[4],0,10);
+                res = strtokmgu64(argv[4], &res_limit);
+                error_exit(res);
               }
             if(!strcmp(argv[2],"res_min"))
               attr = A_res_min;

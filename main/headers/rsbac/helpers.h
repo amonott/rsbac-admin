@@ -1,8 +1,8 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2014: Amon Ott  */
+/* Author and (c) 1999-2019: Amon Ott  */
 /* Helper functions for all parts      */
-/* Last modified:  16/Oct/2014         */
+/* Last modified:  11/Dec/2019         */
 /************************************* */
 
 #ifndef __RSBAC_HELPER_H
@@ -23,6 +23,9 @@ char * u64tostrmac(char[], __u64);
 
 char * u32tostrcap(char * str, __u32 i);
 __u32 strtou32cap(char * str, __u32 * i_p);
+
+int strtokmgu32(char * string, __u32 * value_p);
+int strtokmgu64(char * string, __u64 * value_p);
 
 #ifndef __KERNEL__
 void locale_init(void);

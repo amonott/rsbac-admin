@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2014:           */
+/* Author and (c) 1999-2019:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 16/Oct/2014          */
+/* Last modified: 11/Dec/2019          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -959,6 +959,112 @@ int strcaptokcap(char * str, rsbac_cap_vector_t * i)
 		k <<= 1;
 	}
     return 0;
+  }
+
+int strtokmgu32(char * string, __u32 * value_p)
+  {
+    __u32 number;
+    char * endptr;
+
+    if (!string)
+      return 0;
+    number = strtoul(string, &endptr, 10);
+    switch (*endptr)
+      {
+        case '\0':
+          return number;
+        case 'k':
+        case 'K':
+          *value_p = number * 1024;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        case 'm':
+        case 'M':
+          *value_p = number * 1024 * 1024;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        case 'g':
+        case 'G':
+          *value_p = number * 1024 * 1024 * 1024;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        case 'h':
+        case 'H':
+          *value_p = number * 3600;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        case 'd':
+        case 'D':
+          *value_p = number * 86400;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        default:
+          /* trailing chars? */
+          return -RSBAC_EINVALIDVALUE;
+      }
+  }
+
+int strtokmgu64(char * string, __u64 * value_p)
+  {
+    __u64 number;
+    char * endptr;
+
+    if (!string)
+      return 0;
+    number = strtoull(string, &endptr, 10);
+    switch (*endptr)
+      {
+        case '\0':
+          return number;
+        case 'k':
+        case 'K':
+          *value_p = number * 1024;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        case 'm':
+        case 'M':
+          *value_p = number * 1024 * 1024;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        case 'g':
+        case 'G':
+          *value_p = number * 1024 * 1024 * 1024;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        case 'h':
+        case 'H':
+          *value_p = number * 3600;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        case 'd':
+        case 'D':
+          *value_p = number * 86400;
+          /* trailing chars or overrun? */
+          if (*(endptr + 1) != '\0' || number > *value_p)
+            return -RSBAC_EINVALIDVALUE;
+          return 0;
+        default:
+          /* trailing chars? */
+          return -RSBAC_EINVALIDVALUE;
+      }
   }
 
 #ifdef __KERNEL__
