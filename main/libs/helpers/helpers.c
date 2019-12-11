@@ -972,7 +972,8 @@ int strtokmgu32(char * string, __u32 * value_p)
     switch (*endptr)
       {
         case '\0':
-          return number;
+          *value_p = number;
+          return 0;
         case 'k':
         case 'K':
           *value_p = number * 1024;
@@ -1025,7 +1026,8 @@ int strtokmgu64(char * string, __u64 * value_p)
     switch (*endptr)
       {
         case '\0':
-          return number;
+          *value_p = number;
+          return 0;
         case 'k':
         case 'K':
           *value_p = number * 1024;
