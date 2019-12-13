@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/Dec/2019                        */
+/* Last modified: 13/Dec/2019                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -48,7 +48,7 @@ struct timeval now;
 
 rsbac_res_old_array_t res_min_def;
 rsbac_res_old_array_t res_max_def;
-rsbac_boolean_t res_usable = FALSE;
+rsbac_boolean_t res_usable = TRUE;
 char * progname;
 rsbac_boolean_t module_enabled[SW_NONE+1];
 
@@ -356,6 +356,15 @@ int process(rsbac_uid_t user, char * name)
                       }
                   }
               }
+            else
+              {
+                if(   ((res == -1) && (errno == RSBAC_EINVALIDMODULE))
+                   || (res == -RSBAC_EINVALIDMODULE)
+                  )
+                  {
+                    res_usable = FALSE;
+                  }
+              }
           }
       }
     return(res);
@@ -520,101 +529,6 @@ int main(int argc, char ** argv)
             {
               fprintf(stderr, gettext("opening target file returned error: %s\n"),
                               strerror(errno));
-            }
-        }
-      tid.user = RSBAC_ALL_USERS;
-
-      for(i=0; i < RLIM_NLIMITS; i++)
-        {
-          res = rsbac_res_get_user_limit(ta_number, tid.user, A_res_min, i, &rlimit_value, &ttl, FALSE);
-          if(   ((res == -1) && (errno == RSBAC_EINVALIDREQUEST))
-                  || (res == -RSBAC_EINVALIDREQUEST)
-            )
-            {
-              res = -RSBAC_EINVALIDREQUEST;
-              break;
-            }
-          res_usable = TRUE;
-          if (!res)
-            {
-              if (ttl)
-                fprintf(tfile,
-                        "%s -V %u -t %u %u res_min %s %llu\n",
-                        set_prog,
-                        RSBAC_API_VERSION_NR,
-                        ttl,
-                        RSBAC_ALL_USERS,
-                        get_res_name(tmp1, i),
-                        rlimit_value);
-              else
-                fprintf(tfile,
-                        "%s -V %u %u res_min %s %llu\n",
-                        set_prog,
-                        RSBAC_API_VERSION_NR,
-                        RSBAC_ALL_USERS,
-                        get_res_name(tmp1, i),
-                        rlimit_value);
-            }
-          res = rsbac_res_get_user_limit(ta_number, tid.user, A_res_max, i, &rlimit_value, &ttl, FALSE);
-          if (!res)
-            {
-              if (ttl)
-                fprintf(tfile,
-                        "%s -V %u -t %u %u res_max %s %llu\n",
-                        set_prog,
-                        RSBAC_API_VERSION_NR,
-                        ttl,
-                        RSBAC_ALL_USERS,
-                        get_res_name(tmp1, i),
-                        rlimit_value);
-              else
-                fprintf(tfile,
-                        "%s -V %u %u res_max %s %llu\n",
-                        set_prog,
-                        RSBAC_API_VERSION_NR,
-                        RSBAC_ALL_USERS,
-                        get_res_name(tmp1, i),
-                        rlimit_value);
-            }
-        }
-      if (res == -RSBAC_EINVALIDREQUEST)
-        {
-          res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_min, &value, 0);
-          if(!res)
-            {
-              for(i=0; i<= RSBAC_RES_MAX; i++)
-                {
-                  res_min_def[i] = value.res_array[i];
-                  if(   alluser
-                     && res_min_def[i]
-                    )
-                    fprintf(tfile,
-                            "%s -V %u %u res_min %s %u\n",
-                            set_prog,
-                            RSBAC_API_VERSION_NR,
-                            RSBAC_ALL_USERS,
-                            get_res_name(tmp1, i),
-                            res_min_def[i]);
-                }
-              res = rsbac_get_attr(ta_number, SW_RES, T_USER, &tid, A_res_max, &value, 0);
-              if(!res)
-                {
-                  for(i=0; i<= RSBAC_RES_MAX; i++)
-                    {
-                      res_max_def[i] = value.res_array[i];
-                      if(   alluser
-                         && res_max_def[i]
-                        )
-                        fprintf(tfile,
-                                "%s -V %u %u res_max %s %u\n",
-                                set_prog,
-                                RSBAC_API_VERSION_NR,
-                                RSBAC_ALL_USERS,
-                                get_res_name(tmp1, i),
-                                res_max_def[i]);
-                    }
-                  res_usable = TRUE;
-                }
             }
         }
       if(alluser)
