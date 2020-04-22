@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Dec/2019                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -13,7 +13,6 @@
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
-#include <rsbac/pax_getname.h>
 #include <rsbac/res_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
@@ -40,7 +39,7 @@ void use(void)
     printf(gettext(" -A = list attributes and values\n"));
     printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-    printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ, FF, RC, AUTH or RES\n"));
+    printf(gettext(" module = GEN, MAC, UDF, FF, RC, AUTH or RES\n"));
     printf(gettext(" target-type = FILE, DIR, FIFO, SYMLINK or DEV,\n"));
   }
 
@@ -700,10 +699,6 @@ int main(int argc, char ** argv)
                 value.mac_file_flags = strtoul(argv[4],0,10);
               break;
 
-            case A_daz_scanner:
-              value.daz_scanner = strtoul(argv[4],0,10);
-              break;
-
             case A_udf_checker:
               value.udf_checker = strtoul(argv[4],0,10);
               break;
@@ -759,21 +754,6 @@ int main(int argc, char ** argv)
             case A_max_caps:
               value.max_caps = strtoul(argv[4],0,10);
               break;*/
-
-            case A_pax_flags:
-              if(add || remove)
-                {
-                  res = rsbac_get_attr_n(ta_number, module, target, argv[2], A_pax_flags, &value, FALSE);
-                  if(res)
-                    {
-                      fprintf(stderr, "%s: %s: ", progname, argv[2]);
-                      error_exit(res);
-                    }
-                  value.pax_flags = pax_strtoflags(argv[4], value.pax_flags);
-                }
-              else
-                value.pax_flags = pax_strtoflags(argv[4], RSBAC_PAX_DEF_FLAGS);
-              break;
 
             case A_fake_root_uid:
               value.fake_root_uid = strtoul(argv[4],0,10);

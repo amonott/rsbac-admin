@@ -47,7 +47,7 @@ void use(void)
       printf(gettext(" -a = list attributes and values\n"));
       printf(gettext(" -d = list NETDEV targets with non-default attribute values\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ or RC\n"));
+      printf(gettext(" module = GEN, MAC, UDF or RC\n"));
       printf(gettext(" target-type = NETDEV, NETTEMP or NETOBJ\n"));
       printf(gettext(" category = category number for mac_categories\n"));
       printf(gettext(" request = request number for log_array_low|high\n"));

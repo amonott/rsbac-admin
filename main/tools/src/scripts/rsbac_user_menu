@@ -22,7 +22,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF FF RC AUTH ACL CAP JAIL RES'
 fi
 for i in $RSBACMOD
 do
@@ -104,7 +104,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.5.4"
+then BACKTITLE="RSBAC Administration Tools 1.5.5"
 fi
 TITLE="`whoami`@`hostname`: RSBAC User Administration"
 ERRTITLE="RSBAC User Administration - ERROR"
@@ -188,12 +188,6 @@ show_help_english () {
         echo "Please MAC documentation for details."
         echo ""
         $RSBACPATH""attr_get_user -A mac_user_flags
-      ;;
-
-    'DAZ Role:')
-        echo "DAZuko model system role for this user."
-        echo ""
-        $RSBACPATH""attr_get_user -A daz_role
       ;;
 
     'UDF Role:')
@@ -292,12 +286,6 @@ show_help_english () {
         $RSBACPATH""attr_get_user -A res_max
       ;;
 
-    'PAX Role:')
-        echo "PAX model system role for this user."
-        echo ""
-        $RSBACPATH""attr_get_user -A pax_role
-      ;;
-
     'cpu')
         echo "CPU time limit in milliseconds."
       ;;
@@ -387,10 +375,6 @@ get_attributes () {
         MACROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 mac_role`
         MACFLAGS=`$RSBACPATH""attr_get_user $GETSWITCH $1 mac_user_flags`
       fi
-      if test "$SHOW_DAZ" = "yes"
-      then
-        DAZROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 daz_role`
-      fi
       if test "$SHOW_UDF" = "yes"
       then
         UDFROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 udf_role`
@@ -424,10 +408,6 @@ get_attributes () {
         RESMIN=`$RSBACPATH""attr_get_user $GETSWITCH -s $1 res_min`
         RESMAX=`$RSBACPATH""attr_get_user $GETSWITCH -s $1 res_max`
         RESROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 res_role`
-      fi
-      if test "$SHOW_PAX" = "yes"
-      then
-        PAXROLE=`$RSBACPATH""attr_get_user $GETSWITCH $1 pax_role`
       fi
       if test "$SHOW_GEN" = "yes"
       then
@@ -691,10 +671,6 @@ fi
       echo '              "MAC Role:" "$MACROLE / `get_value_name sysrole $MACROLE`" \'
       echo '              "MAC User Flags:" "$MACFLAGS" \'
     fi
-    if test "$SHOW_DAZ" = "yes"
-    then
-      echo '              "DAZ Role:" "$DAZROLE / `get_value_name sysrole $DAZROLE`" \'
-    fi
     if test "$SHOW_UDF" = "yes"
     then
       echo '              "UDF Role:" "$UDFROLE / `get_value_name sysrole $UDFROLE`" \'
@@ -728,10 +704,6 @@ fi
       echo '              "RES Min Resources:" "$RESMIN" \'
       echo '              "RES Max Resources:" "$RESMAX" \'
       echo '              "RES Role:" "$RESROLE / `get_value_name sysrole $RESROLE`" \'
-    fi
-    if test "$SHOW_PAX" = "yes"
-    then
-      echo '              "PAX Role:" "$PAXROLE / `get_value_name sysrole $PAXROLE`" \'
     fi
     if test "$SHOW_GEN" = "yes"
     then
@@ -1097,38 +1069,6 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "MAC User Flags: No user specified!" 5 $BC
-        fi
-      ;;
-
-    'DAZ Role:')
-        if test "$USERID" != ""
-        then \
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose DAZ Role for $USERID" $BL $BC 4 \
-                                0 "General User" `onoff 0 $DAZROLE` \
-                                1 "Security Officer" `onoff 1 $DAZROLE` \
-                                2 "Administrator" `onoff 2 $DAZROLE` \
-                                3 "Auditor" `onoff 3 $DAZROLE` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_user $USERID daz_role $TMP &>$TMPFILE
-               then
-                 DAZROLE=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_user $USERID daz_role $TMP >>"$RSBACLOGFILE"
-                 fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "DAZ Role: No user specified!" 5 $BC
         fi
       ;;
 
@@ -1642,38 +1582,6 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "RES Role: No user specified!" 5 $BC
-        fi
-      ;;
-
-    'PAX Role:')
-        if test "$USERID" != ""
-        then \
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose PAX Role for $USERID" $BL $BC 3 \
-                                0 "General User" `onoff 0 $PAXROLE` \
-                                1 "Security Officer" `onoff 1 $PAXROLE` \
-                                2 "Administrator" `onoff 2 $PAXROLE` \
-                                3 "Auditor" `onoff 3 $PAXROLE` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_user $USERID pax_role $TMP &>$TMPFILE
-               then
-                 PAXROLE=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_user $USERID pax_role $TMP >>"$RSBACLOGFILE"
-                 fi
-               else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PAX Role: No user specified!" 5 $BC
         fi
       ;;
 

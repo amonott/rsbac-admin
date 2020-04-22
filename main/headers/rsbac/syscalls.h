@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2019:           */
+/* Author and (c) 1999-2020:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* parts                               */
-/* Last modified: 10/Dec/2019          */
+/* Last modified: 22/Apr/2020          */
 /************************************* */
 
 #ifndef __RSBAC_SYSCALLS_H
@@ -1243,10 +1243,6 @@ int rsbac_mac_get_p_trulist(
   rsbac_uid_t trulist[],
   rsbac_time_t ttllist[],
   u_int maxnum);
-
-/************** DAZ **************/
-
-int rsbac_daz_flush_cache(void);
 
 /************** RC ***************/
 

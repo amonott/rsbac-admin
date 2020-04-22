@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 13/Dec/2019                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -17,7 +17,6 @@
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
 #include <rsbac/res_getname.h>
-#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -63,7 +62,6 @@ int def_attr[RSBAC_USER_NR_ATTRIBUTES] = {
       RSBAC_MAC_MIN_CAT_VECTOR, /* mac_min_categories */
       SR_user, /* mac_role */
       RSBAC_MAC_DEF_U_FLAGS, /* mac_user_flags */
-      SR_user, /* daz_role */
       SR_user, /* ff_role */
       SR_user, /* auth_role */
       RSBAC_RC_GENERAL_ROLE, /* rc_def_role */
@@ -74,7 +72,6 @@ int def_attr[RSBAC_USER_NR_ATTRIBUTES] = {
       LD_keep, /* cap_ld_env */
       SR_user, /* jail_role */
       SR_user, /* res_role */
-      SR_user, /* pax_role */
       SR_user, /* UDF_role */
   };
 
@@ -175,13 +172,11 @@ int process(rsbac_uid_t user, char * name)
                 case A_mac_role:
                 case A_mac_user_flags:
                 case A_udf_role:
-                case A_daz_role:
                 case A_ff_role:
                 case A_auth_role:
                 case A_cap_role:
                 case A_jail_role:
                 case A_res_role:
-                case A_pax_role:
                 case A_cap_ld_env:
                   if(value.u_char_dummy != def_attr[j])
                     fprintf(tfile,

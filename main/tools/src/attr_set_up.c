@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2014                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -26,7 +26,7 @@ void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] module target-type attribute value user/proc-nr.\n\n"), progname);  
-      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
+      printf(gettext(" module = GEN, MAC, UDF, FF, RC or AUTH\n"));
       printf(gettext(" target-type = USER or PROCESS\n"));
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -z = do not also try numeric username as uid\n"));
@@ -210,19 +210,12 @@ int main(int argc, char ** argv)
               break;
             case A_system_role:
             case A_mac_role:
-            case A_daz_role:
             case A_udf_role:
             case A_ff_role:
             case A_auth_role:
             case A_cap_role:
             case A_jail_role:
             case A_res_role:
-            case A_pax_role:
-              value.system_role = strtoul(argv[3],0,10);
-              break;
-            case A_daz_scanner:
-              value.daz_scanner = strtoul(argv[3],0,10);
-              break;
             case A_udf_checker:
               value.udf_checker = strtoul(argv[3],0,10);
               break;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Dec/2019                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <string.h>
@@ -39,7 +39,7 @@ void use(void)
     printf(gettext(" -A = list attributes and values\n"));
     printf(gettext(" -V version = supply RSBAC integer version number for upgrading\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-    printf(gettext(" module = CAP, GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
+    printf(gettext(" module = CAP, GEN, MAC, UDF, FF, RC or AUTH\n"));
   }
 
 int main(int argc, char ** argv)
@@ -626,17 +626,12 @@ int main(int argc, char ** argv)
             int tmpres;
 
             if(RSBAC_UID_SET(tid.user))
-              fprintf(stderr, gettext("User %u/%u: system_role without module, setting for MAC, FC, SIM, DAZ, FF, AUTH\n"),
+              fprintf(stderr, gettext("User %u/%u: system_role without module, setting for MAC, FF, AUTH\n"),
                       RSBAC_UID_SET(tid.user), RSBAC_UID_NUM(tid.user));
             else
-              fprintf(stderr, gettext("User %u: system_role without module, setting for MAC, FC, SIM, DAZ, FF, AUTH\n"),
+              fprintf(stderr, gettext("User %u: system_role without module, setting for MAC, FF, AUTH\n"),
                       RSBAC_UID_NUM(tid.user));
             tmpres = rsbac_set_attr(ta_number, SW_MAC, T_USER, &tid, attr, &value);
-            if(   tmpres
-               && (errno != RSBAC_EINVALIDMODULE)
-              )
-              res = tmpres;
-            tmpres = rsbac_set_attr(ta_number, SW_DAZ, T_USER, &tid, attr, &value);
             if(   tmpres
                && (errno != RSBAC_EINVALIDMODULE)
               )

@@ -1,9 +1,9 @@
 /******************************* */
 /* Rule Set Based Access Control */
-/* Author and (c) 1999-2016:     */
+/* Author and (c) 1999-2020:     */
 /*   Amon Ott <ao@rsbac.org>     */
 /* debug definitions             */
-/* Last modified: 01/Aug/2016    */
+/* Last modified: 22/Apr/2020    */
 /******************************* */
 
 #ifndef __RSBAC_DEBUG_H
@@ -194,10 +194,6 @@ extern int rsbac_debug_aef_mac;
 extern int rsbac_debug_adf_mac;
 #endif
 
-#if defined(CONFIG_RSBAC_DAZ)
-extern int rsbac_debug_adf_daz;
-#endif
-
 #if defined(CONFIG_RSBAC_RC)
 extern int rsbac_debug_ds_rc;
 extern int rsbac_debug_aef_rc;
@@ -223,10 +219,6 @@ extern int rsbac_debug_adf_acl;
 #if defined(CONFIG_RSBAC_JAIL)
 extern int rsbac_debug_aef_jail;
 extern int rsbac_debug_adf_jail;
-#endif
-
-#if defined(CONFIG_RSBAC_PAX)
-extern int rsbac_debug_adf_pax;
 #endif
 
 #if defined(CONFIG_RSBAC_UM)

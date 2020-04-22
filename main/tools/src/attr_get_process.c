@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 03/Aug/2016                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -16,7 +16,6 @@
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
-#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -35,7 +34,7 @@ void use(void)
     printf(gettext(" -p = print all request names, -n = list all request names\n"));
     printf(gettext(" -a = list attributes and values\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-    printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ, FF, RC, AUTH or PAX\n"));
+    printf(gettext(" module = GEN, MAC, UDF, FF, RC, AUTH\n"));
     printf(gettext(" categories and log_program_based\t(with additional parameter bit-no)\n\t\t\t0=no, 1=yes\n"));
   }
 
@@ -231,10 +230,6 @@ int main(int argc, char ** argv)
                   kcaptostrcap(tmp1,value.min_caps);
                   printf("%s\n", tmp1);
                 }
-              break;
-            case A_pax_flags:
-              pax_print_flags(tmp1,value.pax_flags);
-              printf("%s\n", tmp1);
               break;
             case A_audit_uid:
             case A_auid_exempt:

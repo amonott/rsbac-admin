@@ -1,8 +1,8 @@
 /**************************************/
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2016: Amon Ott */
+/* Author and (c) 1999-2020: Amon Ott */
 /* Data structures                    */
-/* Last modified: 01/Aug/2016         */
+/* Last modified: 22/Apr/2020         */
 /**************************************/
 
 #ifndef __RSBAC_DATA_STRUC_H
@@ -38,10 +38,6 @@
 #define RSBAC_GEN_OLD_FD_NAME   "fd_gen."
 #define RSBAC_MAC_FD_NAME       "fd_mac"
 #define RSBAC_MAC_OLD_FD_NAME   "fd_mac."
-#define RSBAC_DAZ_FD_NAME       "fd_dazt"
-#define RSBAC_DAZ_OLD_FD_NAME   "fd_dazt."
-#define RSBAC_DAZ_SCANNED_FD_NAME "fd_dazs"
-#define RSBAC_DAZ_SCANNED_OLD_FD_NAME "fd_dazs."
 #define RSBAC_FF_FD_NAME        "fd_ff"
 #define RSBAC_FF_OLD_FD_NAME    "fd_ff."
 #define RSBAC_RC_FD_NAME        "fd_rc"
@@ -50,8 +46,6 @@
 #define RSBAC_AUTH_OLD_FD_NAME  "fd_auth."
 #define RSBAC_CAP_FD_NAME       "fd_cap"
 #define RSBAC_CAP_OLD_FD_NAME   "fd_cap."
-#define RSBAC_PAX_FD_NAME       "fd_pax"
-#define RSBAC_PAX_OLD_FD_NAME   "fd_pax."
 #define RSBAC_RES_FD_NAME       "fd_res"
 #define RSBAC_RES_OLD_FD_NAME   "fd_res."
 #define RSBAC_UDF_FD_NAME       "fd_udft"
@@ -69,13 +63,10 @@
 
 #define RSBAC_GEN_NR_FD_LISTS  2
 #define RSBAC_MAC_NR_FD_LISTS  4
-#define RSBAC_DAZ_NR_FD_LISTS   2
-#define RSBAC_DAZ_SCANNED_NR_FD_LISTS 4
 #define RSBAC_FF_NR_FD_LISTS   4
 #define RSBAC_RC_NR_FD_LISTS   4
 #define RSBAC_AUTH_NR_FD_LISTS 2
 #define RSBAC_CAP_NR_FD_LISTS  2
-#define RSBAC_PAX_NR_FD_LISTS  2
 #define RSBAC_RES_NR_FD_LISTS  2
 #define RSBAC_UDF_NR_FD_LISTS   2
 #define RSBAC_UDF_CHECKED_NR_FD_LISTS 4
@@ -273,36 +264,6 @@ struct rsbac_mac_fd_old_old_old_aci_t {
     }
 #endif
 
-#if defined(CONFIG_RSBAC_DAZ)
-#define RSBAC_DAZ_FD_ACI_VERSION 2
-#define RSBAC_DAZ_FD_OLD_ACI_VERSION 1
-#define RSBAC_DAZ_FD_ACI_KEY 10535
-#define RSBAC_DAZ_CACHE_CLEANUP_INTERVAL 86400
-#define RSBAC_DAZ_SCANNED_FD_ACI_VERSION 1
-struct rsbac_daz_fd_aci_t            
-  {
-    rsbac_daz_scanner_t daz_scanner;       /* DAZ (for FILE only) */
-    rsbac_daz_do_scan_t daz_do_scan;
-  };
-
-struct rsbac_daz_fd_old_aci_t            
-  {
-    rsbac_daz_scanner_t   daz_scanner;       /* DAZ (for FILE only) (boolean) */
-  };
-
-#define DEFAULT_DAZ_FD_ACI \
-    { \
-      .daz_scanner = FALSE, \
-      .daz_do_scan = DEFAULT_DAZ_FD_DO_SCAN \
-    }
-
-#define DEFAULT_DAZ_ROOT_DIR_ACI \
-    { \
-      .daz_scanner = FALSE, \
-      .daz_do_scan = DEFAULT_DAZ_FD_ROOT_DO_SCAN \
-    }
-#endif
-
 #if defined(CONFIG_RSBAC_FF)
 #define RSBAC_FF_FD_ACI_VERSION 1
 #define RSBAC_FF_FD_ACI_KEY 1001
@@ -380,11 +341,6 @@ struct rsbac_cap_fd_old_aci_t {
     }
 #endif
 
-#if defined(CONFIG_RSBAC_PAX)
-#define RSBAC_PAX_FD_ACI_VERSION 1
-#define RSBAC_PAX_FD_ACI_KEY 100112
-#endif
-
 #if defined(CONFIG_RSBAC_RES)
 #define RSBAC_RES_FD_ACI_VERSION 1
 #define RSBAC_RES_FD_ACI_KEY 1002
@@ -447,14 +403,13 @@ struct rsbac_udf_fd_aci_t
 #endif
 
 
-#define RSBAC_FD_NR_ATTRIBUTES 33
+#define RSBAC_FD_NR_ATTRIBUTES 30
 #define RSBAC_FD_ATTR_LIST { \
       A_security_level, \
       A_mac_categories, \
       A_mac_auto, \
       A_mac_prop_trusted, \
       A_mac_file_flags, \
-      A_daz_scanner, \
       A_ff_flags, \
       A_rc_type_fd, \
       A_rc_force_role, \
@@ -475,83 +430,12 @@ struct rsbac_udf_fd_aci_t
       A_cap_ld_env, \
       A_res_min, \
       A_res_max, \
-      A_pax_flags, \
       A_fake_root_uid, \
       A_auid_exempt, \
-      A_daz_do_scan, \
       A_vset, \
       A_udf_checker, \
       A_udf_do_check \
       }
-
-#ifdef __KERNEL__
-struct rsbac_fd_list_handles_t {
-	rsbac_list_handle_t gen;
-#if defined(CONFIG_RSBAC_MAC)
-	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_DAZ)
-	rsbac_list_handle_t daz;
-#if defined(CONFIG_RSBAC_DAZ_CACHE)
-	rsbac_list_handle_t dazs;
-#endif
-#endif
-#if defined(CONFIG_RSBAC_FF)
-	rsbac_list_handle_t ff;
-#endif
-#if defined(CONFIG_RSBAC_RC)
-	rsbac_list_handle_t rc;
-#endif
-#if defined(CONFIG_RSBAC_AUTH)
-	rsbac_list_handle_t auth;
-#endif
-#if defined(CONFIG_RSBAC_CAP)
-	rsbac_list_handle_t cap;
-#endif
-#if defined(CONFIG_RSBAC_PAX)
-	rsbac_list_handle_t pax;
-#endif
-#if defined(CONFIG_RSBAC_RES)
-	rsbac_list_handle_t res;
-#endif
-#if defined(CONFIG_RSBAC_UDF)
-	rsbac_list_handle_t udf;
-#if defined(CONFIG_RSBAC_UDF_CACHE)
-	rsbac_list_handle_t udfc;
-#endif
-#endif
-};
-
-/* The list of devices is also a double linked list, so we define list    */
-/* items and a list head.                                                 */
-
-/* Hash size. Must be power of 2. */
-
-#define RSBAC_NR_DEVICE_LISTS 8
-
-struct rsbac_device_list_item_t {
-	kdev_t id;
-	struct dentry *d_covers;
-	u_int mount_count;
-	struct rsbac_fd_list_handles_t handles;
-	struct dentry *rsbac_dir_dentry_p;
-	struct super_block *sb_p;
-	rsbac_inode_nr_t rsbac_dir_inode;
-	struct rsbac_device_list_item_t *prev;
-	struct rsbac_device_list_item_t *next;
-};
-
-/* To provide consistency we use spinlocks for all list accesses. The     */
-/* 'curr' entry is used to avoid repeated lookups for the same item.       */
-
-struct rsbac_device_list_head_t {
-	struct rsbac_device_list_item_t *head;
-	struct rsbac_device_list_item_t *tail;
-	struct rsbac_device_list_item_t *curr;
-	u_int count;
-};
-
-#endif				/* __KERNEL__ */
 
 /******************************/
 /* OK, now we define the block/char device ACI, holding all dev information */
@@ -682,13 +566,11 @@ struct rsbac_ipc_handles_t {
 
 #define RSBAC_GEN_ACI_USER_NAME   "u_gen"
 #define RSBAC_MAC_ACI_USER_NAME   "u_mac"
-#define RSBAC_DAZ_ACI_USER_NAME    "u_daz"
 #define RSBAC_FF_ACI_USER_NAME    "u_ff"
 #define RSBAC_RC_ACI_USER_NAME    "u_rc"
 #define RSBAC_AUTH_ACI_USER_NAME  "u_auth"
 #define RSBAC_CAP_ACI_USER_NAME   "u_cap"
 #define RSBAC_JAIL_ACI_USER_NAME  "u_jail"
-#define RSBAC_PAX_ACI_USER_NAME   "u_pax"
 #define RSBAC_RES_ACI_USER_NAME   "u_res"
 #define RSBAC_UDF_ACI_USER_NAME    "u_udf"
 
@@ -786,12 +668,6 @@ struct rsbac_mac_user_old_old_old_aci_t {
       .system_role = SR_auditor, \
       .mac_user_flags = RSBAC_MAC_DEF_U_FLAGS, \
     }
-#endif
-
-#if defined(CONFIG_RSBAC_DAZ)
-#define RSBAC_DAZ_USER_ACI_VERSION 2
-#define RSBAC_DAZ_USER_OLD_ACI_VERSION 1
-#define RSBAC_DAZ_USER_ACI_KEY 1001
 #endif
 
 #if defined(CONFIG_RSBAC_FF)
@@ -898,12 +774,6 @@ struct rsbac_cap_user_old_aci_t {
 #define RSBAC_JAIL_USER_ACI_VERSION 2
 #define RSBAC_JAIL_USER_OLD_ACI_VERSION 1
 #define RSBAC_JAIL_USER_ACI_KEY 1001
-#endif
-
-#if defined(CONFIG_RSBAC_PAX)
-#define RSBAC_PAX_USER_ACI_VERSION 2
-#define RSBAC_PAX_USER_OLD_ACI_VERSION 1
-#define RSBAC_PAX_USER_ACI_KEY 1001221
 #endif
 
 #if defined(CONFIG_RSBAC_RES)
@@ -1042,7 +912,7 @@ struct rsbac_res_user_aci_t {
 #define RSBAC_UDF_USER_ACI_KEY 429822
 #endif
 
-#define RSBAC_USER_NR_ATTRIBUTES 23
+#define RSBAC_USER_NR_ATTRIBUTES 21
 #define RSBAC_USER_ATTR_LIST { \
       A_pseudo, \
       A_log_user_based, \
@@ -1054,7 +924,6 @@ struct rsbac_res_user_aci_t {
       A_mac_min_categories, \
       A_mac_role, \
       A_mac_user_flags, \
-      A_daz_role, \
       A_ff_role, \
       A_auth_role, \
       A_rc_def_role, \
@@ -1065,7 +934,6 @@ struct rsbac_res_user_aci_t {
       A_cap_ld_env, \
       A_jail_role, \
       A_res_role, \
-      A_pax_role, \
       A_udf_role \
       }
 
@@ -1074,9 +942,6 @@ struct rsbac_user_handles_t {
 	rsbac_list_handle_t gen;
 #if defined(CONFIG_RSBAC_MAC)
 	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_DAZ)
-	rsbac_list_handle_t daz;
 #endif
 #if defined(CONFIG_RSBAC_FF)
 	rsbac_list_handle_t ff;
@@ -1093,9 +958,6 @@ struct rsbac_user_handles_t {
 #if defined(CONFIG_RSBAC_JAIL)
 	rsbac_list_handle_t jail;
 #endif
-#if defined(CONFIG_RSBAC_PAX)
-	rsbac_list_handle_t pax;
-#endif
 #if defined(CONFIG_RSBAC_RES)
 	rsbac_list_handle_t res;
 #endif
@@ -1110,7 +972,6 @@ struct rsbac_user_handles_t {
 
 #define RSBAC_GEN_ACI_PROCESS_NAME   "process_gen"
 #define RSBAC_MAC_ACI_PROCESS_NAME   "process_mac"
-#define RSBAC_DAZ_ACI_PROCESS_NAME    "process_daz"
 #define RSBAC_RC_ACI_PROCESS_NAME    "process_rc"
 #define RSBAC_AUTH_ACI_PROCESS_NAME    "process_auth"
 #define RSBAC_CAP_ACI_PROCESS_NAME    "process_cap"
@@ -1189,18 +1050,6 @@ struct rsbac_mac_process_aci_t {
       .max_read_open = SL_unclassified, \
       .max_read_categories = RSBAC_MAC_MIN_CAT_VECTOR, \
       .mac_process_flags = RSBAC_MAC_DEF_INIT_P_FLAGS, \
-    }
-#endif
-
-#if defined(CONFIG_RSBAC_DAZ)
-#define RSBAC_DAZ_PROCESS_ACI_VERSION 1
-#define RSBAC_DAZ_PROCESS_ACI_KEY 1001
-struct rsbac_daz_process_aci_t {
-	rsbac_boolean_int_t daz_scanner;	/* DAZ, boolean */
-};
-#define DEFAULT_DAZ_P_ACI \
-    { \
-      .daz_scanner = FALSE, \
     }
 #endif
 
@@ -1348,7 +1197,7 @@ struct rsbac_udf_process_aci_t {
     }
 #endif
 
-#define RSBAC_PROCESS_NR_ATTRIBUTES 38
+#define RSBAC_PROCESS_NR_ATTRIBUTES 37
 #define RSBAC_PROCESS_ATTR_LIST { \
       A_security_level, \
       A_min_security_level, \
@@ -1361,7 +1210,6 @@ struct rsbac_udf_process_aci_t {
       A_max_read_open, \
       A_max_read_categories, \
       A_mac_process_flags, \
-      A_daz_scanner, \
       A_rc_role, \
       A_rc_type, \
       A_rc_force_role, \
@@ -1395,9 +1243,6 @@ struct rsbac_process_handles_t {
 	rsbac_list_handle_t gen;
 #if defined(CONFIG_RSBAC_MAC)
 	rsbac_list_handle_t mac;
-#endif
-#if defined(CONFIG_RSBAC_DAZ)
-	rsbac_list_handle_t daz;
 #endif
 #if defined(CONFIG_RSBAC_RC)
 	rsbac_list_handle_t rc;

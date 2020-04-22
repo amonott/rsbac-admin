@@ -24,7 +24,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF FF RC AUTH ACL CAP JAIL RES'
 fi
 for i in $RSBACMOD
 do
@@ -113,7 +113,7 @@ onoff () {
       fi
 }
 
-export BACKTITLE="RSBAC Administration Tools 1.5.4"
+export BACKTITLE="RSBAC Administration Tools 1.5.5"
 TITLE="`whoami`@`hostname`: RSBAC Administration"
 ERRTITLE="RSBAC Administration - ERROR"
 
@@ -337,11 +337,10 @@ while true ; do \
         if \
         $DIALOG --title "$TITLE" \
                --backtitle "$BACKTITLE" \
-               --checklist "Select Modules to Show" $BL $BC `gl 12` \
+               --checklist "Select Modules to Show" $BL $BC `gl 10` \
                       "GEN" "General attributes for all modules" "`setonoff GEN`" \
                       "MAC" "Mandatory Access Control (Bell-LaPadula)" "`setonoff MAC`" \
                       "UDF" "User Space Decision Facility" "`setonoff UDF`" \
-                      "DAZ" "Dazuko (Malware Scan)" "`setonoff DAZ`" \
                       "FF"  "File Flags" "`setonoff FF`" \
                       "RC"  "Role Compatibility" "`setonoff RC`" \
                       "ACL" "Access Control Lists" "`setonoff ACL`" \
@@ -349,7 +348,6 @@ while true ; do \
                       "CAP" "Linux Capabilities" "`setonoff CAP`" \
                       "JAIL" "Process JAILs" "`setonoff JAIL`" \
                       "RES" "Linux RESources" "`setonoff RES`" \
-                      "PAX" "PaX Administration" "`setonoff PAX`" \
              2>$TMPFILE
         then
           RSBACMOD=`cat $TMPFILE|tr -d '"'`

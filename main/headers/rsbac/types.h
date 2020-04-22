@@ -4,7 +4,7 @@
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 06/Mar/2020        */
+/* Last modified: 22/Apr/2020        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -14,10 +14,10 @@
 #ifdef CONFIG_MODULES
 #endif
 
-#define RSBAC_VERSION "1.5.4"
+#define RSBAC_VERSION "1.5.5"
 #define RSBAC_VERSION_MAJOR 1
 #define RSBAC_VERSION_MID 5
-#define RSBAC_VERSION_MINOR 4
+#define RSBAC_VERSION_MINOR 5
 #define RSBAC_VERSION_NR \
  ((RSBAC_VERSION_MAJOR << 16) | (RSBAC_VERSION_MID << 8) | RSBAC_VERSION_MINOR)
 #define RSBAC_VERSION_MAKE_NR(x,y,z) \
@@ -357,23 +357,6 @@ typedef struct rsbac_fs_file_t rsbac_mac_file_t;
 typedef rsbac_enum_t rsbac_mac_auto_int_t;
 enum    rsbac_mac_auto_t {MA_no, MA_yes, MA_inherit};
 
-/* DAZ */
-typedef __u8 rsbac_daz_scanned_t;
-#define DAZ_unscanned 0
-#define DAZ_infected 1
-#define DAZ_clean 2
-#define DAZ_max 2
-#define DEFAULT_DAZ_FD_SCANNED DAZ_unscanned
-typedef __u8 rsbac_daz_scanner_t;
-typedef __u8 rsbac_daz_do_scan_t;
-#define DAZ_never 0
-#define DAZ_registered 1
-#define DAZ_always 2
-#define DAZ_inherit 3
-#define DAZ_max_do_scan 3
-#define DEFAULT_DAZ_FD_DO_SCAN DAZ_inherit
-#define DEFAULT_DAZ_FD_ROOT_DO_SCAN DAZ_registered
-
 /* FF */
 
 typedef __u16 rsbac_ff_flags_t;
@@ -480,27 +463,6 @@ typedef __u32 rsbac_jail_flags_t;
 #define JAIL_allow_process_by_parent 524288
 
 #define RSBAC_JAIL_LOCALHOST ((1 << 24) | 127)
-
-/**** PAX ****/
-
-typedef unsigned long rsbac_pax_flags_t;
-
-/* for PaX defines */
-#ifdef __KERNEL__
-#include <linux/elf.h>
-#include <linux/random.h>
-#endif
-#ifndef PF_PAX_PAGEEXEC
-#define PF_PAX_PAGEEXEC	0x01000000	/* Paging based non-executable pages */
-#define PF_PAX_EMUTRAMP	0x02000000	/* Emulate trampolines */
-#define PF_PAX_MPROTECT	0x04000000	/* Restrict mprotect() */
-#define PF_PAX_RANDMMAP	0x08000000	/* Randomize mmap() base */
-#define PF_PAX_RANDEXEC	0x10000000	/* Randomize ET_EXEC base */
-#define PF_PAX_SEGMEXEC	0x20000000	/* Segmentation based non-executable pages */
-#endif
-
-#define RSBAC_PAX_DEF_FLAGS (PF_PAX_SEGMEXEC | PF_PAX_PAGEEXEC | PF_PAX_MPROTECT | PF_PAX_RANDMMAP)
-#define RSBAC_PAX_ALL_FLAGS ((rsbac_pax_flags_t) 255 << 24)
 
 /**** UM User management ****/
 /* Included from um_types.h */
@@ -852,11 +814,6 @@ union rsbac_attribute_value_t
          rsbac_boolean_t             mac_check;
          rsbac_boolean_t             mac_prop_trusted;
 #endif
-#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_DAZ)
-         rsbac_daz_scanned_t         daz_scanned;
-         rsbac_daz_scanner_t         daz_scanner;
-         rsbac_daz_do_scan_t         daz_do_scan;
-#endif
 #if !defined(__KERNEL__) || defined(CONFIG_RSBAC_FF)
          rsbac_ff_flags_t            ff_flags;
 #endif
@@ -893,9 +850,6 @@ union rsbac_attribute_value_t
          rsbac_jail_scd_vector_t     jail_scd_get;
          rsbac_jail_scd_vector_t     jail_scd_modify;
          rsbac_cap_vector_t          jail_max_caps;
-#endif
-#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_PAX)
-         rsbac_pax_flags_t           pax_flags;
 #endif
 #if !defined(__KERNEL__) || defined(CONFIG_RSBAC_RES)
          rsbac_res_old_array_t       res_array;
@@ -984,11 +938,6 @@ union rsbac_attribute_value_cache_t
          rsbac_mac_auto_int_t        mac_auto;
          rsbac_boolean_t             mac_check;
          rsbac_boolean_t             mac_prop_trusted;
-#endif
-#if !defined(__KERNEL__) || defined(CONFIG_RSBAC_DAZ)
-         rsbac_daz_scanned_t         daz_scanned;
-         rsbac_daz_scanner_t         daz_scanner;
-         rsbac_daz_do_scan_t         daz_do_scan;
 #endif
 #if !defined(__KERNEL__) || defined(CONFIG_RSBAC_FF)
          rsbac_ff_flags_t            ff_flags;

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/Dec/2019                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <sys/sysmacros.h>
@@ -18,7 +18,6 @@
 #include <rsbac/getname.h>
 #include <rsbac/cap_getname.h>
 #include <rsbac/res_getname.h>
-#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -43,7 +42,7 @@ void use(void)
         printf(gettext(" -C path = convert path to device special file to device specification\n"));
         printf(gettext(" -a = list attributes and values\n"));
         printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-        printf(gettext(" module = GEN, MAC, FC, SIM, UDF, MS, FF, RC, AUTH, RES or PAX\n"));
+        printf(gettext(" module = GEN, MAC, UDF, MS, FF, RC, AUTH, RES\n"));
         printf(gettext(" target-type = FILE, DIR, FIFO, SYMLINK or DEV\n"));
   }
 
@@ -425,10 +424,6 @@ int main(int argc, char ** argv)
                     for (i=0; i<=RSBAC_RES_MAX; i++)
                       printf("%s\t%u\n", get_res_name(tmp1,i), value.res_array[i]);
                 }
-              break;
-            case A_pax_flags:
-              pax_print_flags(tmp1,value.pax_flags);
-              printf("%s\n", tmp1);
               break;
             case A_auid_exempt:
             case A_vset:

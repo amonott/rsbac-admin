@@ -21,7 +21,6 @@ usr/include/rsbac/debug.h
 usr/include/rsbac/net_getname.h
 usr/include/rsbac/request_groups.h
 usr/include/rsbac/rc_types.h
-usr/include/rsbac/pax_getname.h
 usr/include/rsbac/res_getname.h
 usr/include/rsbac/error.h
 usr/include/rsbac/network.h
@@ -35,4 +34,3 @@ usr/include/rsbac/reg_main.h
 usr/include/rsbac/repl_types.h
 usr/include/rsbac/gen_lists.h
 usr/include/rsbac/aci_data_structures.h
-usr/include/rsbac/pax.h

@@ -143,7 +143,6 @@ fi
 %{_bindir}/pm_*
 %{_bindir}/rc_*
 %{_bindir}/backup_*
-%{_bindir}/daz_flush
 %{_bindir}/get_attribute_*
 %{_bindir}/linux2acl
 %{_bindir}/net_temp

@@ -1,10 +1,10 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2019:           */
+/* Author and (c) 1999-2020:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Syscall wrapper functions for all   */
 /* admin tools                         */
-/* Last modified: 10/Dec/2019          */
+/* Last modified: 22/Apr/2020          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -350,13 +350,6 @@ int rsbac_mac_get_p_trulist(
     arg.mac_get_p_trulist.ttllist = ttllist;
     arg.mac_get_p_trulist.maxnum = maxnum;
     return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_mac_get_p_trulist, &arg);
-  }
-
-/************** DAZ **************/
-
-int rsbac_daz_flush_cache(void)
-  {
-    return sys_rsbac(RSBAC_API_VERSION_NR, RSYS_daz_flush_cache, NULL);
   }
 
 /************** RC ***************/

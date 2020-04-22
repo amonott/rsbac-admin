@@ -36,7 +36,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF FF RC AUTH ACL CAP JAIL RES'
 fi
 for i in $RSBACMOD
 do
@@ -87,7 +87,7 @@ gl () {
   fi
 }
 
-export BACKTITLE="RSBAC Administration Tools 1.5.4"
+export BACKTITLE="RSBAC Administration Tools 1.5.5"
 TITLE="`whoami`@`hostname`: RSBAC Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC Administration Help"
 ERRTITLE="RSBAC Administration - ERROR"
@@ -605,10 +605,9 @@ while true
         $DIALOG --title "$TITLE" \
                --backtitle "$BACKTITLE" \
                --default-item "$TMP" \
-               --menu "Select Module to Switch" $BL $BC `gl 11` \
+               --menu "Select Module to Switch" $BL $BC `gl 9` \
                       "MAC"  "Mandatory Access Control (Bell-LaPadula)" \
                       "UDF"  "User Space Decision Facility" \
-                      "DAZ"  "Dazuko" \
                       "FF"   "File Flags" \
                       "RC"   "Role Compatibility" \
                       "ACL"  "Access Control Lists" \
@@ -616,7 +615,6 @@ while true
                       "CAP"  "Linux Capabilities" \
                       "JAIL" "Process JAILs" \
                       "RES" "Linux Resources" \
-                      "PAX" "PaX flags" \
              2>$TMPFILE
         do
           TMP=`cat $TMPFILE`
@@ -650,11 +648,10 @@ while true
         $DIALOG --title "$TITLE" \
                --backtitle "$BACKTITLE" \
                --default-item "$TMP" \
-               --menu "Select Module to Switch Softmode for" $BL $BC `gl 12` \
+               --menu "Select Module to Switch Softmode for" $BL $BC `gl 10` \
                       "GLOBAL" "Global Softmode" \
                       "MAC"  "Mandatory Access Control (Bell-LaPadula)" \
                       "UDF"  "User Space Decision Facility" \
-                      "DAZ"  "Dazuko" \
                       "FF"   "File Flags" \
                       "RC"   "Role Compatibility" \
                       "ACL"  "Access Control Lists" \
@@ -662,7 +659,6 @@ while true
                       "CAP"  "Linux Capabilities" \
                       "JAIL" "Process JAILs" \
                       "RES" "Linux Resources" \
-                      "PAX" "PaX flags" \
              2>$TMPFILE
         do
           TMP=`cat $TMPFILE`

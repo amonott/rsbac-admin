@@ -22,6 +22,6 @@ rsbac_time_t rsbac_udf_get_ttl(void);
    (RSBAC_LIST_MAX_AGE_LIMIT in lists.h) are reduced to this limit */
 void rsbac_udf_set_ttl(rsbac_time_t ttl);
 
-/* Flush DAZuko cache lists */
+/* Flush UDF cache lists */
 int rsbac_udf_flush_cache(void);
 #endif

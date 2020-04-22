@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/Dec/2019                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -39,7 +39,7 @@ void use(void)
     printf(gettext(" -c list all Linux capabilities, -R = list all RES resource names\n"));
     printf(gettext(" -a = list attributes and values\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-    printf(gettext(" module = CAP, GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
+    printf(gettext(" module = CAP, GEN, MAC, UDF, FF, RC or AUTH\n"));
     printf(gettext(" mac_[min_]categories\t\t(with additional parameter position)\n\t\t\t0=no, 1=yes\n"));
     printf(gettext(" log_user_based\t(with additional parameter request-name)\n\t\t\t0=no, 1=yes\n"));
   }

@@ -1,5 +1,8 @@
 RSBAC Changes in recent versions
 --------------------------------
+1.5.5:
+ - remove PAX and DAZ support
+
 1.5.3:
  - net_temp: support INET6/IPv6 addresses
 

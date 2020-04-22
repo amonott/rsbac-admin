@@ -3,14 +3,13 @@
 /* Author and (c) 1999-2020:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 06/Mar/2020          */
+/* Last modified: 22/Apr/2020          */
 /************************************* */
 
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
 #include <rsbac/helpers.h>
 #include <rsbac/error.h>
-#include <rsbac/pax_getname.h>
 
 #ifdef __KERNEL__
 #include <linux/string.h>
@@ -521,12 +520,12 @@ static char attribute_param_list[A_none + 1][194] = {
 	"2 = auto, 4 = trusted, 8 = write_up, 16 = read_up,\n\t32 = write_down", /* mac_file_flags */
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* system_role */
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* mac_role */
-	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* daz_role */
+	"Obsolete", /* daz_role */
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* ff_role */
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* auth_role */
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* cap_role */
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* jail_role */
-	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* pax_role */
+	"Obsolete", /* pax_role */
 	"0 = unclassified, 1 = confidential, 2 = secret,\n\t3 = top secret, max. level 252", /* current_sec_level */
 	"Bit Set String of length 64 for all categories", /* mac_curr_categories */
 	"0 = unclassified, 1 = confidential, 2 = secret,\n\t3 = top secret, max. level 252", /* min_write_open */
@@ -551,8 +550,8 @@ static char attribute_param_list[A_none + 1][194] = {
 	"0 = none, 1 = TP", /* pm_program_type */
 	"TP-ID (positive integer)", /* pm_tp */
 	"pm-task-list-ID (positive integer)", /* pm_task_set */
-	"0 = unscanned, 1 = infected, 2 = clean", /* daz_scanned */
-	"0 = FALSE, 1 = TRUE", /* daz_scanner */
+	"Obsolete", /* daz_scanned */
+	"Obsolete", /* daz_scanner */
 	"1 = read_only, 2 = execute_only, 4 = search_only, 8 = write_only,\n\t16 = secure_delete, 32 = no_execute, 64 = no_delete_or_rename,\n\t128 = add_inherited (or'd), 256 = append_only, 512 = no_mount", /* ff_flags */
 	"RC-type-id", /* rc_type */
         "RC-type-id (-7 = use fd)", /* rc_select_type */
@@ -578,7 +577,7 @@ static char attribute_param_list[A_none + 1][194] = {
 	"Bit-Vector value or name list of desired caps", /* jail_max_caps */
 	"List of SCD targets", /* jail_scd_get */
 	"List of SCD targets", /* jail_scd_modify */
-	"PAX flags with capital=on, non-capital=off, e.g. PeMRxS", /* pax_flags */
+	"Obsolete", /* pax_flags */
 	"0 = user, 1 = security officer, 2 = administrator", /* res_role */
 	"array of non-negative integer values, all 0 for unset", /* res_min */
 	"array of non-negative integer values, all 0 for unset", /* res_max */
@@ -602,7 +601,7 @@ static char attribute_param_list[A_none + 1][194] = {
 	"-3 = unset, uid otherwise", /* auth_last_auth */
 	"32 Bit value in network byte order", /* remote_ip */
 	"0 = disallow executing of program file with LD_ variables set,\n\t1 = do not care (default)", /* cap_ld_env */
-	"0 = never, 1 = registered, 2 = always, 3 = inherit", /* daz_do_scan */
+	"Obsolete", /* daz_do_scan */
 	"non-negative virtual set number, 0 = default main set",
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* udf_role */
 	"0 = unchecked, 1 = denied, 2 = allowed", /* udf_checked */
@@ -1024,12 +1023,6 @@ char *get_attribute_value_name(char *attr_val_name,
 		case A_sock_type:
 			rsbac_get_net_type_name(attr_val_name,
 					attr_val_p->sock_type);
-			break;
-#endif
-#if defined(CONFIG_RSBAC_PAX) || !defined(__KERNEL__)
-		case A_pax_flags:
-			pax_print_flags(attr_val_name,
-					attr_val_p->pax_flags);
 			break;
 #endif
 #if defined(CONFIG_RSBAC_AUTH) || !defined(__KERNEL__)

@@ -33,7 +33,6 @@ usr/bin/attr_set_user
 usr/bin/auth_back_cap
 usr/bin/auth_set_cap
 usr/bin/backup_all
-usr/bin/daz_flush
 usr/bin/rsbac_udf_flush
 usr/bin/get_attribute_name
 usr/bin/get_attribute_nr

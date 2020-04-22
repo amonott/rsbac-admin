@@ -25,7 +25,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF FF RC AUTH ACL CAP JAIL RES'
 fi
 for i in $RSBACMOD
 do
@@ -97,7 +97,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.5.4"
+then BACKTITLE="RSBAC Administration Tools 1.5.5"
 fi
 TITLE="`whoami`@`hostname`: RSBAC File/Dir/Fifo/Symlink Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC File/Dir/Fifo/Symlink Administration Help"
@@ -204,29 +204,6 @@ show_help_english () {
         echo "illegal flow of information."
         echo ""
         $RSBACPATH""attr_get_file_dir -A mac_shared
-      ;;
-
-    'DAZ Do Scan:')
-        echo "This attribute shows, whether a file should be scanned by the DAZ module:"
-        echo "Never, when Dazuko registration says, or always. Default is inherit."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A daz_do_scan
-      ;;
-
-    'DAZ Scanned:')
-        echo "This attribute shows, whether and with which result the file has been"
-        echo "scanned by the DAZ module. Reset to unscanned to force a rescan."
-        echo ""
-        echo "Rejected files can only be opened by DAZ scanners."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A daz_scanned
-      ;;
-
-    'DAZ Scanner:')
-        echo "Toggle, whether this program file is a DAZ scanner. Only scanners"
-        echo "may attach to the Dazuko interface."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A daz_scanner
       ;;
 
     'UDF Do Check:')
@@ -364,12 +341,6 @@ show_help_english () {
     'RES Max Resources:')
         echo "Set the maximum resource limits for this program when executed."
         echo "Zero values are ignored."
-      ;;
-
-    'PAX Flags:')
-        echo "Select the PAX model flags for this object."
-        echo ""
-        $RSBACPATH""attr_get_file_dir -A pax_flags
       ;;
 
     'Virtual UM Set:')
@@ -566,9 +537,6 @@ get_attributes () {
               NEWMTUSER=""
               OBJCAT=""
               DATATYPE=""
-              DAZSCANNED=""
-              DAZDOSCAN=""
-              DAZSCANNER=""
               UDFCHECKED=""
               UDFDOCHECK=""
               UDFCHECKER=""
@@ -604,12 +572,6 @@ get_attributes () {
            MACPROPTR=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" mac_prop_trusted 2>/dev/null`
            MACFLAGS=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" mac_file_flags 2>/dev/null`
         fi
-        if test "$SHOW_DAZ" = "yes"
-        then
-           DAZSCANNED=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" daz_scanned 2>/dev/null`
-           DAZDOSCAN=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" daz_do_scan 2>/dev/null`
-           DAZSCANNER=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" daz_scanner 2>/dev/null`
-        fi
         if test "$SHOW_UDF" = "yes"
         then
            UDFCHECKED=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" udf_checked 2>/dev/null`
@@ -642,10 +604,6 @@ get_attributes () {
         then
          RESMIN=`$RSBACPATH""attr_get_file_dir -s $GETSWITCH $TYPE "$FILE" res_min 2>/dev/null`
          RESMAX=`$RSBACPATH""attr_get_file_dir -s $GETSWITCH $TYPE "$FILE" res_max 2>/dev/null`
-        fi
-        if test "$SHOW_PAX" = "yes"
-        then
-         PAXFLAGS=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" pax_flags 2>/dev/null`
         fi
         if test "$SHOW_GEN" = "yes"
         then
@@ -803,32 +761,6 @@ get_vname () {
         *) echo `get_uid $2`
           ;;
       esac 
-      ;;
-    dazscanned)
-      case $2 in
-        0) echo Unscanned
-          ;;
-        1) echo Infected
-          ;;
-        2) echo Clean
-          ;;
-        *) echo N/A
-          ;;
-      esac 
-      ;;
-    dazdoscan)
-      case $2 in
-        0) echo Never
-          ;;
-        1) echo Registered
-          ;;
-        2) echo Always
-          ;;
-        3) echo Inherit
-          ;;
-        *) echo N/A
-          ;;
-      esac
       ;;
     udfchecked)
       case $2 in
@@ -1229,72 +1161,6 @@ flags_menu () {
   return
 }
 
-paxonoff () {
-  if echo "$1" | grep -q "$2"
-  then
-    echo on
-  else
-    echo off
-  fi
-}
-
-pax_flags_menu () {
-  if ! \
-  $DIALOG --title "$TITLE" \
-         --backtitle "$BACKTITLE" \
-         --separate-output \
-         --checklist "$FILE: PAX Flags ($GETMODE mode)" $BL $BC `gl 7` \
-              "Reset" "Reset flags to default values" "off" \
-              "P" "Enforce paging based non-exec pages" "$(paxonoff $PAXFLAGS P)" \
-              "E" "Emulate trampolines" "$(paxonoff $PAXFLAGS E)" \
-              "M" "Restrict mprotect" "$(paxonoff $PAXFLAGS M)" \
-              "R" "Randomize mmap base (ELF only)" "$(paxonoff $PAXFLAGS R)" \
-              "X" "Randomize ET_EXEC base (ELF only)" "$(paxonoff $PAXFLAGS X)" \
-              "S" "Enforce segmentation based non-exec pages" "$(paxonoff $PAXFLAGS S)" \
-       2>$TMPFILE
-   then return
-  fi
-  FLAGS_ON=$(for i in $(cat $TMPFILE) ; do echo -n $i ; done)
-  VAL=$FLAGS_ON
-#  echo FLAGS_ON is $FLAGS_ON, VAL is $VAL
- if echo $FLAGS_ON|grep -q "Reset"
- then
-  if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" pax_flags "" &>$TMPFILE
-    then
-      PAXFLAGS=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" pax_flags 2>/dev/null`
-      if test -n "$RSBACLOGFILE"
-      then
-        echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" pax_flags \"\" >>"$RSBACLOGFILE"
-      fi
-    else \
-      $DIALOG --title "$ERRTITLE" \
-             --backtitle "$BACKTITLE" \
-             --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-    fi
- else
-  echo $FLAGS_ON|grep -q "P" || VAL="${VAL}p"
-  echo $FLAGS_ON|grep -q "E" || VAL="${VAL}e"
-  echo $FLAGS_ON|grep -q "M" || VAL="${VAL}m"
-  echo $FLAGS_ON|grep -q "R" || VAL="${VAL}r"
-  echo $FLAGS_ON|grep -q "X" || VAL="${VAL}x"
-  echo $FLAGS_ON|grep -q "S" || VAL="${VAL}s"
-#  sleep 2
-  if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" pax_flags $VAL &>$TMPFILE
-    then
-      PAXFLAGS=`$RSBACPATH""attr_get_file_dir $GETSWITCH $TYPE "$FILE" pax_flags 2>/dev/null`
-      if test -n "$RSBACLOGFILE"
-      then
-        echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" pax_flags $VAL >>"$RSBACLOGFILE"
-      fi
-    else \
-      $DIALOG --title "$ERRTITLE" \
-             --backtitle "$BACKTITLE" \
-             --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-    fi
- fi
-  return
-}
-
 gen_mac_flags_menu_items() {
     if (($MACFLAGS & 2)) ; then echo 2 auto on
     else echo 2 auto off
@@ -1533,12 +1399,6 @@ fi
       echo '              "MAC Prop Trusted:" "$MACPROPTR / `get_vname onoff $MACPROPTR`" \'
       echo '              "MAC File Flags:" "$MACFLAGS" \'
     fi
-    if test "$SHOW_DAZ" = "yes"
-    then
-      echo '              "DAZ Scanned:" "$DAZSCANNED / $(get_vname dazscanned $DAZSCANNED)" \'
-      echo '              "DAZ Do Scan:" "$DAZDOSCAN / $(get_vname dazdoscan $DAZDOSCAN)" \'
-      echo '              "DAZ Scanner:" "$DAZSCANNER / $(get_vname onoff $DAZSCANNER)" \'
-    fi
     if test "$SHOW_UDF" = "yes"
     then
       echo '              "UDF Checked:" "$UDFCHECKED / $(get_vname udfchecked $UDFCHECKED)" \'
@@ -1577,10 +1437,6 @@ fi
     then
       echo '              "RES Min Resources:" "$RESMIN" \'
       echo '              "RES Max Resources:" "$RESMAX" \'
-    fi
-    if test "$SHOW_PAX" = "yes"
-    then
-      echo '              "PAX Flags:" "$PAXFLAGS" \'
     fi
     if test "$SHOW_GEN" = "yes"
     then
@@ -1962,113 +1818,6 @@ while true
         fi
       ;;
 
-    'DAZ Scanned:')
-        if test "$TYPE" != "NONE"
-        then \
-          if test "$GETMODE" = "effective"
-          then
-            $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "No changes in effective mode please!" 5 $BC
-            continue
-          fi
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose DAZ Scanned Status for $FILE" $BL $BC 5 \
-                                0 "`get_vname dazscanned 0`" `onoff 0 $DAZSCANNED` \
-                                1 "`get_vname dazscanned 1`" `onoff 1 $DAZSCANNED` \
-                                2 "`get_vname dazscanned 2`" `onoff 2 $DAZSCANNED` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" daz_scanned $TMP &>$TMPFILE
-               then DAZSCANNED=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" daz_scanned $TMP >>"$RSBACLOGFILE"
-                 fi
-               else \
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "DAZ Scanned: No file/dir specified!" 5 $BC
-        fi
-      ;;
-
-    'DAZ Do Scan:')
-        if test "$TYPE" != "NONE"
-        then \
-          if test "$GETMODE" = "effective"
-          then
-            $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "No changes in effective mode please!" 5 $BC
-            continue
-          fi
-          if $DIALOG --title "$TITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --radiolist "Choose DAZ Do Scan Status for $FILE" $BL $BC 4 \
-                                0 "`get_vname dazdoscan 0`" `onoff 0 $DAZDOSCAN` \
-                                1 "`get_vname dazdoscan 1`" `onoff 1 $DAZDOSCAN` \
-                                2 "`get_vname dazdoscan 2`" `onoff 2 $DAZDOSCAN` \
-                                3 "`get_vname dazdoscan 3`" `onoff 3 $DAZDOSCAN` \
-             2>$TMPFILE
-          then TMP=`cat $TMPFILE`
-               if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" daz_do_scan $TMP &>$TMPFILE
-               then DAZDOSCAN=$TMP
-                 if test -n "$RSBACLOGFILE"
-                 then
-                   echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" daz_do_scan $TMP >>"$RSBACLOGFILE"
-                 fi
-               else \
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-               fi
-          fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "DAZ Do Scan: No file/dir specified!" 5 $BC
-        fi
-      ;;
-
-    'DAZ Scanner:')
-        if test "$TYPE" = "FILE" -a "$SUBTYPE" = "FILE"
-        then \
-          if test "$GETMODE" = "effective"
-          then
-            $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "No changes in effective mode please!" 5 $BC
-            continue
-          fi
-           if test $DAZSCANNER = "0"
-           then TMP="1"
-           else TMP="0"
-           fi
-           if $RSBACPATH""attr_set_file_dir $TYPE "$FILE" daz_scanner $TMP &>$TMPFILE
-           then DAZSCANNER=$TMP
-             if test -n "$RSBACLOGFILE"
-             then
-               echo $RSBACPATH""attr_set_file_dir $TYPE \"$FILE\" daz_scanner $TMP >>"$RSBACLOGFILE"
-             fi
-           else \
-             $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-           fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "DAZ Scanner: No regular file specified!" 5 $BC
-        fi
-      ;;
-
     'UDF Checked:')
         if test "$TYPE" != "NONE"
         then \
@@ -2191,24 +1940,6 @@ while true
                  $DIALOG --title "$ERRTITLE" \
                         --backtitle "$BACKTITLE" \
                         --msgbox "FF Flags: No file/dir specified!" 5 $BC
-        fi
-      ;;
-
-    'PAX Flags:')
-        if test "$TYPE" != "NONE"
-        then
-          if test "$GETMODE" = "effective"
-          then
-            $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "No changes in effective mode please!" 5 $BC
-            continue
-          fi
-          pax_flags_menu
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PAX Flags: No file/dir specified!" 5 $BC
         fi
       ;;
 

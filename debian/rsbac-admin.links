@@ -17,7 +17,6 @@ rsbac-admin.1.gz usr/share/man/man1/auth_back_cap.1.gz
 rsbac-admin.1.gz usr/share/man/man1/auth_set_cap.1.gz
 rsbac-admin.1.gz usr/share/man/man1/backup_all.1.gz
 rsbac-admin.1.gz usr/share/man/man1/backup_all_1.1.2.1.gz
-rsbac-admin.1.gz usr/share/man/man1/daz_flush.1.gz
 rsbac-admin.1.gz usr/share/man/man1/get_attribute_name.1.gz
 rsbac-admin.1.gz usr/share/man/man1/get_attribute_nr.1.gz
 rsbac-admin.1.gz usr/share/man/man1/mac_back_trusted.1.gz

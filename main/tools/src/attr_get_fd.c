@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 01/Aug/2016                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -15,7 +15,6 @@
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
-#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -44,7 +43,7 @@ void use(void)
       printf(gettext(" -r = recurse into subdirs, -n = list all requests\n"));
       printf(gettext(" -a = list attributes and values\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, MS, FF, RC or AUTH\n"));
+      printf(gettext(" module = GEN, MAC, UDF, FF, RC or AUTH\n"));
       printf(gettext(" target-type = FILE, DIR, FIFO, SYMLINK, DEV or FD\n"));
       printf(gettext(" (FD: let %s decide between FILE, DIR, FIFO and SYMLINK, no DEV)\n"), progname);
     }
@@ -122,11 +121,6 @@ int process(char * name)
           case A_rc_def_role:
             printf(gettext("%s: Returned value: %u\n"),
                    name, value.rc_type);
-            break;
-          case A_pax_flags:
-            pax_print_flags(tmp1,value.pax_flags);
-            printf(gettext("%s: Returned value: %s\n"),
-                   name, tmp1);
             break;
           case A_auid_exempt:
           case A_vset:

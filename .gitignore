@@ -45,7 +45,6 @@ main/tools/src/attr_set_up
 main/tools/src/attr_set_user
 main/tools/src/auth_back_cap
 main/tools/src/auth_set_cap
-main/tools/src/daz_flush
 main/tools/src/get_attribute_name
 main/tools/src/get_attribute_nr
 main/tools/src/linux2acl

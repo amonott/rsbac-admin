@@ -6,7 +6,7 @@
 # Configuration
 #
 
-VERSION		:= 1.5.4
+VERSION		:= 1.5.5
 PACKAGE		:= rsbac-tools
 
 INSTALL		:= install

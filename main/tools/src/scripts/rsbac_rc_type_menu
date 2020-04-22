@@ -2,9 +2,9 @@
 # 
 # This script is used for Administration of RSBAC RC Type entries
 #
-# Author and (c) 1999-2013 Amon Ott
+# Author and (c) 1999-2020 Amon Ott
 #
-# Last changed on 19/Nov/2013
+# Last changed on 22/Apr/2020
 #
 # Make sure we're really running bash.
 #
@@ -28,13 +28,6 @@ fi
 if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
-if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
-fi
-for i in $RSBACMOD
-do
-  export SHOW_${i}=yes
-done
 
 # The dir for tmp files
 if test -z "$TMPDIR" ; then TMPDIR=/tmp ; fi
@@ -111,7 +104,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.5.4"
+then BACKTITLE="RSBAC Administration Tools 1.5.5"
 fi
 TITLE="`whoami`@`hostname`: RSBAC RC Type Administration"
 HELPTITLE="$TITLE Help"

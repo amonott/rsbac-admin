@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 10/Dec/2019                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -16,7 +16,6 @@
 #include <rsbac/types.h>
 #include <rsbac/getname.h>
 #include <rsbac/res_getname.h>
-#include <rsbac/pax_getname.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
 #include <rsbac/helpers.h>
@@ -34,7 +33,6 @@ int printall = 0;
 int exrdat = 0;
 char * filename = NULL;
 char * filelistname = NULL;
-rsbac_pax_flags_t pax_flags = RSBAC_PAX_DEF_FLAGS;
 rsbac_list_ta_number_t ta_number = 0;
 char * progname;
 rsbac_boolean_t module_enabled[SW_NONE+1];
@@ -45,7 +43,6 @@ __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       MA_inherit, /* mac_auto */
       FALSE, /* mac_prop_trusted */
       0, /* mac_file_flags */
-      FALSE, /* daz_scanner */
       RSBAC_FF_DEF, /* ff_flags */
       RC_type_inherit_parent, /* rc_type_fd */
       RC_default_force_role, /* rc_force_role */
@@ -66,10 +63,8 @@ __s64 def_attr[RSBAC_FD_NR_ATTRIBUTES] = {
       LD_keep, /* cap_ld_env */
       0, /* res_min (not used) */
       0, /* res_max (not used) */
-      RSBAC_PAX_DEF_FLAGS, /* pax_flags */
       FR_off, /* fake_root_uid */
       RSBAC_NO_USER, /* auid_exempt */
-      DEFAULT_DAZ_FD_DO_SCAN, /* daz_do_scan */
       RSBAC_UM_VIRTUAL_KEEP, /* vset */
       FALSE, /* udf_checker */
       DEFAULT_UDF_FD_DO_CHECK /* udf_do_check */
@@ -84,7 +79,6 @@ void use(void)
       printf(gettext(" -p = print requests,\n"));
       printf(gettext(" -T file = read target list from file (- for stdin),\n"));
       printf(gettext(" -i = use MAC non-inherit values as default values,\n"));
-      printf(gettext(" -P flags = use these PaX flags as default, preset is PeMRxS,\n"));
       printf(gettext(" -o target-file = write to file, not stdout,\n"));
       printf(gettext(" -a = list attributes and values,\n"));
       printf(gettext(" -M module = only backup attributes for this module,\n"));
@@ -300,8 +294,6 @@ int process(char * name, FILE * tfile)
               case A_mac_auto:
               case A_mac_prop_trusted:
               case A_mac_file_flags:
-              case A_daz_scanner:
-              case A_daz_do_scan:
               case A_udf_do_check:
               case A_udf_checker:
               case A_auth_may_setuid:
@@ -331,19 +323,6 @@ int process(char * name, FILE * tfile)
                               get_attribute_name(tmp1,attr_list[j]),
                               get_res_name(tmp2,k),
                               value.res_array[k]);
-                  }
-                break;
-              case A_pax_flags:
-                if (value.pax_flags != pax_flags)
-                  {
-                    pax_print_flags(tmp2,value.pax_flags);
-                    fprintf(tfile,
-                            "%s -V %u FD \"%s\" %s %s\n",
-                            set_prog,
-                            RSBAC_API_VERSION_NR,
-                            name,
-                            get_attribute_name(tmp1,attr_list[j]),
-                            tmp2);
                   }
                 break;
               case A_vset:
@@ -506,21 +485,6 @@ int main(int argc, char ** argv)
                 else
                   {
                     fprintf(stderr, gettext("%s: missing module name for parameter %c\n"), progname, *pos);
-                    exit(1);
-                  }
-                break;
-              case 'P':
-                if(argc > 2)
-                  {
-                    pax_flags = pax_strtoflags(argv[2], pax_flags);
-                    if(verbose)
-                      printf("# new PaX flags: %s\n", pax_print_flags(tmp2,pax_flags));
-                    argc--;
-                    argv++;
-                  }
-                else
-                  {
-                    fprintf(stderr, gettext("%s: missing PaX flags for parameter %c\n"), progname, *pos);
                     exit(1);
                   }
                 break;

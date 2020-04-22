@@ -24,7 +24,7 @@ if test -f ~/.rsbacrc
 then . ~/.rsbacrc
 fi
 if test -z "$RSBACMOD"
-then RSBACMOD='GEN MAC UDF DAZ FF RC AUTH ACL CAP JAIL RES PAX'
+then RSBACMOD='GEN MAC UDF FF RC AUTH ACL CAP JAIL RES'
 fi
 for i in $RSBACMOD
 do
@@ -96,7 +96,7 @@ declare -i BC=$COLUMNS-4
 declare -i MAXLINES=$LINES-10
 
 if test -z "$BACKTITLE"
-then BACKTITLE="RSBAC Administration Tools 1.5.4"
+then BACKTITLE="RSBAC Administration Tools 1.5.5"
 fi
 TITLE="`whoami`@`hostname`: RSBAC Process Administration"
 HELPTITLE="`whoami`@`hostname`: RSBAC Process Administration Help"
@@ -234,13 +234,6 @@ show_help_english () {
         $RSBACPATH""attr_get_process -A mac_process_flags
       ;;
 
-    'DAZ Scanner:')
-        echo "Toggle, whether this process is a DAZ scanner. Only scanners"
-        echo "may attach to the Dazuko interface."
-        echo ""
-        $RSBACPATH""attr_get_process -A daz_scanner
-      ;;
-
     'UDF Checker:')
         echo "Toggle, whether this process is a UDF checker. Only checkers"
         echo "may open denied files."
@@ -360,12 +353,6 @@ show_help_english () {
         $RSBACPATH""attr_get_process -A cap_process_hiding
       ;;
 
-    'PAX Flags:')
-        echo "Show the effective PAX flags."
-        echo ""
-        $RSBACPATH""attr_get_process -A pax_flags
-      ;;
-
     'Virtual UM Set:')
         echo "Set Virtual User Management Set id of this process."
         echo ""
@@ -447,10 +434,6 @@ get_attributes () {
            MAXRCAT=`$RSBACPATH""attr_get_process $1 max_read_categories`
            MACFLAGS=`$RSBACPATH""attr_get_process $1 mac_process_flags`
          fi
-         if test "$SHOW_DAZ" = "yes"
-         then
-           DAZSCANNER=`$RSBACPATH""attr_get_process $1 daz_scanner`
-         fi
          if test "$SHOW_UDF" = "yes"
          then
            UDFCHECKER=`$RSBACPATH""attr_get_process $1 udf_checker`
@@ -477,10 +460,6 @@ get_attributes () {
            JAILPARENT=`$RSBACPATH""attr_get_process $1 jail_parent`
            JAILIP=`$RSBACPATH""attr_get_process $1 jail_ip`
            JAILFLAGS=`$RSBACPATH""attr_get_process $1 jail_flags`
-         fi
-         if test "$SHOW_PAX" = "yes"
-         then
-           PAXFLAGS=`$RSBACPATH""attr_get_process $1 pax_flags`
          fi
   fi
 }
@@ -967,10 +946,6 @@ get_attributes $PROCESS
       echo '            "Max Read Categories:" "`cat_print $MAXRCAT`" \'
       echo '            "Mac Process Flags:" "$MACFLAGS" \'
     fi
-    if test "$SHOW_DAZ" = "yes"
-    then
-      echo '            "DAZ Scanner:" "$DAZSCANNER / `get_vname onoff $DAZSCANNER`" \'
-    fi
     if test "$SHOW_UDF" = "yes"
     then
       echo '            "UDF Checker:" "$UDFCHECKER / `get_vname onoff $UDFCHECKER`" \'
@@ -1003,10 +978,6 @@ get_attributes $PROCESS
       echo '            "JAIL Parent:" "$JAILPARENT" \'
       echo '            "JAIL IP:" "$JAILIP" \'
       echo '            "JAIL Flags:" "$JAILFLAGS" \'
-    fi
-    if test "$SHOW_PAX" = "yes"
-    then
-      echo '            "PAX Flags:" "$PAXFLAGS (read only)" \'
     fi
     if test "$SHOW_GEN" = "yes"
     then
@@ -1584,32 +1555,6 @@ while true
         fi
       ;;
 
-    'DAZ Scanner:')
-        if test "$PROCESS" != ""
-        then \
-           if test $DAZSCANNER = "0"
-           then TMP="1"
-           else TMP="0"
-           fi
-           if $RSBACPATH""attr_set_process $PROCESS daz_scanner $TMP &>$TMPFILE
-           then
-             DAZSCANNER=$TMP
-             if test -n "$RSBACLOGFILE"
-             then
-               echo $RSBACPATH""attr_set_process $PROCESS daz_scanner $TMP >>"$RSBACLOGFILE"
-             fi
-           else
-             $DIALOG --title "$ERRTITLE" \
-                    --backtitle "$BACKTITLE" \
-                    --msgbox "`head -n 1 $TMPFILE`" $BL $BC
-           fi
-        else
-                 $DIALOG --title "$ERRTITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "DAZ Scanner: No process specified!" 5 $BC
-        fi
-      ;;
-
     'UDF Checker:')
         if test "$PROCESS" != ""
         then \
@@ -2103,12 +2048,6 @@ while true
                         --backtitle "$BACKTITLE" \
                         --msgbox "JAIL Flags: No process specified!" 5 $BC
         fi
-      ;;
-
-    'PAX Flags:')
-                 $DIALOG --title "$TITLE" \
-                        --backtitle "$BACKTITLE" \
-                        --msgbox "PAX Flags are read only!" 5 $BC
       ;;
 
     'Log Program Based:')

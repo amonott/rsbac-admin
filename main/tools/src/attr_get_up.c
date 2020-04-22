@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 03/Aug/2016                        */
+/* Last modified: 22/Apr/2020                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -29,7 +29,7 @@ void use(void)
       printf(gettext(" -z = do not also try numeric username as uid\n"));
       printf(gettext(" -a = list attributes and values\n"));
       printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
-      printf(gettext(" module = GEN, MAC, FC, SIM, UDF, DAZ, FF, RC or AUTH\n"));
+      printf(gettext(" module = GEN, MAC, UDF, FF, RC or AUTH\n"));
       printf(gettext(" target-type = USER or PROCESS,\n"));
     }
 
