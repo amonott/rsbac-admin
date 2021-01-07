@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Dec/2019                        */
+/* Last modified: 07/Jan/2021                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -637,8 +637,10 @@ int main(int argc, char ** argv)
                         }
                       tmpgroups = p;
                     }
-                  if(RSBAC_GID_NUM(group) != RSBAC_NO_USER)
-                    rsbac_um_add_gm(ta_number, user, RSBAC_GID_NUM(group), 0);
+                  if(RSBAC_GID_NUM(group) != RSBAC_NO_USER) {
+                    res = rsbac_um_add_gm(ta_number, user, RSBAC_GID_NUM(group), 0);
+                    mod_show_error(res, "Extra Group");
+                  }
                 }
               free(tmpgroupsmarker);
             }
@@ -683,8 +685,10 @@ int main(int argc, char ** argv)
                         }
                       tmpgroups = p;
                     }
-                  if(RSBAC_GID_NUM(group) != RSBAC_NO_USER)
-                    rsbac_um_remove_gm(ta_number, user, RSBAC_GID_NUM(group));
+                  if(RSBAC_GID_NUM(group) != RSBAC_NO_USER) {
+                    res = rsbac_um_remove_gm(ta_number, user, RSBAC_GID_NUM(group));
+                    mod_show_error(res, "Extra Group");
+                  }
                 }
               free(tmpgroupsmarker);
             }
