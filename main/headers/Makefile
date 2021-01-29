@@ -13,7 +13,7 @@ ECHO		:= echo
 endif
 
 DESTDIR		:= 
-PREFIX		:= /usr/local
+PREFIX		?= /usr/local
 # DIR_INC must end in "/rsbac"
 DIR_INC		:= $(PREFIX)/include/rsbac
 

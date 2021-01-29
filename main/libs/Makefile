@@ -11,7 +11,7 @@ LIBVERSION 	:= 1
 
 INSTALL		:= install
 LIBTOOL 	:= libtool
-CC		:= gcc
+CC		?= gcc
 ECHO		:= $(shell which echo)
 ifeq ($(ECHO),)
 ECHO		:= echo
@@ -19,11 +19,11 @@ endif
 HOST		:= $(shell uname -m)
 
 DESTDIR		:= 
-PREFIX		:= /usr/local
+PREFIX		?= /usr/local
 ifeq ($(DIR_LIBS),)
-LIBDIR		:= $(PREFIX)/lib
+LIBDIR		?= $(PREFIX)/lib
 else
-LIBDIR		:= $(DIR_LIBS)
+LIBDIR		?= $(DIR_LIBS)
 endif
 LOCALEDIR	:= $(PREFIX)/share/locale
 
@@ -31,10 +31,10 @@ RSBACLIB 	:= librsbac.la
 
 NLS		:= 1
 
-CFLAGS		:= -fPIC -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
+CFLAGS		+= -fPIC -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
 CFLAGS		+= -I../headers -I/usr/include -I/usr/local/include  \
 		   -I$(PREFIX)/include
-LDFLAGS		:=
+LDFLAGS		+=
 DEFINES		:= -DPACKAGE=\"rsbac-tools\" \
                    -DVERSION=\"$(VERSION)\" \
 		   -DLOCALEDIR=\"$(LOCALEDIR)\" \

@@ -22,7 +22,7 @@ ECHO		:= echo
 endif
 
 DESTDIR		:= 
-PREFIX		:= /usr/local
+PREFIX		?= /usr/local
 LOCALEDIR	:= $(PREFIX)/share/locale
 DIR_PO		:= de ru fr
 DIR_DOC		:= $(PREFIX)/share/doc/$(PACKAGE)-$(VERSION)
@@ -32,10 +32,10 @@ DIR_RBIN	:= /bin
 
 NLS		:= 1
 
-CFLAGS		:= -fPIC -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
+CFLAGS		+= -fPIC -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
 CFLAGS		+= -Isrc -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
-LDFLAGS		:=
+LDFLAGS		+=
 DEFINES		:= -DPACKAGE=\"$(PACKAGE)\" \
                    -DVERSION=\"$(VERSION)\" \
 		   -DLOCALEDIR=\"$(LOCALEDIR)\" \

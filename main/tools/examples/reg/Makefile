@@ -31,24 +31,24 @@ BINDIR		:= $(PREFIX)/bin
 # ----- nothing should be changed below -----
 #HELPPATH = $(KERNELDIR)/rsbac/help
 
-CC		:= gcc 
+CC		?= gcc
 
 ifeq ($(KERNVER), 2.4)
-CFLAGS	:= -O2 -DCONFIG_RSBAC 
+CFLAGS	+= -O2 -DCONFIG_RSBAC
 CFLAGS 	+= -I$(PREFIX)/include -I/usr/include -I $(KERNSOURCE)/include
 else
-EXTRA_CFLAGS	:= -O2 -DCONFIG_RSBAC 
+EXTRA_CFLAGS	+= -O2 -DCONFIG_RSBAC
 EXTRA_CFLAGS 	+= -I$(PREFIX)/include -I/usr/include -I $(KERNSOURCE)/include
 endif
 
-SFLAGS 		:= -lrsbac
-MFLAGS 		:= -D__KERNEL__ -DMODULE -DCONFIG_RSBAC_REG
+SFLAGS 		+= -lrsbac
+MFLAGS 		+= -D__KERNEL__ -DMODULE -DCONFIG_RSBAC_REG
 
 ifdef SMP
 MFLAGS		+=-D__SMP__
 endif
 ifdef MODVERSIONS
-MFLAGS 		+= -DMODVERSIONS 
+MFLAGS 		+= -DMODVERSIONS
 MFLAGS 		+= -include -I$(PREFIX)/include/linux/modversions.h \
 		-I/usr/include/linux/modversions.h
 endif
@@ -61,7 +61,7 @@ obj-m 		:= reg_sample1.o reg_sample3.o rbac.o
 MODULES		:= reg_sample1.o reg_sample3.o rbac.o
 PROG		:= reg_syscall rbac_admin
 
-LIBS 		:= 
+LIBS 		:=
 
 all :
 ifeq ($(KERNVER), 2.4)

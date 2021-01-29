@@ -12,24 +12,24 @@ LIBVERSION	:= 2
 
 INSTALL		:= install
 LIBTOOL		:= libtool
-CC		:= gcc
+CC		?= gcc
 ECHO		:= $(shell which echo)
 ifeq ($(ECHO),)
 ECHO		:= echo
 endif
 
 DESTDIR		:= 
-PREFIX		:= /usr/local
+PREFIX		?= /usr/local
 ifeq ($(DIR_NSS),)
-LIBDIR		:= $(PREFIX)/lib
+LIBDIR		?= $(PREFIX)/lib
 else
-LIBDIR		:= $(DIR_NSS)
+LIBDIR		?= $(DIR_NSS)
 endif
 
-CFLAGS		:= -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
+CFLAGS		+= -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
 CFLAGS		+= -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
-LDFLAGS		:=
+LDFLAGS		+=
 
 LIBS		:= -L../libs -L../libs/.libs -L$(PREFIX)/lib -lrsbac
 

@@ -10,7 +10,7 @@ VERSION		:= 1.0
 PACKAGE		:= pam_rsbac
 
 INSTALL		:= install
-CC		:= gcc
+CC		?= gcc
 MSGFMT		:= msgfmt
 ECHO		:= $(shell which echo)
 ifeq ($(ECHO),)
@@ -18,8 +18,8 @@ ECHO		:= echo
 endif
 HOST		:= $(shell uname -m)
 
-DESTDIR		:= 
-PREFIX		:= /usr/local
+DESTDIR		?=
+PREFIX		?= /usr/local
 ifeq ($(HOST), x86_64)
 LIBDIR		:= /lib64
 else
@@ -32,10 +32,10 @@ DIR_PO		:= de fr
 NLS		:= 1
 RSBAC_PROMPT	:= 0
 
-CFLAGS		:= -fPIC -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
+CFLAGS		+= -fPIC -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
 CFLAGS		+= -shared -I../headers -I/usr/include -I/usr/local/include \
 		   -I$(PREFIX)/include
-LDFLAGS		:=
+LDFLAGS		+=
 
 DEFINES		:= -DPACKAGE=\"$(PACKAGE)\"
 
