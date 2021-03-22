@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 22/Mar/2021                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -185,7 +185,7 @@ int main(int argc, char ** argv)
                 break;
               case 'A':
                 printf(gettext("- attributes and values in backup = see following list:\n"));
-                for (j=0;j<RSBAC_USER_NR_ATTRIBUTES;j++)
+                for (j=0;j<RSBAC_GROUP_NR_ATTRIBUTES;j++)
                   {
                     get_switch_target_name(tmp1, get_attr_module(attr_list[j]));
                     get_attribute_name(tmp2,attr_list[j]);

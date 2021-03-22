@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2016: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Oct/2016                        */
+/* Last modified: 22/Mar/2021                        */
 /*************************************************** */
 
 #include <asm/unistd.h>
@@ -353,12 +353,15 @@ int main(int argc, char ** argv)
 		    max_caps.cap[1] = (__u32) 0;
                     while(argc > 2)
                       {
-                        if(strlen(argv[2]) == CAP_NONE)
+                        int bitlen;
+
+                        bitlen = strlen(argv[2]);
+                        if(bitlen == CAP_NONE || bitlen == CAP_NONE_OLD)
                           {
                             int j;
                             rsbac_cap_vector_t tmp_cv;
 
-                            for(j=0; j<CAP_NONE; j++)
+                            for(j=0; j<bitlen; j++)
                             if(   (argv[2][j] != '0')
                                && (argv[2][j] != '1')
                               )

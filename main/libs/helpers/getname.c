@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2020:           */
+/* Author and (c) 1999-2021:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 22/Apr/2020          */
+/* Last modified: 22/Mar/2021          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -619,7 +619,7 @@ static char log_level_list[LL_invalid + 1][9] = {
 	"invalid!"
 };
 
-static char cap_list[RSBAC_CAP_MAX + 1][17] = {
+static char cap_list[RSBAC_CAP_MAX + 1][19] = {
 	"CHOWN",
 	"DAC_OVERRIDE",
 	"DAC_READ_SEARCH",
@@ -654,6 +654,13 @@ static char cap_list[RSBAC_CAP_MAX + 1][17] = {
 	"SETFCAP",
 	"MAC_OVERRIDE",
 	"MAC_ADMIN",
+	"SYSLOG",
+	"WAKE_ALARM",
+	"BLOCK_SUSPEND",
+	"AUDIT_READ",
+	"PERFMON",
+	"BPF",
+	"CHECKPOINT_RESTORE",
 	"NONE"
 };
 

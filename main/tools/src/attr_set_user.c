@@ -382,16 +382,10 @@ int main(int argc, char ** argv)
     {
       int cap;
       int bitlen;
-      rsbac_boolean_t mincalled;
       rsbac_cap_vector_t cap_vector;
 
       cap_vector.cap[0] = (__u32) 0;
       cap_vector.cap[1] = (__u32) 0;
-
-      if (!strcmp(argv[2],"min_caps"))
-        mincalled = TRUE;
-      else
-        mincalled = FALSE;
 
       if(rsbac_get_uid(ta_number, &tid.user, argv[1], nonumeric))
         {
@@ -426,27 +420,13 @@ int main(int argc, char ** argv)
                     fprintf(stderr, gettext("%s: Invalid cap vector %s\n"), progname, argv[1]);
                     exit(1);
                   }
-              if (bitlen == CAP_NONE_OLD) {
-                strtou32cap(argv[1], &tmp_cv.cap[0]);
-                if (mincalled == TRUE)
-                  tmp_cv.cap[1] = (__u32) 0;
-                else
-                  {
-                    int i;
-
-                    for (i=CAP_NONE_OLD; i<32; i++)
-                      tmp_cv.cap[0] |= (1 << i);
-                    tmp_cv.cap[1] = (__u32) -1;
-                  }
-              } else {
-                if (strcaptokcap(argv[1], &tmp_cv) < 0)
-                  {
-                    fprintf(stderr, gettext("%s: Invalid cap vector %s\n"), progname, argv[1]);
-                    exit(1);
-                  }
-                else if (verbose)
-                  printf("caps %s -> %s\n", argv[1], kcaptostrcap(tmp1, tmp_cv));
-              }
+              if (strcaptokcap(argv[1], &tmp_cv) < 0)
+                {
+                  fprintf(stderr, gettext("%s: Invalid cap vector %s\n"), progname, argv[1]);
+                  exit(1);
+                }
+              else if (verbose)
+                printf("caps %s -> %s\n", argv[1], kcaptostrcap(tmp1, tmp_cv));
               cap_vector.cap[0] |= tmp_cv.cap[0];
               cap_vector.cap[1] |= tmp_cv.cap[1];
               argv++;

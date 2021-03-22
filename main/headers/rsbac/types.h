@@ -425,8 +425,8 @@ typedef rsbac_enum_t rsbac_cap_ld_env_int_t;
 #define RSBAC_CAP_DEFAULT_MAX ((rsbac_cap_vector_t) -1)
 
 #include <linux/capability.h>
-#define CAP_NONE 34
-#define CAP_NONE_OLD 29
+#define CAP_NONE 41
+#define CAP_NONE_OLD 34
 #define RSBAC_CAP_MAX CAP_NONE
 
 #ifndef CAP_FS_MASK

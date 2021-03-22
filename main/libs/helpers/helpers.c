@@ -1,9 +1,9 @@
 /************************************* */
 /* Rule Set Based Access Control       */
-/* Author and (c) 1999-2019:           */
+/* Author and (c) 1999-2021:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 11/Dec/2019          */
+/* Last modified: 22/Mar/2021          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -846,55 +846,6 @@ char * u64tostracl(char * str, __u64 i)
     return (str);
   };
 
-char * u32tostrcap(char * str, __u32 i)
-  {
-    int    j = 0;
-    __u32  k;
-
-    if(!str)
-      return(NULL);
-
-    k = 1;
-    for(j = CAP_NONE - 1;j >= 0;j--)
-      {
-        if (i & k)
-          str[j] = '1';
-        else
-          str[j] = '0';
-        k<<=1;
-      };
-
-    str[CAP_NONE] = 0;
-    return (str);
-  };
-
-__u32 strtou32cap(char * str, __u32 * i_p)
-  {
-    int    j;
-    __u32  k = 1, res=0;
-    
-    if(!str)
-      return(0);
-
-    if (strlen(str) < CAP_NONE_OLD)
-      return -1;
-    for(j=CAP_NONE_OLD-1;j>=0;j--)
-      {
-        if(str[j] != '0')
-          {
-            res |= k;
-          }
-        k <<= 1;
-      }
-    for(j=CAP_NONE_OLD;j<32;j++)
-      {
-        res |= k;
-        k <<= 1;
-      }
-    *i_p = res;
-    return res;
-  }
-
 char * kcaptostrcap(char * str, rsbac_cap_vector_t i)
   {
     int    j = 0;
@@ -934,15 +885,17 @@ int strcaptokcap(char * str, rsbac_cap_vector_t * i)
     int    j;
     int    off;
     __u32  k = 1;
+    int bitlen;
     
     if(!str)
       return -1;
-    if (strlen(str) < CAP_NONE)
+    bitlen = strlen(str);
+    if(bitlen != CAP_NONE && bitlen != CAP_NONE_OLD)
       return -1;
 
     i->cap[0] = 0;
     i->cap[1] = 0;
-    for(j = CAP_NONE-1; j >= 32; j--)
+    for(j = bitlen-1; j >= 32; j--)
       {
         if(str[j-32] == '1')
           {
@@ -951,8 +904,8 @@ int strcaptokcap(char * str, rsbac_cap_vector_t * i)
         k <<= 1;
       }
     k = 1;
-    off = CAP_NONE-32;
-	for(j =31+off ;j >= off; j--) {
+    off = bitlen-32;
+	for(j = 31+off; j >= off; j--) {
 		if(str[j] == '1') {
 			i->cap[0] |= k;
 		}
