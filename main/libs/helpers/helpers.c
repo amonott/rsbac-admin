@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2021:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 22/Mar/2021          */
+/* Last modified: 24/Mar/2021          */
 /************************************* */
 
 #ifndef __KERNEL__
@@ -890,18 +890,21 @@ int strcaptokcap(char * str, rsbac_cap_vector_t * i)
     if(!str)
       return -1;
     bitlen = strlen(str);
-    if(bitlen != CAP_NONE && bitlen != CAP_NONE_OLD)
+    if(bitlen != CAP_NONE && bitlen != CAP_NONE_OLD && bitlen != CAP_NONE_OLD_OLD)
       return -1;
 
     i->cap[0] = 0;
     i->cap[1] = 0;
-    for(j = bitlen-1; j >= 32; j--)
+    if (bitlen > 32)
       {
-        if(str[j-32] == '1')
+        for(j = bitlen-1; j >= 32; j--)
           {
-            i->cap[1] |= k;
+            if(str[j-32] == '1')
+              {
+                i->cap[1] |= k;
+              }
+            k <<= 1;
           }
-        k <<= 1;
       }
     k = 1;
     off = bitlen-32;

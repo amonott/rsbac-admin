@@ -1,10 +1,10 @@
 /*********************************** */
 /* Rule Set Based Access Control     */
-/* Author and (c)1999-2020:          */
+/* Author and (c)1999-2021:          */
 /*   Amon Ott <ao@rsbac.org>         */
 /* API: Data types for attributes    */
 /*      and standard module calls    */
-/* Last modified: 22/Apr/2020        */
+/* Last modified: 24/Mar/2021        */
 /*********************************** */
 
 #ifndef __RSBAC_TYPES_H
@@ -427,6 +427,7 @@ typedef rsbac_enum_t rsbac_cap_ld_env_int_t;
 #include <linux/capability.h>
 #define CAP_NONE 41
 #define CAP_NONE_OLD 34
+#define CAP_NONE_OLD_OLD 29
 #define RSBAC_CAP_MAX CAP_NONE
 
 #ifndef CAP_FS_MASK

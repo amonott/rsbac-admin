@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 22/Mar/2021                        */
+/* Last modified: 24/Mar/2021                        */
 /*************************************************** */
 
 #include <asm/unistd.h>
@@ -356,7 +356,7 @@ int main(int argc, char ** argv)
                         int bitlen;
 
                         bitlen = strlen(argv[2]);
-                        if(bitlen == CAP_NONE || bitlen == CAP_NONE_OLD)
+                        if(bitlen == CAP_NONE || bitlen == CAP_NONE_OLD || bitlen == CAP_NONE_OLD_OLD)
                           {
                             int j;
                             rsbac_cap_vector_t tmp_cv;
