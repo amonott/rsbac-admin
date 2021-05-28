@@ -68,6 +68,4 @@ typedef struct top_menu_item
 	char    description[MAX_LINE];
 } top_menu_item;
 
-log_info log_buffer[MAX_BUFFER];
-
 #endif /*_VIEWER_H*/

@@ -28,6 +28,8 @@ unsigned long loaded = 0;	/*loaded string to view */
 char   *logname = NULL;
 FILE   *logfile = NULL;
 
+log_info log_buffer[MAX_BUFFER];
+
 /*forward*/
 void    help_win (int, int);
 void    about_win (int, int);

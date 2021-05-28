@@ -285,8 +285,9 @@ void read_in( int fd, int out )
 		count = rsbac_log( 2, buf, sizeof( buf ) );
 	}
     
-	strncpy( prefix, timestamp, strlen( timestamp ) - 1 );
-	strncat( prefix," :", 3 );
+	strncpy( prefix, timestamp, MAX_LINE - 3 );
+	prefix[MAX_LINE - 3] = 0;
+	strcat( prefix, " :");
 	write_out( out, prefix, buf, count );
 }
 
