@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 02/Dec/2019                        */
+/* Last modified: 02/Jun/2021                        */
 /*************************************************** */
 
 #include <string.h>
@@ -38,12 +38,17 @@ rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
 
 #define ROOM 20
 
+#define NUMEXTRAUIDS 20
+
 void use(void)
     {
       printf(gettext("%s (RSBAC %s)\n***\n"), progname, VERSION);
       printf(gettext("Use: %s [flags] username\n"), progname);
       printf(gettext(" -h = this help, -- = no more flags,\n"));
       printf(gettext(" -v = verbose,\n"));
+      printf(gettext(" -n = min uid to list (specify before list flag)\n"));
+      printf(gettext(" -x = max uid to list (specify before list flag)\n"));
+      printf(gettext(" -X n = also show uid n (before list flag, set max. %u uids)\n"), NUMEXTRAUIDS);
       printf(gettext(" -a = list all users\n"));
       printf(gettext(" -l = short list all users,\n"));
       printf(gettext(" -f = short list all users with full names,\n"));
@@ -52,6 +57,11 @@ void use(void)
       printf(gettext(" -M = short list all users with shell, no id,\n"));
       printf(gettext(" -B = short list all users with shell and full names,\n"));
       printf(gettext(" -P = short list all users with pseudo and full names,\n"));
+      printf(gettext(" -c = CSV list of all users with items:\n"));
+      printf("      vset:uid:name:fullname:shell:dir:group:moregroups\n");
+      printf(gettext(" -C = CSV list of all users with items:\n"));
+      printf("      vset:uid:name:fullname:shell:dir:group:moregroups:lastchange:minchange\n       :maxchange:warnchange:inactive:expire:ttl:maxhist\n");
+      printf(gettext(" -o = append :pseudo to CSV list of all users (set before -c/-C)\n"));
       printf(gettext(" -s sep = separator string between items in short list (default space)\n"));
       printf(gettext(" -b = backup mode\n"));
       printf(gettext(" -r = add -r flag to rsbac_useradd (requires -b)\n"));
@@ -353,7 +363,14 @@ int main(int argc, char ** argv)
   int listshellnoid = 0;
   int listshellfull = 0;
   int listpseudofull = 0;
+  int listcsv = 0;
+  int listcsvfull = 0;
+  int listwithpseudo = 0;
   int nonumeric = 0;
+  rsbac_uid_num_t minuid = 0;
+  rsbac_uid_num_t maxuid = (rsbac_uid_num_t) -1;
+  rsbac_uid_num_t extrauids[NUMEXTRAUIDS];
+  int extrauidnum = 0;
   u_int stopflags = FALSE;
 
   locale_init();
@@ -419,6 +436,55 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'n':
+                if(argc > 2)
+                  {
+                    minuid = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing number value for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
+              case 'x':
+                if(argc > 2)
+                  {
+                    maxuid = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing number value for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
+              case 'X':
+                if(argc > 2)
+                  {
+                    if (extrauidnum < NUMEXTRAUIDS)
+                      extrauids[extrauidnum++] = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing number value for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
+              case 'o':
+                listwithpseudo = 1;
+                break;
+              case 'C':
+                listcsvfull = 1;
+                /* fall through */
+              case 'c':
+                listcsv = 1;
+                /* fall through */
               case 'P':
                 listpseudofull = 1;
                 /* fall through */
@@ -445,8 +511,11 @@ int main(int argc, char ** argv)
                   rsbac_uid_t * user_array = NULL;
                   int user_num = 0;
                   int i;
+                  int j;
                   union rsbac_attribute_value_t value;
                   union rsbac_target_id_t tid;
+                  rsbac_gid_num_t * group_array = NULL;
+                  int group_num = 0;
 
                   user_num = rsbac_um_get_user_list(ta_number, vset, NULL, 0);
                   error_exit(user_num);
@@ -467,9 +536,118 @@ int main(int argc, char ** argv)
 
                           for(i=0; i<user_num; i++)
                             {
+                              if (RSBAC_UID_NUM(user_array[i]) < minuid || RSBAC_UID_NUM(user_array[i]) > maxuid) {
+                                res = -1;
+                                if (extrauidnum > 0) {
+                                  for(j=0; j<extrauidnum; j++) {
+                                    if (RSBAC_UID_NUM(user_array[i]) == extrauids[j]) {
+                                      res = j;
+                                      break;
+                                    }
+                                  }
+                                }
+                                if (res == -1)
+                                  continue;
+                              }
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res) {
-                                if (listpseudofull) {
+                                if (listcsv) {
+                                  /* vset:uid:name:fullname:shell:dir:group:moregroups */
+                                  /* vset:uid:name:fullname:shell:dir:group:moregroups:lastchange:minchange:maxchange:warnchange:inactive:expire:ttl:maxhist */
+                                  tid.user = user_array[i];
+                                  printf("%u:%u:%s", RSBAC_UID_SET(tid.user), RSBAC_UID_NUM(tid.user), data.string);
+                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data);
+                                  if(!res)
+                                    printf(":%s", data.string);
+                                  else
+                                    printf(":");
+                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_shell, &data);
+                                  if(!res)
+                                    printf(":%s", data.string);
+                                  else
+                                    printf(":");
+                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_homedir, &data);
+                                  if(!res)
+                                    printf(":%s", data.string);
+                                  else
+                                    printf(":");
+                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_group, &data);
+                                  if(!res)
+                                    printf(":%u", data.group);
+                                  else
+                                    printf(":");
+                                  group_num = rsbac_um_get_gm_list(ta_number, user_array[i], NULL, 0);
+                                  if(group_num > 0) {
+                                    group_num += ROOM;
+                                    group_array = malloc(group_num * sizeof(*group_array));
+                                    if(!group_array)
+                                      error_exit(-RSBAC_ENOMEM);
+                                    group_num = rsbac_um_get_gm_list(ta_number, user_array[i], group_array, group_num);
+                                    if(group_num > 0) {
+                                      qsort(group_array, group_num, sizeof(*group_array), rsbac_group_compare);
+                                      for(j=0; j<group_num; j++)
+                                      if(!j)
+                                        printf(":%u", group_array[j]);
+                                      else
+                                        printf(",%u", group_array[j]);
+                                    } else {
+                                      printf(":");
+                                    }
+                                    free(group_array);
+                                  } else {
+                                    printf(":");
+                                  }
+                                  if (listcsvfull) {
+                                    res = rsbac_um_get_user_item(ta_number, user_array[i], UM_lastchange, &data);
+                                    if(!res)
+                                      printf(":%u", data.days);
+                                    else
+                                      printf(":");
+                                    res = rsbac_um_get_user_item(ta_number, user_array[i], UM_minchange, &data);
+                                    if(!res)
+                                      printf(":%u", data.days);
+                                    else
+                                      printf(":");
+                                    res = rsbac_um_get_user_item(ta_number, user_array[i], UM_maxchange, &data);
+                                    if(!res)
+                                      printf(":%u", data.days);
+                                    else
+                                      printf(":");
+                                    res = rsbac_um_get_user_item(ta_number, user_array[i], UM_warnchange, &data);
+                                    if(!res)
+                                      printf(":%u", data.days);
+                                    else
+                                      printf(":");
+                                    res = rsbac_um_get_user_item(ta_number, user_array[i], UM_inactive, &data);
+                                    if(!res)
+                                      printf(":%u", data.days);
+                                    else
+                                      printf(":");
+                                    res = rsbac_um_get_user_item(ta_number, user_array[i], UM_expire, &data);
+                                    if(!res)
+                                      printf(":%u", data.days);
+                                    else
+                                      printf(":");
+                                    res = rsbac_um_get_user_item(ta_number, user_array[i], UM_ttl, &data);
+                                    if(!res)
+                                      printf(":%u", data.ttl);
+                                    else
+                                      printf(":");
+                                    res = rsbac_um_get_max_history(ta_number, user_array[i]);
+                                    if(res >= 0)
+                                      printf(":%u", res);
+                                    else
+                                      printf(":");
+                                  }
+                                  if (listwithpseudo) {
+                                    res = rsbac_get_attr(ta_number, SW_GEN, T_USER, &tid, A_pseudo, &value, 0);
+                                    if(!res)
+                                      printf(":%u", value.pseudo);
+                                    else
+                                      printf(":");
+                                  }
+                                  printf("\n");
+                                } else if (listpseudofull) {
                                   tid.user = user_array[i];
                                   res = rsbac_get_attr(ta_number, SW_GEN, T_USER, &tid, A_pseudo, &value, 0);
                                   if(!res) {
