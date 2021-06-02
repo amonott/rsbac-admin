@@ -50,6 +50,7 @@ void use(void)
       printf(gettext(" -x = max uid to list (specify before list flag)\n"));
       printf(gettext(" -X n = also show uid n (before list flag, set max. %u uids)\n"), NUMEXTRAUIDS);
       printf(gettext(" -Y n = do not show uid n (before list flag, set max. %u uids)\n"), NUMEXTRAUIDS);
+      printf(gettext(" -i string = only list users with string in name or full name (before list flag)\n"));
       printf(gettext(" -a = list all users\n"));
       printf(gettext(" -l = short list all users,\n"));
       printf(gettext(" -f = short list all users with full names,\n"));
@@ -368,6 +369,7 @@ int main(int argc, char ** argv)
   int listcsvfull = 0;
   int listwithpseudo = 0;
   int nonumeric = 0;
+  char * filter = NULL;
   rsbac_uid_num_t minuid = 0;
   rsbac_uid_num_t maxuid = (rsbac_uid_num_t) -1;
   rsbac_uid_num_t extrauids[NUMEXTRAUIDS];
@@ -493,6 +495,19 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'i':
+                if(argc > 2)
+                  {
+                    filter = argv[2];
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing string for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
               case 'o':
                 listwithpseudo = 1;
                 break;
@@ -550,6 +565,7 @@ int main(int argc, char ** argv)
                       if(list)
                         {
                           union rsbac_um_mod_data_t data;
+                          union rsbac_um_mod_data_t fullnamedata;
 
                           for(i=0; i<user_num; i++)
                             {
@@ -579,16 +595,16 @@ int main(int argc, char ** argv)
                                 continue;
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res) {
+                                res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &fullnamedata);
+                                if(res)
+                                  fullnamedata.string[0] = 0;
+                                if (filter && !strstr(data.string, filter) && !strstr(fullnamedata.string, filter))
+                                    continue;
                                 if (listcsv) {
                                   /* vset:uid:name:fullname:shell:dir:group:moregroups */
                                   /* vset:uid:name:fullname:shell:dir:group:moregroups:lastchange:minchange:maxchange:warnchange:inactive:expire:ttl:maxhist */
                                   tid.user = user_array[i];
-                                  printf("%u:%u:%s", RSBAC_UID_SET(tid.user), RSBAC_UID_NUM(tid.user), data.string);
-                                  res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data);
-                                  if(!res)
-                                    printf(":%s", data.string);
-                                  else
-                                    printf(":");
+                                  printf("%u:%u:%s:%s", RSBAC_UID_SET(tid.user), RSBAC_UID_NUM(tid.user), data.string, fullnamedata.string);
                                   res = rsbac_um_get_user_item(ta_number, user_array[i], UM_shell, &data);
                                   if(!res)
                                     printf(":%s", data.string);
