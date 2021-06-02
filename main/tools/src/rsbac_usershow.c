@@ -49,6 +49,7 @@ void use(void)
       printf(gettext(" -n = min uid to list (specify before list flag)\n"));
       printf(gettext(" -x = max uid to list (specify before list flag)\n"));
       printf(gettext(" -X n = also show uid n (before list flag, set max. %u uids)\n"), NUMEXTRAUIDS);
+      printf(gettext(" -Y n = do not show uid n (before list flag, set max. %u uids)\n"), NUMEXTRAUIDS);
       printf(gettext(" -a = list all users\n"));
       printf(gettext(" -l = short list all users,\n"));
       printf(gettext(" -f = short list all users with full names,\n"));
@@ -371,6 +372,8 @@ int main(int argc, char ** argv)
   rsbac_uid_num_t maxuid = (rsbac_uid_num_t) -1;
   rsbac_uid_num_t extrauids[NUMEXTRAUIDS];
   int extrauidnum = 0;
+  rsbac_uid_num_t skipuids[NUMEXTRAUIDS];
+  int skipuidnum = 0;
   u_int stopflags = FALSE;
 
   locale_init();
@@ -476,6 +479,20 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'Y':
+                if(argc > 2)
+                  {
+                    if (skipuidnum < NUMEXTRAUIDS)
+                      skipuids[skipuidnum++] = strtoul(argv[2], 0, 10);
+                    argc--;
+                    argv++;
+                  }
+                else
+                  {
+                    fprintf(stderr, gettext("%s: missing number value for parameter %c\n"), progname, *pos);
+                    exit(1);
+                  }
+                break;
               case 'o':
                 listwithpseudo = 1;
                 break;
@@ -549,6 +566,17 @@ int main(int argc, char ** argv)
                                 if (res == -1)
                                   continue;
                               }
+                              res = -1;
+                              if (skipuidnum > 0) {
+                                for(j=0; j<skipuidnum; j++) {
+                                  if (RSBAC_UID_NUM(user_array[i]) == skipuids[j]) {
+                                    res = j;
+                                    break;
+                                  }
+                                }
+                              }
+                              if (res != -1)
+                                continue;
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res) {
                                 if (listcsv) {
