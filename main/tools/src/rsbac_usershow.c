@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 02/Jun/2021                        */
+/* Last modified: 04/Jun/2021                        */
 /*************************************************** */
 
 #include <string.h>
@@ -51,6 +51,7 @@ void use(void)
       printf(gettext(" -X n = also show uid n (before list flag, set max. %u uids)\n"), NUMEXTRAUIDS);
       printf(gettext(" -Y n = do not show uid n (before list flag, set max. %u uids)\n"), NUMEXTRAUIDS);
       printf(gettext(" -i string = only list users with string in name or full name (before list flag)\n"));
+      printf(gettext(" -d = count all users to be listed\n"));
       printf(gettext(" -a = list all users\n"));
       printf(gettext(" -l = short list all users,\n"));
       printf(gettext(" -f = short list all users with full names,\n"));
@@ -368,6 +369,7 @@ int main(int argc, char ** argv)
   int listcsv = 0;
   int listcsvfull = 0;
   int listwithpseudo = 0;
+  int countlist = 0;
   int nonumeric = 0;
   char * filter = NULL;
   rsbac_uid_num_t minuid = 0;
@@ -511,6 +513,9 @@ int main(int argc, char ** argv)
               case 'o':
                 listwithpseudo = 1;
                 break;
+              case 'd':
+                countlist = 1;
+                /* fall through */
               case 'C':
                 listcsvfull = 1;
                 /* fall through */
@@ -566,6 +571,7 @@ int main(int argc, char ** argv)
                         {
                           union rsbac_um_mod_data_t data;
                           union rsbac_um_mod_data_t fullnamedata;
+                          unsigned user_count = 0;
 
                           for(i=0; i<user_num; i++)
                             {
@@ -600,6 +606,11 @@ int main(int argc, char ** argv)
                                   fullnamedata.string[0] = 0;
                                 if (filter && !strstr(data.string, filter) && !strstr(fullnamedata.string, filter))
                                     continue;
+                                if (countlist)
+                                  {
+                                    user_count++;
+                                    continue;
+                                  }
                                 if (listcsv) {
                                   /* vset:uid:name:fullname:shell:dir:group:moregroups */
                                   /* vset:uid:name:fullname:shell:dir:group:moregroups:lastchange:minchange:maxchange:warnchange:inactive:expire:ttl:maxhist */
@@ -840,6 +851,10 @@ int main(int argc, char ** argv)
                                          RSBAC_UID_NUM(user_array[i]));
                                 }
                               }
+                            }
+                          if (countlist)
+                            {
+                              printf("%u\n", user_count);
                             }
                         }
                       else
