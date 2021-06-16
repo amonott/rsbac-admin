@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2020: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 22/Apr/2020                        */
+/* Last modified: 16/Jun/2021                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -12,6 +12,8 @@
 #include <sys/types.h>
 #include <pwd.h>
 #include <grp.h>
+#include <iconv.h>
+
 #include <rsbac/types.h>
 #include <rsbac/aci_data_structures.h>
 #include <rsbac/getname.h>
@@ -36,6 +38,7 @@ void use(void)
     printf(gettext(" -z = do not also try numeric username as uid\n"));
     printf(gettext(" -l list all users, -L list all Linux groups\n"));
     printf(gettext(" -p = print request names instead of values\n"));
+    printf(gettext(" -Z = truncate names at first invalid UTF-8 character,\n"));
     printf(gettext(" -c list all Linux capabilities, -R = list all RES resource names\n"));
     printf(gettext(" -a = list attributes and values\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
@@ -43,6 +46,67 @@ void use(void)
     printf(gettext(" mac_[min_]categories\t\t(with additional parameter position)\n\t\t\t0=no, 1=yes\n"));
     printf(gettext(" log_user_based\t(with additional parameter request-name)\n\t\t\t0=no, 1=yes\n"));
   }
+
+/* returns 1, if string has been changed, and 0, if not */
+int do_sanitize(char * string, unsigned int buflen)
+{
+  iconv_t iconv_string_utf8_desc;
+  int len = strlen(string);
+  char * iconv_inbuf;
+  char * iconv_outbuf;
+  size_t iconv_inleft;
+  size_t iconv_inlen;
+  size_t iconv_outleft;
+  size_t iconv_result = (size_t) -1;
+  char * iconv_outbuf_start;
+  unsigned int newlen;
+
+  if (!string || !buflen)
+    return 0;
+
+  iconv_string_utf8_desc = iconv_open ("UTF-8//TRANSLIT", "UTF-8");
+  if (iconv_string_utf8_desc == (iconv_t) -1) {
+    fprintf(stderr, gettext("%s: do_sanitize(): iconv_open() failed with error: %s\n"), progname, strerror(errno));
+    exit(1);
+  }
+
+  iconv_inlen = len;
+  iconv_inbuf = string;
+  iconv_outleft = iconv_inlen * 2;
+  iconv_outbuf = (char *) malloc(iconv_outleft + 1);
+  if (!iconv_outbuf) {
+    fprintf(stderr, gettext("%s: do_sanitize(): failed to malloc\n"), progname);
+    exit(1);
+  }
+  iconv_outbuf_start = iconv_outbuf;
+
+  while(iconv_result == (size_t) -1 && iconv_inlen > 0) {
+    iconv_inleft = iconv_inlen;
+    iconv_result = iconv(iconv_string_utf8_desc, &iconv_inbuf, &iconv_inleft, &iconv_outbuf, &iconv_outleft);
+    if (iconv_result == (size_t) -1) {
+      iconv_inlen--;
+      string[iconv_inlen] = 0;
+    }
+  }
+  if (iconv_inlen > 0) {
+    *iconv_outbuf = 0;
+    newlen = iconv_outbuf - iconv_outbuf_start;
+    if (newlen >= buflen)
+      newlen = buflen - 1;
+    strncpy(string, iconv_outbuf_start, newlen);
+    string[newlen] = 0;
+  } else {
+    string[0] = 0;
+    newlen = 0;
+  }
+
+  free(iconv_outbuf_start);
+  iconv_close(iconv_string_utf8_desc);
+  if (newlen == len)
+    return 0;
+  else
+    return 1;
+}
 
 int main(int argc, char ** argv)
 {
@@ -64,6 +128,7 @@ int main(int argc, char ** argv)
   int nonumeric = 0;
   int printall = 0;
   int scripting = 0;
+  int sanitize = 0;
   rsbac_list_ta_number_t ta_number = 0;
   u_int stopflags = FALSE;
 
@@ -110,6 +175,9 @@ int main(int argc, char ** argv)
                 break;
               case 's':
                 scripting=1;
+                break;
+              case 'Z':
+                sanitize = 1;
                 break;
               case 'l':
                 {
@@ -268,6 +336,8 @@ int main(int argc, char ** argv)
               }
             else
               {
+                if (sanitize)
+                  do_sanitize(tmp1, RSBAC_MAXNAMELEN);
                 printf("%s\n", tmp1);
                 exit(0);
               }
@@ -289,13 +359,18 @@ int main(int argc, char ** argv)
           }
         if(!strcmp("user_name",argv[2]))
           {
+            if (sanitize)
+              do_sanitize(tmp1, RSBAC_MAXNAMELEN);
             printf("%s\n", tmp1);
             exit(0);
           }
         if(!strcmp("full_name",argv[2]))
           {
-            if(!rsbac_get_fullname(ta_number, tmp2, tid.user))
+            if(!rsbac_get_fullname(ta_number, tmp2, tid.user)) {
+              if (sanitize)
+                do_sanitize(tmp2, RSBAC_MAXNAMELEN);
               printf("%s\n", tmp2);
+            }
             exit(0);
           }
 
