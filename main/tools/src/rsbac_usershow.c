@@ -3,7 +3,7 @@
 /*                                                   */
 /* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 04/Jun/2021                        */
+/* Last modified: 16/Jun/2021                        */
 /*************************************************** */
 
 #include <string.h>
@@ -15,6 +15,8 @@
 #include <arpa/inet.h>
 #include <time.h>
 #include <sys/mman.h>
+#include <iconv.h>
+
 #include <rsbac/types.h>
 #include <rsbac/syscalls.h>
 #include <rsbac/error.h>
@@ -28,6 +30,7 @@ int verbose = 0;
 int backup = 0;
 int showpass = 0;
 int printdates = 0;
+int sanitize = 0;
 char * separator = " ";
 char adduidreplace[4] = "";
 rsbac_list_ta_number_t ta_number = 0;
@@ -35,6 +38,7 @@ const char   add_prog[] = "rsbac_useradd";
 const char   mod_prog[] = "rsbac_usermod";
 
 rsbac_um_set_t vset = RSBAC_UM_VIRTUAL_KEEP;
+iconv_t iconv_string_utf8_desc = (iconv_t) -1;
 
 #define ROOM 20
 
@@ -70,6 +74,8 @@ void use(void)
       printf(gettext(" -r = add -r flag to rsbac_useradd (requires -b)\n"));
       printf(gettext(" -p = also show encrypted password\n"));
       printf(gettext(" -z = do not also try numeric username as uid\n"));
+      printf(gettext(" -Z = truncate all names at first invalid UTF-8 character,\n"));
+      printf(gettext("      skip invalid usernames in lists\n"));
       printf(gettext(" -D = print dates as yyyymmdd, not day number\n"));
       printf(gettext(" -u = list calling user\n"));
       printf(gettext(" -S n = virtual user set n\n"));
@@ -86,6 +92,67 @@ void pass_print(__u8 * pass, u_int len)
       }
   }
 
+/* returns 1, if string has been changed, and 0, if not */
+int do_sanitize(char * string, unsigned int buflen)
+{
+  int len = strlen(string);
+  char * iconv_inbuf;
+  char * iconv_outbuf;
+  size_t iconv_inleft;
+  size_t iconv_inlen;
+  size_t iconv_outleft;
+  size_t iconv_result = (size_t) -1;
+  char * iconv_outbuf_start;
+  unsigned int newlen;
+
+  if (!string || !buflen)
+    return 0;
+
+  if (iconv_string_utf8_desc == (iconv_t) -1) {
+    iconv_string_utf8_desc = iconv_open ("UTF-8//TRANSLIT", "UTF-8");
+    if (iconv_string_utf8_desc == (iconv_t) -1) {
+      fprintf(stderr, gettext("%s: do_sanitize(): iconv_open() failed with error: %s\n"), progname, strerror(errno));
+      exit(1);
+    }
+  }
+
+  iconv_inlen = len;
+  iconv_inbuf = string;
+  iconv_outleft = iconv_inlen * 2;
+  iconv_outbuf = (char *) malloc(iconv_outleft + 1);
+  if (!iconv_outbuf) {
+    fprintf(stderr, gettext("%s: do_sanitize(): failed to malloc\n"), progname);
+    exit(1);
+  }
+  iconv_outbuf_start = iconv_outbuf;
+
+  while(iconv_result == (size_t) -1 && iconv_inlen > 0) {
+    iconv_inleft = iconv_inlen;
+    iconv_result = iconv(iconv_string_utf8_desc, &iconv_inbuf, &iconv_inleft, &iconv_outbuf, &iconv_outleft);
+    if (iconv_result == (size_t) -1) {
+      iconv_inlen--;
+      string[iconv_inlen] = 0;
+    }
+  }
+  if (iconv_inlen > 0) {
+    *iconv_outbuf = 0;
+    newlen = iconv_outbuf - iconv_outbuf_start;
+    if (newlen >= buflen)
+      newlen = buflen - 1;
+    strncpy(string, iconv_outbuf_start, newlen);
+    string[newlen] = 0;
+  } else {
+    string[0] = 0;
+    newlen = 0;
+  }
+
+  free(iconv_outbuf_start);
+  if (newlen == len)
+    return 0;
+  else
+    return 1;
+}
+
 int process(rsbac_uid_t user)
   {
       union rsbac_um_mod_data_t data;
@@ -95,6 +162,16 @@ int process(rsbac_uid_t user)
       res = rsbac_um_get_user_item(ta_number, user, UM_name, &data);
       if(!res)
         {
+          if (sanitize && do_sanitize(data.string, RSBAC_MAXNAMELEN) && backup)
+          {
+            if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
+              fprintf(stderr, gettext("%s: user %u/%u has invalid username, skipping\n"),
+                      progname, RSBAC_UID_SET(user), RSBAC_UID_NUM(user));
+            else
+              fprintf(stderr, gettext("%s: user %u has invalid username, skipping\n"),
+                      progname, RSBAC_UID_NUM(user));
+            return -1;
+          }
           strcpy(username, data.string);
           if(backup)
             {
@@ -128,6 +205,8 @@ int process(rsbac_uid_t user)
       res = rsbac_um_get_user_item(ta_number, user, UM_fullname, &data);
       if(!res)
         {
+          if (sanitize)
+            do_sanitize(data.string, RSBAC_MAXNAMELEN);
           if(backup) {
             if (RSBAC_UID_SET(user) != RSBAC_UM_VIRTUAL_KEEP)
               printf("%s -S %u -c \"%s\"", mod_prog, RSBAC_UID_SET(user), data.string);
@@ -443,6 +522,9 @@ int main(int argc, char ** argv)
                     exit(1);
                   }
                 break;
+              case 'Z':
+                sanitize = 1;
+                break;
               case 'n':
                 if(argc > 2)
                   {
@@ -601,9 +683,22 @@ int main(int argc, char ** argv)
                                 continue;
                               res = rsbac_um_get_user_item(ta_number, user_array[i], UM_name, &data);
                               if(!res) {
+                                if (sanitize && do_sanitize(data.string, RSBAC_MAXNAMELEN))
+                                  {
+                                    if (RSBAC_UID_SET(user_array[i]) != RSBAC_UM_VIRTUAL_KEEP)
+                                      fprintf(stderr, gettext("%s: user %u/%u has invalid username, skipping\n"),
+                                              progname, RSBAC_UID_SET(user_array[i]), RSBAC_UID_NUM(user_array[i]));
+                                    else
+                                      fprintf(stderr, gettext("%s: user %u has invalid username, skipping\n"),
+                                              progname, RSBAC_UID_NUM(user_array[i]));
+                                    continue;
+                                  }
                                 res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &fullnamedata);
                                 if(res)
                                   fullnamedata.string[0] = 0;
+                                else if (sanitize) {
+                                  do_sanitize(fullnamedata.string, RSBAC_MAXNAMELEN);
+                                }
                                 if (filter && !strstr(data.string, filter) && !strstr(fullnamedata.string, filter))
                                     continue;
                                 if (countlist)
@@ -710,6 +805,8 @@ int main(int argc, char ** argv)
 
                                     res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data3);
                                     if(!res) {
+                                      if (sanitize)
+                                        do_sanitize(data3.string, RSBAC_MAXNAMELEN);
                                       if (RSBAC_UID_SET(user_array[i]) > 0)
                                         printf("%u/%s%s%u%s%u%s%s\n",
                                              RSBAC_UID_SET(user_array[i]),
@@ -740,6 +837,8 @@ int main(int argc, char ** argv)
 
                                     res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data3);
                                     if(!res) {
+                                      if (sanitize)
+                                        do_sanitize(data3.string, RSBAC_MAXNAMELEN);
                                       if (RSBAC_UID_SET(user_array[i]) > 0)
                                         printf("%u/%s%s%u%s%s%s%s\n",
                                              RSBAC_UID_SET(user_array[i]),
@@ -804,6 +903,8 @@ int main(int argc, char ** argv)
 
                                   res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data2);
                                   if(!res) {
+                                    if (sanitize)
+                                      do_sanitize(data2.string, RSBAC_MAXNAMELEN);
                                     if (RSBAC_UID_SET(user_array[i]) > 0)
                                       printf("%u/%s%s%s\n",
                                            RSBAC_UID_SET(user_array[i]),
@@ -821,6 +922,8 @@ int main(int argc, char ** argv)
 
                                   res = rsbac_um_get_user_item(ta_number, user_array[i], UM_fullname, &data2);
                                   if(!res) {
+                                    if (sanitize)
+                                      do_sanitize(data2.string, RSBAC_MAXNAMELEN);
                                     if (RSBAC_UID_SET(user_array[i]) > 0)
                                       printf("%u/%s%s%u%s%s\n",
                                            RSBAC_UID_SET(user_array[i]),
@@ -946,6 +1049,8 @@ int main(int argc, char ** argv)
             }
           process(user);
         }
+      if (iconv_string_utf8_desc != (iconv_t) -1)
+        iconv_close(iconv_string_utf8_desc);
       exit(0);
     }
   else
