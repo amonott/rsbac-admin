@@ -1,3 +1,9 @@
+rsbac-admin (1.5.6) unstable; urgency=low
+
+  * Bump version to 1.5.6 for IPC memfd target
+
+ -- Amon Ott <ao@rsbac.org>  Wed, 22 Sep 2021 07:56:00 +0200
+
 rsbac-admin (1.5.5) unstable; urgency=low
 
   * Bump version to 1.5.5 for removed PAX and DAZ support

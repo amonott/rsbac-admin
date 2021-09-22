@@ -113,7 +113,7 @@ onoff () {
       fi
 }
 
-export BACKTITLE="RSBAC Administration Tools 1.5.5"
+export BACKTITLE="RSBAC Administration Tools 1.5.6"
 TITLE="`whoami`@`hostname`: RSBAC Administration"
 ERRTITLE="RSBAC Administration - ERROR"
 

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2021: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 22/Sep/2021                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -37,7 +37,7 @@ void use(void)
     printf(gettext(" -h = this help, -- = no more flags,\n"));
     printf(gettext(" -N ta = transaction number (default = value of RSBAC_TA, if set, or 0)\n"));
     printf(gettext(" -i = list all IPC ids with non-default attributes\n"));
-    printf(gettext(" ipc-types: sem, msg, shm, anonpipe, anonunix\n"));
+    printf(gettext(" ipc-types: sem, msg, shm, anonpipe, anonunix, memfd\n"));
     printf(gettext(" attribute (string) and returned value = see following list:\n"));
     for (j=0;j<RSBAC_IPC_NR_ATTRIBUTES;j++)
       {

@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2021:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 22/Mar/2021          */
+/* Last modified: 22/Sep/2021          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -408,6 +408,7 @@ static char ipc_target_list[I_none + 1][9] = {
 	"anonpipe",
 	"mqueue",
 	"anonunix",
+	"memfd",
 	"none"
 };
 
@@ -1506,6 +1507,9 @@ char *get_target_name(char *target_type_name,
 			break;
 		case I_anonunix:
 			strcpy(target_id_name, "AnonUnix-ID ");
+			break;
+		case I_memfd:
+			strcpy(target_id_name, "MemFD-ID ");
 			break;
 		default:
 			strcpy(target_id_name, "ID ");

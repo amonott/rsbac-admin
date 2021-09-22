@@ -14,10 +14,10 @@
 #ifdef CONFIG_MODULES
 #endif
 
-#define RSBAC_VERSION "1.5.5"
+#define RSBAC_VERSION "1.5.6"
 #define RSBAC_VERSION_MAJOR 1
 #define RSBAC_VERSION_MID 5
-#define RSBAC_VERSION_MINOR 5
+#define RSBAC_VERSION_MINOR 6
 #define RSBAC_VERSION_NR \
  ((RSBAC_VERSION_MAJOR << 16) | (RSBAC_VERSION_MID << 8) | RSBAC_VERSION_MINOR)
 #define RSBAC_VERSION_MAKE_NR(x,y,z) \
@@ -252,7 +252,7 @@ enum    rsbac_dev_type_t {D_block, D_char, D_block_major, D_char_major, D_none};
 
 
 enum    rsbac_ipc_type_t {I_sem, I_msg, I_shm, I_anonpipe, I_mqueue,
-				I_anonunix, I_none};
+				I_anonunix, I_memfd, I_none};
 union   rsbac_ipc_id_t
   {
     u_long id_nr;
