@@ -17,10 +17,6 @@ You need to instal the following packages before you can continue:
 Might need (architecture dependent):
  - kernel-headers
 
-For rklogd:
- - ncurses-dev
- - ncurses-lib
-
 For pam:
  - pam-dev
  

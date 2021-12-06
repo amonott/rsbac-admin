@@ -10,8 +10,6 @@
 *~
 
 # Binaries
-main/rklogd/rklogd
-main/rklogd/rklogd-viewer
 main/tools/src/acl_grant
 main/tools/src/acl_group
 main/tools/src/acl_mask

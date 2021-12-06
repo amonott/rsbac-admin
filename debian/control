@@ -50,16 +50,6 @@ Description: RSBAC development library - Transition package
  mandatory access models to the Linux kernel. These models can be used to
  enhance the security of a Linux system.
 
-Package: rsbac-klogd
-Architecture: any
-Depends: ${shlibs:Depends}
-Description: RSBAC messages logger
- RSBAC (Rule Set Based Access Control) is a kernel patch which adds several
- mandatory access models to the Linux kernel. These models can be used to
- enhance the security of a Linux system.
- .
- This package contains the RSBAC messages logger
-
 Package: libpam-rsbac
 Section: libs
 Architecture: any

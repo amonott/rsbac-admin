@@ -31,13 +31,3 @@ What you will do from here depends on you !
 	* nss (Name Service Switch)
 	NSS let us switch the authentication from files/db/nis/ldap
 	or whichever else to the RSBAC UM.
-
-	* rklogd (RSBAC Kernel Logger Daemon)
-	rklogd is a daemon reading RSBAC messages on 
-	/proc/rsbac-info/rmsg
-
-	It is usefull to separate RSBAC logging from the rest of the
-	traditional system logging, in use together with 
-	the kernel parameter ``rsbac_nosyslog'
-
-	It also provides a log viewer, rklogd-viewer.

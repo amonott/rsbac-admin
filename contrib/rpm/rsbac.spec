@@ -7,8 +7,6 @@ Group:		System Environment/Base
 License:	GPLv2
 URL:		http://www.rsbac.org
 Source0:	rsbac-admin-%{version}.tar.bz2
-Source1:	rklogd.init
-Source2:	rklogd.sysconfig
 Patch0:		rsbac-admin-translation-fix.diff
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root
 
@@ -60,14 +58,6 @@ Requires: %{name} = %{version}
 %description -n pam_rsbac
 Bla, bla, bla PAM
 
-%package rklogd
-Summary: rklogd
-Group: System Environment/Base
-Requires: %{name} = %{version}
-
-%description rklogd
-Bla, bla, bla rsbac-klogd
-
 %prep
 %setup -q -n rsbac-admin-%{version}
 %patch0 -p0
@@ -86,10 +76,6 @@ Bla, bla, bla rsbac-klogd
 %makeinstall PREFIX=%{_prefix} LIBDIR=%{_libdir} DESTDIR=%{buildroot} VERSION=%{version} DIR_PAM=%{_pamdir} DIR_NSS=%{_nssdir} DIR_DOC=%{_docdir}/%{name}-%{version}
 %find_lang rsbac-tools
 %find_lang pam_rsbac
-%{__install} -D -p -m 0755 %{SOURCE1} \
-	%{buildroot}/etc/rc.d/init.d/rklogd
-%{__install} -D -p -m 0640 %{SOURCE2} \
-	%{buildroot}%{_sysconfdir}/sysconfig/rklogd
 
 mv -f %{buildroot}%{_libdir}/librsbac.so.* %{buildroot}%{_syslib}
 
@@ -100,7 +86,6 @@ rm -rf $RPM_BUILD_ROOT
 
 %post -n librsbac
 /sbin/ldconfig
-/sbin/chkconfig --add rklogd
 
 %pre -n rsbac
 getent group secoff >/dev/null || groupadd -g 400 -r secoff
@@ -113,17 +98,6 @@ getent passwd audit >/dev/null || \
 	useradd -r -m -u 401 -g audit -d /audit -c "Security audit" -K UMASK=0077 audit && \
 	echo "umask 0077" >> /audit/.bashrc
 
-
-
-%preun rklogd
-if [ $1 = 0 ] ; then
-/sbin/service rklogd stop >/dev/null 2>&1 || :
-/sbin/chkconfig --del rklogd
-fi
-
-if [ "$1" -ge "1" ] ; then
-/sbin/service rklogd condrestart >/dev/null 2>&1 || :
-fi
 
 
 %postun -n librsbac -p /sbin/ldconfig
@@ -165,14 +139,6 @@ fi
 %doc main/tools/examples
 
 %define usbindir /usr/sbin
-
-%files rklogd
-%defattr(-,root,root,-)
-%{usbindir}/rklogd
-%{_bindir}/rklogd-viewer
-%{_mandir}/man8/*
-%config(noreplace) %{_sysconfdir}/sysconfig/rklogd
-/etc/rc.d/init.d/rklogd
 
 %files -n pam_rsbac -f pam_rsbac.lang
 %{_pamdir}/pam_rsbac*
