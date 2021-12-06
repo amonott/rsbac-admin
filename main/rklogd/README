@@ -1,6 +1,0 @@
-This is a set of usefull RSBAC utilites:
-
-    =||=	rklogd		 - replacement of standart klogd. Spetial version for /proc/rsbac-info/rmsg
-    =||=	rklogd-viewer	 - log-viewer with some analitical and statistical features
-    
-Please send bug reports and patches to inger@linux.ru.net

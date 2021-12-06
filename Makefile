@@ -25,7 +25,7 @@ all:
 	@echo "with package one of:"
 	@echo 
 	@echo " ---------------------------------------"
-	@echo "|   headers libs nss pam rklogd tools   |"
+	@echo "|   headers libs nss pam tools   |"
 	@echo " ---------------------------------------"
 	@echo 
 	@echo "Or change to the right directory and use the traditional"
@@ -42,22 +42,22 @@ all:
 	@echo "The RSBAC team - http://www.rsbac.org"
 
 
-inst-no-um: headers-install libs-install rklogd-install tools-install
+inst-no-um: headers-install libs-install tools-install
 
-build-no-um: libs rklogd tools
+build-no-um: libs tools
 
-build: libs pam rklogd tools nss
+build: libs pam tools nss
 	
-install: headers-install libs-install pam-install rklogd-install \
+install: headers-install libs-install pam-install \
 tools-install nss-install
 
-install-strip: headers-install libs-install pam-install rklogd-install-strip \
+install-strip: headers-install libs-install pam-install \
 tools-install-strip nss-install
 
-uninstall: pam-uninstall rklogd-uninstall tools-uninstall nss-uninstall \
+uninstall: pam-uninstall tools-uninstall nss-uninstall \
 libs-uninstall headers-uninstall
 
-clean: libs-clean pam-clean rklogd-clean tools-clean nss-clean
+clean: libs-clean pam-clean tools-clean nss-clean
 
 distclean : clean
 
@@ -79,10 +79,6 @@ nss: libs
 pam: libs
 	$(call E, "Building RSBAC PAM...")
 	@$(MAKE) -C main/pam
-
-rklogd: libs
-	$(call E, "Building rklogd and rklogd-viewer...")
-	@$(MAKE) -C main/rklogd
 
 tools: libs
 	$(call E, "Building RSBAC tools...")
@@ -108,14 +104,6 @@ pam-install: headers-install libs-install pam
 	$(call E, "Installing RSBAC PAM...")
 	@$(MAKE) install -C main/pam
 
-rklogd-install: libs-install rklogd
-	$(call E, "Installing rklogd and rklogd-viewer...")
-	@$(MAKE) install -C main/rklogd
-
-rklogd-install-strip: libs-install rklogd
-	$(call E, "Installing rklogd and rklogd-viewer \(stripped\)...")
-	@$(MAKE) install-strip -C main/rklogd
-
 tools-install: headers-install libs-install tools
 	$(call E, "Installing RSBAC tools...")
 	@$(MAKE) install -C main/tools
@@ -132,7 +120,7 @@ headers-uninstall: nss-uninstall pam-uninstall tools-uninstall libs-uninstall
 	$(call E, "Uninstalling RSBAC headers...")
 	@-make uninstall -C main/headers
 
-libs-uninstall: nss-uninstall pam-uninstall rklogd-uninstall tools-uninstall
+libs-uninstall: nss-uninstall pam-uninstall tools-uninstall
 	$(call E, "Uninstalling RSBAC libraries...")
 	@-make uninstall clean -C main/libs
 
@@ -143,10 +131,6 @@ nss-uninstall:
 pam-uninstall:
 	$(call E, "Uninstalling RSBAC PAM...")
 	@-make uninstall clean -C main/pam
-
-rklogd-uninstall:
-	$(call E, "Uninstalling rklogd and rklogd-viewer...")
-	@-make uninstall clean -C main/rklogd
 
 tools-uninstall: libs-uninstall
 	$(call E, "Uninstalling RSBAC tools...")
@@ -167,10 +151,6 @@ nss-clean:
 pam-clean:
 	$(call E, "Cleaning RSBAC PAM...")
 	@$(MAKE) distclean -C main/pam
-	
-rklogd-clean:
-	$(call E, "Cleaning rklogd and rklogd-viewer...")
-	@$(MAKE) distclean -C main/rklogd
 	
 tools-clean:
 	$(call E, "Cleaning RSBAC tools...")
