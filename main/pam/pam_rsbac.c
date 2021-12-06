@@ -773,7 +773,7 @@ PAM_EXTERN
 int pam_sm_open_session(pam_handle_t *pamh,int flags,int argc
                         ,const char **argv)
 {
-  char *user_name, *service, *login;
+  char *user_name, *service;
   int retval;
 
   retval = pam_get_item(pamh, PAM_USER, (void *) &user_name);
@@ -791,11 +791,13 @@ int pam_sm_open_session(pam_handle_t *pamh,int flags,int argc
                "open_session - error recovering service");
       return PAM_SESSION_ERR;
     }
-  login = PAM_getlogin();
-  if (!(flags & PAM_SILENT))
+  if (!(flags & PAM_SILENT)) {
+    char * login = PAM_getlogin();
+
     _log_err(LOG_INFO, pamh, "session opened for user %s by %s(uid=%d)",
              user_name,
              login == NULL ? "*unknown*" : login, getuid());
+  }
 
   return PAM_SUCCESS;
 }
