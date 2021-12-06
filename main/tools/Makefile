@@ -9,39 +9,38 @@
 VERSION		:= 1.5.6
 PACKAGE		:= rsbac-tools
 
-INSTALL		:= install
-MSGFMT		:= msgfmt
-STRIP		:= strip
-HELP2MAN	:= help2man
-CC		:= gcc
-GZIP		:= gzip
-CP		:= cp
-ECHO		:= $(shell which echo)
+INSTALL		?= install
+MSGFMT		?= msgfmt
+STRIP		?= strip
+HELP2MAN	?= help2man
+CC		?= gcc
+GZIP		?= gzip
+CP		?= cp
+ECHO		?= $(shell which echo)
 ifeq ($(ECHO),)
-ECHO		:= echo
+ECHO		= echo
 endif
 
-DESTDIR		:= 
+DESTDIR		?=
 PREFIX		?= /usr/local
-LOCALEDIR	:= $(PREFIX)/share/locale
+LOCALEDIR	?= $(PREFIX)/share/locale
 DIR_PO		:= de ru fr
 DIR_DOC		:= $(PREFIX)/share/doc/$(PACKAGE)-$(VERSION)
 DIR_MAN		:= $(PREFIX)/share/man/man1
-DIR_BIN		:= $(PREFIX)/bin
-DIR_RBIN	:= /bin
+DIR_BIN		?= $(PREFIX)/bin
+DIR_RBIN	?= /bin
 
 NLS		:= 1
 
 CFLAGS		+= -fPIC -O2 -fomit-frame-pointer -Wall -D_FILE_OFFSET_BITS=64
-CFLAGS		+= -Isrc -I../headers -I/usr/include -I/usr/local/include \
-		   -I$(PREFIX)/include
+CFLAGS		+= -Isrc -I../headers
 LDFLAGS		+=
 DEFINES		:= -DPACKAGE=\"$(PACKAGE)\" \
                    -DVERSION=\"$(VERSION)\" \
 		   -DLOCALEDIR=\"$(LOCALEDIR)\" \
 		   -DENABLE_NLS=$(NLS)
 
-LIBS		:= -L../libs/.libs -L$(PREFIX)/lib -lrsbac
+LIBS		:= -L../libs/.libs -lrsbac
 
 QUIET		:=  > /dev/null 2>&1
 

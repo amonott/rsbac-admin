@@ -3,7 +3,7 @@
 /* Author and (c) 1999-2021:           */
 /*   Amon Ott <ao@rsbac.org>           */
 /* Helper functions for all parts      */
-/* Last modified: 22/Sep/2021          */
+/* Last modified: 06/Dec/2021          */
 /************************************* */
 
 #include <rsbac/types.h>
@@ -605,7 +605,7 @@ static char attribute_param_list[A_none + 1][194] = {
 	"Obsolete", /* daz_do_scan */
 	"non-negative virtual set number, 0 = default main set",
 	"0 = user, 1 = security officer, 2 = administrator,\n\t3 = auditor", /* udf_role */
-	"0 = unchecked, 1 = denied, 2 = allowed", /* udf_checked */
+	"0 = unchecked, 1 = denied, 2 = allowed, 3 = in_progress(read-only)", /* udf_checked */
 	"0 = FALSE, 1 = TRUE", /* udf_checker */
 	"0 = never, 1 = always, 2 = inherit, 3 = remoteonly", /* udf_do_check */
 	"INVALID!"

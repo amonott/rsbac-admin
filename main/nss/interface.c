@@ -4,7 +4,7 @@
  * Copyright (c) 2001 by Joerg Wendland, Bret Mogilefsky
  * see included file COPYING for details
  *
- * Copyright (c) 2004-2019 by Amon Ott
+ * Copyright (c) 2004-2021 by Amon Ott
  * see included file COPYING for license details
  *
  */
@@ -512,7 +512,7 @@ static enum nss_status
 	    g_user_array = malloc(member_count * sizeof(*g_user_array));
 	    if(!g_user_array)
 	      {
-                memset(buffer, 0, sizeof(char *));
+                memset(buffer, 0, (int) sizeof(char *));
                 result->gr_mem = (char **) buffer;
                 buffer += sizeof(char *);
                 buflen -= sizeof(char *);
@@ -568,7 +568,7 @@ static enum nss_status
 		  }
                 else
                   {
-                    memset(buffer, 0, sizeof(char *));
+                    memset(buffer, 0, (int) sizeof(char *));
                     result->gr_mem = (char **) buffer;
                     buffer += sizeof(char *);
                     buflen -= sizeof(char *);
@@ -578,7 +578,7 @@ static enum nss_status
 	  }
 	else
 	  {
-            memset(buffer, 0, sizeof(char *));
+            memset(buffer, 0, (int) sizeof(char *));
             result->gr_mem = (char **) buffer;
             buffer += sizeof(char *);
             buflen -= sizeof(char *);
