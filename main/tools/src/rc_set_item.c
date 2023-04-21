@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2023: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Dec/2019                        */
+/* Last modified: 21/Apr/2023                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -1073,11 +1073,11 @@ int main(int argc, char ** argv)
     /* require line to start with rc_set_item */
     if (strncmp(line, "rc_set_item ", strlen("rc_set_item "))) {
       if (verbose)
-        printf("Skipping line: %u\n", linenumber);
+        printf("Skipping line %u\n", linenumber);
       continue;
     }
     if (verbose)
-      printf("Processing line: %u\n", linenumber);
+      printf("Processing line %u:", linenumber);
 
     tmpargc = 0;
     p = line;
@@ -1108,16 +1108,17 @@ int main(int argc, char ** argv)
             *q = 0;
         }
         tmpargv[tmpargc] = tmpargp;
+        if (verbose)
+          printf(" %s", tmpargv[tmpargc]);
         p++;
         tmpargc++;
+      } else {
+        break;
       }
     }
     if (tmpargc > 0) {
-      int i;
-
       if (verbose)
-        for (i=0; i < tmpargc ; i++)
-          printf("  arg %u: %s\n", i, tmpargv[i]);
+        printf("\n");
       tmperr = mainloop(tmpargc, tmpargv);
       if (tmperr) {
         if (tmperr < 0) {
