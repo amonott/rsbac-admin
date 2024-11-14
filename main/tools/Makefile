@@ -68,7 +68,7 @@ all: $(FILES_TOOLS:.c=) $(FILES_PO:.po=.mo)
 
 $(FILES_TOOLS:.c=): % : %.c
 	$(E) "CC\t\t$@"
-	$(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $(LIBS) $@.c -o $@
+	$(CC) $(CFLAGS) $(LDFLAGS) $(DEFINES) $@.c -o $@ $(LIBS)
 
 $(FILES_PO:.po=.mo): $(FILES_PO)
 ifeq ($(NLS), 1)
