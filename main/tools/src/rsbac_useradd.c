@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2019: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2024: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 11/Dec/2019                        */
+/* Last modified: 14/Nov/2024                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -109,6 +109,7 @@ int password_read(char * to, char * from)
         fprintf(stderr, gettext("Wrong encrypted password length!\n"));
         return -RSBAC_EINVALIDVALUE;
       }
+    tmp[0] = 0;
     res = mlock(&tmp, 3);
     if (res) {
 	    fprintf(stderr, gettext("Unable to lock password into physical memory!\n"));
@@ -150,10 +151,12 @@ int get_pass(char * username, char ** my_int_pass_p)
         free(pass1);
         return -ENOMEM;
       }
+    pass1[0] = 0;
     res = mlock(pass1, RSBAC_MAXNAMELEN);
     if (res) {
 	    fprintf(stderr, gettext("Unable to lock password into physical memory!\n"));
     }
+    pass2[0] = 0;
     res = mlock(pass2, RSBAC_MAXNAMELEN);
     if (res) {
 	    fprintf(stderr, gettext("Unable to lock password into physical memory!\n"));

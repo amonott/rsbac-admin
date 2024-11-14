@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2014: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2024: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 16/Oct/2014                        */
+/* Last modified: 14/Nov/2024                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -45,6 +45,7 @@ enum rsbac_attribute_t attr;
 char * progname;
 int alluser = 0;
 int alldev = 0;
+char none_name[] = "FD";
 
 void use(void)
     {
@@ -500,7 +501,6 @@ int main(int argc, char ** argv)
 {
   int res = 0;
   int i;
-  char none_name[] = "FD";
   u_int stopflags = FALSE;
 
   locale_init();

@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2010: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2024: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 25/Jan/2010                        */
+/* Last modified: 14/Nov/2024                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -32,6 +32,7 @@ enum rsbac_attribute_t attr;
 char * progname;
 char * target_n;
 rsbac_list_ta_number_t ta_number = 0;
+char none_name[] = "FD";
 
 void use(void)
     {
@@ -176,8 +177,6 @@ int main(int argc, char ** argv)
     }
   if (argc > 1)
     {
-      char none_name[] = "FD";
-
       target = get_target_nr(argv[1]);
       if(   (target != T_DIR)
          && (target != T_FILE)
