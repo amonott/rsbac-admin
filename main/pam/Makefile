@@ -68,7 +68,7 @@ endif
 all: $(FILES_PAM:.c=.so) $(FILES_PO:.po=.mo)
 $(FILES_PAM:.c=.so): $(FILES_PAM)
 	$(foreach f, $(FILES_PAM), $(ECHO) -e "  LIB\t\t$(f)"; \
-	$(CC) $(LDFLAGS) $(CFLAGS) $(DEFINES) $(LIBS) -o $(f:.c=.so) $(f);)
+	$(CC) $(LDFLAGS) $(CFLAGS) $(DEFINES) -o $(f:.c=.so) $(f) $(LIBS);)
 
 $(FILES_PO:.po=.mo): $(FILES_PO)
 ifeq ($(NLS), 1)
