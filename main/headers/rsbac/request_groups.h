@@ -1,9 +1,9 @@
 /************************************ */
 /* Rule Set Based Access Control      */
-/* Author and (c) 1999-2024: Amon Ott */
+/* Author and (c) 1999-2026: Amon Ott */
 /* Groups of ADF request for          */
 /* administration                     */
-/* Last modified: 06/Dec/2024         */
+/* Last modified: 06/May/2026         */
 /************************************ */
 
 #ifndef __RSBAC_REQUEST_GROUPS_H
@@ -190,6 +190,7 @@
   ((rsbac_request_vector_t) 1 << R_DELETE) | \
   ((rsbac_request_vector_t) 1 << R_GET_PERMISSIONS_DATA) | \
   ((rsbac_request_vector_t) 1 << R_GET_STATUS_DATA) | \
+  ((rsbac_request_vector_t) 1 << R_LINK_HARD) | \
   ((rsbac_request_vector_t) 1 << R_MODIFY_ATTRIBUTE) | \
   ((rsbac_request_vector_t) 1 << R_MODIFY_PERMISSIONS_DATA) | \
   ((rsbac_request_vector_t) 1 << R_MODIFY_SYSTEM_DATA) | \
