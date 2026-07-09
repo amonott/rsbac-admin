@@ -1,9 +1,9 @@
 /*************************************************** */
 /* Rule Set Based Access Control                     */
 /*                                                   */
-/* Author and (c) 1999-2018: Amon Ott <ao@rsbac.org> */
+/* Author and (c) 1999-2026: Amon Ott <ao@rsbac.org> */
 /*                                                   */
-/* Last modified: 03/Aug/2018                        */
+/* Last modified: 09/Jul/2026                        */
 /*************************************************** */
 
 #include <stdio.h>
@@ -623,24 +623,38 @@ int main(int argc, char ** argv)
             if(argc > 3)
               {
                 u_int proto;
-                proto = rsbac_get_net_protocol_nr(argv[3]);
-                if(proto == RSBAC_NET_PROTO_MAX)
+
+                if(verbose)
+                  printf("Getting address_family of template %u to check for valid protocol\n",
+                         id);
+                error_exit(rsbac_net_template(ta_number, NTS_get_address_family, id, &data));
+
+                if (data.address_family == AF_NETLINK)
                   proto = rsbac_get_netlink_protocol_nr(argv[3]);
+                else
+                  proto = rsbac_get_net_protocol_nr(argv[3]);
                 if(proto == RSBAC_NET_PROTO_MAX)
                   proto = strtoul(argv[3],0,10);
                 if(proto >= RSBAC_NET_PROTO_MAX)
                   error_exit(-RSBAC_EINVALIDVALUE);
+                if(verbose) {
+                  if (data.address_family == AF_NETLINK)
+                    printf("Setting protocol for template %u to %u (%s)\n",
+                           id,
+                           proto,
+                           rsbac_get_netlink_protocol_name(tmp, proto));
+                  else
+                    printf("Setting protocol for template %u to %u (%s)\n",
+                           id,
+                           proto,
+                           rsbac_get_net_protocol_name(tmp, proto));
+                }
                 data.protocol = proto;
+                error_exit(rsbac_net_template(ta_number, call, id, &data));
+                exit(0);
               }
             else
               arg_exit(argv[1]);
-            if(verbose)
-              printf("Setting protocol for template %u to %u (%s)\n",
-                     id,
-                     data.protocol,
-                     rsbac_get_net_protocol_name(tmp, data.protocol));
-            error_exit(rsbac_net_template(ta_number, call, id, &data));
-            exit(0);
           case NTS_set_netdev:
             if(argc > 3)
               {
